@@ -1,0 +1,781 @@
+diff -ru a/sdk/harness/null_audio.cpp b/sdk/harness/null_audio.cpp
+--- a/sdk/harness/null_audio.cpp
++++ b/sdk/harness/null_audio.cpp
+@@ -24,6 +24,8 @@
+ 
+ }  // namespace
+ 
++uint32_t Channels() { return 2; }   // the harness mixes stereo
++
+ void StartOutput(std::function<void(float*, uint32_t)> render) {
+     std::thread([render] {
+         std::FILE* wav = nullptr;
+diff -ru a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -102,6 +102,8 @@
+     uint32_t renderer = 0;                 // 0 Direct3D 12, 1 Vulkan (Direct3D 12 if it can't start), read at start
+     uint32_t colour_look = 0;              // 0 original, 1 film, 2 vivid, 3 dark fantasy
+     uint32_t look_strength = 100;          // 0 to 100, how much of the look
++    uint32_t colour_blind = 0;             // (Shagg 2026-11-29) colour-blind help: 0 off, 1 red-, 2 green-, 3 blue-weak
++    uint32_t audio_output = 0;             // [audio] output (Shagg 2026-11-29): 0 stereo, 1 5.1 surround; read at start
+     // [input], as ROTK Fix's controller options; 0 deadzone and threshold leave it to the game, as on the console
+     bool low_latency = false;              // NVIDIA Reflex (Streamline) or AMD Anti-Lag 2, by the graphics card; Direct3D 12
+     bool adaptive_triggers = false;        // a DualSense's triggers push back (L2 steady, R2 vibrates when pulled)
+@@ -109,6 +111,8 @@
+     uint32_t vibration = 100;              // 0 to 100, rumble strength
+     uint32_t stick_deadzone = 0;           // 0 to 50, % of a stick's travel read as centred
+     uint32_t trigger_threshold = 0;        // 0 to 90, % of a trigger's pull read as released
++    bool tilt_steering = false;            // (Shagg 2026-11-29) a pad with motion sensors steers by its tilt, as the left stick
++    uint32_t tilt_range = 30;              // 10 to 60: the tilt, in degrees, for a full push of the stick
+     uint32_t button_prompts = 0;           // 0 auto (player 1's controller), 1 the game's own, 2 Xbox, 3 PlayStation, 4 Nintendo
+     // [controls]: for each Xbox button the game reads (A B X Y black white left trigger right trigger), the
+     // controller button that presses it, as input::kSources; as on the Xbox by default
+diff -ru a/sdk/runtime/app/keyboard.cpp b/sdk/runtime/app/keyboard.cpp
+--- a/sdk/runtime/app/keyboard.cpp
++++ b/sdk/runtime/app/keyboard.cpp
+@@ -92,6 +92,11 @@
+ bool Down(uint8_t vk, bool mouse_ok) {
+     bool mouse = vk <= 0x06 && vk != 0x03;
+     if (mouse && !mouse_ok) return false;
++    // Alt+Enter switches the window: that Enter is ignored until it is let go, even if Alt goes first (review)
++    if (vk == VK_RETURN && (GetAsyncKeyState(VK_MENU) & 0x8000)) {
++        g_swallowed[vk >> 6] |= 1ull << (vk & 63);
++        return false;
++    }
+     bool down = (GetAsyncKeyState(vk) & 0x8000) != 0 || (g_latched[vk >> 6].load() & (1ull << (vk & 63)));
+     uint64_t bit = 1ull << (vk & 63);
+     std::atomic<uint64_t>& w = g_swallowed[vk >> 6];
+diff -ru a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -41,6 +41,14 @@
+ constexpr UINT kApplyDisplay = WM_APP + 1, kOpenWindow = WM_APP + 2;
+ bool g_mode_changed = false;
+ bool g_apply_posted = false;  // a display apply is waiting in the queue or running
++// Alt+Enter (Shagg 2026-11-29): this session's flip between a window and the screen; [display] mode as set stays as
++// it is, so a save from the in-game menu doesn't keep the flip (review)
++bool g_alt_flip = false;
++DisplayMode Shown() {
++    DisplayMode m = Get().display_mode;
++    if (!g_alt_flip) return m;
++    return m == DisplayMode::Windowed ? DisplayMode::Borderless : DisplayMode::Windowed;
++}
+ 
+ std::filesystem::path LogDir() { return LogFolder(); }
+ 
+@@ -117,6 +125,7 @@
+     if (g_mode_changed) {
+         ChangeDisplaySettingsExW(mi.szDevice, nullptr, nullptr, 0, nullptr);
+         g_mode_changed = false;
++        GetMonitorInfoW(mon, &mi);   // the desktop's size again (review: Alt+Enter out of a changed mode)
+     }
+     Mode out = Output();
+     LONG_PTR visible = IsWindowVisible(g_hwnd) ? WS_VISIBLE : 0;  // a window held back for a splash or handover stays so
+@@ -133,9 +142,10 @@
+     // mode change there does nothing useful, and stepping aside minimized on focus loss could leave the game hidden
+     // (Wine / Proton review): the desktop mode is kept
+     static const bool gamescope = std::getenv("GAMESCOPE_WAYLAND_DISPLAY") || std::getenv("SteamDeck");
+-    if (gamescope && s.display_mode == DisplayMode::Fullscreen && (other_size || other_rate))
++    const DisplayMode shown = Shown();
++    if (gamescope && shown == DisplayMode::Fullscreen && (other_size || other_rate))
+         LOGR("display: under gamescope (Steam Deck / Steam's Game Mode): the screen's own mode is kept, gamescope scales");
+-    if (!gamescope && s.display_mode == DisplayMode::Fullscreen && (other_size || other_rate)) {
++    if (!gamescope && shown == DisplayMode::Fullscreen && (other_size || other_rate)) {
+         DEVMODEW dm{};
+         dm.dmSize = sizeof(dm);
+         dm.dmPelsWidth = fw;
+@@ -154,12 +164,21 @@
+         LOGR("display: %ls %lux%lu at %lu Hz%s", mi.szDevice, fw, fh, hz, g_mode_changed ? "" : " failed, the desktop mode kept");
+         GetMonitorInfoW(mon, &mi);
+     }
+-    if (s.display_mode == DisplayMode::Windowed) {
++    if (shown == DisplayMode::Windowed) {
+         RECT r{0, 0, LONG(out.width), LONG(out.height)};
+         // the frame at the window's own scaling (150%, 200%), so the picture inside is the size asked for
+         AdjustWindowRectExForDpi(&r, WS_OVERLAPPEDWINDOW, FALSE, 0, GetDpiForWindow(g_hwnd));
+         int w = r.right - r.left, h = r.bottom - r.top;
+         const RECT& a = mi.rcWork;
++        // (review) a window that doesn't fit the screen's free area (the screen's own size, as Alt+Enter from full
++        // screen gives): 80% of that area, the picture's shape kept, so its title bar can be reached
++        if (w > a.right - a.left || h > a.bottom - a.top) {
++            float k = std::min(0.8f * (a.right - a.left) / std::max(1u, out.width), 0.8f * (a.bottom - a.top) / std::max(1u, out.height));
++            r = RECT{0, 0, LONG(out.width * k), LONG(out.height * k)};
++            AdjustWindowRectExForDpi(&r, WS_OVERLAPPEDWINDOW, FALSE, 0, GetDpiForWindow(g_hwnd));
++            w = r.right - r.left;
++            h = r.bottom - r.top;
++        }
+         SetWindowLongPtrW(g_hwnd, GWL_STYLE, WS_OVERLAPPEDWINDOW | visible);
+         SetWindowPos(g_hwnd, HWND_NOTOPMOST, a.left + (a.right - a.left - w) / 2, a.top + (a.bottom - a.top - h) / 2, w, h,
+                      SWP_FRAMECHANGED);
+@@ -171,7 +190,10 @@
+ }
+ 
+ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
+-    {
++    // Alt+Enter is the window switch below, not an Enter for the in-game menu (review)
++    const bool alt_enter = (msg == WM_SYSKEYDOWN || msg == WM_SYSKEYUP || msg == WM_SYSCHAR) &&
++                           (wp == VK_RETURN || wp == '\r') && (lp & (1 << 29));
++    if (!alt_enter) {
+         std::lock_guard lock(UiLock());
+         if (ImGui::GetCurrentContext() && ImGui_ImplWin32_WndProcHandler(hwnd, msg, wp, lp)) return 1;
+     }
+@@ -205,6 +227,21 @@
+                 LOGR("sharpening %s ([)", off ? "off" : "on");
+             }
+             return 0;
++        // Alt+Enter (Shagg 2026-11-29): a window and back to the screen mode it was in, for this session (Shown; the
++        // settings file keeps its own); WM_SYSCHAR's Enter is eaten too, or Windows beeps
++        case WM_SYSKEYDOWN:
++            if (wp == VK_RETURN && (lp & (1 << 29))) {
++                if (!(lp & (1 << 30))) {
++                    g_alt_flip = !g_alt_flip;
++                    LOGR("display: %s (Alt+Enter)", Shown() == DisplayMode::Windowed ? "a window" : "the screen again");
++                    PostMessageW(hwnd, kApplyDisplay, 0, 0);
++                }
++                return 0;
++            }
++            break;
++        case WM_SYSCHAR:
++            if (wp == '\r') return 0;
++            break;
+         case WM_ACTIVATE:
+             SetFocus(LOWORD(wp) != WA_INACTIVE);
+             if (LOWORD(wp) == WA_INACTIVE) {
+@@ -218,7 +255,7 @@
+                     g_mode_changed = false;
+                     ShowWindow(hwnd, SW_MINIMIZE);
+                 }
+-            } else if (Get().display_mode == DisplayMode::Fullscreen && ((Get().width && Get().height) || Get().refresh) && !g_mode_changed &&
++            } else if (Shown() == DisplayMode::Fullscreen && ((Get().width && Get().height) || Get().refresh) && !g_mode_changed &&
+                        IsWindowVisible(hwnd) && !g_apply_posted) {
+                 // once: restoring the window activates it again from inside the apply, and a second apply switched
+                 // the mode back and forth, after which presents were not taken for a while (the game stood still
+diff -ru a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -206,8 +206,8 @@
+ constexpr const char* kLive[] = {
+     "display.show_fps", "display.vsync", "display.render_percent", "graphics.upscaler", "graphics.upscaler_quality", "graphics.dlss_model", "graphics.anti_aliasing",
+     "graphics.anisotropic_filtering", "graphics.lod_bias", "graphics.console_textures", "graphics.sharpening", "graphics.smooth_2d",
+-    "graphics.colour_look", "graphics.look_strength", "graphics.brightness", "graphics.movie_display",
+-    "graphics.movie_sharpening", "graphics.cutscene_audio_delay", "input.vibration", "input.stick_deadzone",
++    "graphics.colour_look", "graphics.look_strength", "graphics.colour_blind", "graphics.brightness", "graphics.movie_display",
++    "graphics.movie_sharpening", "graphics.cutscene_audio_delay", "input.vibration", "input.tilt_steering", "input.tilt_range", "input.stick_deadzone",
+     "input.trigger_threshold", "window.pause_unfocused", "window.mute_unfocused", "window.background_input", "keyboard.mouse_aim", "keyboard.mouse_sensitivity", "keyboard.mouse_invert_y", "keyboard.mouse_menus", "keyboard.enabled",
+     "keyboard.player", "flight_stick.enabled", "flight_stick.player", "flight_stick.steer_x", "flight_stick.steer_y",
+     "flight_stick.roll", "flight_stick.throttle", "flight_stick.invert_y", "flight_stick.invert_roll",
+@@ -585,8 +585,10 @@
+     bool repeat = lp & (intptr_t(1) << 30);
+     // a press the keyboard player's pad may not be read during (a tap shorter than a frame)
+     switch (msg) {
+-        case WM_KEYDOWN:
+-        case WM_SYSKEYDOWN: keys::Latch(uint32_t(wp)); break;
++        case WM_KEYDOWN: keys::Latch(uint32_t(wp)); break;
++        case WM_SYSKEYDOWN:
++            if (wp != VK_RETURN) keys::Latch(uint32_t(wp));   // Alt+Enter is the window switch, not Enter (review)
++            break;
+         case WM_LBUTTONDOWN: keys::Latch(VK_LBUTTON); break;
+         case WM_RBUTTONDOWN: keys::Latch(VK_RBUTTON); break;
+         case WM_MBUTTONDOWN: keys::Latch(VK_MBUTTON); break;
+diff -ru a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -115,6 +115,15 @@
+          {"Original", "Film", "Vivid", "Dark fantasy"}},
+         {"graphics", "look_strength", Type::Int, "Look strength", "How strongly the colour look is applied.", nullptr,
+          &s.look_strength, nullptr, 0, 100},
++        // (Shagg 2026-11-29) colour-blind help: the colours a red-, green- or blue-weak eye mixes up shifted apart
++        {"graphics", "colour_blind", Type::Choice, "Colour-blind help",
++         "Shifts the colours your eyes mix up towards ones they tell apart, for red-weak (protanopia), green-weak (deuteranopia) or blue-weak (tritanopia) colour vision.",
++         nullptr, &s.colour_blind, nullptr, 0, 0, {"0", "1", "2", "3"}, nullptr, nullptr,
++         {"Off", "Red-weak (protanopia)", "Green-weak (deuteranopia)", "Blue-weak (tritanopia)"}},
++        // (Shagg 2026-11-29) 5.1 surround: the mixer's six channels to the sound device (read at start)
++        {"audio", "output", Type::Choice, "Sound output",
++         "Stereo, or 5.1 surround for surround speakers or a receiver: the game's sounds come from all around, as on the Xbox with Dolby Digital. Takes effect at the next start. Experimental.",
++         nullptr, &s.audio_output, nullptr, 0, 0, {"0", "1"}, nullptr, nullptr, {"Stereo", "5.1 surround (experimental)"}},
+         {"graphics", "brightness", Type::Float, "Brightness",
+          "1.00 is the game's own picture. Higher lifts dark scenes and caves without washing out white.", nullptr,
+          nullptr, nullptr, 50, 200, {}, nullptr, &s.brightness},
+@@ -167,6 +176,11 @@
+          &s.impulse_triggers},
+         {"input", "vibration", Type::Int, "Vibration",
+          "Controller rumble from the original Xbox version. 0 turns it off.", nullptr, &s.vibration, nullptr, 0, 100},
++        // (Shagg 2026-11-29) tilt steering: a DualSense, DualShock 4, Switch Pro or Joy-Con steers by its tilt
++        {"input", "tilt_steering", Type::Bool, "Tilt to steer",
++         "Tilting a controller with motion sensors (DualSense, DualShock 4, Switch Pro, Joy-Con) steers like the left stick. However you hold it when this turns on is the centre; Back + left stick click centres it again. On a Steam Deck, set up its gyro in Steam Input instead. Experimental.",
++         &s.tilt_steering},
++        {"input", "tilt_range", Type::Int, "Tilt range", "How far you tilt, in degrees, for a full push of the stick. Smaller is more sensitive.", nullptr, &s.tilt_range, nullptr, 10, 60},
+         {"input", "stick_deadzone", Type::Int, "Stick deadzone",
+          "How far a stick must move before it counts, in % of its travel. 0 leaves it to the game, as on the Xbox; "
+          "raise it if your plane drifts.",
+diff -ru a/sdk/runtime/audio/audio.h b/sdk/runtime/audio/audio.h
+--- a/sdk/runtime/audio/audio.h
++++ b/sdk/runtime/audio/audio.h
+@@ -6,7 +6,11 @@
+ 
+ constexpr uint32_t kRate = 48000;
+ 
+-// the platform output pulls interleaved stereo float frames from render
++// the output's channels: 2 (stereo), or 6 for 5.1 surround ([audio] output = 1; Shagg 2026-11-29) in the order
++// front left, front right, centre, LFE, back left, back right; fixed for the run
++uint32_t Channels();
++
++// the platform output pulls interleaved float frames of Channels() channels from render
+ void StartOutput(std::function<void(float* out, uint32_t frames)> render);
+ 
+ }  // namespace audio
+diff -ru a/sdk/runtime/audio/xaudio2.cpp b/sdk/runtime/audio/xaudio2.cpp
+--- a/sdk/runtime/audio/xaudio2.cpp
++++ b/sdk/runtime/audio/xaudio2.cpp
+@@ -7,6 +7,7 @@
+ #endif
+ #include <windows.h>
+ #include <xaudio2.h>
++#include <mmreg.h>
+ 
+ #include <algorithm>
+ #include <atomic>
+@@ -20,6 +21,11 @@
+ 
+ namespace audio {
+ 
++uint32_t Channels() {
++    static const uint32_t n = app::Get().audio_output == 1 ? 6 : 2;
++    return n;
++}
++
+ namespace {
+ 
+ // XAudio2 says the output stopped for good (headphones unplugged, the device switched off or taken by another
+@@ -37,16 +43,33 @@
+     IXAudio2SourceVoice* voice = nullptr;
+     Watch* watch = nullptr;  // one per engine: an abandoned engine keeps its own (it may still call it)
+     bool Open() {
+-        WAVEFORMATEX wf{};
+-        wf.wFormatTag = WAVE_FORMAT_IEEE_FLOAT;
+-        wf.nChannels = 2;
++        // stereo, or 5.1 with its speaker positions (XAudio2 mixes it down itself where the device has fewer)
++        const uint32_t ch = Channels();
++        WAVEFORMATEXTENSIBLE wx{};
++        WAVEFORMATEX& wf = wx.Format;
++        wf.wFormatTag = ch == 2 ? WAVE_FORMAT_IEEE_FLOAT : WAVE_FORMAT_EXTENSIBLE;
++        wf.nChannels = WORD(ch);
+         wf.nSamplesPerSec = kRate;
+         wf.wBitsPerSample = 32;
+-        wf.nBlockAlign = 8;
+-        wf.nAvgBytesPerSec = kRate * 8;
++        wf.nBlockAlign = WORD(4 * ch);
++        wf.nAvgBytesPerSec = kRate * 4 * ch;
++        if (ch != 2) {
++            wf.cbSize = sizeof(WAVEFORMATEXTENSIBLE) - sizeof(WAVEFORMATEX);
++            wx.Samples.wValidBitsPerSample = 32;
++            wx.dwChannelMask = 0x3F;   // KSAUDIO_SPEAKER_5POINT1: FL FR FC LFE BL BR
++            // KSDATAFORMAT_SUBTYPE_IEEE_FLOAT, spelled out (ksmedia.h would want its GUIDs linked)
++            wx.SubFormat = {0x00000003, 0x0000, 0x0010, {0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71}};
++        }
+         watch = new Watch;
+         if (FAILED(XAudio2Create(&xa, 0, XAUDIO2_DEFAULT_PROCESSOR)) || FAILED(xa->RegisterForCallbacks(watch)) ||
+-            FAILED(xa->CreateMasteringVoice(&master)) || FAILED(xa->CreateSourceVoice(&voice, &wf))) {
++            FAILED(xa->CreateMasteringVoice(&master))) {
++            Close();
++            return false;
++        }
++        // (review) 5.1 as the device lays it out: Windows' usual 5.1 has side speakers (0x60F) where the mix says back
++        DWORD mask = 0;
++        if (ch != 2 && SUCCEEDED(master->GetChannelMask(&mask)) && mask == 0x60F) wx.dwChannelMask = mask;
++        if (FAILED(xa->CreateSourceVoice(&voice, &wf))) {
+             Close();
+             return false;
+         }
+@@ -85,16 +108,18 @@
+     std::thread([render] {
+         CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+         constexpr uint32_t kFrames = kRate / 100, kSlots = 4;
+-        std::vector<float> bufs(kSlots * kFrames * 2);
++        const uint32_t ch = Channels();
++        if (ch != 2) LOGR("audio: 5.1 surround ([audio] output)");
++        std::vector<float> bufs(kSlots * kFrames * ch);
+         Output out;
+         bool open = out.Open();
+         auto fill = [&](float* b) {
+             // paused (app::Held): the mixer takes no time, so the game's sounds and music wait where they were;
+             // muted, they play on unheard
+-            if (app::Held()) std::fill(b, b + kFrames * 2, 0.0f);
++            if (app::Held()) std::fill(b, b + kFrames * ch, 0.0f);
+             else {
+                 render(b, kFrames);
+-                if (app::Muted()) std::fill(b, b + kFrames * 2, 0.0f);
++                if (app::Muted()) std::fill(b, b + kFrames * ch, 0.0f);
+             }
+         };
+         using clock = std::chrono::steady_clock;
+@@ -139,7 +164,7 @@
+                 }
+                 if (now - next > std::chrono::milliseconds(200)) next = now;  // after a stall: no burst to catch up
+                 next += std::chrono::milliseconds(10);
+-                fill(&bufs[(n % kSlots) * kFrames * 2]);
++                fill(&bufs[(n % kSlots) * kFrames * ch]);
+                 n++;
+                 continue;
+             }
+@@ -157,10 +182,10 @@
+                 Sleep(2);
+                 continue;
+             }
+-            float* b = &bufs[(n % kSlots) * kFrames * 2];
++            float* b = &bufs[(n % kSlots) * kFrames * ch];
+             fill(b);
+             XAUDIO2_BUFFER xb{};
+-            xb.AudioBytes = kFrames * 8;
++            xb.AudioBytes = kFrames * 4 * ch;
+             xb.pAudioData = reinterpret_cast<const BYTE*>(b);
+             out.voice->SubmitSourceBuffer(&xb);
+             queued_was = st.BuffersQueued + 1;
+diff -ru a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -64,6 +64,10 @@
+ // after Release nothing more is sent (the game's threads still read the pads until the process ends)
+ bool g_ds_on[4] = {};
+ bool g_buzzing[4] = {};
++// tilt steering ([input] tilt_steering, Shagg 2026-11-29): each pad's accelerometer on, the gravity it reads (smoothed)
++// and the way it was held when steering began (the centre), in the pad's own axes
++bool g_tilt_on[4] = {}, g_tilt_have[4] = {};
++float g_grav[4][3] = {}, g_centre[4][3] = {};
+ uint64_t g_renewed[4] = {};
+ bool g_released = false;
+ SDL_Gamepad* g_pads[4] = {};
+@@ -224,7 +228,7 @@
+     // in the release log: which driver took the pad decides how its triggers read
+     const char* path = *slot ? SDL_GetGamepadPath(*slot) : nullptr;
+     SDL_Joystick* js = *slot ? SDL_GetGamepadJoystick(*slot) : nullptr;
+-    if (*slot) { g_ds_on[slot - g_pads] = false; g_buzzing[slot - g_pads] = false; }   // (set by the pad read, below)
++    if (*slot) { g_ds_on[slot - g_pads] = false; g_buzzing[slot - g_pads] = false; g_tilt_on[slot - g_pads] = g_tilt_have[slot - g_pads] = false; }   // (set by the pad read, below)
+     if (*slot && app::Get().adaptive_triggers && SDL_GetGamepadType(*slot) == SDL_GAMEPAD_TYPE_PS5)
+         LOGR("input: controller %d: DualSense adaptive triggers on", int(slot - g_pads) + 1);
+     if (*slot && app::Get().impulse_triggers && SDL_GetGamepadType(*slot) != SDL_GAMEPAD_TYPE_PS5)
+@@ -267,6 +271,7 @@
+         g_pads[i] = nullptr;
+         g_ds_on[i] = false;
+         g_buzzing[i] = false;
++        g_tilt_on[i] = g_tilt_have[i] = false;
+         LOGI("input: controller %d unplugged", i + 1);
+     }
+     // Steam's virtual pad gone (Steam Input turned off mid-game): the real Steam controller back
+@@ -614,6 +619,48 @@
+             int rx = axis(SDL_GAMEPAD_AXIS_RIGHTX), ry = axis(SDL_GAMEPAD_AXIS_RIGHTY);
+             Deadzone(lx, ly, st.stick_deadzone);
+             Deadzone(rx, ry, st.stick_deadzone);
++            // tilt steering ([input] tilt_steering): a pad with an accelerometer (DualSense, DualShock 4, Switch Pro,
++            // Joy-Con) tilted from where it was held when steering began moves the left stick as far, [input] tilt_range
++            // degrees being a full push; left and right by its roll, forward and back by its pitch. Back + left stick
++            // click takes the way it is held now as the centre.
++            const bool tilt = st.tilt_steering && !g_released && SDL_GamepadHasSensor(pad, SDL_SENSOR_ACCEL);
++            if (tilt != g_tilt_on[port]) {
++                SDL_SetGamepadSensorEnabled(pad, SDL_SENSOR_ACCEL, tilt);
++                g_tilt_on[port] = tilt;
++                g_tilt_have[port] = false;
++                if (tilt) LOGR("input: controller %d steers by its tilt", port + 1);
++            }
++            float acc[3];
++            // (review) a reading only once the sensor reports gravity: just switched on it can read zeros, which would
++            // become the centre; and nothing while the in-game menu is open
++            if (tilt && SDL_GetGamepadSensorData(pad, SDL_SENSOR_ACCEL, acc, 3) &&
++                acc[0] * acc[0] + acc[1] * acc[1] + acc[2] * acc[2] > 0.25f * SDL_STANDARD_GRAVITY * SDL_STANDARD_GRAVITY &&
++                !app::OverlayOpen()) {
++                float* g = g_grav[port];
++                for (int k = 0; k < 3; k++) g[k] = g_tilt_have[port] ? g[k] + 0.3f * (acc[k] - g[k]) : acc[k];
++                const bool recentre = (p.buttons & (1u << 5)) && (p.buttons & (1u << 6));   // Back + left stick click
++                if (!g_tilt_have[port] || recentre) std::memcpy(g_centre[port], g, sizeof(g_grav[port]));
++                g_tilt_have[port] = true;
++                // SDL's axes: x to the pad's right, y up out of it at rest, z towards the player; it reads gravity's
++                // push, up. Roll and pitch as each axis's lean out of the level (review: the same for any way the pad
++                // is held), minus the centre's, in degrees
++                const float* c = g_centre[port];
++                auto lean = [](float a, float b, float d) { return std::atan2(a, std::hypot(b, d)); };
++                float roll = (lean(g[0], g[1], g[2]) - lean(c[0], c[1], c[2])) * 57.29578f;
++                float pitch = (lean(g[2], g[0], g[1]) - lean(c[2], c[0], c[1])) * 57.29578f;
++                auto wrap = [](float a) { return a > 180 ? a - 360 : a < -180 ? a + 360 : a; };
++                roll = wrap(roll);
++                pitch = wrap(pitch);
++                const float range = float(std::clamp(st.tilt_range, 10u, 60u));
++                auto push = [&](float a) {   // 1.5 degrees of rest, then on to a full push at the range
++                    float m = std::max(0.0f, std::fabs(a) - 1.5f) / (range - 1.5f);
++                    return std::copysign(std::min(m, 1.0f) * 32767.0f, a);
++                };
++                // right side down reads as a negative roll: the stick to the right; the top tipped away a positive
++                // pitch: the stick pushed forward (SDL's y is down, so forward is negative)
++                lx = std::clamp(lx + int(push(-roll)), -32768, 32767);
++                ly = std::clamp(ly - int(push(pitch)), -32768, 32767);
++            }
+             p.lx = int16_t(lx);
+             p.ly = int16_t(-1 - ly);
+             p.rx = int16_t(rx);
+diff -ru a/sdk/runtime/gpu/common.cpp b/sdk/runtime/gpu/common.cpp
+--- a/sdk/runtime/gpu/common.cpp
++++ b/sdk/runtime/gpu/common.cpp
+@@ -27,6 +27,22 @@
+     o.uv = uvrect.xy + t * uvrect.zw;
+     return o;
+ }
++// colour-blind help (Shagg 2026-11-29): the colour a red- (m 1), green- (2) or blue-weak (3) eye sees is worked out in
++// LMS cone space (Vienot, Brettel and Mollon's numbers), and what it loses is moved into channels it still tells
++// apart (Fidaner, Lin and Ozguven's daltonize)
++float3 Daltonize(float3 c, float m) {
++    float3 lms = float3(dot(c, float3(17.8824, 43.5161, 4.11935)), dot(c, float3(3.45565, 27.1554, 3.86714)),
++                        dot(c, float3(0.0299566, 0.184309, 1.46709)));
++    float3 s = lms;
++    if (m < 1.5) s.x = 2.02344 * lms.y - 2.52581 * lms.z;
++    else if (m < 2.5) s.y = 0.494207 * lms.x + 1.24827 * lms.z;
++    else s.z = -0.395913 * lms.x + 0.801109 * lms.y;
++    float3 sim = float3(dot(s, float3(0.0809444479, -0.130504409, 0.116721066)),
++                        dot(s, float3(-0.0102485335, 0.0540193266, -0.113614708)),
++                        dot(s, float3(-0.000365296938, -0.00412161469, 0.693511405)));
++    float3 e = c - sim;
++    return saturate(c + float3(0, 0.7 * e.r + e.g, 0.7 * e.r + e.b));
++}
+ float4 psmain(O i) : SV_Target {
+     float4 c = 0;
+     int n = max((int)opts.z, 1);
+@@ -63,6 +79,7 @@
+         float3 v = l + (x - l) * sat + ws * shade.rgb + l * light.rgb;
+         c.rgb = lerp(in0, saturate(v), look2.y);
+     }
++    if (look2.z > 0) c.rgb = Daltonize(saturate(c.rgb), look2.z);  // colour-blind help (look2.z 1-3)
+     // HDR (hdr.x): the SDR picture to linear light on an scRGB screen, normal scenes at paper white (hdr.y, in scRGB's
+     // 80 nit units) and the brightest tops (fire, sky, glows) raised smoothly to the screen's peak (hdr.z times paper
+     // white); the bright part is judged by the strongest channel, so saturated flames rise as well as white
+diff -ru a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -2262,7 +2262,7 @@
+                    o.sharpen, o.texel[0], o.texel[1], 0,
+                    o.hdr ? 1.0f : 0.0f, hdr_paper_, hdr_peak_ / hdr_paper_, 0,
+                    L.contrast, L.pivot, L.sat, L.vibrance,
+-                   L.gamma, strength, 0, 0,
++                   L.gamma, strength, o.look ? float(std::min(st.colour_blind, 3u)) : 0.0f, 0,   // colour-blind help
+                    L.shadow[0], L.shadow[1], L.shadow[2], 0,
+                    L.light[0], L.light[1], L.light[2], 0};
+     std::memcpy(cb.cpu, c, sizeof(c));
+diff -ru a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -1283,6 +1283,22 @@
+     return float4(p * 2 - 1, 0, 1);
+ }
+ float3 At(int2 p, int2 size) { return src.Load(int3(clamp(p, int2(0, 0), size - 1), 0)).rgb; }
++// colour-blind help (Shagg 2026-11-29): the colour a red- (m 1), green- (2) or blue-weak (3) eye sees is worked out in
++// LMS cone space (Vienot, Brettel and Mollon's numbers), and what it loses is moved into channels it still tells
++// apart (Fidaner, Lin and Ozguven's daltonize)
++float3 Daltonize(float3 c, float m) {
++    float3 lms = float3(dot(c, float3(17.8824, 43.5161, 4.11935)), dot(c, float3(3.45565, 27.1554, 3.86714)),
++                        dot(c, float3(0.0299566, 0.184309, 1.46709)));
++    float3 s = lms;
++    if (m < 1.5) s.x = 2.02344 * lms.y - 2.52581 * lms.z;
++    else if (m < 2.5) s.y = 0.494207 * lms.x + 1.24827 * lms.z;
++    else s.z = -0.395913 * lms.x + 0.801109 * lms.y;
++    float3 sim = float3(dot(s, float3(0.0809444479, -0.130504409, 0.116721066)),
++                        dot(s, float3(-0.0102485335, 0.0540193266, -0.113614708)),
++                        dot(s, float3(-0.000365296938, -0.00412161469, 0.693511405)));
++    float3 e = c - sim;
++    return saturate(c + float3(0, 0.7 * e.r + e.g, 0.7 * e.r + e.b));
++}
+ float4 ps(float4 pos : SV_Position) : SV_Target {
+     int2 p = int2(pos.xy);
+     uint w, h;
+@@ -1316,6 +1332,7 @@
+         float3 v = l + (x - l) * sat + ws * pc.shade.rgb + l * pc.light.rgb;
+         c.rgb = lerp(in0, saturate(v), pc.opts.z);
+     }
++    if (pc.look2.y > 0) c.rgb = Daltonize(saturate(c.rgb), pc.look2.y);  // colour-blind help (look2.y 1-3)
+     // HDR (hdr.x), as Direct3D 12: the picture to linear light on an scRGB screen, normal scenes at paper white
+     // (hdr.y, in scRGB's 80 nit units), the brightest tops raised smoothly to the screen's peak (hdr.z x paper white)
+     if (pc.hdr.x > 0) {
+@@ -3095,7 +3112,8 @@
+     float sharpen = g_sharpen_off ? 0.0f : std::min(g_movie ? stg.movie_sharpening : stg.sharpening, 100u) / 100.0f;
+     uint32_t li = std::min<uint32_t>(stg.colour_look, std::size(kVkLooks) - 1);
+     float strength = li ? std::min(stg.look_strength, 100u) / 100.0f : 0.0f;
+-    if (!gamma_ && sharpen <= 0.0f && strength <= 0.0f && !hdr_) return front;
++    const float blind = float(std::min(stg.colour_blind, 3u));   // colour-blind help, 0 off
++    if (!gamma_ && sharpen <= 0.0f && strength <= 0.0f && blind <= 0.0f && !hdr_) return front;
+     // in HDR the pass writes FP16 for the scRGB swapchain
+     VkFormat out_fmt = hdr_ ? VK_FORMAT_R16G16B16A16_SFLOAT : kColorFormat;
+     // the output, at the front buffer's size
+@@ -3225,7 +3243,7 @@
+     const VkColourLook& L = kVkLooks[li];
+     float pcv[24] = {gamma_ ? 1.0f : 0.0f, sharpen, strength, 0,
+                      L.contrast, L.pivot, L.sat, L.vibrance,
+-                     L.gamma, 0, 0, 0,
++                     L.gamma, blind, 0, 0,
+                      L.shadow[0], L.shadow[1], L.shadow[2], 0,
+                      L.light[0], L.light[1], L.light[2], 0,
+                      hdr_ ? 1.0f : 0.0f, hdr_paper_, hdr_peak_ / hdr_paper_, 0};
+diff -ru a/sdk/runtime/kernel/xboxkrnl.cpp b/sdk/runtime/kernel/xboxkrnl.cpp
+--- a/sdk/runtime/kernel/xboxkrnl.cpp
++++ b/sdk/runtime/kernel/xboxkrnl.cpp
+@@ -8,6 +8,7 @@
+ #include <ctime>
+ #include <mutex>
+ 
++#include "audio/audio.h"
+ #include "app/app.h"
+ #include "kernel/crypto.h"
+ #include "kernel/exports.h"
+@@ -1395,7 +1396,7 @@
+     switch (index) {
+         case 7: v = app::XboxLanguage(); break;    // XC_LANGUAGE ([system] language; English by default)
+         case 8: v = VideoFlags(); break;          // XC_VIDEO_FLAGS
+-        case 9: v = 0x00010001; break;             // XC_AUDIO_FLAGS stereo
++        case 9: v = audio::Channels() == 6 ? 0x00010002 : 0x00010001; break;   // XC_AUDIO_FLAGS: surround for 5.1, else stereo
+         case 0x103: v = 0x00400100; break;         // XC_FACTORY_AV_REGION NTSC-M
+         case 0x104: v = 1; break;                  // XC_FACTORY_GAME_REGION north america
+         case 0x12: v = 1; break;                   // XC_DVD_REGION
+diff -ru a/sdk/runtime/xdk/dsound.cpp b/sdk/runtime/xdk/dsound.cpp
+--- a/sdk/runtime/xdk/dsound.cpp
++++ b/sdk/runtime/xdk/dsound.cpp
+@@ -216,7 +216,14 @@
+ // the I3DL2 mix bin: every voice's send, through the room reverb the console's DSP ran. DSOUND_REVERB=0 leaves it out.
+ constexpr uint32_t kI3dl2Bin = 10;
+ audio::Reverb g_reverb(audio::kRate);
+-std::atomic<float> g_meter_peak[2] = {0.0f, 0.0f}, g_meter_rms[2] = {0.0f, 0.0f};  // Render: the mix's levels
++// Render: the mix's levels, each output channel's (2, or 6 for 5.1 surround)
++std::atomic<float> g_meter_peak[6] = {}, g_meter_rms[6] = {};
++// the mix's channels (audio::Channels, at Start): 2, or 6 - front left, front right, centre, LFE, back left, back right
++uint32_t g_ch = 2;
++// 5.1: the mix bin each output channel comes from: DSMIXBIN_FRONT_LEFT .. BACK_RIGHT are the channels themselves, the
++// four crosstalk (XTLK) bins the corners they cancel for
++constexpr int8_t kBinOut[10] = {0, 1, 2, 3, 4, 5, 0, 1, 4, 5};
++std::vector<float> g_wet;   // 5.1: the reverb's stereo, then spread to the front and back
+ bool g_reverb_set = false;  // no room until the title sets its listener
+ std::vector<float> g_send;
+ bool ReverbOn() {
+@@ -310,21 +317,34 @@
+     }
+ }
+ 
+-// gain of voice channel c on host left and right. A hardware voice holds two channels and owns a run of slots,
+-// which alternate left and right.
+-void Levels(Voice& v, float g[2][2]) {
++// gain of voice channel c on each host channel (2, or 6 for 5.1). A hardware voice holds two channels and owns a run
++// of slots, which alternate left and right.
++void Levels(Voice& v, float g[2][6]) {
+     static const uint8_t kFront[2] = {0, 1};
+     const uint8_t* bin = v.nbins ? v.bin : kFront;
+     uint32_t n = v.nbins ? v.nbins : 2, voices = (std::max<uint32_t>(v.channels, 1) - 1) / 2 + 1;
+     uint32_t per = std::max<uint32_t>(n / voices, 2), step = v.channels == 1 ? 1 : 2;
+     bool speakers = false;
+     for (uint32_t s = 0; s < n; s++) speakers |= bin[s] < 10 && bin[s] != 3;
++    const bool surround = g_ch == 6;
+     for (uint32_t c = 0; c < 2; c++) {
+-        g[c][0] = g[c][1] = 0;
++        for (int k = 0; k < 6; k++) g[c][k] = 0;
+         for (uint32_t s = c; c < v.channels && s < per && s < n; s += step) {
+             uint32_t b = bin[s];
+-            if (speakers && (b == 3 || b > 9)) continue;  // sub and effect sends
+-            float x = Db(v.bin_mb[b]) * v.volume * v.headroom * (b == 2 ? 0.707f : 1.0f);
++            if (speakers && ((b == 3 && !surround) || b > 9)) continue;  // sub (stereo only) and effect sends
++            float x = Db(v.bin_mb[b]) * v.volume * v.headroom;
++            if (surround) {
++                // 5.1: each bin to its own speaker; a voice with effect sends only plays at the front
++                if (!speakers) {
++                    g[c][0] = std::max(g[c][0], x);
++                    g[c][1] = std::max(g[c][1], x);
++                } else {
++                    float& to = g[c][kBinOut[b]];
++                    to = std::max(to, x);
++                }
++                continue;
++            }
++            if (b == 2) x *= 0.707f;
+             // even bins are left, odd right, 2 is the centre
+             if (!speakers || b == 2 || !(b & 1)) g[c][0] = std::max(g[c][0], x);
+             if (!speakers || b == 2 || (b & 1)) g[c][1] = std::max(g[c][1], x);
+@@ -349,6 +369,24 @@
+                       g_top[0] * g_front[1] - g_top[1] * g_front[0]};
+     float side = rel ? d[0] : d[0] * right[0] + d[1] * right[1] + d[2] * right[2];
+     float pan = dist > 1e-3f ? side / dist : 0.0f;
++    if (surround) {
++        // 5.1: the voice's level to the four corners, left and right as in stereo, front and back by how far ahead
++        // it is (an even power share), the centre left out; the LFE only follows the distance
++        float ahead = rel ? d[2] : d[0] * g_front[0] + d[1] * g_front[1] + d[2] * g_front[2];
++        float fb = dist > 1e-3f ? std::clamp(ahead / dist, -1.0f, 1.0f) : 1.0f;
++        float front = std::sqrt(0.5f * (1 + fb)), back = std::sqrt(0.5f * (1 - fb));
++        float l = std::min(1.0f, 1.0f - pan), r = std::min(1.0f, 1.0f + pan);
++        for (int c = 0; c < 2; c++) {
++            float m = std::max({g[c][0], g[c][1], g[c][2], g[c][4], g[c][5]}) * att;
++            g[c][0] = m * l * front;
++            g[c][1] = m * r * front;
++            g[c][2] = 0;
++            g[c][3] *= att;
++            g[c][4] = m * l * back;
++            g[c][5] = m * r * back;
++        }
++        return;
++    }
+     for (int c = 0; c < 2; c++) {
+         g[c][0] *= att * std::min(1.0f, 1.0f - pan);
+         g[c][1] *= att * std::min(1.0f, 1.0f + pan);
+@@ -387,7 +425,8 @@
+ }
+ 
+ void Render(float* out, uint32_t frames) {
+-    std::memset(out, 0, frames * 2 * sizeof(float));
++    const uint32_t ch = g_ch;
++    std::memset(out, 0, frames * ch * sizeof(float));
+     std::lock_guard<std::recursive_mutex> lock(g_lock);
+     bool reverb = g_reverb_set && ReverbOn();
+     if (reverb) g_send.assign(frames, 0.0f);
+@@ -395,7 +434,7 @@
+         if (v.paused || v.sync || (!v.stream && !v.playing)) continue;
+         const double notify_from = v.pos;
+         const bool notify_was = v.playing;
+-        float g[2][2];
++        float g[2][6];
+         Levels(v, g);
+         float send = reverb ? SendLevel(v) : 0.0f;
+         uint32_t base = v.data + v.play_start;
+@@ -454,8 +493,8 @@
+             float t = float(v.pos - f);
+             a += (a1 - a) * t;
+             b += (b1 - b) * t;
+-            out[i * 2] += a * g[0][0] + b * g[1][0];
+-            out[i * 2 + 1] += a * g[0][1] + b * g[1][1];
++            float* o = out + i * ch;
++            for (uint32_t k = 0; k < ch; k++) o[k] += a * g[0][k] + b * g[1][k];
+             if (send > 0) g_send[i] += (v.channels > 1 ? 0.5f * (a + b) : a) * send;
+             v.pos += step;
+         }
+@@ -465,7 +504,7 @@
+     static double send_e = 0, wet_e = 0, dry_e = 0;
+     static int senders = 0, send_mb_min = 0, send_mb_max = -10000;
+     if (stats) {
+-        for (uint32_t i = 0; i < frames * 2; i++) dry_e += double(out[i]) * out[i];
++        for (uint32_t i = 0; i < frames * ch; i++) dry_e += double(out[i]) * out[i];
+         if (reverb) for (uint32_t i = 0; i < frames; i++) send_e += double(g_send[i]) * g_send[i];
+         for (auto& [obj, v] : g_voices) {
+             bool on = v.stream ? !v.packets.empty() : v.playing;
+@@ -479,23 +518,36 @@
+         }
+     }
+     std::vector<float> before;
+-    if (stats) before.assign(out, out + frames * 2);
+-    if (reverb && !(g_reverb.Silent() && std::all_of(g_send.begin(), g_send.end(), [](float x) { return x == 0; })))
+-        g_reverb.Process(g_send.data(), out, frames);
++    if (stats) before.assign(out, out + frames * ch);
++    if (reverb && !(g_reverb.Silent() && std::all_of(g_send.begin(), g_send.end(), [](float x) { return x == 0; }))) {
++        if (ch == 2) g_reverb.Process(g_send.data(), out, frames);
++        else {
++            // 5.1: the room's stereo to the front pair, and a little less to the back, so it surrounds as well
++            g_wet.assign(frames * 2, 0.0f);
++            g_reverb.Process(g_send.data(), g_wet.data(), frames);
++            for (uint32_t i = 0; i < frames; i++) {
++                float* o = out + i * ch;
++                o[0] += g_wet[i * 2];
++                o[1] += g_wet[i * 2 + 1];
++                o[4] += 0.7f * g_wet[i * 2];
++                o[5] += 0.7f * g_wet[i * 2 + 1];
++            }
++        }
++    }
+     if (!before.empty())
+-        for (uint32_t i = 0; i < frames * 2; i++) wet_e += double(out[i] - before[i]) * (out[i] - before[i]);
++        for (uint32_t i = 0; i < frames * ch; i++) wet_e += double(out[i] - before[i]) * (out[i] - before[i]);
+     // the output meters IDirectSound_GetOutputLevels reads (Fellowship moves its characters' lips by them, #79):
+     // each channel's peak since the last read that reset it, and its RMS over this block (about 10 ms)
+     {
+-        float pk[2] = {0, 0};
+-        double ms[2] = {0, 0};
++        float pk[6] = {};
++        double ms[6] = {};
+         for (uint32_t i = 0; i < frames; i++)
+-            for (int c = 0; c < 2; c++) {
+-                float x = std::fabs(out[i * 2 + c]);
++            for (uint32_t c = 0; c < ch; c++) {
++                float x = std::fabs(out[i * ch + c]);
+                 pk[c] = std::max(pk[c], x);
+                 ms[c] += double(x) * x;
+             }
+-        for (int c = 0; c < 2; c++) {
++        for (uint32_t c = 0; c < ch; c++) {
+             float was = g_meter_peak[c].load(std::memory_order_relaxed);
+             while (pk[c] > was && !g_meter_peak[c].compare_exchange_weak(was, pk[c], std::memory_order_relaxed)) {}
+             g_meter_rms[c].store(frames ? float(std::sqrt(ms[c] / frames)) : 0.0f, std::memory_order_relaxed);
+@@ -504,7 +556,7 @@
+     // DSOUND_STATS=1: every 2 s, what the mixer is playing (diagnostics)
+     static uint64_t mixed = 0;
+     static float peak = 0;
+-    for (uint32_t i = 0; i < frames * 2; i++) peak = std::max(peak, std::fabs(out[i]));
++    for (uint32_t i = 0; i < frames * ch; i++) peak = std::max(peak, std::fabs(out[i]));
+     mixed += frames;
+     if (stats && mixed >= 2 * audio::kRate) {
+         mixed = 0;
+@@ -517,9 +569,11 @@
+             play += !v.stream;
+             pause += v.paused;
+             sync += v.sync;
+-            float g[2][2];
++            float g[2][6];
+             Levels(v, g);
+-            float m = std::max({g[0][0], g[0][1], g[1][0], g[1][1]});
++            float m = 0;
++            for (int c = 0; c < 2; c++)
++                for (int k = 0; k < 6; k++) m = std::max(m, g[c][k]);
+             if (m < 0.01f) quiet++;
+             if (v.is3d && v.mode != 2) {
+                 d3++;
+@@ -548,7 +602,7 @@
+     }
+     // above 0.8 the mix is bent smoothly towards 1 instead of clipped: a busy scene of full scale voices
+     // otherwise distorts
+-    for (uint32_t i = 0; i < frames * 2; i++) {
++    for (uint32_t i = 0; i < frames * ch; i++) {
+         float x = std::fabs(out[i]);
+         if (x > 0.8f) out[i] = std::copysign(0.8f + 0.2f * std::tanh((x - 0.8f) / 0.2f), out[i]);
+     }
+@@ -566,6 +620,7 @@
+ void Start() {
+     if (g_started) return;
+     g_started = true;
++    g_ch = audio::Channels();
+     audio::StartOutput(Render);
+     // for a title that never calls DirectSoundDoWork: its callbacks come from here instead
+     StartHostThread("dsound", [](X86Context& ctx) {
+@@ -714,7 +769,7 @@
+ HLE_STDCALL(DirectSoundUseFullHRTF, 0) { return 0; }
+ HLE_STDCALL(DirectSoundUseLightHRTF, 0) { return 0; }
+ HLE_STDCALL(IDirectSound_GetSpeakerConfig, 2) {
+-    W32(a[1], 0);  // DSSPEAKER_STEREO
++    W32(a[1], audio::Channels() == 6 ? 0x00010002 : 0);  // DSSPEAKER_SURROUND with Dolby Digital for 5.1, else STEREO
+     return 0;
+ }
+ HLE_STDCALL(IDirectSound_SetEffectData, 6) { return 0; }
+@@ -853,18 +908,23 @@
+ // (this, DSOUTPUTLEVELS out, reset peaks): the mix's meters, 16 dwords - analog left / right peak, then RMS; digital
+ // front left, centre, front right, back left, back right, LFE peaks, then the same six RMS. Full scale is 0x7FFFFF
+ // (the chip's 24-bit samples). They were always 0 before 1.8.4: Fellowship's lips, moved by them, never did (#79).
+-// The port mixes in stereo: the centre is the two sides' mean, the back the sides again, the LFE nothing.
++// In stereo the centre is the two sides' mean, the back the sides again, the LFE nothing; in 5.1 each is its own.
+ HLE_STDCALL(IDirectSound_GetOutputLevels, 3) {
+     if (!a[1]) return 0;
+     auto lv = [](float x) { return uint32_t(std::clamp(x, 0.0f, 1.0f) * 8388607.0f); };
+-    float pk[2], rms[2];
+-    for (int c = 0; c < 2; c++) {
++    float pk[6], rms[6];
++    for (int c = 0; c < 6; c++) {
+         pk[c] = a[2] ? g_meter_peak[c].exchange(0.0f) : g_meter_peak[c].load();
+         rms[c] = g_meter_rms[c].load();
+     }
++    if (g_ch != 6) {   // stereo: the other four from the two
++        pk[2] = 0.5f * (pk[0] + pk[1]), rms[2] = 0.5f * (rms[0] + rms[1]);
++        pk[4] = pk[0], pk[5] = pk[1], rms[4] = rms[0], rms[5] = rms[1];
++        pk[3] = rms[3] = 0;
++    }
+     const uint32_t v[16] = {lv(pk[0]),  lv(pk[1]),  lv(rms[0]), lv(rms[1]),
+-                            lv(pk[0]),  lv(0.5f * (pk[0] + pk[1])),   lv(pk[1]),  lv(pk[0]), lv(pk[1]), 0,
+-                            lv(rms[0]), lv(0.5f * (rms[0] + rms[1])), lv(rms[1]), lv(rms[0]), lv(rms[1]), 0};
++                            lv(pk[0]),  lv(pk[2]),  lv(pk[1]),  lv(pk[4]), lv(pk[5]), lv(pk[3]),
++                            lv(rms[0]), lv(rms[2]), lv(rms[1]), lv(rms[4]), lv(rms[5]), lv(rms[3])};
+     for (int i = 0; i < 16; i++) W32(a[1] + 4 * i, v[i]);
+     LOG_FIRST(1, "dsound: output levels read (peak %.2f / %.2f)", pk[0], pk[1]);
+     return 0;

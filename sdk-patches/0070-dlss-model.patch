@@ -1,0 +1,109 @@
+diff -ru a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -90,6 +90,9 @@
+     bool show_fps = false;                 // [display] show_fps: the frames per second in the screen's top right corner
+     uint32_t msaa = 0;                     // anti-aliasing samples: 0 off, 2, 4 or 8
+     uint32_t upscaler = 0;                 // 0 off, 1 FSR (AMD, any card), 2 DLSS (NVIDIA RTX), 3 XeSS (not offered: a settings file's 3 reads as off): drawn smaller, upscaled temporally
++    // [graphics] dlss_model (Shagg 2026-11-28): the DLSS model (Streamline preset) for every quality mode, 0 NVIDIA's own
++    // choice, else 10 J, 11 K, 12 L, 13 M
++    uint32_t dlss_model = 0;
+     uint32_t upscaler_quality = 1;         // 0 native (DLAA / FSR native AA), 1 quality, 2 balanced, 3 performance, 4 ultra performance
+     // frame generation of the upscaler's kind (FSR's, XeSS's or DLSS's): made-up frames between the drawn ones, read at
+     // start. 0 off, 1 on (an older file's true reads as on)
+diff -ru a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -204,7 +204,7 @@
+ 
+ // the host's settings the menu shows: they all take effect at once
+ constexpr const char* kLive[] = {
+-    "display.show_fps", "display.vsync", "display.render_percent", "graphics.upscaler", "graphics.upscaler_quality", "graphics.anti_aliasing",
++    "display.show_fps", "display.vsync", "display.render_percent", "graphics.upscaler", "graphics.upscaler_quality", "graphics.dlss_model", "graphics.anti_aliasing",
+     "graphics.anisotropic_filtering", "graphics.lod_bias", "graphics.console_textures", "graphics.sharpening", "graphics.smooth_2d",
+     "graphics.colour_look", "graphics.look_strength", "graphics.brightness", "graphics.movie_display",
+     "graphics.movie_sharpening", "graphics.cutscene_audio_delay", "input.vibration", "input.stick_deadzone",
+@@ -213,11 +213,15 @@
+     "flight_stick.roll", "flight_stick.throttle", "flight_stick.invert_y", "flight_stick.invert_roll",
+     "flight_stick.invert_throttle", "flight_stick.deadzone", "achievements.notify", "discord.enabled", "system.fast_forward_speed", "system.fast_forward_toggle"};
+ 
++bool DlssCard();  // below
++
+ bool IsLive(const cfg::Desc& d) {
+     std::string k = std::string(d.section) + "." + d.key;
+     // the upscalers and frame generation are Direct3D 12's: not offered while Vulkan draws the game
+-    if (g_vulkan_running && (k == "graphics.upscaler" || k == "graphics.upscaler_quality" || k == "graphics.frame_generation"))
++    if (g_vulkan_running && (k == "graphics.upscaler" || k == "graphics.upscaler_quality" || k == "graphics.dlss_model" ||
++                              k == "graphics.frame_generation"))
+         return false;
++    if (k == "graphics.dlss_model" && !DlssCard()) return false;  // the DLSS model: only on an RTX card (review)
+     for (const char* l : kLive)
+         if (k == l) return true;
+     for (const char* l : kGame.live_settings)
+diff -ru a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -73,6 +73,10 @@
+          "with DLSS); Quality is the best balance; Performance and Ultra performance are fastest but softer.",
+          nullptr, &s.upscaler_quality, nullptr, 0, 0, {"0", "1", "2", "3", "4"}, nullptr, nullptr,
+          {"Native", "Quality", "Balanced", "Performance", "Ultra performance"}},
++        {"graphics", "dlss_model", Type::Choice, "DLSS model",
++         "Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.",
++         nullptr, &s.dlss_model, nullptr, 0, 0, {"0", "11", "10", "13", "12"}, nullptr, nullptr,
++         {"Default (NVIDIA's choice)", "K: best all-round (transformer)", "J: like K, less ghosting, more flicker", "M: sharper, close to K's speed", "L: sharpest and steadiest, slowest"}},
+         {"graphics", "low_latency", Type::Bool, "Low latency (Reflex / Anti-Lag 2)",
+          "Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one "
+          "(with a recent driver). Direct3D 12 only; read at start. Off by default.",
+diff -ru a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -906,7 +906,7 @@
+     // upscaling, [graphics] upscaler (FSR, DLSS, XeSS): the frame drawn smaller and jittered, with motion vectors to a
+     // second target, then the upscaler makes the shown frame from it and its history (upscale.h)
+     std::unique_ptr<up::Upscaler> up_;
+-    uint32_t up_kind_ = 0, up_quality_ = 0, up_ow_ = 0, up_oh_ = 0, up_rw_ = 0, up_rh_ = 0;  // as made
++    uint32_t up_kind_ = 0, up_quality_ = 0, up_model_ = 0, up_ow_ = 0, up_oh_ = 0, up_rw_ = 0, up_rh_ = 0;  // as made
+     bool up_hdr_ = false;
+     uint32_t up_failed_ = 0;      // the kind that could not be made (back to render_percent until the setting changes)
+     std::string up_logged_;       // the last line logged about it
+@@ -5532,6 +5532,7 @@
+         }
+         up_kind_ = st.upscaler;
+         up_quality_ = st.upscaler_quality;
++        up_model_ = st.dlss_model;
+         up_ow_ = ow;
+         up_oh_ = oh;
+         up_rw_ = t.w;
+@@ -5622,7 +5623,8 @@
+ void D3D12Backend::ApplySettings() {
+     // another upscaler or quality: made again for the next frame (a kind that failed is tried again once changed)
+     const app::Settings& st = app::Get();
+-    if (up_ && (st.upscaler != up_kind_ || st.upscaler_quality != up_quality_)) {
++    if (up_ && (st.upscaler != up_kind_ || st.upscaler_quality != up_quality_ ||
++                (st.upscaler == up::kDlss && st.dlss_model != up_model_))) {
+         Flush();
+         up_.reset();
+         up_reset_ = true;
+diff -ru a/sdk/runtime/gpu/upscale.cpp b/sdk/runtime/gpu/upscale.cpp
+--- a/sdk/runtime/gpu/upscale.cpp
++++ b/sdk/runtime/gpu/upscale.cpp
+@@ -329,6 +329,11 @@
+                     : q == kBalanced ? sl::DLSSMode::eBalanced
+                     : q == kPerformance ? sl::DLSSMode::eMaxPerformance
+                                         : sl::DLSSMode::eUltraPerformance;
++        // [graphics] dlss_model: the same model for every quality mode, or NVIDIA's own choice (eDefault)
++        uint32_t m = app::Get().dlss_model;
++        sl::DLSSPreset p = m >= 10 && m <= 13 ? sl::DLSSPreset(m) : sl::DLSSPreset::eDefault;
++        opt_.dlaaPreset = opt_.qualityPreset = opt_.balancedPreset = p;
++        opt_.performancePreset = opt_.ultraPerformancePreset = opt_.ultraQualityPreset = p;
+         opt_.outputWidth = ow;
+         opt_.outputHeight = oh;
+         opt_.colorBuffersHDR = hdr ? sl::Boolean::eTrue : sl::Boolean::eFalse;
+@@ -342,6 +347,7 @@
+         if (slGetFeatureVersion(sl::kFeatureDLSS, v) == sl::Result::eOk)
+             version_ = "DLSS " + std::to_string(v.versionNGX.major) + "." + std::to_string(v.versionNGX.minor) + "." +
+                        std::to_string(v.versionNGX.build);
++        if (p != sl::DLSSPreset::eDefault) version_ += std::string(", model ") + char('A' + int(p) - 1);
+         made_ = true;
+         return true;
+     }

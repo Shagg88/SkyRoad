@@ -1,0 +1,83 @@
+﻿diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index aa70e47..3fa5c34 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -294,6 +294,7 @@ struct Tex {
+     uint64_t frame = 0;
+     uint64_t palette = 0;  // hash of the colours a P8 texture was decoded with
+     uint64_t epoch = 0;    // dirty epoch (locks) at the last change check: a lock re-checks within the frame
++    bool rewritten = false;  // rewritten within a frame before (patch 0015): hashed whole on every draw
+     uint8_t flags = 0;  // Extension::Decoded's
+     // a texture pack's file drawn in its place (TexturePack), shared by every texture with the same contents
+     ComPtr<ID3D12Resource> repl;
+@@ -3015,8 +3016,10 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+     // cheap change check once per frame: lock epochs plus a sample of the bytes; and again after every lock, since
+     // a game may rewrite a texture between draws of one frame (Crimson Skies' menu labels, one surface)
+     const uint64_t epoch = DirtyEpoch(d.data);
+-    if (tx.frame != presents_ + 1 || !same || tx.palette != palette.hash || tx.epoch != epoch) {
+-        const bool again = tx.frame == presents_ + 1 && same && tx.epoch != epoch;
++    // patch 0015: a texture rewritten within a frame before is checked on every draw, lock or not
++    const bool volatile_tex = tx.rewritten && same && total <= (256u << 10);
++    if (tx.frame != presents_ + 1 || !same || tx.palette != palette.hash || tx.epoch != epoch || volatile_tex) {
++        const bool again = tx.frame == presents_ + 1 && same && (tx.epoch != epoch || volatile_tex);
+         if (again) LOG_FIRST(8, "d3d12: texture %08X locked again within a frame, checked again", d.data);
+         tx.epoch = epoch;
+         tx.frame = presents_ + 1;
+@@ -3027,7 +3030,7 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+         // draws letters into with the CPU, a few bytes at a time, which the sampled signature missed (The Third Age's
+         // menus: every word on a 512 x 512 LIN_A8 page, written after its first upload, so no text showed)
+         bool font_cache = (d.format == 0x19 || d.format == 0x1F) && total <= (1u << 20);
+-        uint64_t sig = (font_cache ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ palette.hash;
++        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ palette.hash;
+         g_perf.sig += PerfMs(perf_t);
+         static const bool diag_same = std::getenv("XBE_DIAG") != nullptr;
+         if (diag_same && again && sig == tx.sig)
+@@ -3039,6 +3042,10 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+             g_perf.texup_bytes += total;
+             tx.sig = sig;
+             UploadTexture(tx, d, fi, p, palette.va ? palette.colours : nullptr, same);
++            if (again && !tx.rewritten) {
++                tx.rewritten = true;
++                LOG_FIRST(16, "d3d12: texture %08X rewritten within a frame: checked on every draw from now on", d.data);
++            }
+             static const bool diag = std::getenv("XBE_DIAG") != nullptr;
+             if (diag && again)
+                 LOG_FIRST(400, "tex: frame %llu, %08X %ux%u format %X re-uploaded after a lock", (unsigned long long)presents_,
+diff --git a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+index b80e0ae..a5a1bdf 100644
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -175,6 +175,7 @@ private:
+         uint32_t levels = 1, host_w = 0, host_h = 0;
+         uint64_t sig = 0, frame = 0, palette = 0;
+         uint64_t epoch = 0;  // dirty epoch (locks) at the last change check: a lock re-checks within the frame
++        bool rewritten = false;  // rewritten within a frame before (patch 0015): hashed whole on every draw
+         // a texture pack's file drawn in its place (TexturePack): its view, owned by pack_cache_ or by own below
+         VkImageView repl = VK_NULL_HANDLE;
+         uint32_t repl_w = 0, repl_h = 0;
+@@ -1595,16 +1596,23 @@ VkImageView VkBackend::GuestTexture(const State& s, int stage, const TextureDesc
+     // change check once per frame: lock epochs plus the bytes (fonts the CPU draws into, hashed whole); and again
+     // after every lock, since a game may rewrite a texture between draws of one frame (Crimson Skies' menu labels)
+     const uint64_t epoch = DirtyEpoch(d.data);
+-    if (tx.frame != presents_ + 1 || !same || tx.palette != pal_hash || tx.epoch != epoch) {
++    // patch 0015: a texture rewritten within a frame before is checked on every draw, lock or not
++    const bool volatile_tex = tx.rewritten && same && TotalSize(d) <= (256u << 10);
++    if (tx.frame != presents_ + 1 || !same || tx.palette != pal_hash || tx.epoch != epoch || volatile_tex) {
++        const bool again = tx.frame == presents_ + 1 && same && (tx.epoch != epoch || volatile_tex);
+         tx.epoch = epoch;
+         tx.frame = presents_ + 1;
+         tx.palette = pal_hash;
+         uint32_t total = TotalSize(d);
+         const uint8_t* p = static_cast<const uint8_t*>(kernel::HostPtr(d.data));
+         bool font_cache = (d.format == 0x19 || d.format == 0x1F) && total <= (1u << 20);
+-        uint64_t sig = (font_cache ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ pal_hash;
++        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ pal_hash;
+         if (sig != tx.sig || !same) {
+             tx.sig = UploadTexture(tx, p, pal_va ? colours : nullptr) ? sig : 0;  // a failed one is tried again
++            if (again && !tx.rewritten) {
++                tx.rewritten = true;
++                LOG_FIRST(16, "vulkan: texture %08X rewritten within a frame: checked on every draw from now on", d.data);
++            }
+         }
+     }
+     // a replacement is sampled at its own size: the shader's coordinates are 0..1 (or divided by the console's size

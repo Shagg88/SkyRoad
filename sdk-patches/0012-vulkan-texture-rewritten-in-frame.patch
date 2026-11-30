@@ -1,0 +1,26 @@
+﻿diff --git a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+index b3ee9f9..7d79ab0 100644
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -174,6 +174,7 @@ private:
+         TextureDesc d;
+         uint32_t levels = 1, host_w = 0, host_h = 0;
+         uint64_t sig = 0, frame = 0, palette = 0;
++        uint64_t epoch = 0;  // dirty epoch (locks) at the last change check: a lock re-checks within the frame
+         // a texture pack's file drawn in its place (TexturePack): its view, owned by pack_cache_ or by own below
+         VkImageView repl = VK_NULL_HANDLE;
+         uint32_t repl_w = 0, repl_h = 0;
+@@ -1550,8 +1551,11 @@ VkImageView VkBackend::GuestTexture(const State& s, int stage, const TextureDesc
+         tx.host_w = w;
+         tx.host_h = h;
+     }
+-    // change check once per frame: lock epochs plus the bytes (fonts the CPU draws into, hashed whole)
+-    if (tx.frame != presents_ + 1 || !same || tx.palette != pal_hash) {
++    // change check once per frame: lock epochs plus the bytes (fonts the CPU draws into, hashed whole); and again
++    // after every lock, since a game may rewrite a texture between draws of one frame (Crimson Skies' menu labels)
++    const uint64_t epoch = DirtyEpoch(d.data);
++    if (tx.frame != presents_ + 1 || !same || tx.palette != pal_hash || tx.epoch != epoch) {
++        tx.epoch = epoch;
+         tx.frame = presents_ + 1;
+         tx.palette = pal_hash;
+         uint32_t total = TotalSize(d);

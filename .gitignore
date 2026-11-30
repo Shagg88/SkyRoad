@@ -1,0 +1,83 @@
+# game data and anything made from it never enters git
+games/
+build/
+work/
+*.xbe
+*.iso
+*.bik
+*.xmv
+*.zip
+# job runner state
+jobs/
+# python
+__pycache__/
+*.pyc
+tools/xdvdfs/
+/out/
+/generated/
+/assets
+*.pdb
+*.exe
+settings.toml
+/logs/
+/hdd/
+/CrashDumps/
+.vs/
+tools/py/
+config/jp-final.toml
+/runs/
+tools/realesrgan/
+deps/
+# review 2026-11-12: game saves and textures made from the game; per-PC launcher files; moved-aside files
+savestudy/
+launcher.ini
+launcher_version.txt
+_old-files/
+# (review 2026-11-27) what the launcher makes beside itself when run from the project folder: the game copied in by
+# drag-and-drop, mods, the shader cache, the AI upscaler it downloads
+/game-jp/
+/game-us/
+/game-jp.copying/
+/game-us.copying/
+/mods/
+/shadercache/
+/realesrgan/
+# the menu's art, made from the player's game files (src/common/menu_art.cpp)
+textures/
+# the launcher's problem reports and save backups (private: logs, saves, this PC's description)
+Reports/
+Backups/
+hdd-before-restore-*/
+hdd.restoring-*/
+# the launcher's updater (dormant until the project is public): its download and journal
+_update/
+# words the release check looks for (the owner's own; tools/make_release.ps1): never in git
+private-words.txt
+# private notes and the owner's own tools (never in the public copy)
+notes/
+analysis/
+runner.ps1
+FIRST_LAUNCH.bat
+TEST_*.bat
+tools/launch*.ps1
+tools/jobkit.ps1
+# build and run leftovers
+*.dll
+*.dmp
+*.log
+*.7z
+*.sha256
+pgo/
+*.profraw
+*.profdata
+Screenshots/
+*.tmp
+*.part
+*.incomplete
+# (2026-11-28) the owner's own test tools and per-PC launcher files: never in the public copy
+tools/launch.ps1
+tools/test_*.ps1
+tools/upscale_check.py
+launcher_language.txt
+launcher_notice.txt
+play_time.txt

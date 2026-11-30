@@ -1,0 +1,480 @@
+# Crimson Skies launcher: ru. English<TAB>translation; \n is a new line. Corrections welcome.
+Getting the AI upscaler from GitHub (once, about 60 MB)...	Загрузка ИИ-апскейлера с GitHub (один раз, около 60 МБ)...
+Real-ESRGAN's download isn't the published file (its checksum differs)	Загруженный Real-ESRGAN не совпадает с опубликованным файлом (контрольная сумма отличается)
+Getting ncnn (the AI's graphics-card engine) from GitHub...	Загрузка ncnn (движок ИИ для видеокарты) с GitHub...
+ncnn's download isn't the published file (its checksum differs)	Загруженный ncnn не совпадает с опубликованным файлом (контрольная сумма отличается)
+The AI upscaler could not be downloaded (	Не удалось загрузить ИИ-апскейлер (
+). The game will start without it.	). Игра запустится без него.
+Your settings file is in use by another program (OneDrive or an antivirus?), so it was left as it is. Close that program, or wait a moment, and open the launcher again.	Файл настроек занят другой программой (OneDrive или антивирус?), поэтому он оставлен как есть. Закройте эту программу или подождите немного и откройте лаунчер снова.
+Add the newest crash file (	Добавить последний файл сбоя (
+)?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	)?\n\nОн помогает найти причину сбоя, но это снимок памяти игры: в нём есть ваше имя пользователя Windows, имя ПК, сетевые адреса и всё остальное, что было в памяти игры, и это нельзя убрать, как из логов. Отвечайте «да», только если готовы этим поделиться.
+Report a problem	Сообщить о проблеме
+These couldn't be read (another program had them open): 	Не удалось прочитать (их открыла другая программа): 
+Your report is ready:\n	Ваш отчёт готов:\n
+\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing was sent: attach it where you report the problem, and say what happened.	\n\nВ нём последние логи, ваши настройки и описание этого ПК, без имени пользователя, имени ПК и интернет-адресов. Ничего не отправлено: приложите его там, где сообщаете о проблеме, и опишите, что произошло.
+The report couldn't be made: 	Не удалось создать отчёт: 
+There are no saves yet: they appear once the game has saved.	Сохранений пока нет: они появятся, когда игра сохранится.
+Crimson Skies saves (the hdd folder), backed up 	Сохранения Crimson Skies (папка hdd), скопированы 
+ by the launcher. Restore them with Restore saves.	 лаунчером. Верните их кнопкой «Восстановить сохранения».
+The game is running: a save it is writing right now could stop the backup. Back up anyway?	Игра запущена: сохранение, которое записывается прямо сейчас, может испортить копию. Всё равно копировать?
+Back up saves	Копировать сохранения
+The backup couldn't be made: 	Не удалось сделать копию: 
+Close the game first.	Сначала закройте игру.
+Restore saves	Восстановить сохранения
+Save backups (*.zip)|*.zip	Копии сохранений (*.zip)|*.zip
+Restore saves from a backup	Восстановить сохранения из копии
+this zip isn't a save backup made by the launcher	этот zip не является копией сохранений от лаунчера
+this zip isn't a save backup	этот zip не является копией сохранений
+this zip is far bigger than a save backup	этот zip намного больше копии сохранений
+Saves restored from 	Сохранения восстановлены из 
+.\n\nThe saves you had are kept beside them (hdd-before-restore-...) and in Backups.	.\n\nПрежние сохранения лежат рядом (hdd-before-restore-...) и в Backups.
+your saves are where they were	ваши сохранения там же, где были
+your saves are in 	ваши сохранения в 
+ beside the game	 рядом с игрой
+The saves couldn't be restored: 	Не удалось восстановить сохранения: 
+\n\nNothing was lost: 	\n\nНичего не потеряно: 
+The last update stopped before it finished, so it was undone: this is the version you had.	Последнее обновление остановилось на полпути и было отменено: у вас прежняя версия.
+The last update stopped before it finished and couldn't all be undone yet (	Последнее обновление остановилось на полпути и пока не отменено полностью (
+). It will try again next time; the files it replaced are in _old-files.	). Повторная попытка в следующий раз; заменённые файлы лежат в _old-files.
+the download is empty	загрузка пуста
+the download has a file outside the game folder	в загрузке есть файл вне папки игры
+the download has a file name Windows can't hold: 	в загрузке есть имя файла, недопустимое в Windows: 
+the download has the same file twice: 	в загрузке один и тот же файл дважды: 
+7-Zip's unpacker didn't download as published (its checksum differs)	Распаковщик 7-Zip не совпадает с опубликованным файлом (контрольная сумма отличается)
+7-Zip couldn't unpack it (	7-Zip не смог распаковать (
+the download has a link in it	в загрузке есть ссылка
+it stopped part way and couldn't all be put back yet (	оно остановилось на полпути и пока не возвращено полностью (
+); the launcher finishes putting it back the next time it starts	); лаунчер закончит возврат при следующем запуске
+Update	Обновить
+An earlier update isn't finished: start the launcher again and it will be undone first.	Предыдущее обновление не завершено: запустите лаунчер снова, и сначала оно будет отменено.
+Downloading...	Загрузка...
+Installing...	Установка...
+the download isn't the published file (its checksum differs)	загрузка не совпадает с опубликованным файлом (контрольная сумма отличается)
+The update couldn't be installed: 	Не удалось установить обновление: 
+\n\nNothing changed: this is still the version you had.	\n\nНичего не изменилось: у вас всё та же версия.
+Controller	Геймпад
+Vibration (%)	Вибрация (%)
+Controller rumble. 0 turns it off.	Вибрация геймпада. 0 выключает её.
+Stick deadzone (%)	Мёртвая зона стиков (%)
+How far a stick must move before it counts. 0 leaves it to the game; raise it if your plane drifts.	Насколько нужно отклонить стик, чтобы это засчиталось. 0 — решает игра; увеличьте, если самолёт уводит.
+Trigger sensitivity (%)	Чувствительность курков (%)
+How far a trigger must be pulled to count. 0 leaves it to the game.	Насколько нужно нажать курок, чтобы это засчиталось. 0 — решает игра.
+Controller works in the background	Геймпад в фоне
+Controllers still play the game while another window is in front.	Геймпады управляют игрой, даже когда впереди другое окно.
+Keyboard and mouse	Клавиатура и мышь
+Keyboard and mouse on	Клавиатура и мышь включены
+Play with the keyboard and mouse as well as a controller.	Играть клавиатурой и мышью вместе с геймпадом.
+Mouse sensitivity (%)	Чувствительность мыши (%)
+How far a mouse movement steers while the left trigger's key is held (the mouse steers only then). 100 is the default.	Насколько мышь поворачивает, пока зажата клавиша левого курка (только тогда мышь управляет). 100 — по умолчанию.
+Invert mouse up/down	Инверсия мыши вверх/вниз
+For mouse steering: moving the mouse forward points the nose down.	Для управления мышью: движение мыши вперёд опускает нос.
+Mouse in the menus	Мышь в меню
+Wheel moves up and down, left click chooses, right click goes back.	Колесо листает вверх и вниз, левый щелчок выбирает, правый — назад.
+Picture	Изображение
+Brightness	Яркость
+100 is the game's own picture. Higher lifts dark scenes.	100 — исходная картинка игры. Выше — светлее тёмные сцены.
+Colour look	Цветовой стиль
+Original: the game's colours. Film: richer contrast. Vivid: stronger colour. Dark fantasy: cooler and moodier. ] switches while playing.	Оригинал: цвета игры. Кино: богаче контраст. Яркий: насыщеннее цвета. Тёмное фэнтези: холоднее и мрачнее. ] переключает в игре.
+Look strength (%)	Сила стиля (%)
+How strongly the colour look is applied.	Насколько сильно применяется цветовой стиль.
+Sharpening	Резкость
+Crisper picture. 0 is off. [ toggles it while playing.	Чётче картинка. 0 — выкл. [ переключает в игре.
+Smooth menus and HUD	Сглаженные меню и HUD
+Menu pictures, icons and text are upscaled smoothly instead of turning blocky.	Картинки меню, значки и текст увеличиваются плавно, а не становятся пиксельными.
+HDR (HDR screens with Windows HDR on)	HDR (HDR-экраны с включённым HDR Windows)
+Fire, sky and lights shine brighter on an HDR screen.	Огонь, небо и огни ярче на HDR-экране.
+Cutscenes	Ролики
+Movie subtitles (from .srt files)	Субтитры роликов (файлы .srt)
+Subtitles for the film clips from .srt files in the subtitles folder.	Субтитры для роликов из файлов .srt в папке subtitles.
+Sharper cutscenes	Более чёткие ролики
+Sharpens the 640x480 movies before they are stretched. 0 is off.	Повышает резкость роликов 640x480 перед растягиванием. 0 — выкл.
+System link	System Link
+Play with the US version (Japanese disc)	Играть с версией США (японский диск)
+System link with players on the US disc. Everyone on the Japanese disc must turn it on. Chicken Pox and Gun Heist are played as Dogfight / Team Dogfight; don't pick the Badlands, Caverns or Lost Plateau maps (the US disc doesn't have them).	System Link с игроками на диске США. Все с японским диском должны включить это. Chicken Pox и Gun Heist идут как Dogfight / Team Dogfight; не выбирайте карты Badlands, Caverns и Lost Plateau (на диске США их нет).
+Window and system	Окно и система
+Sharper HUD, menus and text (AI)	Более чёткие HUD, меню и текст (ИИ)
+Redraws the HUD, menus and text 4x sharper with Real-ESRGAN on your graphics card while you play. Each picture is done once, a moment after it first appears, and kept for next time.	Перерисовывает HUD, меню и текст в 4 раза чётче с помощью Real-ESRGAN на вашей видеокарте во время игры. Каждая картинка обрабатывается один раз, вскоре после первого появления, и сохраняется на будущее.
+Skip intro films	Пропускать вступительные ролики
+Starts at the title screen, without the Microsoft Game Studios and FASA logo films.	Запуск сразу с титульного экрана, без роликов с логотипами Microsoft Game Studios и FASA.
+Pause when in the background	Пауза в фоне
+The game stops while another window is in front, and carries on when you come back.	Игра останавливается, когда впереди другое окно, и продолжается, когда вы возвращаетесь.
+Mute when in the background	Без звука в фоне
+No sound while another window is in front.	Нет звука, когда впереди другое окно.
+Fast forward speed (hold F9)	Скорость перемотки (удерживать F9)
+How many times faster the game runs while F9 is held.	Во сколько раз быстрее идёт игра, пока удерживается F9.
+Help and saves	Помощь и сохранения
+Open logs	Открыть логи
+Makes one zip with the newest logs, your settings and a description of this PC (your Windows user name taken out). Nothing is sent.	Создаёт zip с последними логами, вашими настройками и описанием этого ПК (без имени пользователя Windows). Ничего не отправляется.
+No logs yet: they appear after the game has run once.	Логов пока нет: они появятся после первого запуска игры.
+Restore saves...	Восстановить сохранения...
+Zips your saves into the Backups folder.	Упаковывает ваши сохранения в zip в папке Backups.
+Puts back saves from a backup. The saves you have now are zipped and kept first, so nothing is lost.	Возвращает сохранения из копии. Текущие сохранения сначала упаковываются и сохраняются, так что ничего не теряется.
+Check this PC	Проверить этот ПК
+Checks that the game and your game files are in place.	Проверяет, что игра и файлы игры на месте.
+Desktop shortcut	Ярлык на рабочем столе
+Puts a Crimson Skies shortcut to this launcher on your desktop.	Создаёт на рабочем столе ярлык Crimson Skies для этого лаунчера.
+This product uses NVIDIA DLSS and AMD FSR. NVIDIA, NVIDIA RTX and DLSS are trademarks of NVIDIA Corporation. Button pictures by Kenney.	Этот продукт использует NVIDIA DLSS и AMD FSR. NVIDIA, NVIDIA RTX и DLSS — товарные знаки NVIDIA Corporation. Изображения кнопок — Kenney.
+Couldn't open a network port on this PC.	Не удалось открыть сетевой порт на этом ПК.
+No answer from the free test servers: offline, or a VPN or firewall is in the way.	Бесплатные тестовые серверы не отвечают: нет интернета, либо мешает VPN или брандмауэр.
+Only one test server answered (internet address 	Ответил только один тестовый сервер (интернет-адрес 
+). Try again in a moment.	). Попробуйте снова чуть позже.
+Your router gives each connection a new port (a strict router). Others can join you only with 'Open ports on my router automatically' working, ports 1000-1003 and 1016-1019 (UDP) opened by hand, or a VPN such as Radmin VPN.	Ваш роутер даёт каждому соединению новый порт (строгий роутер). Другие смогут подключиться к вам, только если работает 'Open ports on my router automatically', порты 1000-1003 и 1016-1019 (UDP) открыты вручную или используется VPN, например Radmin VPN.
+Good: your router keeps the game's ports. Friends can join with your code; if they can't see your game, swap codes both ways.	Хорошо: ваш роутер сохраняет порты игры. Друзья могут подключиться по вашему коду; если они не видят игру, обменяйтесь кодами в обе стороны.
+OK: your router changes port numbers but keeps them steady. Swap codes both ways (Host: 'Friend's code'), and it should connect.	Нормально: роутер меняет номера портов, но держит их постоянными. Обменяйтесь кодами в обе стороны (Создать: «Код друга»), и соединение должно получиться.
+ is a Public network in Windows, so its firewall hides your game from players on it. Make it Private: Windows Settings > Network & internet > 	 — общественная сеть в Windows, поэтому брандмауэр скрывает вашу игру от игроков в ней. Сделайте её частной: Параметры Windows > Сеть и Интернет > 
+ > Private network.	 > Частная сеть.
+Windows Firewall blocks the game on this network (probably its first question was cancelled). Allow it: Windows Security > Firewall & network protection > Allow an app through firewall > Change settings, tick CrimsonSkies for Private and Public.	Брандмауэр Windows блокирует игру в этой сети (вероятно, его первый вопрос был отменён). Разрешите её: Безопасность Windows > Брандмауэр и защита сети > Разрешить работу с приложением через брандмауэр > Изменить параметры, отметьте CrimsonSkies для частной и общественной сети.
+Windows will ask about the firewall the first time you host: choose Allow, with both Private and Public ticked.	Windows спросит про брандмауэр, когда вы впервые создадите игру: выберите «Разрешить», отметив частную и общественную сеть.
+Host a game	Создать игру
+Your code: give it to your friend. Then press Host and pick System Link in the game's menu.	Ваш код: дайте его другу. Затем нажмите «Создать» и выберите System Link в меню игры.
+Copy	Копировать
+Host	Создать
+Your internet address (search 'what is my IP' in a browser), to turn into a code.	Ваш интернет-адрес (найдите «мой IP» в браузере), чтобы превратить его в код.
+Your friends need the game's ports reachable: 'Open ports on my router automatically' does that on most routers.	Друзьям нужен доступ к портам игры: 'Open ports on my router automatically' делает это на большинстве роутеров.
+Couldn't find your internet address (offline, or a VPN?). Type it below to make a code:	Не удалось найти ваш интернет-адрес (нет сети или VPN?). Введите его ниже, чтобы получить код:
+Automatic address finding is off. Type your internet address below to make a code:	Автоматический поиск адреса выключен. Введите свой интернет-адрес ниже, чтобы получить код:
+Finding your internet address...	Поиск вашего интернет-адреса...
+Couldn't copy (another program has the clipboard): select the code and press Ctrl+C.	Не удалось скопировать (буфер обмена занят другой программой): выделите код и нажмите Ctrl+C.
+Friend's code, if they can't find your game	Код друга, если он не находит вашу игру
+When a router doesn't open ports by itself, both players type in each other's code: the game then opens the way from both ends.	Если роутер сам не открывает порты, оба игрока вводят коды друг друга: тогда игра открывает путь с обеих сторон.
+Your friend's code doesn't look right: check each letter.	Код друга выглядит неверно: проверьте каждую букву.
+Join a friend	Подключиться к другу
+Type the code your friend gave you, press Join, then pick System Link in the game's menu and choose their game. Not there? Give them your code (above) to type in too.	Введите код, который дал друг, нажмите «Подключиться», затем выберите System Link в меню игры и его игру. Её нет? Дайте ему и свой код (выше), чтобы он его ввёл.
+Join	Подключиться
+That code doesn't look right: check each letter with your friend.	Этот код выглядит неверно: сверьте каждую букву с другом.
+Find my internet address automatically (free public STUN, no account)	Находить мой интернет-адрес автоматически (бесплатный публичный STUN, без регистрации)
+Asks a free public server (Google or Cloudflare) what address it sees this PC at. Nothing is signed up for or stored. Off: type your address in yourself.	Спрашивает бесплатный публичный сервер (Google или Cloudflare), по какому адресу он видит этот ПК. Без регистрации, ничего не сохраняется. Выкл: введите адрес сами.
+Test connection	Проверить соединение
+Asks two free public servers how your router passes the game's traffic, and checks Windows' network and firewall settings for the game (a few seconds; the game must be closed). Nothing is changed.	Спрашивает два бесплатных публичных сервера, как роутер пропускает трафик игры, и проверяет настройки сети и брандмауэра Windows для игры (несколько секунд; игра должна быть закрыта). Ничего не меняется.
+Testing...	Проверка...
+There's already a Crimson Skies shortcut on your desktop.	На рабочем столе уже есть ярлык Crimson Skies.
+This PC can't make shortcuts.	Этот ПК не может создавать ярлыки.
+Done: Crimson Skies is on your desktop.	Готово: Crimson Skies на рабочем столе.
+The shortcut couldn't be made: 	Не удалось создать ярлык: 
+Windows 11	Windows 11
+Windows 10	Windows 10
+ is missing. Unzip the whole release into one folder.	 отсутствует. Распакуйте весь выпуск в одну папку.
+Your game files are the 	Ваши файлы игры — с 
+Japanese	японского
+US	американского
+ disc. Set Game version to match.	 диска. Выберите соответствующую «Версию игры».
+This folder can't save settings. Move it somewhere like C:\Games.	В этой папке нельзя сохранить настройки. Переместите её, например в C:\Games.
+Everything's ready.	Всё готово.
+Before you play	Перед игрой
+dev build	версия для разработки
+Display	Экран
+Graphics	Графика
+View	Вид
+Flight stick	Джойстик
+Controls	Управление
+More	Ещё
+Game version	Версия игры
+Which copy of the game to play: the Japanese or the US / European disc. For system link everyone must pick the same one, unless the Japanese-disc players turn on 'Play with the US version' (the More page). The European disc is the same game as the US one.	Какую копию игры запускать: японский диск или диск США / Европы. Для System Link все должны выбрать одну и ту же, если только игроки с японским диском не включат «Играть с версией США (японский диск)» (страница «Ещё»). Европейский диск — та же игра, что и диск США.
+Automatic (as Windows)	Автоматически (как в Windows)
+Language	Язык
+Aspect ratio	Соотношение сторон
+4:3 keeps the original picture with bars at the sides. Widescreen fits your screen's shape (16:9, 21:9 or wider) and shows more of the world at the sides.	4:3 сохраняет исходную картинку с полосами по бокам. Широкий экран подстраивается под форму вашего экрана (16:9, 21:9 и шире) и показывает больше мира по бокам.
+Resolution	Разрешение
+The size of the picture. 'Screen's own size' matches your monitor.	Размер картинки. «Размер экрана» совпадает с вашим монитором.
+Display mode	Режим экрана
+Borderless fills the screen and Alt-Tabs instantly.	Без рамки заполняет экран и мгновенно переключается по Alt-Tab.
+Render scale	Масштаб рендеринга
+Above 100% draws the game bigger then shrinks it: a much cleaner picture, costs speed.	Выше 100 % игра рисуется крупнее, а затем уменьшается: картинка гораздо чище, но медленнее.
+Anti-aliasing (MSAA)	Сглаживание (MSAA)
+Smooths jagged edges.	Сглаживает зубчатые края.
+SMAA edge smoothing	Сглаживание краёв SMAA
+Cheap extra edge smoothing, works with MSAA.	Дешёвое дополнительное сглаживание, работает вместе с MSAA.
+Anisotropic filtering	Анизотропная фильтрация
+Keeps the ground, sea and runways sharp at an angle.	Сохраняет чёткость земли, моря и взлётных полос под углом.
+Texture detail	Детализация текстур
+Sharp uses the most detailed texture levels at a distance. Original matches the Xbox.	Чёткая использует самые детальные уровни текстур вдали. Оригинал — как на Xbox.
+Prevents tearing.	Убирает разрывы изображения.
+Graphics API	Графический API
+Steam Deck / Linux / Mac: Direct3D 12 is the one tested there. Vulkan has every option but DLSS, FSR and frame generation.	Steam Deck / Linux / Mac: там проверен Direct3D 12. В Vulkan есть всё, кроме DLSS, FSR и генерации кадров.
+Direct3D 12 has every option. Vulkan has every option but DLSS, FSR and frame generation.	В Direct3D 12 есть всё. В Vulkan есть всё, кроме DLSS, FSR и генерации кадров.
+Frame rate	Частота кадров
+Higher is smoother at the same game speed. V-Sync caps it at your screen's refresh rate.	Выше — плавнее при той же скорости игры. V-Sync ограничивает её частотой обновления экрана.
+Field of view	Поле зрения
+How wide the camera sees. Original is the console's view; more shows more around you.	Насколько широко видит камера. Оригинал — вид как на консоли; больше показывает больше вокруг.
+Draw distance	Дальность прорисовки
+How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.	Как далеко прорисовывается мир. Больше — дальние объекты появляются раньше (меньше внезапных появлений), ценой скорости.
+Off	Выкл
+AMD FSR (any card)	AMD FSR (любая видеокарта)
+NVIDIA DLSS (RTX cards)	NVIDIA DLSS (видеокарты RTX)
+NVIDIA DLSS (no RTX card found)	NVIDIA DLSS (карта RTX не найдена)
+Upscaler	Апскейлер
+Draws the game smaller and rebuilds a sharp picture: faster, and smooths edges. Replaces Render scale and MSAA while on.	Рисует игру меньше и восстанавливает чёткую картинку: быстрее и сглаживает края. Заменяет масштаб рендеринга и MSAA, пока включён.
+ DLSS doesn't run on a Mac.	 DLSS не работает на Mac.
+ DLSS needs an NVIDIA RTX card.	 Для DLSS нужна видеокарта NVIDIA RTX.
+Upscaler quality	Качество апскейлера
+Native: full size, only smoothing. Quality is the best balance.	Натив: полный размер, только сглаживание. «Качество» — лучший баланс.
+Cutscene display	Показ роликов
+How the 640x480 movies fill a wide screen.	Как ролики 640x480 заполняют широкий экран.
+Frame rate counter	Счётчик кадров
+Shows FPS in the corner.	Показывает FPS в углу.
+Settings that suit most PCs, at 60 frames a second.	Настройки для большинства ПК, 60 кадров в секунду.
+System link players	Игроки System Link
+Other players' addresses for system link past your own network (Radmin VPN, NordVPN Meshnet, ZeroTier), comma separated. Empty: your local network only.	Адреса других игроков для System Link за пределами вашей сети (Radmin VPN, NordVPN Meshnet, ZeroTier) через запятую. Пусто: только локальная сеть.
+Network adapter address	Адрес сетевого адаптера
+This PC's address on the VPN used for system link. Empty picks Radmin VPN or Hamachi if present, else your normal network.	Адрес этого ПК в VPN для System Link. Пусто — выбирается Radmin VPN или Hamachi, если есть, иначе обычная сеть.
+Game's own (256 kbit/s)	Как в игре (256 кбит/с)
+512 kbit/s	512 кбит/с
+1 Mbit/s	1 Мбит/с
+2 Mbit/s	2 Мбит/с
+ kbit/s (set by hand)	 кбит/с (задано вручную)
+Host upload	Отдача хоста
+The game plans a match's traffic for 2003 home internet (256 kbit/s): with 15 or 16 players it sends to only 13 of them in full. 512 or more sends to them all. Only the host's setting counts; smaller matches don't change.	Игра рассчитывает трафик матча на домашний интернет 2003 года (256 кбит/с): при 15 или 16 игроках она полностью отправляет данные только 13 из них. 512 и выше — всем. Важна только настройка хоста; небольшие матчи не меняются.
+None	Нет
+Axis 	Ось 
+ The game numbers the axes from 1 (a HOTAS's separate throttle carries on the count); its log names each one as you first move it.	 Игра нумерует оси с 1 (отдельный РУД у HOTAS продолжает счёт); её лог называет каждую, когда вы впервые её двигаете.
+Play with a flight stick or HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) as well as a controller. It is found when you plug it in.	Играть на джойстике или HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) вместе с геймпадом. Он находится при подключении.
+Plays as	Играет за
+Which player the stick flies for. With a controller on the same player, both work.	За какого игрока летает джойстик. С геймпадом на том же игроке работают оба.
+Steer left / right	Поворот влево / вправо
+The stick's side to side axis (usually Axis 1).	Боковая ось джойстика (обычно Ось 1).
+Steer up / down	Вверх / вниз
+The stick's forward and back axis (usually Axis 2).	Ось джойстика вперёд-назад (обычно Ось 2).
+Roll	Крен
+Rolls the plane, as the right stick does: a twist grip or rudder pedals.	Вращает самолёт, как правый стик: поворотная ручка или педали.
+Throttle	Тяга
+The throttle lever: fly with it in the middle; pushed far forward it boosts, pulled far back it brakes.	РУД: летайте с ним в середине; до упора вперёд — ускорение, до упора назад — торможение.
+Invert up / down	Инверсия вверх / вниз
+Pushing the stick forward pulls the nose up instead of down.	Джойстик вперёд поднимает нос, а не опускает.
+The button on your controller that does this. As on the Xbox by default (the Xbox's Black and White buttons are the bumpers). The in-game menu changes the same setting.	Кнопка вашего геймпада, которая это делает. По умолчанию как на Xbox (кнопки Чёрная и Белая на Xbox — это бамперы). Меню в игре меняет ту же настройку.
+ONLINE PLAY	ИГРА ПО СЕТИ
+Upscaler on: Render scale and MSAA are not used.	Апскейлер включён: масштаб рендеринга и MSAA не используются.
+PLAY	ИГРАТЬ
+Online	По сети
+Save	Сохранить
+Exit	Выход
+Saves your settings and closes the launcher.	Сохраняет настройки и закрывает лаунчер.
+Settings in use	Настройки заняты
+Settings not saved	Настройки не сохранены
+Saved	Сохранено
+Version 	Вышла версия 
+ is out (you have 	 (у вас 
+). Your settings and saves stay as they are.	). Настройки и сохранения останутся как есть.
+Settings	Настройки
+\n\nClose without saving your changes?	\n\nЗакрыть без сохранения изменений?
+ was not found next to the launcher.	 не найден рядом с лаунчером.
+Original	Оригинал
+Film	Кино
+Vivid	Яркий
+Dark fantasy	Тёмное фэнтези
+Japanese disc (v4)	Японский диск (v4)
+US / European disc (v1)	Диск США / Европы (v1)
+4:3 (original)	4:3 (оригинал)
+Widescreen (fills your screen)	Широкий (на весь экран)
+Screen's own size	Размер экрана
+Borderless (recommended)	Без рамки (рекомендуется)
+Fullscreen	Полный экран
+Windowed	В окне
+100% (native)	100 % (родной)
+200% (supersampling)	200 % (суперсэмплинг)
+300% (supersampling)	300 % (суперсэмплинг)
+On	Вкл
+Sharp (PC)	Чёткая (ПК)
+High	Высокая
+Original (console softness)	Оригинал (мягкость консоли)
+30 (original)	30 (оригинал)
+No limit	Без ограничения
+100% (original)	100 % (оригинал)
+Native (DLAA / FSR AA)	Натив (DLAA / FSR AA)
+Quality	Качество
+Balanced	Баланс
+Performance	Производительность
+Ultra performance	Макс. производительность
+Small zoom (recommended)	Лёгкое увеличение (рекомендуется)
+Fit	Вписать
+Stretch	Растянуть
+Player 1	Игрок 1
+Player 2	Игрок 2
+Player 3	Игрок 3
+Player 4	Игрок 4
+Left stick click	Нажатие левого стика
+Right stick click	Нажатие правого стика
+Nothing	Ничего
+Yes	Да
+No	Нет
+OK	ОК
+This is a fan-made recompilation of Crimson Skies: High Road to Revenge. It is not made, endorsed or supported by Microsoft, FASA or anyone who owns the game.	Это фанатская рекомпиляция Crimson Skies: High Road to Revenge. Она не создана, не одобрена и не поддерживается Microsoft, FASA или владельцами игры.
+It comes with no game files: you play it with files from a copy of the game you own.	В ней нет файлов игры: вы играете с файлами из своей копии игры.
+Accept to use the launcher. Decline closes it.	Примите, чтобы пользоваться лаунчером. «Отклонить» закрывает его.
+Before you start	Перед началом
+Don't show this again	Больше не показывать
+Accept	Принять
+Decline	Отклонить
+ h 	 ч 
+ min	 мин
+Add a mod (.zip)...	Добавить мод (.zip)...
+As on the Xbox: 4:3, 30 frames a second, the console's textures.	Как на Xbox: 4:3, 30 кадров в секунду, текстуры консоли.
+Clear shaders	Очистить шейдеры
+Down	Вниз
+For a strong graphics card: drawn at twice the size, no frame limit (V-Sync caps it), the most draw distance.	Для мощной видеокарты: рендеринг в двойном размере, без ограничения кадров (V-Sync ограничивает), наибольшая дальность прорисовки.
+If the picture looks wrong after a driver update: sets the saved shaders aside (in _old-files) so the game makes them again.	Если после обновления драйвера картинка испорчена: убирает сохранённые шейдеры (в _old-files), и игра создаст их заново.
+Mod (*.zip)	Мод (*.zip)
+Mods	Моды
+Open mods folder	Открыть папку модов
+Played	Сыграно
+Preset	Пресет
+Sharper and smoother: 120 frames a second, 4x MSAA, sharp textures, more draw distance.	Чётче и плавнее: 120 кадров в секунду, MSAA 4x, чёткие текстуры, больше дальность прорисовки.
+The mod could not be added: 	Не удалось добавить мод: 
+The saved shaders were moved to _old-files. The game makes them again as you play, so the first minutes may stutter a little.	Сохранённые шейдеры перемещены в _old-files. Игра создаст их заново во время игры, поэтому первые минуты возможны подтормаживания.
+The shaders could not be moved: 	Не удалось переместить шейдеры: 
+There are no saved shaders to clear.	Нет сохранённых шейдеров для очистки.
+Ticked mods are used, in this order: one lower in the list wins over one above it. A mod is laid out like the game's files; the game's own files are never changed.	Отмеченные моды используются в этом порядке: нижний в списке важнее верхнего. Мод устроен как файлы игры; сами файлы игры никогда не меняются.
+Ultra	Ультра
+Unpacks a mod's .zip into the mods folder and ticks it. Programs in it are never used.	Распаковывает .zip мода в папку модов и отмечает его. Программы из него никогда не запускаются.
+Up	Вверх
+Gameplay	Игровой процесс
+Invincible	Неуязвимость
+Your plane takes no damage (the game's own cheat). Single player only.	Ваш самолёт не получает урона (чит самой игры). Только одиночная игра.
+Super guns	Супер-пушки
+Your guns do far more damage (the game's own cheat). Single player only.	Ваше оружие наносит гораздо больше урона (чит самой игры). Только одиночная игра.
+All planes	Все самолёты
+Every plane can be chosen (the game's own cheat). Single player only.	Можно выбрать любой самолёт (чит самой игры). Только одиночная игра.
+Ultra Hard difficulty	Сложность «Ультра»
+Ultra Hard can be chosen for a new pilot (the game's own cheat).	«Ультра» можно выбрать для нового пилота (чит самой игры).
+Damage taken (%)	Получаемый урон (%)
+How much damage your plane takes: 100 is the game's own, lower is easier. Single player only.	Сколько урона получает ваш самолёт: 100 — как в игре, меньше — легче. Только одиночная игра.
+Damage to others (%)	Урон по другим (%)
+How much damage the other planes take: 100 is the game's own, higher is easier. Single player only.	Сколько урона получают другие самолёты: 100 — как в игре, больше — легче. Только одиночная игра.
+). The log says more.	). Подробности в журнале.
+, by 	, автор: 
+Chosen for this PC: 	Выбрано для этого ПК: 
+Every release's notes, from this project's GitHub page.	Заметки к каждой версии со страницы проекта на GitHub.
+For making texture packs: every picture the game uses is saved as a PNG in textures\dump as you play.	Для создания наборов текстур: каждая картинка игры сохраняется в PNG в textures\dump во время игры.
+For this PC	Для этого ПК
+Graphics card not found	Видеокарта не найдена
+HUD on wide screens	HUD на широком экране
+At the edges	По краям
+In the middle (4:3)	В центре (4:3)
+Needs: 	Требует: 
+Picks one of the others from your graphics card's memory and your screen.	Выбирает один из остальных по памяти видеокарты и экрану.
+Save game textures	Сохранять текстуры игры
+The game closed	Игра закрылась
+The game closed unexpectedly (it crashed). A crash report was saved: "Report a problem" on the More page puts it with the logs in one zip to send.	Игра неожиданно закрылась (сбой). Отчёт о сбое сохранён: «Сообщить о проблеме» на странице «Ещё» соберёт его с журналами в один zip для отправки.
+The game closed without saying why (it may have been stopped from outside, or crashed without a report).	Игра закрылась без объяснения (возможно, её остановили извне или она упала без отчёта).
+The game stopped with an error (code 	Игра остановилась с ошибкой (код 
+The release notes couldn't be fetched (no internet, or no release yet). They are on the project's GitHub page.	Не удалось получить заметки (нет интернета или ещё нет версий). Они есть на странице проекта на GitHub.
+What's new	Что нового
+With widescreen on: the gauge and the radar at the screen's edges, or kept where they are in the original 4:3 picture.	При широком экране: прибор и радар по краям экрана или там, где они в исходной картинке 4:3.
+\n\nOpen the log folder?	\n\nОткрыть папку журналов?
+A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is pulled.	Курки геймпада PlayStation 5 сопротивляются: левый равномерно, правый вибрирует при нажатии.
+Different mods	Разные моды
+DualSense adaptive triggers	Адаптивные курки DualSense
+Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one (with a recent driver). Direct3D 12 only.	Меньше задержка между управлением и экраном: NVIDIA Reflex на картах NVIDIA, AMD Anti-Lag 2 на картах AMD (со свежим драйвером). Только Direct3D 12.
+Low latency	Низкая задержка
+Your friend's game uses different mods from yours (the mods ticked on the More page). Playing together may go wrong: both of you need the same mods.\n\nJoin anyway?	В игре вашего друга другие моды (отмеченные на странице «Ещё»). Совместная игра может пойти не так: вам нужны одни и те же моды.\n\nВсё равно присоединиться?
+40 (Steam Deck)	40 (Steam Deck)
+1280 x 800 (Steam Deck)	1280 x 800 (Steam Deck)
+Unpack it first, then drop the folder or the .iso.	Сначала распакуйте, затем перетащите папку или .iso.
+That isn't Crimson Skies: no default.xbe with its title ID was found.	Это не Crimson Skies: не найден default.xbe с её идентификатором.
+Not enough free space here: the game needs 	Недостаточно свободного места: игре нужно 
+There's already a game in 	Игра уже есть в папке 
+. Replace it? The old files are moved to _old-files.	. Заменить? Старые файлы будут перемещены в _old-files.
+Copying your game files...	Копирование файлов игры...
+The game files could not be copied: 	Не удалось скопировать файлы игры: 
+The Japanese disc is installed.	Японский диск установлен.
+The US disc is installed.	Американский диск установлен.
+The European disc is installed (it plays as the US version).	Европейский диск установлен (запускается как американская версия).
+No game files. Drag your disc's folder or .iso onto this window.	Нет файлов игры. Перетащите папку диска или .iso в это окно.
+Xbox impulse triggers	Импульсные курки Xbox
+An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled. Works where Windows lets games use the trigger motors; on other connections nothing happens.	Правый курок геймпада Xbox One или Xbox Series вибрирует, пока он нажат. Работает там, где Windows даёт играм управлять моторами курков; при других подключениях ничего не происходит.
+Cancel	Отмена
+Copying stopped. Nothing was changed.	Копирование остановлено. Ничего не изменено.
+Nothing was changed.	Ничего не изменено.
+That game is already in its folder.	Эта игра уже в своей папке.
+The game could not be started: 	Не удалось запустить игру: 
+ncnn's download has no ncnn.dll	В загрузке ncnn нет ncnn.dll
+Drop the game's own folder or .iso, not a folder that holds the launcher.	Перетащите папку игры или .iso, а не папку, в которой лежит лаунчер.
+The AI upscaler needs Microsoft's Visual C++ runtime, which isn't on this PC. Open Microsoft's download? The game starts without the AI upscaler until it is installed.	Для ИИ-апскейлера нужна среда Visual C++ от Microsoft, которой нет на этом ПК. Открыть загрузку Microsoft? Пока она не установлена, игра запускается без ИИ-апскейлера.
+Keyboard player	Игрок с клавиатурой
+Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in split screen while another uses a controller.	За какого игрока играют клавиатура и мышь. Игрок 2 позволяет одному играть на клавиатуре на разделённом экране, а другому — на геймпаде.
+Click, then press the key or mouse button for this (click again for the left mouse button). Click elsewhere to leave it as it was.	Щёлкните, затем нажмите клавишу или кнопку мыши (щёлкните ещё раз для левой кнопки). Щелчок в другом месте оставит как было.
+(none)	(нет)
+Press a key or mouse button...	Нажмите клавишу или кнопку мыши...
+Reset to defaults	Сбросить по умолчанию
+Steer: stick forward	Руль: стик вперёд
+Steer: stick back	Руль: стик назад
+Steer: left	Руль: влево
+Steer: right	Руль: вправо
+Steer gently (hold)	Плавный поворот (удерживать)
+Use / accept (A)	Действие / принять (A)
+Brake (B)	Тормоз (B)
+Steal a plane (X)	Угнать самолёт (X)
+Turbo boost (Y)	Турбо (Y)
+Camera lock (Black)	Фиксация камеры (Black)
+Broadcast, online (White)	Сообщение, онлайн (White)
+Fire secondary weapon (LT)	Доп. оружие (LT)
+Fire guns (RT)	Огонь пулемётов (RT)
+Pause menu (Start)	Меню паузы (Start)
+Back (Back)	Назад (Back)
+Stunts: right stick click	Трюки: нажатие правого стика
+View / menus: up	Вид / меню: вверх
+View / menus: down	Вид / меню: вниз
+View / menus: left	Вид / меню: влево
+View / menus: right	Вид / меню: вправо
+Right stick up (stunts)	Правый стик вверх (трюки)
+Right stick down (stunts)	Правый стик вниз (трюки)
+Roll left	Крен влево
+Roll right	Крен вправо
+Automatic	Автоматически
+Cross	Крестик
+Circle	Кружок
+Square	Квадрат
+Triangle	Треугольник
+L stick click	Нажатие стика L
+R stick click	Нажатие стика R
+Button pictures	Изображения кнопок
+The game's own	Оригинальные из игры
+The buttons shown as on your controller, here and in the game (the in-game menu has the same setting). Automatic: as the controller plugged in, PlayStation's for a Sony one, Nintendo's for a Nintendo one, Xbox's for any other.	Кнопки показаны как на вашем контроллере, здесь и в игре (в меню игры та же настройка). «Автоматически»: по подключённому контроллеру — PlayStation для Sony, Nintendo для Nintendo, Xbox для любого другого.
+ DLSS isn't available under Proton or Wine: choose FSR.	 DLSS недоступен в Proton или Wine: выберите FSR.
+ is also set for 	 также назначена для 
+. Both actions now use it; change one of them if that isn't wanted.	. Теперь её используют оба действия; измените одно, если это не нужно.
+: rename it back to 	: переименуйте её обратно в 
+Black	Чёрная
+For a game started here (Host or Join) only: asks your router (UPnP) to let your friends' games reach yours, and closes it again when the game ends. Single player opens nothing.	Только для игры, запущенной отсюда (Создать или Присоединиться): просит роутер (UPnP) пропускать игры друзей к вашей и закрывает это, когда игра завершается. Одиночная игра ничего не открывает.
+NVIDIA DLSS (not under Proton: FSR is used)	NVIDIA DLSS (не в Proton: используется FSR)
+Open ports on my router automatically	Автоматически открывать порты на роутере
+The game folder is now named 	Папка игры теперь называется 
+The launcher's language. The game uses it too where it can: its menus, mission text and subtitles.	Язык лаунчера. Игра тоже использует его, где может: меню, тексты заданий и субтитры.
+White	Белая
+ (build 	 (сборка 
+An unfinished copy is in the way and couldn't be moved: 	Незавершённая копия мешает, и её не удалось переместить: 
+The unfinished copy is in _old-files (delete it there to free the space).	Незавершённая копия лежит в _old-files (удалите её там, чтобы освободить место).
+Frame generation (experimental)	Генерация кадров (экспериментально)
+Shows made-up frames between the game's own, for smoother motion: FSR's on any card, DLSS's on an RTX 40 or 50 (3x and 4x on an RTX 50 only). Adds a little control delay. Direct3D 12 only; needs the Upscaler set to FSR or DLSS.	Показывает созданные кадры между кадрами игры для более плавного движения: от FSR на любой карте, от DLSS на RTX 40 или 50 (3x и 4x только на RTX 50). Немного увеличивает задержку управления. Только Direct3D 12; нужен апскейлер FSR или DLSS.
+DLSS model	Модель DLSS
+Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.	Какая модель DLSS рисует картинку. «По умолчанию» — выбор NVIDIA для каждого режима качества (может меняться с обновлениями драйвера). K — лучшая в целом; L и M чётче и стабильнее, но медленнее. Только с включённым DLSS; экспериментально.
+Default (NVIDIA's choice)	По умолчанию (выбор NVIDIA)
+K: best all-round (transformer)	K: лучшая в целом (трансформер)
+J: like K, less ghosting, more flicker	J: как K, меньше шлейфов, больше мерцания
+M: sharper, close to K's speed	M: чётче, почти как K по скорости
+L: sharpest and steadiest, slowest	L: самая чёткая и стабильная, самая медленная
+Colour-blind help	Помощь при дальтонизме
+Shifts the colours your eyes mix up towards ones they tell apart, for red-weak (protanopia), green-weak (deuteranopia) or blue-weak (tritanopia) colour vision.	Сдвигает цвета, которые ваши глаза путают, к различимым — при слабом восприятии красного (протанопия), зелёного (дейтеранопия) или синего (тританопия).
+Red-weak (protanopia)	Слабый красный (протанопия)
+Green-weak (deuteranopia)	Слабый зелёный (дейтеранопия)
+Blue-weak (tritanopia)	Слабый синий (тританопия)
+Tilt to steer	Наклон для управления
+Tilting a controller with motion sensors (DualSense, DualShock 4, Switch Pro, Joy-Con) steers like the left stick. However you hold it when this turns on is the centre; Back + left stick click centres it again. On a Steam Deck, set up its gyro in Steam Input instead. Experimental.	Наклон контроллера с датчиками движения (DualSense, DualShock 4, Switch Pro, Joy-Con) управляет как левый стик. Положение в момент включения — центр; Back + нажатие левого стика центрирует снова. На Steam Deck настройте гироскоп в Steam Input. Экспериментально.
+Tilt range	Диапазон наклона
+How far you tilt, in degrees, for a full push of the stick. Smaller is more sensitive.	На сколько градусов наклонить для полного отклонения стика. Меньше — чувствительнее.
+Sound	Звук
+Sound output	Вывод звука
+Stereo, or 5.1 surround for surround speakers or a receiver: the game's sounds come from all around, as on the Xbox with Dolby Digital. Takes effect at the next start. Experimental.	Стерео или 5.1 для объёмных колонок или ресивера: звуки игры слышны со всех сторон, как на Xbox с Dolby Digital. Действует со следующего запуска. Экспериментально.
+Stereo	Стерео
+5.1 surround (experimental)	Объёмный 5.1 (экспериментально)
+Add to Steam	Добавить в Steam
+Adds Crimson Skies to your Steam library, so it starts from Steam (and a Steam Deck's Game Mode). Close Steam first.	Добавляет Crimson Skies в библиотеку Steam, чтобы запускать из Steam (и игрового режима Steam Deck). Сначала закройте Steam.
+Close Steam first: it rewrites its list of games as it closes, which would undo this.	Сначала закройте Steam: при выходе он перезаписывает список игр, и добавление пропадёт.
+Steam wasn't found on this PC.	Steam не найден на этом ПК.
+Crimson Skies is in your Steam library already.	Crimson Skies уже есть в вашей библиотеке Steam.
+Added to Steam. Start Steam to find it in your library.	Добавлено в Steam. Запустите Steam, чтобы найти игру в библиотеке.
+ In its Properties, under Compatibility, choose Proton.	 В её свойствах, в разделе «Совместимость», выберите Proton.
+Steam's list of games couldn't be read, so nothing was changed: 	Не удалось прочитать список игр Steam, ничего не изменено: 
+Couldn't add to Steam: 	Не удалось добавить в Steam: 
+Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam закрыт? При выходе он перезаписывает список игр, и добавление пропадёт.
+Slow motion	Замедление
+Single player missions run slower (the game's own slow motion). Experimental.	Миссии одиночной игры идут медленнее (замедление самой игры). Экспериментально.

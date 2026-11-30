@@ -1,0 +1,56 @@
+diff -ru a/sdk/THIRD_PARTY.txt b/sdk/THIRD_PARTY.txt
+--- a/sdk/THIRD_PARTY.txt
++++ b/sdk/THIRD_PARTY.txt
+@@ -122,13 +122,13 @@
+ libxess_fg.dll, libxell.dll) are not in this repository and not shipped: XeSS isn't offered to players (patch 0035).
+ 
+ 
+-glslang 16.6.0 (https://github.com/KhronosGroup/glslang), the Vulkan renderer's shader compiler (runtime/gpu/spirv.cpp)
++glslang 16.6.0 (https://github.com/KhronosGroup/glslang), the renderer's Vulkan shader compiler (runtime/gpu/spirv.cpp)
+ 
+ Copyright (c) 2015-2025 The Khronos Group Inc. and others: BSD-3-Clause, BSD-2-Clause, MIT and Apache 2.0 parts. The
+ full text is in the release's licenses folder (glslang-LICENSE.txt).
+ 
+ 
+-Khronos Vulkan-Headers v1.4.368 (https://github.com/KhronosGroup/Vulkan-Headers), the Vulkan renderer's interface
++Khronos Vulkan-Headers v1.4.368 (https://github.com/KhronosGroup/Vulkan-Headers), the renderer's Vulkan interface
+ (third_party/vulkan)
+ 
+ Copyright 2015-2026 The Khronos Group Inc. Apache-2.0 OR MIT (third_party/vulkan/LICENSE.md; in the release's licenses
+diff -ru a/sdk/runtime/app/game_files.cpp b/sdk/runtime/app/game_files.cpp
+--- a/sdk/runtime/app/game_files.cpp
++++ b/sdk/runtime/app/game_files.cpp
+@@ -189,8 +189,7 @@
+         Fail(kExitNoGame, kGame.missing);
+     }
+     std::wstring text = other_name.filename().wstring() +
+-                        L" is a different release of the game than this build was made from (only the US release is "
+-                        L"supported for now), and will most likely crash.";
++                        L" is a different release of the game than this build was made from, and will most likely crash.";
+     if (Args().any_release) LOGW("game: another release, started anyway (--any-release)");
+     else if (Args().no_dialogs) Fail(kExitWrongRelease, text);
+     else if (MessageBoxW(nullptr, (text + L"\n\nStart it anyway?").c_str(), kGame.short_title,
+diff -ru a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -731,7 +731,7 @@
+             float f = ImGui::GetFontSize() * UiScale();
+             ImGui::GetForegroundDrawList()->AddText(nullptr, f, ImVec2(v->Pos.x + f, v->Pos.y + v->Size.y - f * 2.0f),
+                                                     IM_COL32(255, 220, 90, 230),
+-                                                    Tr("Direct3D 12 couldn't start: the Vulkan renderer is drawing the game"));
++                                                    Tr("Direct3D 12 couldn't start: the game is drawn with Vulkan"));
+         }
+     }
+     DrawSubtitles(UiScale());
+diff -ru a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -118,7 +118,7 @@
+          "For HDR screens with Windows HDR on: fire, sky and lights shine brighter. The game was made for normal "
+          "screens, so this brightens what it drew rather than adding detail. On other screens the picture stays as it is.",
+          &s.hdr},
+-        {"graphics", "renderer", Type::Choice, "Renderer",
++        {"graphics", "renderer", Type::Choice, "Graphics API",  // one renderer, two APIs
+          "Direct3D 12 has every option. Vulkan has every option but the upscalers (DLSS, FSR) and frame generation. If "
+          "Vulkan can't start, Direct3D 12 is used; if Direct3D 12 can't start (some Wine and Mac set-ups), Vulkan is used "
+          "and a note says so. Takes effect at the next start.",

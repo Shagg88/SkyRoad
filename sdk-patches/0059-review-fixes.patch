@@ -1,0 +1,123 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index c6407e0..3e75afc 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -101,7 +101,7 @@ struct Settings {
+     uint32_t look_strength = 100;          // 0 to 100, how much of the look
+     // [input], as ROTK Fix's controller options; 0 deadzone and threshold leave it to the game, as on the console
+     bool low_latency = false;              // NVIDIA Reflex (Streamline) or AMD Anti-Lag 2, by the graphics card; Direct3D 12
+-    bool adaptive_triggers = false;        // a DualSense's triggers push back (L2 steady, R2 a kick when pulled)
++    bool adaptive_triggers = false;        // a DualSense's triggers push back (L2 steady, R2 vibrates when pulled)
+     uint32_t vibration = 100;              // 0 to 100, rumble strength
+     uint32_t stick_deadzone = 0;           // 0 to 50, % of a stick's travel read as centred
+     uint32_t trigger_threshold = 0;        // 0 to 90, % of a trigger's pull read as released
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 0f353ec..fab7a49 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -154,7 +154,7 @@ std::vector<cfg::Desc> SettingsList() {
+          "load a little slower the first time. Turn it off when you have what you need.",
+          &s.texture_dump, nullptr, nullptr, 0, 0, {}, "texture_dump"},
+         {"input", "adaptive_triggers", Type::Bool, "DualSense adaptive triggers",
+-         "A PlayStation 5 controller's triggers push back: the left one steadily, the right one with a kick as it is "
++         "A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is "
+          "pulled. Off by default.",
+          &s.adaptive_triggers},
+         {"input", "vibration", Type::Int, "Vibration",
+diff --git a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+index d7724cd..cc57ffb 100644
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -230,7 +230,7 @@ void AddPad(SDL_JoystickID id) {
+ 
+ // DualSense adaptive triggers (Shagg 2026-11-26, [input] adaptive_triggers): SDL's DualSense output report, as
+ // SDL's own test program lays it out (47 bytes: enable bits, rumble, audio, then the right and left triggers' 11 bytes
+-// each). Mode 0x01 is a steady push back from a start point; 0x06 a kick that grows as the trigger is pulled; 0x05 off.
++// each). Mode 0x01 is a steady push back from a start point; 0x06 a vibration as the trigger is pulled; 0x05 off.
+ void SetTriggers(SDL_Gamepad* pad, bool on) {
+     if (!pad || SDL_GetGamepadType(pad) != SDL_GAMEPAD_TYPE_PS5) return;
+     uint8_t r[47] = {};
+@@ -238,7 +238,7 @@ void SetTriggers(SDL_Gamepad* pad, bool on) {
+     uint8_t* right = r + 10;
+     uint8_t* left = r + 21;
+     if (on) {
+-        const uint8_t kick[11] = {0x06, 15, 63, 128};   // R2, the guns: a kick as it is pulled
++        const uint8_t kick[11] = {0x06, 15, 63, 128};   // R2, the guns: a vibration as it is pulled
+         const uint8_t steady[11] = {0x01, 0x00, 110};   // L2: a steady push back
+         std::memcpy(right, kick, 11);
+         std::memcpy(left, steady, 11);
+diff --git a/sdk/runtime/gpu/upscale.cpp b/sdk/runtime/gpu/upscale.cpp
+index fe0e9eb..16ed3d9 100644
+--- a/sdk/runtime/gpu/upscale.cpp
++++ b/sdk/runtime/gpu/upscale.cpp
+@@ -100,7 +100,7 @@ std::filesystem::path Beside(const wchar_t* name) { return Folder(name) / name;
+ // which frame generation made the swap chain (FgCreateSwapChain)
+ enum FgKind { kFgNone, kFgFsr, kFgXess, kFgDlss };
+ std::atomic<FgKind> g_fg_kind{kFgNone};
+-bool g_reflex_alone = false;               // Reflex on without DLSS frame generation: its sleep and markers kept here (LowLatencyStart)   // read by the game thread too (FgGameFrame)
++std::atomic<bool> g_reflex_alone{false};   // Reflex on without DLSS frame generation: its sleep and markers kept here (LowLatencyStart)   // read by the game thread too (FgGameFrame)
+ // held shared by the game thread while it uses XeLL / Streamline (FgGameFrame), exclusively while they are torn down
+ std::shared_mutex g_fg_game_mx;
+ std::atomic<int> g_fg_closing{0};   // teardown waiting: the game thread stops sleeping in XeLL / Reflex first
+@@ -638,7 +638,7 @@ bool g_sl_device = false;
+ 
+ // ------------------------------------------------------------------------------- low latency (Reflex / Anti-Lag 2)
+ AMD::AntiLag2DX12::Context g_al2 = {};
+-bool g_al2_on = false;
++std::atomic<bool> g_al2_on{false};   // read on the game's thread (FgGameFrame) under g_fg_game_mx
+ 
+ void LowLatencyStart(ID3D12Device* dev, IDXGIAdapter* adapter) {
+     if (!app::Get().low_latency || !dev) return;
+@@ -648,6 +648,14 @@ void LowLatencyStart(ID3D12Device* dev, IDXGIAdapter* adapter) {
+ #endif
+     DXGI_ADAPTER_DESC d{};
+     if (!adapter || FAILED(adapter->GetDesc(&d))) return;
++    const bool wine = [] {
++        HMODULE nt = GetModuleHandleW(L"ntdll.dll");
++        return nt && GetProcAddress(nt, "wine_get_version");
++    }();
++    if (wine) {   // (neither Reflex nor Anti-Lag 2's driver parts are there under Wine or Proton - review)
++        LOGR("low latency: not used under Wine or Proton");
++        return;
++    }
+     if (d.VendorId == 0x10DE) {
+         std::string why;
+         if (!g_sl_ready && !InitStreamline(adapter, why)) { LOGR("low latency: NVIDIA Reflex is not available: %s", why.c_str()); return; }
+@@ -662,20 +670,19 @@ void LowLatencyStart(ID3D12Device* dev, IDXGIAdapter* adapter) {
+         g_reflex_alone = true;
+         LOGR("low latency: NVIDIA Reflex on");
+     } else if (d.VendorId == 0x1002) {
+-        // (Proton / Wine: AMD's driver extension isn't there; not tried)
+-        if (HMODULE nt = GetModuleHandleW(L"ntdll.dll"); nt && GetProcAddress(nt, "wine_get_version")) {
+-            LOGR("low latency: AMD Anti-Lag 2 is not used under Wine or Proton");
+-            return;
+-        }
+         HRESULT hr = AMD::AntiLag2DX12::Initialize(&g_al2, dev);
+         g_al2_on = SUCCEEDED(hr);
+-        LOGR(g_al2_on ? "low latency: AMD Anti-Lag 2 on" : "low latency: AMD Anti-Lag 2 is not in this driver (%08X)", unsigned(hr));
++        LOGR(g_al2_on.load() ? "low latency: AMD Anti-Lag 2 on" : "low latency: AMD Anti-Lag 2 is not in this driver (%08X)", unsigned(hr));
+     } else {
+         LOGR("low latency: no Reflex or Anti-Lag 2 for this graphics card");
+     }
+ }
+ 
+ void LowLatencyStop() {
++    // the game thread out of Anti-Lag 2's Update / Reflex's sleep first (review: a released driver object)
++    g_fg_closing++;
++    std::unique_lock<std::shared_mutex> lk(g_fg_game_mx);
++    g_fg_closing--;
+     if (g_al2_on) AMD::AntiLag2DX12::DeInitialize(&g_al2);
+     g_al2_on = false;
+     g_reflex_alone = false;
+@@ -1514,9 +1521,9 @@ void FgPresentQueued(bool swap) {
+ 
+ void FgGameFrame() {
+     // never waits for the render thread: while it tears XeLL / Streamline down, this frame's markers are skipped
+-    // Anti-Lag 2: just before the game reads the controls (AMD's guide)
+-    if (g_al2_on) AMD::AntiLag2DX12::Update(&g_al2, true, 0);
+     std::shared_lock<std::shared_mutex> lk(g_fg_game_mx, std::try_to_lock);
++    // Anti-Lag 2: just before the game reads the controls (AMD's guide), under the lock LowLatencyStop takes
++    if (lk.owns_lock() && !g_fg_closing && g_al2_on) AMD::AntiLag2DX12::Update(&g_al2, true, 0);
+     // Reflex alone: the same sleep and markers as with DLSS frame generation
+     const FgKind fk = g_fg_kind.load();
+     const FgKind kind = fk == kFgNone && g_reflex_alone ? kFgDlss : fk;

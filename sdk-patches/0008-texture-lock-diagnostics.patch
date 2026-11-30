@@ -1,0 +1,57 @@
+﻿diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index 626db29..ba2160b 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -3016,8 +3016,8 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+     // a game may rewrite a texture between draws of one frame (Crimson Skies' menu labels, one surface)
+     const uint64_t epoch = DirtyEpoch(d.data);
+     if (tx.frame != presents_ + 1 || !same || tx.palette != palette.hash || tx.epoch != epoch) {
+-        if (tx.frame == presents_ + 1 && same && tx.epoch != epoch)
+-            LOG_FIRST(8, "d3d12: texture %08X locked again within a frame, checked again", d.data);
++        const bool again = tx.frame == presents_ + 1 && same && tx.epoch != epoch;
++        if (again) LOG_FIRST(8, "d3d12: texture %08X locked again within a frame, checked again", d.data);
+         tx.epoch = epoch;
+         tx.frame = presents_ + 1;
+         tx.palette = palette.hash;
+@@ -3029,12 +3029,20 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+         bool font_cache = (d.format == 0x19 || d.format == 0x1F) && total <= (1u << 20);
+         uint64_t sig = (font_cache ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ palette.hash;
+         g_perf.sig += PerfMs(perf_t);
++        static const bool diag_same = std::getenv("XBE_DIAG") != nullptr;
++        if (diag_same && again && sig == tx.sig)
++            LOG_FIRST(400, "tex: frame %llu, %08X locked but its bytes look the same: not re-uploaded",
++                      (unsigned long long)presents_, d.data);
+         if (sig != tx.sig || !same) {
+             PerfScope perf_up{g_perf.texup};
+             g_perf.texups++;
+             g_perf.texup_bytes += total;
+             tx.sig = sig;
+             UploadTexture(tx, d, fi, p, palette.va ? palette.colours : nullptr, same);
++            static const bool diag = std::getenv("XBE_DIAG") != nullptr;
++            if (diag && again)
++                LOG_FIRST(400, "tex: frame %llu, %08X %ux%u format %X re-uploaded after a lock", (unsigned long long)presents_,
++                          d.data, d.width, d.height, d.format);
+         }
+     }
+     FillTextureView(tx, d, stages.sv[stage]);
+diff --git a/sdk/runtime/gpu/texture.cpp b/sdk/runtime/gpu/texture.cpp
+index 7c896d3..0c2349a 100644
+--- a/sdk/runtime/gpu/texture.cpp
++++ b/sdk/runtime/gpu/texture.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <algorithm>
+ #include <bit>
++#include <cstdlib>
+ #include <cstring>
+ #include <mutex>
+ #include <unordered_map>
+@@ -430,6 +431,8 @@ void MarkDirty(uint32_t res) {
+     uint32_t data = mem::VirtualFromPhysical(kernel::R32(res + 4));
+     std::lock_guard<std::mutex> lock(g_dirty_lock);
+     g_dirty[data] = ++g_epoch;
++    static const bool diag = std::getenv("XBE_DIAG") != nullptr;  // diagnostic mode: every lock
++    if (diag) LOG_FIRST(4000, "tex: lock %08X (resource %08X), epoch %llu", data, res, (unsigned long long)g_epoch);
+ }
+ 
+ uint64_t DirtyEpoch(uint32_t data) {

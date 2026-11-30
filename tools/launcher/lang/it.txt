@@ -1,0 +1,475 @@
+# Crimson Skies launcher: it. English<TAB>translation; \n is a new line. Corrections welcome.
+Getting the AI upscaler from GitHub (once, about 60 MB)...	Download dell'upscaler IA da GitHub (una sola volta, circa 60 MB)...
+Real-ESRGAN's download isn't the published file (its checksum differs)	Il download di Real-ESRGAN non è il file pubblicato (il checksum non corrisponde)
+Getting ncnn (the AI's graphics-card engine) from GitHub...	Download di ncnn (il motore IA per la scheda video) da GitHub...
+ncnn's download isn't the published file (its checksum differs)	Il download di ncnn non è il file pubblicato (il checksum non corrisponde)
+The AI upscaler could not be downloaded (	Impossibile scaricare l'upscaler IA (
+). The game will start without it.	). Il gioco partirà senza.
+Your settings file is in use by another program (OneDrive or an antivirus?), so it was left as it is. Close that program, or wait a moment, and open the launcher again.	Il file delle impostazioni è usato da un altro programma (OneDrive o un antivirus?), quindi è stato lasciato com'era. Chiudi quel programma, o aspetta un attimo, e riapri il launcher.
+Add the newest crash file (	Aggiungere il file di crash più recente (
+)?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	)?\n\nAiuta a trovare un crash, ma è una copia della memoria del gioco: contiene il tuo nome utente di Windows, il nome del PC, gli indirizzi di rete e tutto ciò che il gioco aveva in memoria, e non si può togliere come dai log. Rispondi sì solo se ti va bene condividerlo.
+Report a problem	Segnala un problema
+These couldn't be read (another program had them open): 	Non è stato possibile leggerli (un altro programma li aveva aperti): 
+Your report is ready:\n	Il tuo rapporto è pronto:\n
+\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing was sent: attach it where you report the problem, and say what happened.	\n\nContiene i log più recenti, le tue impostazioni e una descrizione di questo PC, senza nome utente, nome del PC e indirizzi internet. Non è stato inviato nulla: allegalo dove segnali il problema e racconta cosa è successo.
+The report couldn't be made: 	Impossibile creare il rapporto: 
+There are no saves yet: they appear once the game has saved.	Ancora nessun salvataggio: compaiono quando il gioco ha salvato.
+Crimson Skies saves (the hdd folder), backed up 	Salvataggi di Crimson Skies (la cartella hdd), copiati il 
+ by the launcher. Restore them with Restore saves.	 dal launcher. Rimettili con Ripristina salvataggi.
+The game is running: a save it is writing right now could stop the backup. Back up anyway?	Il gioco è aperto: un salvataggio in scrittura ora potrebbe rovinare la copia. Copiare comunque?
+Back up saves	Copia salvataggi
+The backup couldn't be made: 	Impossibile fare la copia: 
+Close the game first.	Chiudi prima il gioco.
+Restore saves	Ripristina salvataggi
+Save backups (*.zip)|*.zip	Copie dei salvataggi (*.zip)|*.zip
+Restore saves from a backup	Ripristina salvataggi da una copia
+this zip isn't a save backup made by the launcher	questo zip non è una copia dei salvataggi fatta dal launcher
+this zip isn't a save backup	questo zip non è una copia dei salvataggi
+this zip is far bigger than a save backup	questo zip è molto più grande di una copia dei salvataggi
+Saves restored from 	Salvataggi ripristinati da 
+.\n\nThe saves you had are kept beside them (hdd-before-restore-...) and in Backups.	.\n\nI salvataggi che avevi sono conservati accanto (hdd-before-restore-...) e in Backups.
+your saves are where they were	i tuoi salvataggi sono dov'erano
+your saves are in 	i tuoi salvataggi sono in 
+ beside the game	 accanto al gioco
+The saves couldn't be restored: 	Impossibile ripristinare i salvataggi: 
+\n\nNothing was lost: 	\n\nNon si è perso nulla: 
+The last update stopped before it finished, so it was undone: this is the version you had.	L'ultimo aggiornamento si è fermato prima della fine ed è stato annullato: hai la versione di prima.
+The last update stopped before it finished and couldn't all be undone yet (	L'ultimo aggiornamento si è fermato prima della fine e non è ancora stato annullato del tutto (
+). It will try again next time; the files it replaced are in _old-files.	). Riproverà la prossima volta; i file sostituiti sono in _old-files.
+the download is empty	il download è vuoto
+the download has a file outside the game folder	il download contiene un file fuori dalla cartella del gioco
+the download has a file name Windows can't hold: 	il download contiene un nome di file che Windows non accetta: 
+the download has the same file twice: 	il download contiene due volte lo stesso file: 
+7-Zip's unpacker didn't download as published (its checksum differs)	L'estrattore di 7-Zip non è il file pubblicato (il checksum non corrisponde)
+7-Zip couldn't unpack it (	7-Zip non è riuscito a estrarlo (
+the download has a link in it	il download contiene un collegamento
+it stopped part way and couldn't all be put back yet (	si è fermato a metà e non è ancora stato ripristinato del tutto (
+); the launcher finishes putting it back the next time it starts	); il launcher finirà di ripristinarlo al prossimo avvio
+Update	Aggiorna
+An earlier update isn't finished: start the launcher again and it will be undone first.	Un aggiornamento precedente non è finito: riavvia il launcher e verrà prima annullato.
+Downloading...	Download in corso...
+Installing...	Installazione...
+the download isn't the published file (its checksum differs)	il download non è il file pubblicato (il checksum non corrisponde)
+The update couldn't be installed: 	Impossibile installare l'aggiornamento: 
+\n\nNothing changed: this is still the version you had.	\n\nNon è cambiato nulla: hai ancora la stessa versione.
+Controller	Controller
+Vibration (%)	Vibrazione (%)
+Controller rumble. 0 turns it off.	Vibrazione del controller. 0 la disattiva.
+Stick deadzone (%)	Zona morta degli stick (%)
+How far a stick must move before it counts. 0 leaves it to the game; raise it if your plane drifts.	Quanto deve muoversi uno stick prima che conti. 0 lascia fare al gioco; alzala se l'aereo deriva.
+Trigger sensitivity (%)	Sensibilità dei grilletti (%)
+How far a trigger must be pulled to count. 0 leaves it to the game.	Quanto va premuto un grilletto perché conti. 0 lascia fare al gioco.
+Controller works in the background	Controller in background
+Controllers still play the game while another window is in front.	I controller continuano a comandare il gioco quando un'altra finestra è in primo piano.
+Keyboard and mouse	Tastiera e mouse
+Keyboard and mouse on	Tastiera e mouse attivi
+Play with the keyboard and mouse as well as a controller.	Gioca con tastiera e mouse oltre al controller.
+Mouse sensitivity (%)	Sensibilità del mouse (%)
+How far a mouse movement steers while the left trigger's key is held (the mouse steers only then). 100 is the default.	Quanto sterza un movimento del mouse mentre tieni premuto il tasto del grilletto sinistro (solo allora il mouse sterza). 100 è il valore predefinito.
+Invert mouse up/down	Inverti mouse su/giù
+For mouse steering: moving the mouse forward points the nose down.	Per sterzare col mouse: spingere il mouse in avanti abbassa il muso.
+Mouse in the menus	Mouse nei menu
+Wheel moves up and down, left click chooses, right click goes back.	La rotellina sale e scende, il clic sinistro sceglie, il destro torna indietro.
+Picture	Immagine
+Brightness	Luminosità
+100 is the game's own picture. Higher lifts dark scenes.	100 è l'immagine originale del gioco. Più alto schiarisce le scene scure.
+Colour look	Stile colore
+Original: the game's colours. Film: richer contrast. Vivid: stronger colour. Dark fantasy: cooler and moodier. ] switches while playing.	Originale: i colori del gioco. Film: contrasto più ricco. Vivace: colori più forti. Dark fantasy: più freddo e cupo. ] cambia durante il gioco.
+Look strength (%)	Intensità dello stile (%)
+How strongly the colour look is applied.	Quanto forte viene applicato lo stile colore.
+Sharpening	Nitidezza
+Crisper picture. 0 is off. [ toggles it while playing.	Immagine più nitida. 0 la disattiva. [ la attiva o disattiva in gioco.
+Smooth menus and HUD	Menu e HUD morbidi
+Menu pictures, icons and text are upscaled smoothly instead of turning blocky.	Immagini dei menu, icone e testo vengono ingranditi in modo morbido invece di sgranarsi.
+HDR (HDR screens with Windows HDR on)	HDR (schermi HDR con l'HDR di Windows attivo)
+Fire, sky and lights shine brighter on an HDR screen.	Fuoco, cielo e luci brillano di più su uno schermo HDR.
+Cutscenes	Filmati
+Movie subtitles (from .srt files)	Sottotitoli dei filmati (file .srt)
+Subtitles for the film clips from .srt files in the subtitles folder.	Sottotitoli per i filmati dai file .srt nella cartella subtitles.
+Sharper cutscenes	Filmati più nitidi
+Sharpens the 640x480 movies before they are stretched. 0 is off.	Rende più nitidi i video 640x480 prima di ingrandirli. 0 disattiva.
+System link	System Link
+Play with the US version (Japanese disc)	Gioca con la versione USA (disco giapponese)
+System link with players on the US disc. Everyone on the Japanese disc must turn it on. Chicken Pox and Gun Heist are played as Dogfight / Team Dogfight; don't pick the Badlands, Caverns or Lost Plateau maps (the US disc doesn't have them).	System Link con giocatori del disco USA. Tutti quelli col disco giapponese devono attivarlo. Chicken Pox e Gun Heist si giocano come Dogfight / Team Dogfight; non scegliere le mappe Badlands, Caverns o Lost Plateau (il disco USA non le ha).
+Window and system	Finestra e sistema
+Sharper HUD, menus and text (AI)	HUD, menu e testo più nitidi (IA)
+Redraws the HUD, menus and text 4x sharper with Real-ESRGAN on your graphics card while you play. Each picture is done once, a moment after it first appears, and kept for next time.	Ridisegna HUD, menu e testo 4x più nitidi con Real-ESRGAN sulla tua scheda video mentre giochi. Ogni immagine viene elaborata una volta, un attimo dopo la prima comparsa, e tenuta per la volta dopo.
+Skip intro films	Salta i filmati iniziali
+Starts at the title screen, without the Microsoft Game Studios and FASA logo films.	Parte dalla schermata del titolo, senza i filmati dei loghi Microsoft Game Studios e FASA.
+Pause when in the background	Pausa in background
+The game stops while another window is in front, and carries on when you come back.	Il gioco si ferma quando un'altra finestra è in primo piano e riprende quando torni.
+Mute when in the background	Muto in background
+No sound while another window is in front.	Nessun suono quando un'altra finestra è in primo piano.
+Fast forward speed (hold F9)	Velocità avanti veloce (tieni F9)
+How many times faster the game runs while F9 is held.	Quante volte più veloce va il gioco mentre tieni F9.
+Help and saves	Aiuto e salvataggi
+Open logs	Apri i log
+Makes one zip with the newest logs, your settings and a description of this PC (your Windows user name taken out). Nothing is sent.	Crea uno zip con i log più recenti, le tue impostazioni e una descrizione di questo PC (senza il tuo nome utente di Windows). Non viene inviato nulla.
+No logs yet: they appear after the game has run once.	Ancora nessun log: compaiono dopo che il gioco è stato avviato una volta.
+Restore saves...	Ripristina salvataggi...
+Zips your saves into the Backups folder.	Comprime i tuoi salvataggi nella cartella Backups.
+Puts back saves from a backup. The saves you have now are zipped and kept first, so nothing is lost.	Rimette i salvataggi da una copia. Quelli attuali vengono prima compressi e conservati, quindi non si perde nulla.
+Check this PC	Controlla questo PC
+Checks that the game and your game files are in place.	Controlla che il gioco e i file di gioco siano al loro posto.
+Desktop shortcut	Collegamento sul desktop
+Puts a Crimson Skies shortcut to this launcher on your desktop.	Mette sul desktop un collegamento di Crimson Skies a questo launcher.
+This product uses NVIDIA DLSS and AMD FSR. NVIDIA, NVIDIA RTX and DLSS are trademarks of NVIDIA Corporation. Button pictures by Kenney.	Questo prodotto usa NVIDIA DLSS e AMD FSR. NVIDIA, NVIDIA RTX e DLSS sono marchi di NVIDIA Corporation. Immagini dei pulsanti di Kenney.
+Couldn't open a network port on this PC.	Impossibile aprire una porta di rete su questo PC.
+No answer from the free test servers: offline, or a VPN or firewall is in the way.	Nessuna risposta dai server di prova gratuiti: offline, oppure una VPN o un firewall blocca.
+Only one test server answered (internet address 	Ha risposto un solo server di prova (indirizzo internet 
+). Try again in a moment.	). Riprova tra poco.
+Your router gives each connection a new port (a strict router). Others can join you only with 'Open ports on my router automatically' working, ports 1000-1003 and 1016-1019 (UDP) opened by hand, or a VPN such as Radmin VPN.	Il tuo router assegna una porta nuova a ogni connessione (router restrittivo). Gli altri possono unirsi a te solo se funziona 'Open ports on my router automatically', con le porte 1000-1003 e 1016-1019 (UDP) aperte a mano, o con una VPN come Radmin VPN.
+Good: your router keeps the game's ports. Friends can join with your code; if they can't see your game, swap codes both ways.	Bene: il tuo router mantiene le porte del gioco. Gli amici possono unirsi col tuo codice; se non vedono la tua partita, scambiatevi i codici in entrambe le direzioni.
+OK: your router changes port numbers but keeps them steady. Swap codes both ways (Host: 'Friend's code'), and it should connect.	OK: il tuo router cambia i numeri di porta ma li mantiene stabili. Scambiatevi i codici in entrambe le direzioni (Ospita: 'Codice di un amico') e dovrebbe collegarsi.
+ is a Public network in Windows, so its firewall hides your game from players on it. Make it Private: Windows Settings > Network & internet > 	 è una rete pubblica in Windows, quindi il firewall nasconde la tua partita ai giocatori di quella rete. Rendila privata: Impostazioni di Windows > Rete e Internet > 
+ > Private network.	 > Rete privata.
+Windows Firewall blocks the game on this network (probably its first question was cancelled). Allow it: Windows Security > Firewall & network protection > Allow an app through firewall > Change settings, tick CrimsonSkies for Private and Public.	Windows Firewall blocca il gioco su questa rete (probabilmente la sua prima domanda è stata annullata). Consentilo: Sicurezza di Windows > Firewall e protezione della rete > Consenti app attraverso il firewall > Modifica impostazioni, spunta CrimsonSkies per Privata e Pubblica.
+Windows will ask about the firewall the first time you host: choose Allow, with both Private and Public ticked.	Windows chiederà del firewall la prima volta che ospiti: scegli Consenti, con Privata e Pubblica spuntate.
+Host a game	Ospita una partita
+Your code: give it to your friend. Then press Host and pick System Link in the game's menu.	Il tuo codice: dallo al tuo amico. Poi premi Ospita e scegli System Link nel menu del gioco.
+Copy	Copia
+Host	Ospita
+Your internet address (search 'what is my IP' in a browser), to turn into a code.	Il tuo indirizzo internet (cerca 'qual è il mio IP' in un browser), da trasformare in codice.
+Your friends need the game's ports reachable: 'Open ports on my router automatically' does that on most routers.	I tuoi amici devono raggiungere le porte del gioco: 'Open ports on my router automatically' lo fa sulla maggior parte dei router.
+Couldn't find your internet address (offline, or a VPN?). Type it below to make a code:	Indirizzo internet non trovato (offline o una VPN?). Scrivilo qui sotto per creare un codice:
+Automatic address finding is off. Type your internet address below to make a code:	La ricerca automatica dell'indirizzo è disattivata. Scrivi qui sotto il tuo indirizzo internet per creare un codice:
+Finding your internet address...	Ricerca del tuo indirizzo internet...
+Couldn't copy (another program has the clipboard): select the code and press Ctrl+C.	Impossibile copiare (un altro programma usa gli appunti): seleziona il codice e premi Ctrl+C.
+Friend's code, if they can't find your game	Codice di un amico, se non trova la tua partita
+When a router doesn't open ports by itself, both players type in each other's code: the game then opens the way from both ends.	Quando un router non apre le porte da solo, entrambi i giocatori scrivono il codice dell'altro: il gioco apre così la strada da entrambi i lati.
+Your friend's code doesn't look right: check each letter.	Il codice del tuo amico non sembra giusto: controlla ogni lettera.
+Join a friend	Unisciti a un amico
+Type the code your friend gave you, press Join, then pick System Link in the game's menu and choose their game. Not there? Give them your code (above) to type in too.	Scrivi il codice che ti ha dato il tuo amico, premi Unisciti, poi scegli System Link nel menu del gioco e la sua partita. Non c'è? Dagli anche il tuo codice (sopra) da scrivere.
+Join	Unisciti
+That code doesn't look right: check each letter with your friend.	Quel codice non sembra giusto: controlla ogni lettera col tuo amico.
+Find my internet address automatically (free public STUN, no account)	Trova automaticamente il mio indirizzo internet (STUN pubblico gratuito, nessun account)
+Asks a free public server (Google or Cloudflare) what address it sees this PC at. Nothing is signed up for or stored. Off: type your address in yourself.	Chiede a un server pubblico gratuito (Google o Cloudflare) con quale indirizzo vede questo PC. Nessuna registrazione, nulla viene salvato. Disattivato: scrivi tu il tuo indirizzo.
+Test connection	Prova la connessione
+Asks two free public servers how your router passes the game's traffic, and checks Windows' network and firewall settings for the game (a few seconds; the game must be closed). Nothing is changed.	Chiede a due server pubblici gratuiti come il tuo router fa passare il traffico del gioco e controlla le impostazioni di rete e firewall di Windows per il gioco (pochi secondi; il gioco deve essere chiuso). Non viene cambiato nulla.
+Testing...	Prova in corso...
+There's already a Crimson Skies shortcut on your desktop.	C'è già un collegamento di Crimson Skies sul tuo desktop.
+This PC can't make shortcuts.	Questo PC non può creare collegamenti.
+Done: Crimson Skies is on your desktop.	Fatto: Crimson Skies è sul tuo desktop.
+The shortcut couldn't be made: 	Impossibile creare il collegamento: 
+ is missing. Unzip the whole release into one folder.	 manca. Estrai l'intera versione in un'unica cartella.
+Your game files are the 	I tuoi file di gioco sono del disco 
+Japanese	giapponese
+US	USA
+ disc. Set Game version to match.	. Imposta Versione del gioco di conseguenza.
+This folder can't save settings. Move it somewhere like C:\Games.	Questa cartella non può salvare le impostazioni. Spostala, per esempio in C:\Games.
+Everything's ready.	Tutto pronto.
+Before you play	Prima di giocare
+dev build	versione di sviluppo
+Display	Schermo
+Graphics	Grafica
+View	Visuale
+Flight stick	Joystick
+Controls	Comandi
+More	Altro
+Game version	Versione del gioco
+Which copy of the game to play: the Japanese or the US / European disc. For system link everyone must pick the same one, unless the Japanese-disc players turn on 'Play with the US version' (the More page). The European disc is the same game as the US one.	Quale copia del gioco usare: il disco giapponese o quello USA / europeo. Per il System Link tutti devono scegliere la stessa, a meno che chi ha il disco giapponese attivi 'Gioca con la versione USA (disco giapponese)' (pagina Altro). Il disco europeo è lo stesso gioco di quello USA.
+Automatic (as Windows)	Automatica (come Windows)
+Language	Lingua
+Aspect ratio	Proporzioni
+4:3 keeps the original picture with bars at the sides. Widescreen fits your screen's shape (16:9, 21:9 or wider) and shows more of the world at the sides.	4:3 mantiene l'immagine originale con bande ai lati. Panoramico si adatta alla forma del tuo schermo (16:9, 21:9 o più largo) e mostra più mondo ai lati.
+Resolution	Risoluzione
+The size of the picture. 'Screen's own size' matches your monitor.	La dimensione dell'immagine. 'Dimensione dello schermo' corrisponde al tuo monitor.
+Display mode	Modalità schermo
+Borderless fills the screen and Alt-Tabs instantly.	Senza bordi riempie lo schermo e permette un Alt-Tab immediato.
+Render scale	Scala di rendering
+Above 100% draws the game bigger then shrinks it: a much cleaner picture, costs speed.	Sopra il 100% il gioco viene disegnato più grande e poi ridotto: immagine molto più pulita, ma più lenta.
+Anti-aliasing (MSAA)	Anti-aliasing (MSAA)
+Smooths jagged edges.	Ammorbidisce i bordi seghettati.
+SMAA edge smoothing	Smussatura bordi SMAA
+Cheap extra edge smoothing, works with MSAA.	Smussatura extra leggera, funziona con MSAA.
+Anisotropic filtering	Filtro anisotropico
+Keeps the ground, sea and runways sharp at an angle.	Mantiene nitidi terreno, mare e piste visti di sbieco.
+Texture detail	Dettaglio texture
+Sharp uses the most detailed texture levels at a distance. Original matches the Xbox.	Nitido usa i livelli di texture più dettagliati in lontananza. Originale è come su Xbox.
+Prevents tearing.	Evita lo strappo dell'immagine.
+Graphics API	API grafica
+Steam Deck / Linux / Mac: Direct3D 12 is the one tested there. Vulkan has every option but DLSS, FSR and frame generation.	Steam Deck / Linux / Mac: Direct3D 12 è quello testato lì. Vulkan ha tutte le opzioni tranne DLSS, FSR e la generazione di frame.
+Direct3D 12 has every option. Vulkan has every option but DLSS, FSR and frame generation.	Direct3D 12 ha tutte le opzioni. Vulkan ha tutte le opzioni tranne DLSS, FSR e la generazione di frame.
+Frame rate	Frame rate
+Higher is smoother at the same game speed. V-Sync caps it at your screen's refresh rate.	Più alto è più fluido, alla stessa velocità di gioco. Il V-Sync lo limita alla frequenza del tuo schermo.
+Field of view	Campo visivo
+How wide the camera sees. Original is the console's view; more shows more around you.	Quanto vede la telecamera in larghezza. Originale è la visuale della console; di più mostra più cose intorno a te.
+Draw distance	Distanza visiva
+How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.	Fin dove viene disegnato il mondo. Di più mostra prima le cose lontane (meno comparse improvvise), a scapito della velocità.
+Off	No
+AMD FSR (any card)	AMD FSR (qualsiasi scheda)
+NVIDIA DLSS (RTX cards)	NVIDIA DLSS (schede RTX)
+NVIDIA DLSS (no RTX card found)	NVIDIA DLSS (nessuna scheda RTX trovata)
+Upscaler	Upscaler
+Draws the game smaller and rebuilds a sharp picture: faster, and smooths edges. Replaces Render scale and MSAA while on.	Disegna il gioco più piccolo e ricostruisce un'immagine nitida: più veloce, e ammorbidisce i bordi. Sostituisce Scala di rendering e MSAA quando attivo.
+ DLSS doesn't run on a Mac.	 Il DLSS non funziona su Mac.
+ DLSS needs an NVIDIA RTX card.	 Il DLSS richiede una scheda NVIDIA RTX.
+Upscaler quality	Qualità dell'upscaler
+Native: full size, only smoothing. Quality is the best balance.	Nativo: dimensione piena, solo smussatura. Qualità è il miglior compromesso.
+Cutscene display	Visualizzazione filmati
+How the 640x480 movies fill a wide screen.	Come i video 640x480 riempiono uno schermo largo.
+Frame rate counter	Contatore FPS
+Shows FPS in the corner.	Mostra gli FPS nell'angolo.
+Settings that suit most PCs, at 60 frames a second.	Impostazioni adatte alla maggior parte dei PC, a 60 fotogrammi al secondo.
+System link players	Giocatori System Link
+Other players' addresses for system link past your own network (Radmin VPN, NordVPN Meshnet, ZeroTier), comma separated. Empty: your local network only.	Indirizzi di altri giocatori per il System Link oltre la tua rete (Radmin VPN, NordVPN Meshnet, ZeroTier), separati da virgole. Vuoto: solo la tua rete locale.
+Network adapter address	Indirizzo della scheda di rete
+This PC's address on the VPN used for system link. Empty picks Radmin VPN or Hamachi if present, else your normal network.	L'indirizzo di questo PC sulla VPN usata per il System Link. Vuoto sceglie Radmin VPN o Hamachi se presenti, altrimenti la tua rete normale.
+Game's own (256 kbit/s)	Quello del gioco (256 kbit/s)
+ kbit/s (set by hand)	 kbit/s (impostato a mano)
+Host upload	Upload dell'host
+The game plans a match's traffic for 2003 home internet (256 kbit/s): with 15 or 16 players it sends to only 13 of them in full. 512 or more sends to them all. Only the host's setting counts; smaller matches don't change.	Il gioco prevede il traffico di una partita per l'internet di casa del 2003 (256 kbit/s): con 15 o 16 giocatori invia tutto solo a 13 di loro. 512 o più invia a tutti. Conta solo l'impostazione dell'host; le partite più piccole non cambiano.
+None	Nessuno
+Axis 	Asse 
+ The game numbers the axes from 1 (a HOTAS's separate throttle carries on the count); its log names each one as you first move it.	 Il gioco numera gli assi da 1 (la manetta separata di un HOTAS continua il conteggio); il suo log nomina ciascuno la prima volta che lo muovi.
+Play with a flight stick or HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) as well as a controller. It is found when you plug it in.	Gioca con un joystick o HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) oltre al controller. Viene rilevato quando lo colleghi.
+Plays as	Gioca come
+Which player the stick flies for. With a controller on the same player, both work.	Per quale giocatore vola il joystick. Con un controller sullo stesso giocatore funzionano entrambi.
+Steer left / right	Virata sinistra / destra
+The stick's side to side axis (usually Axis 1).	L'asse laterale del joystick (di solito Asse 1).
+Steer up / down	Su / giù
+The stick's forward and back axis (usually Axis 2).	L'asse avanti-indietro del joystick (di solito Asse 2).
+Roll	Rollio
+Rolls the plane, as the right stick does: a twist grip or rudder pedals.	Fa rollare l'aereo, come lo stick destro: un'impugnatura girevole o una pedaliera.
+Throttle	Manetta
+The throttle lever: fly with it in the middle; pushed far forward it boosts, pulled far back it brakes.	La leva della manetta: vola tenendola al centro; spinta tutta avanti dà il boost, tirata tutta indietro frena.
+Invert up / down	Inverti su / giù
+Pushing the stick forward pulls the nose up instead of down.	Spingere il joystick in avanti alza il muso invece di abbassarlo.
+The button on your controller that does this. As on the Xbox by default (the Xbox's Black and White buttons are the bumpers). The in-game menu changes the same setting.	Il pulsante del tuo controller che fa questo. Come su Xbox di default (i pulsanti Nero e Bianco della Xbox sono i dorsali). Il menu del gioco cambia la stessa impostazione.
+ONLINE PLAY	GIOCO ONLINE
+Upscaler on: Render scale and MSAA are not used.	Upscaler attivo: Scala di rendering e MSAA non vengono usati.
+PLAY	GIOCA
+Online	Online
+Save	Salva
+Exit	Esci
+Saves your settings and closes the launcher.	Salva le impostazioni e chiude il launcher.
+Settings in use	Impostazioni in uso
+Settings not saved	Impostazioni non salvate
+Saved	Salvato
+Version 	È uscita la versione 
+ is out (you have 	 (tu hai la 
+). Your settings and saves stay as they are.	). Impostazioni e salvataggi restano come sono.
+Settings	Impostazioni
+\n\nClose without saving your changes?	\n\nChiudere senza salvare le modifiche?
+ was not found next to the launcher.	 non trovato accanto al launcher.
+Original	Originale
+Film	Film
+Vivid	Vivace
+Dark fantasy	Dark fantasy
+Japanese disc (v4)	Disco giapponese (v4)
+US / European disc (v1)	Disco USA / europeo (v1)
+4:3 (original)	4:3 (originale)
+Widescreen (fills your screen)	Panoramico (riempie lo schermo)
+Screen's own size	Dimensione dello schermo
+Borderless (recommended)	Senza bordi (consigliato)
+Fullscreen	Schermo intero
+Windowed	Finestra
+100% (native)	100% (nativo)
+200% (supersampling)	200% (supersampling)
+300% (supersampling)	300% (supersampling)
+On	Sì
+Sharp (PC)	Nitido (PC)
+High	Alto
+Original (console softness)	Originale (morbidezza console)
+30 (original)	30 (originale)
+No limit	Nessun limite
+100% (original)	100% (originale)
+Native (DLAA / FSR AA)	Nativo (DLAA / FSR AA)
+Quality	Qualità
+Balanced	Bilanciato
+Performance	Prestazioni
+Ultra performance	Prestazioni ultra
+Small zoom (recommended)	Zoom leggero (consigliato)
+Fit	Adatta
+Stretch	Allunga
+Player 1	Giocatore 1
+Player 2	Giocatore 2
+Player 3	Giocatore 3
+Player 4	Giocatore 4
+Left stick click	Clic stick sinistro
+Right stick click	Clic stick destro
+Nothing	Niente
+Yes	Sì
+No	No
+OK	OK
+This is a fan-made recompilation of Crimson Skies: High Road to Revenge. It is not made, endorsed or supported by Microsoft, FASA or anyone who owns the game.	Questa è una ricompilazione di Crimson Skies: High Road to Revenge fatta da fan. Non è realizzata, approvata o supportata da Microsoft, FASA o da chi possiede il gioco.
+It comes with no game files: you play it with files from a copy of the game you own.	Non include file del gioco: si gioca con i file di una copia del gioco che possiedi.
+Accept to use the launcher. Decline closes it.	Accetta per usare il launcher. Rifiuta lo chiude.
+Before you start	Prima di iniziare
+Don't show this again	Non mostrare più
+Accept	Accetta
+Decline	Rifiuta
+ h 	 h 
+ min	 min
+Add a mod (.zip)...	Aggiungi una mod (.zip)...
+As on the Xbox: 4:3, 30 frames a second, the console's textures.	Come su Xbox: 4:3, 30 fotogrammi al secondo, le texture della console.
+Clear shaders	Svuota shader
+Down	Giù
+For a strong graphics card: drawn at twice the size, no frame limit (V-Sync caps it), the most draw distance.	Per una scheda video potente: disegnato al doppio della dimensione, senza limite di fotogrammi (il V-Sync limita), massima distanza visiva.
+If the picture looks wrong after a driver update: sets the saved shaders aside (in _old-files) so the game makes them again.	Se l'immagine appare sbagliata dopo un aggiornamento dei driver: mette da parte gli shader salvati (in _old-files) così il gioco li ricrea.
+Mod (*.zip)	Mod (*.zip)
+Mods	Mod
+Open mods folder	Apri cartella mod
+Played	Giocato
+Preset	Preimpostazione
+Sharper and smoother: 120 frames a second, 4x MSAA, sharp textures, more draw distance.	Più nitido e fluido: 120 fotogrammi al secondo, MSAA 4x, texture nitide, più distanza visiva.
+The mod could not be added: 	Impossibile aggiungere la mod: 
+The saved shaders were moved to _old-files. The game makes them again as you play, so the first minutes may stutter a little.	Gli shader salvati sono stati spostati in _old-files. Il gioco li ricrea mentre giochi, quindi i primi minuti potrebbero scattare un po'.
+The shaders could not be moved: 	Impossibile spostare gli shader: 
+There are no saved shaders to clear.	Non ci sono shader salvati da svuotare.
+Ticked mods are used, in this order: one lower in the list wins over one above it. A mod is laid out like the game's files; the game's own files are never changed.	Le mod spuntate sono usate in quest'ordine: una più in basso prevale su una sopra. Una mod segue la struttura dei file del gioco; i file del gioco non vengono mai modificati.
+Ultra	Ultra
+Unpacks a mod's .zip into the mods folder and ticks it. Programs in it are never used.	Estrae lo .zip di una mod nella cartella mod e la spunta. I programmi al suo interno non vengono mai usati.
+Up	Su
+Gameplay	Gameplay
+Invincible	Invincibile
+Your plane takes no damage (the game's own cheat). Single player only.	Il tuo aereo non subisce danni (il trucco del gioco). Solo giocatore singolo.
+Super guns	Supermitragliatrici
+Your guns do far more damage (the game's own cheat). Single player only.	Le tue armi fanno molti più danni (il trucco del gioco). Solo giocatore singolo.
+All planes	Tutti gli aerei
+Every plane can be chosen (the game's own cheat). Single player only.	Si può scegliere ogni aereo (il trucco del gioco). Solo giocatore singolo.
+Ultra Hard difficulty	Difficoltà Ultra difficile
+Ultra Hard can be chosen for a new pilot (the game's own cheat).	Ultra difficile si può scegliere per un nuovo pilota (il trucco del gioco).
+Damage taken (%)	Danni subiti (%)
+How much damage your plane takes: 100 is the game's own, lower is easier. Single player only.	Quanti danni subisce il tuo aereo: 100 è quello del gioco, meno è più facile. Solo giocatore singolo.
+Damage to others (%)	Danni agli altri (%)
+How much damage the other planes take: 100 is the game's own, higher is easier. Single player only.	Quanti danni subiscono gli altri aerei: 100 è quello del gioco, di più è più facile. Solo giocatore singolo.
+). The log says more.	). Il log dice di più.
+, by 	, di 
+Chosen for this PC: 	Scelto per questo PC: 
+Every release's notes, from this project's GitHub page.	Le note di ogni versione, dalla pagina GitHub del progetto.
+For making texture packs: every picture the game uses is saved as a PNG in textures\dump as you play.	Per creare pacchetti di texture: ogni immagine usata dal gioco viene salvata come PNG in textures\dump mentre giochi.
+For this PC	Per questo PC
+Graphics card not found	Scheda video non trovata
+HUD on wide screens	HUD su schermo largo
+At the edges	Ai bordi
+In the middle (4:3)	Al centro (4:3)
+Needs: 	Richiede: 
+Picks one of the others from your graphics card's memory and your screen.	Sceglie uno degli altri in base alla memoria della scheda video e allo schermo.
+Save game textures	Salva le texture del gioco
+The game closed	Il gioco si è chiuso
+The game closed unexpectedly (it crashed). A crash report was saved: "Report a problem" on the More page puts it with the logs in one zip to send.	Il gioco si è chiuso inaspettatamente (crash). È stato salvato un rapporto: «Segnala un problema» nella pagina Altro lo mette con i log in un unico zip da inviare.
+The game closed without saying why (it may have been stopped from outside, or crashed without a report).	Il gioco si è chiuso senza dire perché (forse fermato dall'esterno, o crash senza rapporto).
+The game stopped with an error (code 	Il gioco si è fermato con un errore (codice 
+The release notes couldn't be fetched (no internet, or no release yet). They are on the project's GitHub page.	Impossibile scaricare le note (niente internet, o nessuna versione ancora). Sono sulla pagina GitHub del progetto.
+What's new	Novità
+With widescreen on: the gauge and the radar at the screen's edges, or kept where they are in the original 4:3 picture.	Con lo schermo largo: l'indicatore e il radar ai bordi, o dove sono nell'immagine 4:3 originale.
+\n\nOpen the log folder?	\n\nAprire la cartella dei log?
+A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is pulled.	I grilletti di un controller PlayStation 5 fanno resistenza: il sinistro in modo costante, il destro vibra quando lo premi.
+Different mods	Mod diverse
+DualSense adaptive triggers	Grilletti adattivi DualSense
+Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one (with a recent driver). Direct3D 12 only.	Meno ritardo tra i comandi e lo schermo: NVIDIA Reflex su una scheda NVIDIA, AMD Anti-Lag 2 su una AMD (con un driver recente). Solo Direct3D 12.
+Low latency	Bassa latenza
+Your friend's game uses different mods from yours (the mods ticked on the More page). Playing together may go wrong: both of you need the same mods.\n\nJoin anyway?	La partita del tuo amico usa mod diverse dalle tue (quelle spuntate nella pagina Altro). Giocare insieme potrebbe non funzionare: servono le stesse mod.\n\nUnirsi comunque?
+40 (Steam Deck)	40 (Steam Deck)
+1280 x 800 (Steam Deck)	1280 x 800 (Steam Deck)
+Unpack it first, then drop the folder or the .iso.	Estrailo prima, poi trascina la cartella o il file .iso.
+That isn't Crimson Skies: no default.xbe with its title ID was found.	Questo non è Crimson Skies: nessun default.xbe con il suo ID titolo trovato.
+Not enough free space here: the game needs 	Spazio libero insufficiente qui: il gioco richiede 
+There's already a game in 	C'è già un gioco in 
+. Replace it? The old files are moved to _old-files.	. Sostituirlo? I vecchi file vengono spostati in _old-files.
+Copying your game files...	Copia dei file del gioco...
+The game files could not be copied: 	Impossibile copiare i file del gioco: 
+The Japanese disc is installed.	Il disco giapponese è installato.
+The US disc is installed.	Il disco USA è installato.
+The European disc is installed (it plays as the US version).	Il disco europeo è installato (si gioca come versione USA).
+No game files. Drag your disc's folder or .iso onto this window.	Nessun file del gioco. Trascina la cartella del disco o il file .iso su questa finestra.
+Xbox impulse triggers	Grilletti a impulso Xbox
+An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled. Works where Windows lets games use the trigger motors; on other connections nothing happens.	Il grilletto destro di un controller Xbox One o Xbox Series vibra mentre lo si preme. Funziona dove Windows consente ai giochi di usare i motori dei grilletti; con altre connessioni non succede nulla.
+Cancel	Annulla
+Copying stopped. Nothing was changed.	Copia interrotta. Non è stato cambiato nulla.
+Nothing was changed.	Non è stato cambiato nulla.
+That game is already in its folder.	Questo gioco è già nella sua cartella.
+The game could not be started: 	Impossibile avviare il gioco: 
+ncnn's download has no ncnn.dll	Il download di ncnn non contiene ncnn.dll
+Drop the game's own folder or .iso, not a folder that holds the launcher.	Trascina la cartella del gioco o il file .iso, non una cartella che contiene il launcher.
+The AI upscaler needs Microsoft's Visual C++ runtime, which isn't on this PC. Open Microsoft's download? The game starts without the AI upscaler until it is installed.	L'upscaler IA richiede il runtime Visual C++ di Microsoft, che non è su questo PC. Aprire il download di Microsoft? Finché non è installato, il gioco parte senza l'upscaler IA.
+Keyboard player	Giocatore tastiera
+Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in split screen while another uses a controller.	Quale giocatore usano tastiera e mouse. Il giocatore 2 permette a una persona di usare la tastiera a schermo diviso mentre un'altra usa un controller.
+Click, then press the key or mouse button for this (click again for the left mouse button). Click elsewhere to leave it as it was.	Fai clic, poi premi il tasto o il pulsante del mouse (fai di nuovo clic per il tasto sinistro). Fai clic altrove per lasciarlo com'era.
+(none)	(nessuno)
+Press a key or mouse button...	Premi un tasto o un pulsante del mouse...
+Reset to defaults	Ripristina predefiniti
+Steer: stick forward	Virare: levetta avanti
+Steer: stick back	Virare: levetta indietro
+Steer: left	Virare: sinistra
+Steer: right	Virare: destra
+Steer gently (hold)	Virare piano (tieni)
+Use / accept (A)	Usa / conferma (A)
+Brake (B)	Freno (B)
+Steal a plane (X)	Ruba un aereo (X)
+Turbo boost (Y)	Turbo (Y)
+Camera lock (Black)	Blocca camera (Black)
+Broadcast, online (White)	Messaggio, online (White)
+Fire secondary weapon (LT)	Arma secondaria (LT)
+Fire guns (RT)	Spara mitragliatrici (RT)
+Pause menu (Start)	Menu pausa (Start)
+Back (Back)	Indietro (Back)
+Stunts: right stick click	Acrobazie: premi levetta destra
+View / menus: up	Vista / menu: su
+View / menus: down	Vista / menu: giù
+View / menus: left	Vista / menu: sinistra
+View / menus: right	Vista / menu: destra
+Right stick up (stunts)	Levetta destra su (acrobazie)
+Right stick down (stunts)	Levetta destra giù (acrobazie)
+Roll left	Rollio a sinistra
+Roll right	Rollio a destra
+Automatic	Automatico
+Cross	Croce
+Circle	Cerchio
+Square	Quadrato
+Triangle	Triangolo
+L stick click	Clic levetta L
+R stick click	Clic levetta R
+Button pictures	Immagini dei tasti
+The game's own	Quelle del gioco
+The buttons shown as on your controller, here and in the game (the in-game menu has the same setting). Automatic: as the controller plugged in, PlayStation's for a Sony one, Nintendo's for a Nintendo one, Xbox's for any other.	I tasti mostrati come sul tuo controller, qui e nel gioco (il menu del gioco ha la stessa impostazione). Automatico: come il controller collegato, quelle PlayStation per uno Sony, Nintendo per uno Nintendo, Xbox per qualsiasi altro.
+ DLSS isn't available under Proton or Wine: choose FSR.	 DLSS non è disponibile con Proton o Wine: scegli FSR.
+ is also set for 	 è assegnato anche a 
+. Both actions now use it; change one of them if that isn't wanted.	. Ora entrambe le azioni lo usano; cambiane una se non è voluto.
+: rename it back to 	: rinominala di nuovo in 
+Black	Nero
+For a game started here (Host or Join) only: asks your router (UPnP) to let your friends' games reach yours, and closes it again when the game ends. Single player opens nothing.	Solo per una partita avviata da qui (Ospita o Unisciti): chiede al router (UPnP) di far arrivare le partite dei tuoi amici alla tua, e chiude di nuovo quando la partita finisce. Il giocatore singolo non apre nulla.
+NVIDIA DLSS (not under Proton: FSR is used)	NVIDIA DLSS (non con Proton: si usa FSR)
+Open ports on my router automatically	Apri le porte del router automaticamente
+The game folder is now named 	La cartella del gioco ora si chiama 
+The launcher's language. The game uses it too where it can: its menus, mission text and subtitles.	La lingua del launcher. Il gioco la usa anche dove può: menu, testi delle missioni e sottotitoli.
+White	Bianco
+ (build 	 (build 
+An unfinished copy is in the way and couldn't be moved: 	Una copia incompleta è d'intralcio e non è stato possibile spostarla: 
+The unfinished copy is in _old-files (delete it there to free the space).	La copia incompleta è in _old-files (eliminala lì per liberare spazio).
+Frame generation (experimental)	Generazione di frame (sperimentale)
+Shows made-up frames between the game's own, for smoother motion: FSR's on any card, DLSS's on an RTX 40 or 50 (3x and 4x on an RTX 50 only). Adds a little control delay. Direct3D 12 only; needs the Upscaler set to FSR or DLSS.	Mostra frame creati tra quelli del gioco, per un movimento più fluido: quella di FSR su qualsiasi scheda, quella di DLSS su una RTX 40 o 50 (3x e 4x solo su una RTX 50). Aggiunge un po' di ritardo ai comandi. Solo Direct3D 12; richiede l'upscaler su FSR o DLSS.
+DLSS model	Modello DLSS
+Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.	Quale modello DLSS disegna l'immagine. Predefinito lascia scegliere a NVIDIA per ogni modalità di qualità (può cambiare con gli aggiornamenti dei driver). K è il migliore in generale; L e M sono più nitidi e stabili ma più lenti. Solo con DLSS attivo; sperimentale.
+Default (NVIDIA's choice)	Predefinito (scelta di NVIDIA)
+K: best all-round (transformer)	K: il migliore in generale (transformer)
+J: like K, less ghosting, more flicker	J: come K, meno scie, più sfarfallio
+M: sharper, close to K's speed	M: più nitido, quasi veloce come K
+L: sharpest and steadiest, slowest	L: il più nitido e stabile, il più lento
+Colour-blind help	Aiuto daltonismo
+Shifts the colours your eyes mix up towards ones they tell apart, for red-weak (protanopia), green-weak (deuteranopia) or blue-weak (tritanopia) colour vision.	Sposta i colori che i tuoi occhi confondono verso colori che distinguono, per visione debole al rosso (protanopia), al verde (deuteranopia) o al blu (tritanopia).
+Red-weak (protanopia)	Rosso debole (protanopia)
+Green-weak (deuteranopia)	Verde debole (deuteranopia)
+Blue-weak (tritanopia)	Blu debole (tritanopia)
+Tilt to steer	Inclina per pilotare
+Tilting a controller with motion sensors (DualSense, DualShock 4, Switch Pro, Joy-Con) steers like the left stick. However you hold it when this turns on is the centre; Back + left stick click centres it again. On a Steam Deck, set up its gyro in Steam Input instead. Experimental.	Inclinare un controller con sensori di movimento (DualSense, DualShock 4, Switch Pro, Joy-Con) pilota come la levetta sinistra. Come lo tieni quando si attiva è il centro; Back + clic della levetta sinistra lo ricentra. Su uno Steam Deck, imposta invece il giroscopio in Steam Input. Sperimentale.
+Tilt range	Ampiezza dell'inclinazione
+How far you tilt, in degrees, for a full push of the stick. Smaller is more sensitive.	Di quanti gradi inclinare per spingere la levetta al massimo. Più piccolo è più sensibile.
+Sound	Audio
+Sound output	Uscita audio
+Stereo, or 5.1 surround for surround speakers or a receiver: the game's sounds come from all around, as on the Xbox with Dolby Digital. Takes effect at the next start. Experimental.	Stereo, o 5.1 surround per casse surround o un sintoamplificatore: i suoni del gioco arrivano da tutte le direzioni, come su Xbox con Dolby Digital. Ha effetto al prossimo avvio. Sperimentale.
+Stereo	Stereo
+5.1 surround (experimental)	5.1 surround (sperimentale)
+Add to Steam	Aggiungi a Steam
+Adds Crimson Skies to your Steam library, so it starts from Steam (and a Steam Deck's Game Mode). Close Steam first.	Aggiunge Crimson Skies alla tua libreria Steam, per avviarlo da Steam (e dalla modalità Gioco di uno Steam Deck). Chiudi prima Steam.
+Close Steam first: it rewrites its list of games as it closes, which would undo this.	Chiudi prima Steam: riscrive il suo elenco di giochi quando si chiude, annullando questa aggiunta.
+Steam wasn't found on this PC.	Steam non è stato trovato su questo PC.
+Crimson Skies is in your Steam library already.	Crimson Skies è già nella tua libreria Steam.
+Added to Steam. Start Steam to find it in your library.	Aggiunto a Steam. Avvia Steam per trovarlo nella tua libreria.
+ In its Properties, under Compatibility, choose Proton.	 Nelle sue Proprietà, in Compatibilità, scegli Proton.
+Steam's list of games couldn't be read, so nothing was changed: 	Impossibile leggere l'elenco dei giochi di Steam, quindi non è cambiato nulla: 
+Couldn't add to Steam: 	Impossibile aggiungere a Steam: 
+Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam è chiuso? Riscrive il suo elenco di giochi quando si chiude, annullando questa aggiunta.
+Slow motion	Rallentatore
+Single player missions run slower (the game's own slow motion). Experimental.	Le missioni per giocatore singolo vanno più lente (il rallentatore del gioco). Sperimentale.

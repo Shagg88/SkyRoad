@@ -1,0 +1,309 @@
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -315,6 +315,9 @@
+     std::string (*activity_state)() = nullptr;  // "As Gandalf", "Co-op"
+     // [graphics] renderer: the Vulkan choice's name in this game (nullptr: "Vulkan")
+     const char* vulkan_label = nullptr;
++    // the game is ending (its own quit, or an error message): last tidying, such as closing router openings
++    // (review 2026-11-28); not called when handing over to the next instance
++    void (*exiting)() = nullptr;
+ };
+ extern const GameInfo kGame;
+ 
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -218,7 +218,7 @@
+                     g_mode_changed = false;
+                     ShowWindow(hwnd, SW_MINIMIZE);
+                 }
+-            } else if (Get().display_mode == DisplayMode::Fullscreen && Get().width && Get().height && !g_mode_changed &&
++            } else if (Get().display_mode == DisplayMode::Fullscreen && ((Get().width && Get().height) || Get().refresh) && !g_mode_changed &&
+                        IsWindowVisible(hwnd) && !g_apply_posted) {
+                 // once: restoring the window activates it again from inside the apply, and a second apply switched
+                 // the mode back and forth, after which presents were not taken for a while (the game stood still
+@@ -328,6 +328,8 @@
+     }
+     // as kernel::Shutdown: NVIDIA's Streamline crashes in its own clean-up at exit, so with it loaded no DLL clean-up
+     g_exiting_with = code;   // only now (after the box): the renderer's teardown then doesn't wait for a thread the exit ends
++    if (kGame.exiting) kGame.exiting();
++    logx::Flush();   // its last line kept (review 2026-11-28)
+     ach::Flush();
+     input::Release();
+     std::fflush(nullptr);  // (review 2026-11-27, as kernel::Shutdown)
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -96,6 +96,10 @@
+ constexpr size_t kLiveKept = 128;       // live AI results kept on the card (review 2026-11-27; 128, about 360 MB: review 2026-11-27, second)
+ constexpr uint32_t kSrvCount = 3 * 32768;
+ constexpr uint32_t kSamplerCount = 2048;
++// (review 2026-11-28) the full screen passes' four samplers keep slots 0 to 3 for good; the stage samplers take the
++// rest, and when they run out the GPU is let finish everything first (a slot in use by a frame in flight is never
++// written over: D3D12 doesn't allow it)
++constexpr uint32_t kBlitSamplerSlots = 4;
+ constexpr uint32_t kRtvCount = 1024;
+ constexpr uint32_t kDsvCount = 256;
+ constexpr uint32_t kMotionSlots = 4;
+@@ -466,6 +470,7 @@
+     bool DeliverLate(uint32_t data) override;
+     void RecordLate(uint32_t data) override;
+     void Flush() override;
++    void WrapSamplers();
+     void SetGamma(const uint8_t* ramp) override;
+     void BeginQuery() override;
+     void Screenshot(Target& t, const std::string& suffix = {});  // suffix: a pair's (F7) name after the game's
+@@ -821,7 +826,8 @@
+     std::unordered_set<uint64_t> listed_;                                  // keys already in pipelines.bin
+     FILE* pso_list_ = nullptr;
+     std::unordered_map<uint64_t, uint32_t> samplers_;
+-    uint32_t smp_used_ = 0;
++    uint32_t smp_used_ = kBlitSamplerSlots;
++    bool blit_samplers_made_ = false;
+     std::unordered_map<uint64_t, Target> targets_;
+     std::unordered_map<uint32_t, uint64_t> target_used_;  // target address to the frame it was last used
+     std::unordered_map<uint64_t, Tex> textures_;  // by data address, a P8 texture's with its palette's above
+@@ -1391,6 +1397,15 @@
+ 
+ void D3D12Backend::Flush() { Submit(true); }
+ 
++// (review 2026-11-28) the stage sampler slots started over: first every frame in flight finished (Submit(true) waits
++// for the last fence, so the GPU reads none of them any more), the full screen passes' slots kept
++void D3D12Backend::WrapSamplers() {
++    LOG_FIRST(2, "d3d12: the %u sampler slots were all used: the GPU finishes, then they start over", kSamplerCount);
++    Submit(true);
++    samplers_.clear();
++    smp_used_ = kBlitSamplerSlots;
++}
++
+ // the picture as shown: the frame at its render size, made as wide as the screen shows it (16:9 with widescreen),
+ // saved as <PREFIX>_<date>_<time>_<ms>.png as ROTK Fix names its own, on the texture pack writer's thread
+ void D3D12Backend::Screenshot(Target& t, const std::string& suffix) {
+@@ -2196,33 +2211,19 @@
+     t.sig = MemSig(t.data, t.bytes);
+ }
+ 
+-// samplers_ key of the full screen passes' samplers, apart from the stage samplers' hashed keys
+-constexpr uint64_t kBlitSamplerKey = 0xB117;
+-
+ // four clamp samplers: linear at slot 0, point at slots 1 to 3
+ uint32_t D3D12Backend::EnsureBlitSamplers() {
+-    uint64_t key = kBlitSamplerKey;
+-    auto it = samplers_.find(key);
+-    uint32_t si;
+-    if (it == samplers_.end()) {
+-        if (smp_used_ + 4 > kSamplerCount) {
+-            samplers_.clear();
+-            smp_used_ = 0;
+-        }
+-        si = smp_used_;
+-        smp_used_ += 4;
++    if (!blit_samplers_made_) {   // once: slots 0 to 3 are theirs and never written again (review 2026-11-28)
++        blit_samplers_made_ = true;
+         for (int i = 0; i < 4; i++) {
+             D3D12_SAMPLER_DESC sd{};
+             sd.Filter = i == 0 ? D3D12_FILTER_MIN_MAG_MIP_LINEAR : D3D12_FILTER_MIN_MAG_MIP_POINT;
+             sd.AddressU = sd.AddressV = sd.AddressW = D3D12_TEXTURE_ADDRESS_MODE_CLAMP;
+             sd.MaxLOD = D3D12_FLOAT32_MAX;
+-            dev_->CreateSampler(&sd, Cpu(smp_heap_.Get(), si + i, smp_inc_));
++            dev_->CreateSampler(&sd, Cpu(smp_heap_.Get(), uint32_t(i), smp_inc_));
+         }
+-        samplers_[key] = si;
+-    } else {
+-        si = it->second;
+     }
+-    return si;
++    return 0;
+ }
+ 
+ // the full screen triangle: cb at b0 and b1, views at srv_slot; without a sampler slot EnsureBlitSamplers gives it
+@@ -2364,6 +2365,15 @@
+     if (n <= 0 || FAILED(D3DCreateBlob(SIZE_T(n), &code))) return nullptr;
+     f.seekg(0);
+     if (!f.read(static_cast<char*>(code->GetBufferPointer()), n)) return nullptr;
++    // (review 2026-11-28) a damaged file is not used (it would fail every run until "Clear shaders"): compiled again.
++    // A shader blob starts "DXBC" and holds its own size at byte 24
++    const uint8_t* b = static_cast<const uint8_t*>(code->GetBufferPointer());
++    uint32_t told = 0;
++    if (n >= 32) std::memcpy(&told, b + 24, 4);
++    if (n < 32 || std::memcmp(b, "DXBC", 4) != 0 || told != uint32_t(n)) {
++        LOG_FIRST(4, "d3d12: a cached shader was damaged (%016llX): made again", static_cast<unsigned long long>(hash));
++        return nullptr;
++    }
+     return code;
+ }
+ 
+@@ -2796,6 +2806,8 @@
+     up::LowLatencyStop();
+     up::ShutdownStreamline();
+     if (pso_list_) std::fclose(pso_list_);
++    if (event_) CloseHandle(event_);                  // (review 2026-11-28) the fence wait's event
++    if (latency_wait_) CloseHandle(latency_wait_);    // and the swap chain's waitable object (DXGI asks for it to be closed)
+ }
+ 
+ 
+@@ -3373,8 +3385,10 @@
+     auto it = samplers_.find(key);
+     if (it != samplers_.end()) return it->second;
+     if (smp_used_ + 4 > kSamplerCount) {
+-        samplers_.clear();
+-        smp_used_ = 0;
++        // not reached: Draw makes room before it records anything (WrapSamplers). If it ever is, nothing is written
++        // over (a slot may be in use) and nothing submitted mid-draw: this draw takes the clamp samplers at 0 to 3
++        LOG_FIRST(1, "d3d12: the sampler slots ran out inside a draw; it uses the plain samplers");
++        return EnsureBlitSamplers();
+     }
+     uint32_t base = smp_used_;
+     smp_used_ += 4;
+@@ -4085,6 +4099,7 @@
+         g_perf.flushes++;
+         Submit(true);
+     }
++    if (smp_used_ + 4 > kSamplerCount) WrapSamplers();   // (review 2026-11-28) before the draw records anything
+     if (ext_) dyn_.Invalidate();
+     PerfClock::time_point t0 = DrawClock::now();
+     g_perf.d_pre += ms(tp, t0);
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -3711,6 +3711,13 @@
+         if (!CreateSwapchain()) LOG_FIRST(4, "vulkan: the swapchain could not be made again: %s", error_.c_str());
+         return;
+     }
++    if (r == VK_ERROR_DEVICE_LOST || r == VK_ERROR_SURFACE_LOST_KHR) {   // (review 2026-11-28) as D3D12: said, not a black screen
++        LOGE("vulkan: vkAcquireNextImageKHR: %s", ResultName(r));
++        app::Fail(app::kExitGpuLost,
++                  L"The graphics driver stopped responding. This can happen when the graphics card is asked for more "
++                  L"than it can do: try a lower Render resolution, Anti-aliasing off, or a lower frame rate. Updating "
++                  L"the graphics driver may also help; the log has the details.");
++    }
+     if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) {
+         LOG_FIRST(4, "vulkan: vkAcquireNextImageKHR failed (%s)", ResultName(r));
+         Submit(false);
+@@ -3792,10 +3799,26 @@
+     pi.pImageIndices = &index;
+     r = vkQueuePresentKHR(queue_, &pi);
+     frame_ = (frame_ + 1) % kFrames;
+-    if (r == VK_ERROR_OUT_OF_DATE_KHR || r == VK_SUBOPTIMAL_KHR) {
++    // (review 2026-11-28) SUBOPTIMAL alone rebuilds only when the window's size really changed: some compositors
++    // (Wayland, gamescope) say it every frame, and a rebuild each frame stalls the GPU
++    bool rebuild = r == VK_ERROR_OUT_OF_DATE_KHR;
++    if (r == VK_SUBOPTIMAL_KHR) {
++        VkSurfaceCapabilitiesKHR caps{};
++        if (vkGetPhysicalDeviceSurfaceCapabilitiesKHR(gpu_, surface_, &caps) == VK_SUCCESS) {
++            VkExtent2D now = caps.currentExtent;
++            if (now.width == 0xFFFFFFFFu) {
++                RECT rc{};
++                ::GetClientRect(static_cast<HWND>(app::Window()), &rc);
++                now = {uint32_t(std::max<LONG>(rc.right - rc.left, 1)), uint32_t(std::max<LONG>(rc.bottom - rc.top, 1))};
++            }
++            rebuild = now.width != extent_.width || now.height != extent_.height;
++        }
++        if (!rebuild) LOG_FIRST(1, "vulkan: the screen says the picture isn't its best fit (suboptimal); kept, as the size is unchanged");
++    }
++    if (rebuild) {
+         vkDeviceWaitIdle(device_);
+         if (!CreateSwapchain()) LOG_FIRST(4, "vulkan: the swapchain could not be made again: %s", error_.c_str());
+-    } else if (r != VK_SUCCESS) {
++    } else if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) {
+         LOG_FIRST(4, "vulkan: vkQueuePresentKHR failed (%s)", ResultName(r));
+     }
+ }
+--- a/sdk/runtime/kernel/boot.cpp
++++ b/sdk/runtime/kernel/boot.cpp
+@@ -211,6 +211,7 @@
+ }
+ 
+ void Shutdown(int code) {
++    if (app::kGame.exiting) app::kGame.exiting();
+     TidyHardDisk();
+     ach::Flush();   // the game's own quit comes here, not through the window's close (review 2026-11-26)
+     input::Release();
+--- a/sdk/runtime/kernel/memory.cpp
++++ b/sdk/runtime/kernel/memory.cpp
+@@ -30,17 +30,21 @@
+ 
+ bool Init() {
+     const uint64_t size = 1ull << 32;
++    // (review 2026-11-28) 64 MB reserved past the 4 GB, never usable: a host read that runs past the guest space (a
++    // texture size taken from a wrong header) stops there at once instead of reading other memory
++    const uint64_t guard = 64ull << 20;
+ #ifdef _WIN32
+     HANDLE ram = CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, kMappedPhysical, nullptr);
+     // a fixed base keeps crash dumps comparable between runs
+     for (uint64_t hint : {0x100000000ull, 0x200000000ull, 0x300000000ull, 0ull}) {
+-        uint8_t* b = static_cast<uint8_t*>(VirtualAlloc(reinterpret_cast<void*>(hint), size, MEM_RESERVE, PAGE_NOACCESS));
++        uint8_t* b = static_cast<uint8_t*>(VirtualAlloc(reinterpret_cast<void*>(hint), size + guard, MEM_RESERVE, PAGE_NOACCESS));
+         if (!b) continue;
+         VirtualFree(b, 0, MEM_RELEASE);
+         // reserve around the two physical windows, then map the same memory into both
+         const uint64_t cuts[][2] = {{0, kContiguousBase},
+                                     {kContiguousBase + kMappedPhysical, kWriteCombineBase},
+-                                    {kWriteCombineBase + kMappedPhysical, size}};
++                                    {kWriteCombineBase + kMappedPhysical, size},
++                                    {size, size + guard}};   // the guard, left reserved and no-access
+         bool ok = ram != nullptr;
+         for (auto& c : cuts)
+             ok = ok && VirtualAlloc(b + c[0], size_t(c[1] - c[0]), MEM_RESERVE, PAGE_NOACCESS) == b + c[0];
+@@ -55,7 +59,7 @@
+         UnmapViewOfFile(b + kWriteCombineBase);
+     }
+ #else
+-    void* p = mmap(reinterpret_cast<void*>(0x100000000ull), size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
++    void* p = mmap(reinterpret_cast<void*>(0x100000000ull), size + guard, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+     g_base = p == MAP_FAILED ? nullptr : static_cast<uint8_t*>(p);
+     int fd = g_base ? memfd_create("ram", 0) : -1;
+     if (fd < 0 || ftruncate(fd, kMappedPhysical) ||
+--- a/sdk/runtime/xdk/xnet.cpp
++++ b/sdk/runtime/xdk/xnet.cpp
+@@ -290,6 +290,9 @@
+ constexpr uint8_t kPunch[8] = {'X', 'N', 'E', 'T', 'P', 'N', 'C', 'H'};
+ constexpr int kPunchSize = int(sizeof(kPunch)) + 2;
+ std::unordered_set<uint64_t> g_punched;  // g_nat keys a punch taught (the peer's own port): ordinary traffic keeps off them
++// (review 2026-11-28) with g_nat_lock held: the join addresses and the host-list players as Punch last read them, so
++// Learn can tell a known player from a stranger without taking the settings lock
++std::vector<uint32_t> g_known;
+ 
+ // with g_lock held: a public peer's address, and the port its packets come from (a NAT may rewrite it)
+ // (review 2026-11-27) the peer a player's private address maps to (XNetXnAddrToInAddr) changes only when the one known
+@@ -316,12 +319,18 @@
+     std::erase_if(g_punched, [&](uint64_t k) { return gone(k); });
+ }
+ 
++// (review 2026-11-28) only a player already known goes on the broadcast list: one listed (join addresses, the host's
++// player list), or one that has sent a punch (every joining game punches its host every 2 s). A stranger's packet
++// (a port scan) is still passed to the game, which drops what isn't its own, but it never gets the broadcasts.
+ void Learn(uint32_t sock, const sockaddr_in& src) {
+     uint32_t peer = src.sin_addr.s_addr;
+     if (peer == g_local || Private(peer)) return;
+-    Heard(peer, src, "");
+     auto it = g_sockets.find(sock);
+     std::lock_guard<std::mutex> lock(g_nat_lock);
++    if (std::find(g_public.begin(), g_public.end(), peer) == g_public.end() &&
++        std::find(g_known.begin(), g_known.end(), peer) == g_known.end())
++        return;
++    Heard(peer, src, "");
+     // assumes the peer sends from the port we receive on; a punch knows better, so its entries stay
+     if (it != g_sockets.end() && it->second.port && !g_punched.count(NatKey(peer, it->second.port)))
+         g_nat[NatKey(peer, it->second.port)] = src.sin_port;
+@@ -349,7 +358,9 @@
+ 
+ void Punch() {
+     const char* off = std::getenv("XBE_NET_PUNCH");
+-    if (off && off[0] == '0') return;
++    // no punches, but the known players are still read for Learn. A test switch only: with it, a host learns only the
++    // players in its own list (a joiner's punches are how a host learns it otherwise)
++    const bool punch_off = off && off[0] == '0';
+     bool told = false;
+     for (;;) {
+         std::this_thread::sleep_for(std::chrono::seconds(2));
+@@ -361,7 +372,11 @@
+             for (uint32_t a : g_mesh)
+                 if (std::find(peers.begin(), peers.end(), a) == peers.end()) peers.push_back(a);
+         }
+-        if (peers.empty()) continue;
++        {
++            std::lock_guard<std::mutex> k(g_nat_lock);
++            g_known = peers;
++        }
++        if (peers.empty() || punch_off) continue;
+         if (!told) {
+             LOGR("xnet: punching through to %zu join address(es) every 2 s", peers.size());
+             told = true;

@@ -1,0 +1,28 @@
+﻿diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index 192141f..626db29 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -293,6 +293,7 @@ struct Tex {
+     uint64_t sig = 0;
+     uint64_t frame = 0;
+     uint64_t palette = 0;  // hash of the colours a P8 texture was decoded with
++    uint64_t epoch = 0;    // dirty epoch (locks) at the last change check: a lock re-checks within the frame
+     uint8_t flags = 0;  // Extension::Decoded's
+     // a texture pack's file drawn in its place (TexturePack), shared by every texture with the same contents
+     ComPtr<ID3D12Resource> repl;
+@@ -3011,8 +3012,13 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+     uint32_t total = TotalSize(d);
+     bool same = SameTexture(tx, d);
+     if (!same && !CreateTexture(tx, d, fi, key)) return nullptr;
+-    // cheap change check once per frame: lock epochs plus a sample of the bytes
+-    if (tx.frame != presents_ + 1 || !same || tx.palette != palette.hash) {
++    // cheap change check once per frame: lock epochs plus a sample of the bytes; and again after every lock, since
++    // a game may rewrite a texture between draws of one frame (Crimson Skies' menu labels, one surface)
++    const uint64_t epoch = DirtyEpoch(d.data);
++    if (tx.frame != presents_ + 1 || !same || tx.palette != palette.hash || tx.epoch != epoch) {
++        if (tx.frame == presents_ + 1 && same && tx.epoch != epoch)
++            LOG_FIRST(8, "d3d12: texture %08X locked again within a frame, checked again", d.data);
++        tx.epoch = epoch;
+         tx.frame = presents_ + 1;
+         tx.palette = palette.hash;
+         const uint8_t* p = static_cast<const uint8_t*>(kernel::HostPtr(d.data));

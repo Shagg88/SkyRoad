@@ -1,0 +1,43 @@
+diff --git a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+index abedba3..b3b4592 100644
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -455,6 +455,30 @@ void PgoStart() {
+ }  // namespace
+ #endif
+ 
++// play time (Shagg 2026-11-15, as COGBox and Athelas): the seconds played in all, in play_time.txt beside the exe for
++// the launcher to show; written once a minute while the game runs (a second copy, the --instance tests, adds none)
++static void PlayTimeStart() {
++    if (app::Instance() > 1) return;
++    std::thread([] {
++        const std::filesystem::path file = app::ExeDir() / "play_time.txt";
++        uint64_t before = 0;
++        if (FILE* f = _wfopen(file.c_str(), L"r")) {
++            unsigned long long v = 0;
++            if (std::fscanf(f, "%llu", &v) == 1) before = v;
++            std::fclose(f);
++        }
++        for (uint64_t minutes = 1;; minutes++) {
++            std::this_thread::sleep_for(std::chrono::minutes(1));
++            const std::filesystem::path part = app::ExeDir() / "play_time.txt.new";
++            if (FILE* f = _wfopen(part.c_str(), L"w")) {
++                std::fprintf(f, "%llu\n", (unsigned long long)(before + minutes * 60));
++                std::fclose(f);
++                MoveFileExW(part.c_str(), file.c_str(), MOVEFILE_REPLACE_EXISTING);
++            }
++        }
++    }).detach();
++}
++
+ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
+ #ifdef XBE_PGO_GEN
+     PgoStart();
+@@ -517,6 +541,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
+     input::Init();
+     ach::Start();
+     discord::Start();
++    PlayTimeStart();
+     if (app::kGame.window) app::kGame.window(app::g_hwnd);
+     if (app::Instance())
+         SetWindowTextW(app::g_hwnd, (std::wstring(app::kGame.title) + L" [" + std::to_wstring(app::Instance()) + L"]").c_str());

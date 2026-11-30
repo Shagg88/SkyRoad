@@ -1,0 +1,39 @@
+﻿diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index fc5344a..de0b544 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -246,6 +246,8 @@ struct GameInfo {
+     // both (a game whose menus go on with A but whose title screen takes only Start)
+     void (*file_opened)(const char* name) = nullptr;  // each file the game opens (any thread), to follow its state
+     void (*file_read)(const char* name) = nullptr;    // each read from a file (any thread): a game's movie streaming
++    // the bytes of each plain read (patch 0023): file name, offset in the file, the data (may be changed), length
++    void (*file_data)(const char* name, uint64_t offset, uint8_t* data, uint32_t length) = nullptr;
+     // a file the game cannot play without (true): when it is missing the run ends with kExitNoGame, naming it, instead
+     // of the game crashing on it (an incomplete copy of the game)
+     bool (*required_file)(const char* name) = nullptr;
+diff --git a/sdk/runtime/kernel/files.cpp b/sdk/runtime/kernel/files.cpp
+index ba49b57..3646009 100644
+--- a/sdk/runtime/kernel/files.cpp
++++ b/sdk/runtime/kernel/files.cpp
+@@ -575,10 +575,20 @@ static uint32_t Transfer(const Args& a, bool write, uint32_t pages) {
+ static uint32_t TimedRead(const Args& a, uint32_t pages) {
+     Blocking told;
+     int64_t t = WorkNow();
+-    uint32_t r = Transfer(a, false, pages);
+     auto f = FileFromHandle(a[0]);
++    uint64_t at = 0;
++    if (f && app::kGame.file_data && !pages) {
++        std::lock_guard<std::mutex> lock(f->io);
++        at = a[7] ? R64(a[7]) : ~0ull;  // ByteOffset, else (or -2: FILE_USE_FILE_POINTER_POSITION) the position
++        if (at >= ~1ull) at = f->pos;
++    }
++    uint32_t r = Transfer(a, false, pages);
+     CountRead(WorkNow() - t, a[6], f ? f->xbox : std::string());
+     if (f && app::kGame.file_read) app::kGame.file_read(f->xbox.c_str());
++    if (f && app::kGame.file_data && !pages && r == kSuccess && a[4]) {  // patch 0023
++        uint32_t got = R32(a[4] + 4);  // IoStatusBlock.Information
++        if (got && got <= a[6]) app::kGame.file_data(f->xbox.c_str(), at, static_cast<uint8_t*>(HostPtr(a[5])), got);
++    }
+     return r;
+ }
+ 

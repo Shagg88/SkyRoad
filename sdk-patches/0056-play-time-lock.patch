@@ -1,0 +1,24 @@
+diff --git a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+index f2a1dc2..0545c33 100644
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -465,7 +465,9 @@ static void PlayTimeStart() {
+         HANDLE lock = CreateMutexW(nullptr, FALSE, (std::wstring(app::kGame.name) + L"_play_time").c_str());
+         for (;;) {
+             std::this_thread::sleep_for(std::chrono::seconds(15));
+-            if (lock) WaitForSingleObject(lock, 5000);
++            // the lock, or this round is left out (never written without it, nor released unheld - review)
++            const DWORD got = lock ? WaitForSingleObject(lock, 5000) : WAIT_FAILED;
++            if (got != WAIT_OBJECT_0 && got != WAIT_ABANDONED) continue;
+             unsigned long long v = 0;
+             if (FILE* f = _wfopen(file.c_str(), L"r")) {
+                 if (std::fscanf(f, "%llu", &v) != 1) v = 0;
+@@ -476,7 +478,7 @@ static void PlayTimeStart() {
+                 std::fclose(f);
+                 MoveFileExW(part.c_str(), file.c_str(), MOVEFILE_REPLACE_EXISTING);
+             }
+-            if (lock) ReleaseMutex(lock);
++            ReleaseMutex(lock);
+         }
+     }).detach();
+ }

@@ -1,0 +1,96 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index eb79e73..c4af79a 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -202,6 +202,8 @@ extern float g_min_frame_aspect;
+ // Direct3D 12 couldn't start and the Vulkan renderer took over: a note in the corner says so
+ // for the first seconds (d3d8.cpp, overlay.cpp; the Wine / Mac review)
+ extern bool g_vulkan_fallback;
++// the game is drawn by the Vulkan renderer (chosen, or Direct3D 12 couldn't start): the menu leaves out what it lacks
++extern bool g_vulkan_running;
+ 
+ std::filesystem::path ExeDir();
+ // the game in assets (game_files.cpp): its folder and this executable's xbe, from the extracted files or a disc
+diff --git a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+index 95363b6..e0160f5 100644
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -213,6 +213,9 @@ constexpr const char* kLive[] = {
+ 
+ bool IsLive(const cfg::Desc& d) {
+     std::string k = std::string(d.section) + "." + d.key;
++    // the upscalers and frame generation are Direct3D 12's: not offered while Vulkan draws the game
++    if (g_vulkan_running && (k == "graphics.upscaler" || k == "graphics.upscaler_quality" || k == "graphics.frame_generation"))
++        return false;
+     for (const char* l : kLive)
+         if (k == l) return true;
+     for (const char* l : kGame.live_settings)
+diff --git a/sdk/runtime/app/settings.cpp b/sdk/runtime/app/settings.cpp
+index 7dffe89..f698418 100644
+--- a/sdk/runtime/app/settings.cpp
++++ b/sdk/runtime/app/settings.cpp
+@@ -198,6 +198,7 @@ bool Widescreen() {
+ float g_max_frame_aspect = 16.0f / 9.0f;
+ float g_min_frame_aspect = 16.0f / 9.0f;
+ bool g_vulkan_fallback = false;
++bool g_vulkan_running = false;
+ 
+ float FrameAspect() {
+     if (!Widescreen()) return 4.0f / 3.0f;
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 5da22ed..93289ef 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -153,7 +153,7 @@ std::vector<cfg::Desc> SettingsList() {
+          "Controller rumble from the original Xbox version. 0 turns it off.", nullptr, &s.vibration, nullptr, 0, 100},
+         {"input", "stick_deadzone", Type::Int, "Stick deadzone",
+          "How far a stick must move before it counts, in % of its travel. 0 leaves it to the game, as on the Xbox; "
+-         "raise it if your character drifts.",
++         "raise it if your plane drifts.",
+          nullptr, &s.stick_deadzone, nullptr, 0, 50},
+         {"input", "trigger_threshold", Type::Int, "Trigger sensitivity",
+          "How far the triggers must be pulled to count as pressed, in % of their travel. 0 leaves it to the game, as "
+@@ -166,8 +166,9 @@ std::vector<cfg::Desc> SettingsList() {
+          "again, a mission when it loads; this menu at once.",
+          nullptr, &s.button_prompts, nullptr, 0, 0, {"auto", "original", "xbox", "playstation", "nintendo"}, nullptr,
+          nullptr, {"Automatic", "The game's own", "Xbox", "PlayStation", "Nintendo"}},
+-        {"network", "join_ip", Type::String, "Co-op host address",
+-         "Also looks for a co-op host at this address, past the local network. Empty searches the local network only.",
++        {"network", "join_ip", Type::String, "System link players",
++         "Also looks for system link games at these addresses past the local network (friends' internet or VPN "
++         "addresses). Empty searches the local network only.",
+          nullptr, nullptr, &s.join_ip, 0, 0, {}, "join_ip"},
+         {"network", "interface_ip", Type::String, "Network adapter address",
+          "The address of the network adapter system link uses. Empty picks a Radmin VPN or Hamachi adapter if there "
+@@ -231,8 +232,8 @@ std::vector<cfg::Desc> SettingsList() {
+                  "buttons; the game's hints still show the controller's.",
+                  &s.keyboard});
+     l.push_back({"keyboard", "player", Type::Choice, "Keyboard player",
+-                 "Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in co-op "
+-                 "while the other uses a controller.",
++                 "Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in split "
++                 "screen while the other uses a controller.",
+                  nullptr, &s.keyboard_player, nullptr, 0, 0, {"1", "2"}, nullptr, nullptr, {"Player 1", "Player 2"}});  // stores 1 or 2
+     // [flight_stick] (patch 0034)
+     l.push_back({"flight_stick", "enabled", Type::Bool, "Flight stick",
+diff --git a/sdk/runtime/xdk/d3d8.cpp b/sdk/runtime/xdk/d3d8.cpp
+index 6eb9308..a378df7 100644
+--- a/sdk/runtime/xdk/d3d8.cpp
++++ b/sdk/runtime/xdk/d3d8.cpp
+@@ -470,6 +470,7 @@ HLE_STDCALL(Direct3D_CreateDevice, 6) {
+     if (!g_backend) {
+         g_backend = gpu::CreateBackend();
+         bool ok = g_backend->Init(w, h);
++        app::g_vulkan_running = ok && app::Get().renderer == 1;
+         if (!ok && app::Get().renderer == 1) {
+             const char* why = g_backend->InitError();
+             LOGR("vulkan: not used, Direct3D 12 instead: %s", why ? why : "it could not start");
+@@ -483,7 +484,7 @@ HLE_STDCALL(Direct3D_CreateDevice, 6) {
+             g_backend.reset();
+             g_backend = gpu::CreateVulkanBackend();
+             ok = g_backend->Init(w, h);
+-            if (ok) app::g_vulkan_fallback = true;   // the overlay and the launcher say so (review)
++            if (ok) app::g_vulkan_fallback = app::g_vulkan_running = true;   // the overlay and the launcher say so (review)
+         }
+         if (!ok) {
+             HMODULE nt = GetModuleHandleA("ntdll.dll");

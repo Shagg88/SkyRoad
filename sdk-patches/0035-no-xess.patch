@@ -1,0 +1,62 @@
+diff --git a/sdk/THIRD_PARTY.txt b/sdk/THIRD_PARTY.txt
+index 8949b06..d2dbd9f 100644
+--- a/sdk/THIRD_PARTY.txt
++++ b/sdk/THIRD_PARTY.txt
+@@ -125,8 +125,7 @@ interface (third_party/xess)
+ 
+ Copyright (C) 2025 Intel Corporation. Intel Simplified Software License (third_party/xess/LICENSE.txt). MinGW builds
+ declare ID3D12PipelineLibrary themselves before including them (gpu/upscale.cpp). The DLLs (libxess.dll,
+-libxess_fg.dll, libxell.dll) are not in this repository; the release ships them unmodified under the same licence
+-(licenses\INTEL-XeSS-LICENSE.txt).
++libxess_fg.dll, libxell.dll) are not in this repository and not shipped: XeSS isn't offered to players (patch 0035).
+ 
+ 
+ glslang 16.6.0 (https://github.com/KhronosGroup/glslang), the Vulkan renderer's shader compiler (runtime/gpu/spirv.cpp)
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index 015afa4..2d41944 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -89,7 +89,7 @@ struct Settings {
+     bool smooth_2d = true;                 // unfiltered 2D pictures (menus, HUD) upscaled bicubic past 1.2x the console's lines
+     bool show_fps = false;                 // [display] show_fps: the frames per second in the screen's top right corner
+     uint32_t msaa = 0;                     // anti-aliasing samples: 0 off, 2, 4 or 8
+-    uint32_t upscaler = 0;                 // 0 off, 1 FSR (AMD, any card), 2 DLSS (NVIDIA RTX), 3 XeSS (Intel, any card): drawn smaller, upscaled temporally
++    uint32_t upscaler = 0;                 // 0 off, 1 FSR (AMD, any card), 2 DLSS (NVIDIA RTX), 3 XeSS (not offered: a settings file's 3 reads as off): drawn smaller, upscaled temporally
+     uint32_t upscaler_quality = 1;         // 0 native (DLAA / FSR native AA), 1 quality, 2 balanced, 3 performance, 4 ultra performance
+     // frame generation of the upscaler's kind (FSR's, XeSS's or DLSS's): made-up frames between the drawn ones, read at
+     // start. 0 off, 1 on (an older file's true reads as on)
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 9097dad..33f1008 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -63,11 +63,11 @@ std::vector<cfg::Desc> SettingsList() {
+          &s.smaa},
+         {"graphics", "upscaler", Type::Choice, "Upscaler",
+          "Draws the game smaller and rebuilds a sharp, smooth picture from several frames: faster, and it smooths jagged "
+-         "edges as well. FSR and XeSS work on any graphics card (FSR 4 on the newest AMD ones, XeSS best on Intel's); "
++         "edges as well. FSR works on any graphics card (FSR 4 on the newest AMD ones); "
+          "DLSS needs an NVIDIA RTX card. Replaces Render resolution and Anti-aliasing while on. DLSS takes effect at the "
+          "next start.",
+-         nullptr, &s.upscaler, nullptr, 0, 0, {"0", "1", "2", "3"}, nullptr, nullptr,
+-         {"Off", "AMD FSR (experimental)", "NVIDIA DLSS (experimental)", "Intel XeSS (experimental)"}},
++         nullptr, &s.upscaler, nullptr, 0, 0, {"0", "1", "2"}, nullptr, nullptr,
++         {"Off", "AMD FSR (experimental)", "NVIDIA DLSS (experimental)"}},
+         {"graphics", "upscaler_quality", Type::Choice, "Upscaler quality",
+          "How much smaller the game is drawn for the upscaler. Native draws it at full size and only smooths it (DLAA "
+          "with DLSS); Quality is the best balance; Performance and Ultra performance are fastest but softer.",
+@@ -75,12 +75,12 @@ std::vector<cfg::Desc> SettingsList() {
+          {"Native", "Quality", "Balanced", "Performance", "Ultra performance"}},
+         {"graphics", "frame_generation", Type::Choice, "Frame generation (experimental)",
+          "Shows made-up frames between the ones the game draws, so 3D scenes move more smoothly. Uses the upscaler's "
+-         "own: FSR's (any card), XeSS's (any card) or DLSS's (NVIDIA RTX 40 and 50). Adds a little delay to the "
++         "own: FSR's (any card) or DLSS's (NVIDIA RTX 40 and 50). Adds a little delay to the "
+          "controls. Takes effect at the next start.",
+          nullptr, &s.frame_generation, nullptr, 0, 0, {"off", "on"}, nullptr, nullptr, {"Off", "On (experimental)"}},
+         {"graphics", "frame_generation_frames", Type::Choice, "Frame generation amount",
+-         "How many frames are shown for each one drawn. 2x works everywhere; 3x and 4x need DLSS on an RTX 50 card or "
+-         "XeSS on an Intel Arc card (others make 2x). Takes effect at the next start.",
++         "How many frames are shown for each one drawn. 2x works everywhere; 3x and 4x need DLSS on an RTX 50 card "
++         "(others make 2x). Takes effect at the next start.",
+          nullptr, &s.frame_generation_frames, nullptr, 0, 0, {"2", "3", "4"}, nullptr, nullptr, {"2x", "3x", "4x"}},
+         {"graphics", "anisotropic_filtering", Type::Choice, "Texture filtering",
+          "Anisotropic filtering: keeps ground and walls sharp at a distance.", nullptr, &s.aniso, nullptr, 0, 0,

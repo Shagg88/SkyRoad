@@ -1,0 +1,95 @@
+--- a/runtime/xdk/xnet.cpp
++++ b/runtime/xdk/xnet.cpp
+@@ -20,7 +20,11 @@
+ #include <algorithm>
+ #include <array>
+ #include <atomic>
++#include <chrono>
++#include <condition_variable>
++#include <deque>
+ #include <random>
++#include <thread>
+ 
+ #include "app/app.h"
+ #include "xdk/hle.h"
+@@ -336,7 +340,80 @@
+     return ::sendto(s, reinterpret_cast<const char*>(data), len, 0, reinterpret_cast<const sockaddr*>(&d), sizeof(d));
+ }
+ 
++// patch 0027 (a test tool, off unless set): XBE_NET_DELAY=<ms> holds every outgoing datagram that long and
++// XBE_NET_LOSS=<percent> drops that share of them, so two windows on one PC show how much lag and loss the game's
++// system link tolerates before any internet play (online plan, step 1). The game is told each send succeeded.
++struct Delayed {
++    std::chrono::steady_clock::time_point due;
++    SOCKET s;
++    std::vector<uint8_t> data;
++    bool has_to;
++    sockaddr_in to;
++};
++struct NetSim {
++    int delay_ms = 0, loss = 0;
++    std::mutex lock;
++    std::condition_variable cv;
++    std::deque<Delayed> queue;  // in due order: one fixed delay
++    std::mt19937 rng{std::random_device{}()};
++};
++NetSim& Sim() {
++    static NetSim* sim = [] {
++        auto* n = new NetSim;
++        if (const char* d = std::getenv("XBE_NET_DELAY")) n->delay_ms = std::clamp(std::atoi(d), 0, 5000);
++        if (const char* l = std::getenv("XBE_NET_LOSS")) n->loss = std::clamp(std::atoi(l), 0, 100);
++        if (n->delay_ms || n->loss) {
++            LOGW("xnet: TEST network simulation: %d ms delay, %d%% loss on every datagram sent", n->delay_ms, n->loss);
++            if (n->delay_ms)
++                std::thread([n] {
++                    for (;;) {
++                        Delayed d;
++                        {
++                            std::unique_lock lk(n->lock);
++                            n->cv.wait(lk, [n] { return !n->queue.empty(); });
++                            auto due = n->queue.front().due;
++                            n->cv.wait_until(lk, due);
++                            if (std::chrono::steady_clock::now() < due) continue;  // woken early: look again
++                            d = std::move(n->queue.front());
++                            n->queue.pop_front();
++                        }
++                        {
++                            // the socket may have been closed while the datagram waited (review 183): skip it
++                            std::lock_guard g(g_lock);
++                            bool open = false;
++                            for (const auto& [id, k] : g_sockets) open |= k.s == d.s;
++                            if (!open) continue;
++                        }
++                        SendOnce(d.s, d.data.data(), int(d.data.size()), &d.to);
++                    }
++                }).detach();
++        }
++        return n;
++    }();
++    return *sim;
++}
++
+ int Send(uint32_t sock, SOCKET s, const uint8_t* data, int len, const sockaddr_in* to) {
++    NetSim& sim = Sim();
++    if ((sim.delay_ms || sim.loss) && to) {  // datagrams only: a stream (WSASend, no address) is never touched
++        NetLog("out", sock, *to, data, len);
++        bool lost = false;
++        if (sim.loss) {
++            std::lock_guard lk(sim.lock);
++            lost = int(sim.rng() % 100) < sim.loss;
++        }
++        if (lost) return len;  // lost on the way
++        if (!sim.delay_ms) {
++            int n = SendOnce(s, data, len, to);
++            return n < 0 ? n : len;
++        }
++        Delayed d{std::chrono::steady_clock::now() + std::chrono::milliseconds(sim.delay_ms), s,
++                  std::vector<uint8_t>(data, data + len), true, *to};
++        std::lock_guard lk(sim.lock);
++        sim.queue.push_back(std::move(d));
++        sim.cv.notify_one();
++        return len;
++    }
+     int n = SendOnce(s, data, len, to);
+     if (to) NetLog("out", sock, *to, data, len);
+     else { sockaddr_in none{}; NetLog("out", sock, none, data, len); }

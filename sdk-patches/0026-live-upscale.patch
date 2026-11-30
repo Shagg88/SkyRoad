@@ -1,0 +1,1332 @@
+diff --git "a/C:\\CrimsonSkies-Recomp\\work\\171\\orig\\texture_pack.h" "b/C:\\CrimsonSkies-Recomp\\sdk\\runtime\\gpu\\texture_pack.h"
+index bae6b9e..d076c4b 100644
+--- "a/C:\\CrimsonSkies-Recomp\\work\\171\\orig\\texture_pack.h"
++++ "b/C:\\CrimsonSkies-Recomp\\sdk\\runtime\\gpu\\texture_pack.h"
+@@ -1,77 +1,97 @@
+-#pragma once
+-// Texture packs: the game's textures written out as PNG files named by a hash of their contents, and PNG or DDS
+-// files with those names loaded in their place, at any size. The layout and names are ROTK Fix's, so one guide covers
+-// both: textures/dump/<w>x<h>_<16 hex digits>.png, and packs anywhere under textures/replace/ whose names end in the
+-// same 16 digits (a prefix is allowed: hud_health_256x64_0123456789abcdef.png). A DDS file keeps its own mip levels;
+-// a PNG gets them made.
+-#include <cstdint>
+-#include <filesystem>
+-#include <string>
+-#include <vector>
+-
+-namespace gpu::pack {
+-
+-// the formats a file may hold, all UNORM: 32 bit BGRA or RGBA, BC1, BC2, BC3, BC7. Values are DXGI's.
+-enum class Format : uint32_t { Unknown = 0, RGBA8 = 28, BC1 = 71, BC2 = 74, BC3 = 77, BGRA8 = 87, BC7 = 98 };
+-
+-struct Image {
+-    uint32_t width = 0, height = 0;
+-    Format format = Format::Unknown;
+-    std::vector<std::vector<uint8_t>> levels;  // level 0 first, rows tightly packed (block rows for BC formats)
+-};
+-
+-bool Supported(Format f);
+-// bytes of one row (one row of 4x4 blocks for BC formats) and the number of rows of a w x h level
+-uint32_t RowBytes(Format f, uint32_t w);
+-uint32_t Rows(Format f, uint32_t h);
+-
+-bool ReadDds(const std::filesystem::path& file, Image& img);
+-
+-// the file name a texture's contents go by: 16 hex digits, and the dump's <w>x<h>_<16 lower case hex digits>.png
+-std::string Name(uint64_t hash);
+-std::string PngName(uint32_t width, uint32_t height, uint64_t hash);
+-
+-// an RGBA picture as PNG: read with a full chain of mip levels made by halving (RGBA8), written from level 0
+-bool ReadPng(const std::filesystem::path& file, Image& img);
+-// the same from PNG bytes in memory
+-bool DecodePng(const uint8_t* data, size_t size, Image& img);
+-// a game's own replacement for a texture, by the pack hash (a texture pack file of the same name wins): true with the
+-// picture in out. Asked once per hash; set by game code, null for none.
+-using BuiltinTexture = bool (*)(uint64_t hash, uint32_t width, uint32_t height, Image& out);
+-extern BuiltinTexture g_builtin;
+-// the same found from a texture's contents, asked before g_builtin: its Xbox format, size and levels, its guest
+-// bytes (all levels, as stored, swizzled) and a P8 texture's 256 colours (D3DCOLOR), else null
+-struct Contents {
+-    uint32_t format, width, height, levels;
+-    const uint8_t* data;
+-    size_t size;
+-    const uint32_t* palette;
+-};
+-using BuiltinContents = bool (*)(const Contents& tex, Image& out);
+-extern BuiltinContents g_builtin_contents;
+-// a game's pictures to redraw larger on the player's PC, by the pack hash (a title logo drawn far larger than the
+-// console made it): true for one to redraw, at g_upscale_factor times its size, cubic with its edges sharpened
+-using UpscaleTexture = bool (*)(uint64_t hash);
+-extern UpscaleTexture g_upscale;
+-// rgba (w x h, rows packed) redrawn k times larger, sharp: cubic, then an unsharp mask scaled to the new size
+-void Upscale(const std::vector<uint8_t>& rgba, uint32_t w, uint32_t h, uint32_t k, std::vector<uint8_t>& out);
+-// an RGBA8 or BGRA8 picture's mip levels below level 0, each made by halving
+-void MakeLevels(Image& img);
+-bool WritePng(const std::filesystem::path& file, uint32_t width, uint32_t height, const std::vector<uint8_t>& rgba);
+-// written on a thread of its own, so a dump does not stall the frame; a file that exists is left alone
+-void WritePngLater(std::filesystem::path file, uint32_t width, uint32_t height, std::vector<uint8_t> rgba);
+-// level 0 of a texture as RGBA8, rows packed: from BGRA8, RGBA8, BC1, BC2 or BC3; false for another format
+-bool ToRgba(Format f, uint32_t width, uint32_t height, const std::vector<uint8_t>& level, std::vector<uint8_t>& rgba);
+-
+-// replacement files (.png, .dds) under a folder and its subfolders, by hash; scanned once
+-class Library {
+-public:
+-    void Scan(const std::filesystem::path& dir, const std::string& skip = "dump");  // skip: a subfolder left out
+-    const std::filesystem::path* Find(uint64_t hash) const;
+-    size_t Size() const { return files_.size(); }
+-
+-private:
+-    std::vector<std::pair<uint64_t, std::filesystem::path>> files_;  // sorted by hash
+-};
+-
+-}  // namespace gpu::pack
++#pragma once
++// Texture packs: the game's textures written out as PNG files named by a hash of their contents, and PNG or DDS
++// files with those names loaded in their place, at any size. The layout and names are ROTK Fix's, so one guide covers
++// both: textures/dump/<w>x<h>_<16 hex digits>.png, and packs anywhere under textures/replace/ whose names end in the
++// same 16 digits (a prefix is allowed: hud_health_256x64_0123456789abcdef.png). A DDS file keeps its own mip levels;
++// a PNG gets them made.
++#include <cstdint>
++#include <filesystem>
++#include <string>
++#include <vector>
++
++namespace gpu::pack {
++
++// the formats a file may hold, all UNORM: 32 bit BGRA or RGBA, BC1, BC2, BC3, BC7. Values are DXGI's.
++enum class Format : uint32_t { Unknown = 0, RGBA8 = 28, BC1 = 71, BC2 = 74, BC3 = 77, BGRA8 = 87, BC7 = 98 };
++
++struct Image {
++    uint32_t width = 0, height = 0;
++    Format format = Format::Unknown;
++    std::vector<std::vector<uint8_t>> levels;  // level 0 first, rows tightly packed (block rows for BC formats)
++};
++
++bool Supported(Format f);
++// bytes of one row (one row of 4x4 blocks for BC formats) and the number of rows of a w x h level
++uint32_t RowBytes(Format f, uint32_t w);
++uint32_t Rows(Format f, uint32_t h);
++
++bool ReadDds(const std::filesystem::path& file, Image& img);
++
++// the file name a texture's contents go by: 16 hex digits, and the dump's <w>x<h>_<16 lower case hex digits>.png
++std::string Name(uint64_t hash);
++std::string PngName(uint32_t width, uint32_t height, uint64_t hash);
++
++// an RGBA picture as PNG: read with a full chain of mip levels made by halving (RGBA8), written from level 0
++bool ReadPng(const std::filesystem::path& file, Image& img);
++// the same from PNG bytes in memory
++bool DecodePng(const uint8_t* data, size_t size, Image& img);
++// a game's own replacement for a texture, by the pack hash (a texture pack file of the same name wins): true with the
++// picture in out. Asked once per hash; set by game code, null for none.
++using BuiltinTexture = bool (*)(uint64_t hash, uint32_t width, uint32_t height, Image& out);
++extern BuiltinTexture g_builtin;
++// the same found from a texture's contents, asked before g_builtin: its Xbox format, size and levels, its guest
++// bytes (all levels, as stored, swizzled) and a P8 texture's 256 colours (D3DCOLOR), else null
++struct Contents {
++    uint32_t format, width, height, levels;
++    const uint8_t* data;
++    size_t size;
++    const uint32_t* palette;
++};
++using BuiltinContents = bool (*)(const Contents& tex, Image& out);
++extern BuiltinContents g_builtin_contents;
++// a game's pictures to redraw larger on the player's PC, by the pack hash (a title logo drawn far larger than the
++// console made it): true for one to redraw, at g_upscale_factor times its size, cubic with its edges sharpened
++using UpscaleTexture = bool (*)(uint64_t hash);
++extern UpscaleTexture g_upscale;
++// live AI upscaling (Shagg 2026-11-06: the HUD, menus and text sharpened while playing): the game picks the textures
++// (g_live); each picked texture's level 0 goes to an AI upscaler (Real-ESRGAN, on the GPU) run by a thread of its own,
++// so a frame never waits; a finished picture is saved under the cache folder (a texture pack file from then on) and
++// handed back to the renderer by LiveTake, which draws it from the next frame. Nothing is drawn differently until then.
++using LiveTexture = bool (*)(uint64_t hash, uint32_t width, uint32_t height, uint32_t format, bool linear);
++extern LiveTexture g_live;
++// the upscaler program (realesrgan-ncnn-vulkan.exe beside its models folder) and the folder results are kept in
++void LiveConfigure(const std::filesystem::path& tool, const std::filesystem::path& cache);
++// a picture to upscale (asked once per hash; a hash already sent or kept is left alone)
++void LiveSubmit(uint64_t hash, uint32_t width, uint32_t height, std::vector<uint8_t> rgba);
++// the upscaler built into the game (Shagg 2026-11-06): rgba (w x h) to rgba4x (4w x 4h), true when done; set by game
++// code (the model kept loaded on the GPU), null for the program beside the exe. Called on the upscaler's thread only
++using LiveInfer = bool (*)(const std::vector<uint8_t>& rgba, uint32_t width, uint32_t height, std::vector<uint8_t>& rgba4x);
++extern LiveInfer g_live_infer;
++// the upscaler's thread started now and its model loaded (the built-in one), before any picture is asked for: the game
++// calls it as soon as it knows the upscaler is wanted (the title screen), so the load's GPU work is done there and
++// not in a level (Shagg's test 2026-11-06: 90 fps for a few seconds while it loaded in flight)
++void LiveWarm();
++// one finished picture (4x, RGBA8, its levels made), false when none is waiting
++bool LiveTake(uint64_t& hash, Image& img);
++// rgba (w x h, rows packed) redrawn k times larger, sharp: cubic, then an unsharp mask scaled to the new size
++void Upscale(const std::vector<uint8_t>& rgba, uint32_t w, uint32_t h, uint32_t k, std::vector<uint8_t>& out);
++// an RGBA8 or BGRA8 picture's mip levels below level 0, each made by halving
++void MakeLevels(Image& img);
++bool WritePng(const std::filesystem::path& file, uint32_t width, uint32_t height, const std::vector<uint8_t>& rgba);
++// written on a thread of its own, so a dump does not stall the frame; a file that exists is left alone
++void WritePngLater(std::filesystem::path file, uint32_t width, uint32_t height, std::vector<uint8_t> rgba);
++// level 0 of a texture as RGBA8, rows packed: from BGRA8, RGBA8, BC1, BC2 or BC3; false for another format
++bool ToRgba(Format f, uint32_t width, uint32_t height, const std::vector<uint8_t>& level, std::vector<uint8_t>& rgba);
++
++// replacement files (.png, .dds) under a folder and its subfolders, by hash; scanned once
++class Library {
++public:
++    void Scan(const std::filesystem::path& dir, const std::string& skip = "dump");  // skip: a subfolder left out
++    const std::filesystem::path* Find(uint64_t hash) const;
++    size_t Size() const { return files_.size(); }
++
++private:
++    std::vector<std::pair<uint64_t, std::filesystem::path>> files_;  // sorted by hash
++};
++
++}  // namespace gpu::pack
+diff --git "a/C:\\CrimsonSkies-Recomp\\work\\171\\orig\\texture_pack.cpp" "b/C:\\CrimsonSkies-Recomp\\sdk\\runtime\\gpu\\texture_pack.cpp"
+index eab7422..71a29aa 100644
+--- "a/C:\\CrimsonSkies-Recomp\\work\\171\\orig\\texture_pack.cpp"
++++ "b/C:\\CrimsonSkies-Recomp\\sdk\\runtime\\gpu\\texture_pack.cpp"
+@@ -1,443 +1,630 @@
+-#include <cmath>
+-#include "gpu/texture_pack.h"
+-
+-#include <algorithm>
+-#include <condition_variable>
+-#include <cstdio>
+-#include <cstring>
+-#include <deque>
+-#include <fstream>
+-#include <mutex>
+-#include <system_error>
+-#include <thread>
+-
+-#include "gpu/stb/stb_image.h"
+-#include "gpu/stb/stb_image_write.h"
+-
+-namespace gpu::pack {
+-
+-namespace {
+-
+-constexpr uint32_t FourCC(char a, char b, char c, char d) {
+-    return uint32_t(uint8_t(a)) | uint32_t(uint8_t(b)) << 8 | uint32_t(uint8_t(c)) << 16 | uint32_t(uint8_t(d)) << 24;
+-}
+-constexpr uint32_t kMagic = FourCC('D', 'D', 'S', ' ');
+-constexpr uint32_t kDxt1 = FourCC('D', 'X', 'T', '1'), kDxt3 = FourCC('D', 'X', 'T', '3'),
+-                   kDxt5 = FourCC('D', 'X', 'T', '5'), kDx10 = FourCC('D', 'X', '1', '0');
+-// DDS_HEADER, offsets after the magic
+-constexpr size_t kHeaderBytes = 124, kHdrFlags = 4, kHdrHeight = 8, kHdrWidth = 12, kHdrMips = 24, kPfSize = 72,
+-                 kPfFlags = 76, kPfFourCC = 80, kPfBits = 84, kPfR = 88, kPfB = 96;
+-constexpr uint32_t kFlagMips = 0x20000;
+-constexpr uint32_t kPfFourCCFlag = 0x4, kPfRgb = 0x40;
+-constexpr size_t kDx10Bytes = 20;
+-constexpr uint32_t kDimension2D = 3;
+-
+-uint32_t Get(const std::vector<uint8_t>& b, size_t at) {
+-    uint32_t v;
+-    std::memcpy(&v, &b[at], 4);
+-    return v;
+-}
+-
+-bool Block(Format f) {
+-    return f == Format::BC1 || f == Format::BC2 || f == Format::BC3 ||
+-           f == Format::BC7;
+-}
+-
+-// a DXGI format from a DX10 header, its sRGB variants read as UNORM
+-Format FromDxgi(uint32_t f) {
+-    switch (f) {
+-        case 28: case 29: return Format::RGBA8;
+-        case 71: case 72: return Format::BC1;
+-        case 74: case 75: return Format::BC2;
+-        case 77: case 78: return Format::BC3;
+-        case 87: case 91: return Format::BGRA8;
+-        case 98: case 99: return Format::BC7;
+-        default: return Format::Unknown;
+-    }
+-}
+-
+-}  // namespace
+-
+-bool Supported(Format f) {
+-    return Block(f) || f == Format::BGRA8 || f == Format::RGBA8;
+-}
+-
+-uint32_t RowBytes(Format f, uint32_t w) {
+-    w = std::max(w, 1u);
+-    if (!Block(f)) return w * 4;
+-    uint32_t blocks = (w + 3) / 4;
+-    return blocks * (f == Format::BC1 ? 8 : 16);
+-}
+-
+-uint32_t Rows(Format f, uint32_t h) {
+-    h = std::max(h, 1u);
+-    return Block(f) ? (h + 3) / 4 : h;
+-}
+-
+-std::string Name(uint64_t hash) {
+-    char b[17];
+-    std::snprintf(b, sizeof(b), "%016llX", static_cast<unsigned long long>(hash));
+-    return b;
+-}
+-
+-std::string PngName(uint32_t width, uint32_t height, uint64_t hash) {
+-    char b[64];
+-    std::snprintf(b, sizeof(b), "%ux%u_%016llx.png", width, height, static_cast<unsigned long long>(hash));
+-    return b;
+-}
+-
+-namespace {
+-
+-bool ReadFile(const std::filesystem::path& file, std::vector<uint8_t>& out) {
+-    std::ifstream f(file, std::ios::binary);
+-    if (!f) return false;
+-    out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
+-    return true;
+-}
+-
+-// one level down: each texel the mean of the (up to) four above it
+-std::vector<uint8_t> Halve(const std::vector<uint8_t>& src, uint32_t w, uint32_t h, uint32_t& nw, uint32_t& nh) {
+-    nw = std::max(w / 2, 1u);
+-    nh = std::max(h / 2, 1u);
+-    std::vector<uint8_t> dst(size_t(nw) * nh * 4);
+-    for (uint32_t y = 0; y < nh; y++)
+-        for (uint32_t x = 0; x < nw; x++) {
+-            uint32_t x0 = std::min(x * 2, w - 1), x1 = std::min(x * 2 + 1, w - 1);
+-            uint32_t y0 = std::min(y * 2, h - 1), y1 = std::min(y * 2 + 1, h - 1);
+-            for (int c = 0; c < 4; c++) {
+-                auto at = [&](uint32_t xx, uint32_t yy) { return uint32_t(src[(size_t(yy) * w + xx) * 4 + c]); };
+-                dst[(size_t(y) * nw + x) * 4 + c] = uint8_t((at(x0, y0) + at(x1, y0) + at(x0, y1) + at(x1, y1) + 2) / 4);
+-            }
+-        }
+-    return dst;
+-}
+-
+-// a BC colour block (8 bytes) into 16 RGBA texels; bc1 allows the punch-through black
+-void ColourBlock(const uint8_t* b, bool bc1, uint8_t out[16][4]) {
+-    uint16_t c0 = uint16_t(b[0] | b[1] << 8), c1 = uint16_t(b[2] | b[3] << 8);
+-    uint8_t p[4][4];
+-    auto rgb = [](uint16_t c, uint8_t* o) {
+-        o[0] = uint8_t((c >> 11 & 31) * 255 / 31);
+-        o[1] = uint8_t((c >> 5 & 63) * 255 / 63);
+-        o[2] = uint8_t((c & 31) * 255 / 31);
+-        o[3] = 255;
+-    };
+-    rgb(c0, p[0]);
+-    rgb(c1, p[1]);
+-    if (!bc1 || c0 > c1) {
+-        for (int i = 0; i < 3; i++) {
+-            p[2][i] = uint8_t((2 * p[0][i] + p[1][i] + 1) / 3);
+-            p[3][i] = uint8_t((p[0][i] + 2 * p[1][i] + 1) / 3);
+-        }
+-        p[2][3] = p[3][3] = 255;
+-    } else {
+-        for (int i = 0; i < 3; i++) p[2][i] = uint8_t((p[0][i] + p[1][i]) / 2), p[3][i] = 0;
+-        p[2][3] = 255;
+-        p[3][3] = 0;
+-    }
+-    uint32_t bits = uint32_t(b[4]) | uint32_t(b[5]) << 8 | uint32_t(b[6]) << 16 | uint32_t(b[7]) << 24;
+-    for (int i = 0; i < 16; i++) std::memcpy(out[i], p[bits >> (2 * i) & 3], 4);
+-}
+-
+-struct PendingPng {
+-    std::filesystem::path file;
+-    uint32_t w, h;
+-    std::vector<uint8_t> rgba;
+-};
+-// the writer thread's queue, never destroyed: the thread may still wait on it while the process exits
+-struct Writes {
+-    std::mutex lock;
+-    std::condition_variable cv;
+-    std::deque<PendingPng> queue;
+-    bool thread = false;
+-};
+-Writes& Queue() {
+-    static Writes* w = new Writes;
+-    return *w;
+-}
+-
+-}  // namespace
+-
+-bool ToRgba(Format f, uint32_t w, uint32_t h, const std::vector<uint8_t>& level, std::vector<uint8_t>& rgba) {
+-    size_t n = size_t(w) * h;
+-    rgba.assign(n * 4, 0);
+-    if (f == Format::RGBA8 || f == Format::BGRA8) {
+-        if (level.size() < n * 4) return false;
+-        std::memcpy(rgba.data(), level.data(), n * 4);
+-        if (f == Format::BGRA8)
+-            for (size_t i = 0; i < n; i++) std::swap(rgba[i * 4], rgba[i * 4 + 2]);
+-        return true;
+-    }
+-    if (f != Format::BC1 && f != Format::BC2 && f != Format::BC3) return false;
+-    uint32_t bw = (w + 3) / 4, bh = (h + 3) / 4, bytes = f == Format::BC1 ? 8 : 16;
+-    if (level.size() < size_t(bw) * bh * bytes) return false;
+-    for (uint32_t by = 0; by < bh; by++)
+-        for (uint32_t bx = 0; bx < bw; bx++) {
+-            const uint8_t* b = &level[(size_t(by) * bw + bx) * bytes];
+-            uint8_t t[16][4];
+-            ColourBlock(f == Format::BC1 ? b : b + 8, f == Format::BC1, t);
+-            if (f == Format::BC2) {  // 4 bit alpha
+-                for (int i = 0; i < 16; i++) t[i][3] = uint8_t((b[i / 2] >> (i & 1) * 4 & 15) * 17);
+-            } else if (f == Format::BC3) {  // interpolated alpha
+-                uint8_t a[8] = {b[0], b[1]};
+-                if (a[0] > a[1]) {
+-                    for (int i = 1; i < 7; i++) a[i + 1] = uint8_t(((7 - i) * a[0] + i * a[1] + 3) / 7);
+-                } else {
+-                    for (int i = 1; i < 5; i++) a[i + 1] = uint8_t(((5 - i) * a[0] + i * a[1] + 2) / 5);
+-                    a[6] = 0;
+-                    a[7] = 255;
+-                }
+-                uint64_t bits = 0;
+-                for (int i = 0; i < 6; i++) bits |= uint64_t(b[2 + i]) << (8 * i);
+-                for (int i = 0; i < 16; i++) t[i][3] = a[bits >> (3 * i) & 7];
+-            }
+-            for (int i = 0; i < 16; i++) {
+-                uint32_t x = bx * 4 + uint32_t(i & 3), y = by * 4 + uint32_t(i >> 2);
+-                if (x < w && y < h) std::memcpy(&rgba[(size_t(y) * w + x) * 4], t[i], 4);
+-            }
+-        }
+-    return true;
+-}
+-
+-bool ReadPng(const std::filesystem::path& file, Image& img) {
+-    img = Image{};
+-    std::vector<uint8_t> bytes;
+-    if (!ReadFile(file, bytes) || bytes.empty()) return false;
+-    return DecodePng(bytes.data(), bytes.size(), img);
+-}
+-
+-BuiltinTexture g_builtin = nullptr;
+-BuiltinContents g_builtin_contents = nullptr;
+-UpscaleTexture g_upscale = nullptr;
+-
+-void Upscale(const std::vector<uint8_t>& rgba, uint32_t w, uint32_t h, uint32_t k, std::vector<uint8_t>& out) {
+-    // premultiplied, so clear texels' colour does not bleed into the edges
+-    uint32_t W = w * k, H = h * k;
+-    std::vector<float> src(size_t(w) * h * 4);
+-    for (size_t i = 0; i < size_t(w) * h; i++) {
+-        float a = rgba[i * 4 + 3] / 255.0f;
+-        for (int c = 0; c < 3; c++) src[i * 4 + c] = rgba[i * 4 + c] / 255.0f * a;
+-        src[i * 4 + 3] = a;
+-    }
+-    auto cubic = [](float x) {  // Catmull-Rom: sharp, little ringing
+-        x = std::fabs(x);
+-        if (x < 1) return 1.5f * x * x * x - 2.5f * x * x + 1;
+-        if (x < 2) return -0.5f * x * x * x + 2.5f * x * x - 4 * x + 2;
+-        return 0.0f;
+-    };
+-    auto pass = [&](const std::vector<float>& in, uint32_t iw, uint32_t ih, bool horiz, uint32_t on) {
+-        uint32_t ow = horiz ? on : iw, oh = horiz ? ih : on, n = horiz ? iw : ih;
+-        std::vector<float> o(size_t(ow) * oh * 4);
+-        for (uint32_t d = 0; d < on; d++) {
+-            float f = (d + 0.5f) * float(n) / float(on) - 0.5f;
+-            int i0 = int(std::floor(f));
+-            float wt[4], sum = 0;
+-            for (int t = 0; t < 4; t++) sum += wt[t] = cubic(f - float(i0 - 1 + t));
+-            for (int t = 0; t < 4; t++) wt[t] /= sum;
+-            uint32_t lines = horiz ? ih : iw;
+-            for (uint32_t l = 0; l < lines; l++) {
+-                float acc[4] = {};
+-                for (int t = 0; t < 4; t++) {
+-                    int j = std::clamp(i0 - 1 + t, 0, int(n) - 1);
+-                    size_t at = horiz ? (size_t(l) * iw + j) * 4 : (size_t(j) * iw + l) * 4;
+-                    for (int c = 0; c < 4; c++) acc[c] += wt[t] * in[at + c];
+-                }
+-                size_t to = horiz ? (size_t(l) * ow + d) * 4 : (size_t(d) * ow + l) * 4;
+-                for (int c = 0; c < 4; c++) o[to + c] = acc[c];
+-            }
+-        }
+-        return o;
+-    };
+-    std::vector<float> big = pass(pass(src, w, h, true, W), W, h, false, H);
+-    // unsharp mask: the difference from a blur about one source texel wide, added back
+-    std::vector<float> blur = big;
+-    int r = int(k);
+-    for (int axis = 0; axis < 2; axis++) {
+-        std::vector<float> t = blur;
+-        for (uint32_t y = 0; y < H; y++)
+-            for (uint32_t x = 0; x < W; x++) {
+-                float acc[4] = {};
+-                for (int o = -r; o <= r; o++) {
+-                    int xx = axis ? int(x) : std::clamp(int(x) + o, 0, int(W) - 1);
+-                    int yy = axis ? std::clamp(int(y) + o, 0, int(H) - 1) : int(y);
+-                    for (int c = 0; c < 4; c++) acc[c] += t[(size_t(yy) * W + xx) * 4 + c];
+-                }
+-                for (int c = 0; c < 4; c++) blur[(size_t(y) * W + x) * 4 + c] = acc[c] / float(2 * r + 1);
+-            }
+-    }
+-    out.resize(size_t(W) * H * 4);
+-    for (size_t i = 0; i < size_t(W) * H; i++) {
+-        float v[4];
+-        for (int c = 0; c < 4; c++) v[c] = std::clamp(big[i * 4 + c] + 0.8f * (big[i * 4 + c] - blur[i * 4 + c]), 0.0f, 1.0f);
+-        float a = v[3];
+-        for (int c = 0; c < 3; c++) out[i * 4 + c] = uint8_t(std::clamp(a > 0 ? v[c] / a : 0.0f, 0.0f, 1.0f) * 255 + 0.5f);
+-        out[i * 4 + 3] = uint8_t(a * 255 + 0.5f);
+-    }
+-}
+-
+-void MakeLevels(Image& img) {
+-    if (img.levels.empty() || (img.format != Format::RGBA8 && img.format != Format::BGRA8)) return;
+-    img.levels.resize(1);
+-    for (uint32_t lw = img.width, lh = img.height; lw > 1 || lh > 1;) {
+-        uint32_t nw, nh;
+-        std::vector<uint8_t> next = Halve(img.levels.back(), lw, lh, nw, nh);
+-        img.levels.push_back(std::move(next));
+-        lw = nw;
+-        lh = nh;
+-    }
+-}
+-
+-bool DecodePng(const uint8_t* data, size_t size, Image& img) {
+-    img = Image{};
+-    int w = 0, h = 0, comp = 0;
+-    stbi_uc* px = stbi_load_from_memory(data, int(size), &w, &h, &comp, 4);
+-    if (!px) return false;
+-    if (w <= 0 || h <= 0 || w > 16384 || h > 16384) {
+-        stbi_image_free(px);
+-        return false;
+-    }
+-    img.width = uint32_t(w);
+-    img.height = uint32_t(h);
+-    img.format = Format::RGBA8;
+-    img.levels.emplace_back(px, px + size_t(w) * size_t(h) * 4);
+-    stbi_image_free(px);
+-    for (uint32_t lw = img.width, lh = img.height; lw > 1 || lh > 1;) {
+-        uint32_t nw, nh;
+-        std::vector<uint8_t> next = Halve(img.levels.back(), lw, lh, nw, nh);
+-        img.levels.push_back(std::move(next));
+-        lw = nw;
+-        lh = nh;
+-    }
+-    return true;
+-}
+-
+-bool WritePng(const std::filesystem::path& file, uint32_t width, uint32_t height, const std::vector<uint8_t>& rgba) {
+-    if (!width || !height || rgba.size() < size_t(width) * height * 4) return false;
+-    std::vector<uint8_t> out;
+-    auto sink = [](void* ctx, void* data, int size) {
+-        auto* v = static_cast<std::vector<uint8_t>*>(ctx);
+-        v->insert(v->end(), static_cast<uint8_t*>(data), static_cast<uint8_t*>(data) + size);
+-    };
+-    if (!stbi_write_png_to_func(sink, &out, int(width), int(height), 4, rgba.data(), int(width * 4))) return false;
+-    std::error_code ec;
+-    std::filesystem::create_directories(file.parent_path(), ec);
+-    // written beside it and moved into place, so a pack maker never sees half a file
+-    std::filesystem::path tmp = file;
+-    tmp += ".part";
+-    {
+-        std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
+-        if (!f) return false;
+-        f.write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
+-        if (!f) return false;
+-    }
+-    std::filesystem::rename(tmp, file, ec);
+-    return !ec;
+-}
+-
+-void WritePngLater(std::filesystem::path file, uint32_t width, uint32_t height, std::vector<uint8_t> rgba) {
+-    Writes& q = Queue();
+-    std::lock_guard lock(q.lock);
+-    q.queue.push_back({std::move(file), width, height, std::move(rgba)});
+-    q.cv.notify_one();
+-    if (q.thread) return;
+-    q.thread = true;
+-    std::thread([&q] {
+-        for (;;) {
+-            PendingPng p;
+-            {
+-                std::unique_lock lock(q.lock);
+-                q.cv.wait(lock, [&q] { return !q.queue.empty(); });
+-                p = std::move(q.queue.front());
+-                q.queue.pop_front();
+-            }
+-            std::error_code ec;
+-            if (!std::filesystem::exists(p.file, ec)) WritePng(p.file, p.w, p.h, p.rgba);
+-        }
+-    }).detach();
+-}
+-
+-bool ReadDds(const std::filesystem::path& file, Image& img) {
+-    img = Image{};
+-    std::ifstream f(file, std::ios::binary);
+-    if (!f) return false;
+-    std::vector<uint8_t> b((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+-    if (b.size() < 4 + kHeaderBytes || Get(b, 0) != kMagic) return false;
+-    const size_t o = 4;
+-    if (Get(b, o) != kHeaderBytes || Get(b, o + kPfSize) != 32) return false;
+-    uint32_t w = Get(b, o + kHdrWidth), h = Get(b, o + kHdrHeight);
+-    uint32_t mips = (Get(b, o + kHdrFlags) & kFlagMips) ? std::max(Get(b, o + kHdrMips), 1u) : 1;
+-    uint32_t pf = Get(b, o + kPfFlags), cc = Get(b, o + kPfFourCC);
+-    size_t data = 4 + kHeaderBytes;
+-    Format fmt = Format::Unknown;
+-    if (pf & kPfFourCCFlag) {
+-        if (cc == kDxt1) fmt = Format::BC1;
+-        else if (cc == kDxt3) fmt = Format::BC2;
+-        else if (cc == kDxt5) fmt = Format::BC3;
+-        else if (cc == kDx10 && b.size() >= data + kDx10Bytes) {
+-            fmt = FromDxgi(Get(b, data));
+-            if (Get(b, data + 4) != kDimension2D || Get(b, data + 12) > 1) return false;  // 2D, one image
+-            data += kDx10Bytes;
+-        }
+-    } else if ((pf & kPfRgb) && Get(b, o + kPfBits) == 32) {
+-        uint32_t r = Get(b, o + kPfR), bl = Get(b, o + kPfB);
+-        if (r == 0x00FF0000u && bl == 0x000000FFu) fmt = Format::BGRA8;
+-        else if (r == 0x000000FFu && bl == 0x00FF0000u) fmt = Format::RGBA8;
+-    }
+-    if (!Supported(fmt) || !w || !h || w > 16384 || h > 16384) return false;
+-    img.width = w;
+-    img.height = h;
+-    img.format = fmt;
+-    for (uint32_t l = 0; l < mips && l < 15; l++) {
+-        uint32_t lw = std::max(w >> l, 1u), lh = std::max(h >> l, 1u);
+-        size_t n = size_t(RowBytes(fmt, lw)) * Rows(fmt, lh);
+-        if (data + n > b.size()) break;  // a truncated chain keeps the levels it has
+-        img.levels.emplace_back(b.begin() + std::ptrdiff_t(data), b.begin() + std::ptrdiff_t(data + n));
+-        data += n;
+-        if (lw == 1 && lh == 1) break;
+-    }
+-    return !img.levels.empty();
+-}
+-
+-void Library::Scan(const std::filesystem::path& dir, const std::string& skip) {
+-    files_.clear();
+-    std::error_code ec;
+-    if (!std::filesystem::is_directory(dir, ec)) return;
+-    for (auto it = std::filesystem::recursive_directory_iterator(dir, ec);
+-         !ec && it != std::filesystem::recursive_directory_iterator(); it.increment(ec)) {
+-        if (it.depth() == 0 && it->is_directory(ec) && it->path().filename() == skip) {
+-            it.disable_recursion_pending();
+-            continue;
+-        }
+-        if (!it->is_regular_file(ec)) continue;
+-        const auto& p = it->path();
+-        std::string ext = p.extension().string();
+-        std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+-        std::string stem = p.stem().string();
+-        if ((ext != ".dds" && ext != ".png") || stem.size() < 16) continue;
+-        auto hex = [&](size_t at, uint64_t& h) {
+-            h = 0;
+-            for (size_t i = at; i < at + 16; i++) {
+-                char c = stem[i];
+-                uint32_t v = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : 99;
+-                if (v >= 16) return false;
+-                h = h << 4 | v;
+-            }
+-            return true;
+-        };
+-        auto sep = [](char c) { return c == '_' || c == '-' || c == ' '; };
+-        uint64_t h;
+-        size_t tail = stem.size() - 16;
+-        // ROTK Fix's names end in the 16 digits (256x64_0123456789abcdef, any prefix); older ones here began with them
+-        if ((hex(tail, h) && (tail == 0 || sep(stem[tail - 1]))) || (hex(0, h) && (stem.size() == 16 || sep(stem[16]))))
+-            files_.emplace_back(h, p);
+-    }
+-    std::sort(files_.begin(), files_.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+-}
+-
+-const std::filesystem::path* Library::Find(uint64_t hash) const {
+-    auto it = std::lower_bound(files_.begin(), files_.end(), hash,
+-                               [](const auto& e, uint64_t h) { return e.first < h; });
+-    return it != files_.end() && it->first == hash ? &it->second : nullptr;
+-}
+-
+-}  // namespace gpu::pack
++#include <cmath>
++#include "gpu/texture_pack.h"
++
++#include <algorithm>
++#include <chrono>
++#include <condition_variable>
++#include <cstdio>
++#include <cstring>
++#include <deque>
++#include <fstream>
++#include <mutex>
++#include <system_error>
++#include <thread>
++
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#include <unordered_set>
++
++#include "core/log.h"
++#include "gpu/stb/stb_image.h"
++#include "gpu/stb/stb_image_write.h"
++
++namespace gpu::pack {
++
++namespace {
++
++constexpr uint32_t FourCC(char a, char b, char c, char d) {
++    return uint32_t(uint8_t(a)) | uint32_t(uint8_t(b)) << 8 | uint32_t(uint8_t(c)) << 16 | uint32_t(uint8_t(d)) << 24;
++}
++constexpr uint32_t kMagic = FourCC('D', 'D', 'S', ' ');
++constexpr uint32_t kDxt1 = FourCC('D', 'X', 'T', '1'), kDxt3 = FourCC('D', 'X', 'T', '3'),
++                   kDxt5 = FourCC('D', 'X', 'T', '5'), kDx10 = FourCC('D', 'X', '1', '0');
++// DDS_HEADER, offsets after the magic
++constexpr size_t kHeaderBytes = 124, kHdrFlags = 4, kHdrHeight = 8, kHdrWidth = 12, kHdrMips = 24, kPfSize = 72,
++                 kPfFlags = 76, kPfFourCC = 80, kPfBits = 84, kPfR = 88, kPfB = 96;
++constexpr uint32_t kFlagMips = 0x20000;
++constexpr uint32_t kPfFourCCFlag = 0x4, kPfRgb = 0x40;
++constexpr size_t kDx10Bytes = 20;
++constexpr uint32_t kDimension2D = 3;
++
++uint32_t Get(const std::vector<uint8_t>& b, size_t at) {
++    uint32_t v;
++    std::memcpy(&v, &b[at], 4);
++    return v;
++}
++
++bool Block(Format f) {
++    return f == Format::BC1 || f == Format::BC2 || f == Format::BC3 ||
++           f == Format::BC7;
++}
++
++// a DXGI format from a DX10 header, its sRGB variants read as UNORM
++Format FromDxgi(uint32_t f) {
++    switch (f) {
++        case 28: case 29: return Format::RGBA8;
++        case 71: case 72: return Format::BC1;
++        case 74: case 75: return Format::BC2;
++        case 77: case 78: return Format::BC3;
++        case 87: case 91: return Format::BGRA8;
++        case 98: case 99: return Format::BC7;
++        default: return Format::Unknown;
++    }
++}
++
++}  // namespace
++
++bool Supported(Format f) {
++    return Block(f) || f == Format::BGRA8 || f == Format::RGBA8;
++}
++
++uint32_t RowBytes(Format f, uint32_t w) {
++    w = std::max(w, 1u);
++    if (!Block(f)) return w * 4;
++    uint32_t blocks = (w + 3) / 4;
++    return blocks * (f == Format::BC1 ? 8 : 16);
++}
++
++uint32_t Rows(Format f, uint32_t h) {
++    h = std::max(h, 1u);
++    return Block(f) ? (h + 3) / 4 : h;
++}
++
++std::string Name(uint64_t hash) {
++    char b[17];
++    std::snprintf(b, sizeof(b), "%016llX", static_cast<unsigned long long>(hash));
++    return b;
++}
++
++std::string PngName(uint32_t width, uint32_t height, uint64_t hash) {
++    char b[64];
++    std::snprintf(b, sizeof(b), "%ux%u_%016llx.png", width, height, static_cast<unsigned long long>(hash));
++    return b;
++}
++
++namespace {
++
++bool ReadFile(const std::filesystem::path& file, std::vector<uint8_t>& out) {
++    std::ifstream f(file, std::ios::binary);
++    if (!f) return false;
++    out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
++    return true;
++}
++
++// one level down: each texel the mean of the (up to) four above it
++std::vector<uint8_t> Halve(const std::vector<uint8_t>& src, uint32_t w, uint32_t h, uint32_t& nw, uint32_t& nh) {
++    nw = std::max(w / 2, 1u);
++    nh = std::max(h / 2, 1u);
++    std::vector<uint8_t> dst(size_t(nw) * nh * 4);
++    for (uint32_t y = 0; y < nh; y++)
++        for (uint32_t x = 0; x < nw; x++) {
++            uint32_t x0 = std::min(x * 2, w - 1), x1 = std::min(x * 2 + 1, w - 1);
++            uint32_t y0 = std::min(y * 2, h - 1), y1 = std::min(y * 2 + 1, h - 1);
++            for (int c = 0; c < 4; c++) {
++                auto at = [&](uint32_t xx, uint32_t yy) { return uint32_t(src[(size_t(yy) * w + xx) * 4 + c]); };
++                dst[(size_t(y) * nw + x) * 4 + c] = uint8_t((at(x0, y0) + at(x1, y0) + at(x0, y1) + at(x1, y1) + 2) / 4);
++            }
++        }
++    return dst;
++}
++
++// a BC colour block (8 bytes) into 16 RGBA texels; bc1 allows the punch-through black
++void ColourBlock(const uint8_t* b, bool bc1, uint8_t out[16][4]) {
++    uint16_t c0 = uint16_t(b[0] | b[1] << 8), c1 = uint16_t(b[2] | b[3] << 8);
++    uint8_t p[4][4];
++    auto rgb = [](uint16_t c, uint8_t* o) {
++        o[0] = uint8_t((c >> 11 & 31) * 255 / 31);
++        o[1] = uint8_t((c >> 5 & 63) * 255 / 63);
++        o[2] = uint8_t((c & 31) * 255 / 31);
++        o[3] = 255;
++    };
++    rgb(c0, p[0]);
++    rgb(c1, p[1]);
++    if (!bc1 || c0 > c1) {
++        for (int i = 0; i < 3; i++) {
++            p[2][i] = uint8_t((2 * p[0][i] + p[1][i] + 1) / 3);
++            p[3][i] = uint8_t((p[0][i] + 2 * p[1][i] + 1) / 3);
++        }
++        p[2][3] = p[3][3] = 255;
++    } else {
++        for (int i = 0; i < 3; i++) p[2][i] = uint8_t((p[0][i] + p[1][i]) / 2), p[3][i] = 0;
++        p[2][3] = 255;
++        p[3][3] = 0;
++    }
++    uint32_t bits = uint32_t(b[4]) | uint32_t(b[5]) << 8 | uint32_t(b[6]) << 16 | uint32_t(b[7]) << 24;
++    for (int i = 0; i < 16; i++) std::memcpy(out[i], p[bits >> (2 * i) & 3], 4);
++}
++
++struct PendingPng {
++    std::filesystem::path file;
++    uint32_t w, h;
++    std::vector<uint8_t> rgba;
++};
++// the writer thread's queue, never destroyed: the thread may still wait on it while the process exits
++struct Writes {
++    std::mutex lock;
++    std::condition_variable cv;
++    std::deque<PendingPng> queue;
++    bool thread = false;
++};
++Writes& Queue() {
++    static Writes* w = new Writes;
++    return *w;
++}
++
++}  // namespace
++
++bool ToRgba(Format f, uint32_t w, uint32_t h, const std::vector<uint8_t>& level, std::vector<uint8_t>& rgba) {
++    size_t n = size_t(w) * h;
++    rgba.assign(n * 4, 0);
++    if (f == Format::RGBA8 || f == Format::BGRA8) {
++        if (level.size() < n * 4) return false;
++        std::memcpy(rgba.data(), level.data(), n * 4);
++        if (f == Format::BGRA8)
++            for (size_t i = 0; i < n; i++) std::swap(rgba[i * 4], rgba[i * 4 + 2]);
++        return true;
++    }
++    if (f != Format::BC1 && f != Format::BC2 && f != Format::BC3) return false;
++    uint32_t bw = (w + 3) / 4, bh = (h + 3) / 4, bytes = f == Format::BC1 ? 8 : 16;
++    if (level.size() < size_t(bw) * bh * bytes) return false;
++    for (uint32_t by = 0; by < bh; by++)
++        for (uint32_t bx = 0; bx < bw; bx++) {
++            const uint8_t* b = &level[(size_t(by) * bw + bx) * bytes];
++            uint8_t t[16][4];
++            ColourBlock(f == Format::BC1 ? b : b + 8, f == Format::BC1, t);
++            if (f == Format::BC2) {  // 4 bit alpha
++                for (int i = 0; i < 16; i++) t[i][3] = uint8_t((b[i / 2] >> (i & 1) * 4 & 15) * 17);
++            } else if (f == Format::BC3) {  // interpolated alpha
++                uint8_t a[8] = {b[0], b[1]};
++                if (a[0] > a[1]) {
++                    for (int i = 1; i < 7; i++) a[i + 1] = uint8_t(((7 - i) * a[0] + i * a[1] + 3) / 7);
++                } else {
++                    for (int i = 1; i < 5; i++) a[i + 1] = uint8_t(((5 - i) * a[0] + i * a[1] + 2) / 5);
++                    a[6] = 0;
++                    a[7] = 255;
++                }
++                uint64_t bits = 0;
++                for (int i = 0; i < 6; i++) bits |= uint64_t(b[2 + i]) << (8 * i);
++                for (int i = 0; i < 16; i++) t[i][3] = a[bits >> (3 * i) & 7];
++            }
++            for (int i = 0; i < 16; i++) {
++                uint32_t x = bx * 4 + uint32_t(i & 3), y = by * 4 + uint32_t(i >> 2);
++                if (x < w && y < h) std::memcpy(&rgba[(size_t(y) * w + x) * 4], t[i], 4);
++            }
++        }
++    return true;
++}
++
++bool ReadPng(const std::filesystem::path& file, Image& img) {
++    img = Image{};
++    std::vector<uint8_t> bytes;
++    if (!ReadFile(file, bytes) || bytes.empty()) return false;
++    return DecodePng(bytes.data(), bytes.size(), img);
++}
++
++BuiltinTexture g_builtin = nullptr;
++BuiltinContents g_builtin_contents = nullptr;
++UpscaleTexture g_upscale = nullptr;
++
++void Upscale(const std::vector<uint8_t>& rgba, uint32_t w, uint32_t h, uint32_t k, std::vector<uint8_t>& out) {
++    // premultiplied, so clear texels' colour does not bleed into the edges
++    uint32_t W = w * k, H = h * k;
++    std::vector<float> src(size_t(w) * h * 4);
++    for (size_t i = 0; i < size_t(w) * h; i++) {
++        float a = rgba[i * 4 + 3] / 255.0f;
++        for (int c = 0; c < 3; c++) src[i * 4 + c] = rgba[i * 4 + c] / 255.0f * a;
++        src[i * 4 + 3] = a;
++    }
++    auto cubic = [](float x) {  // Catmull-Rom: sharp, little ringing
++        x = std::fabs(x);
++        if (x < 1) return 1.5f * x * x * x - 2.5f * x * x + 1;
++        if (x < 2) return -0.5f * x * x * x + 2.5f * x * x - 4 * x + 2;
++        return 0.0f;
++    };
++    auto pass = [&](const std::vector<float>& in, uint32_t iw, uint32_t ih, bool horiz, uint32_t on) {
++        uint32_t ow = horiz ? on : iw, oh = horiz ? ih : on, n = horiz ? iw : ih;
++        std::vector<float> o(size_t(ow) * oh * 4);
++        for (uint32_t d = 0; d < on; d++) {
++            float f = (d + 0.5f) * float(n) / float(on) - 0.5f;
++            int i0 = int(std::floor(f));
++            float wt[4], sum = 0;
++            for (int t = 0; t < 4; t++) sum += wt[t] = cubic(f - float(i0 - 1 + t));
++            for (int t = 0; t < 4; t++) wt[t] /= sum;
++            uint32_t lines = horiz ? ih : iw;
++            for (uint32_t l = 0; l < lines; l++) {
++                float acc[4] = {};
++                for (int t = 0; t < 4; t++) {
++                    int j = std::clamp(i0 - 1 + t, 0, int(n) - 1);
++                    size_t at = horiz ? (size_t(l) * iw + j) * 4 : (size_t(j) * iw + l) * 4;
++                    for (int c = 0; c < 4; c++) acc[c] += wt[t] * in[at + c];
++                }
++                size_t to = horiz ? (size_t(l) * ow + d) * 4 : (size_t(d) * ow + l) * 4;
++                for (int c = 0; c < 4; c++) o[to + c] = acc[c];
++            }
++        }
++        return o;
++    };
++    std::vector<float> big = pass(pass(src, w, h, true, W), W, h, false, H);
++    // unsharp mask: the difference from a blur about one source texel wide, added back
++    std::vector<float> blur = big;
++    int r = int(k);
++    for (int axis = 0; axis < 2; axis++) {
++        std::vector<float> t = blur;
++        for (uint32_t y = 0; y < H; y++)
++            for (uint32_t x = 0; x < W; x++) {
++                float acc[4] = {};
++                for (int o = -r; o <= r; o++) {
++                    int xx = axis ? int(x) : std::clamp(int(x) + o, 0, int(W) - 1);
++                    int yy = axis ? std::clamp(int(y) + o, 0, int(H) - 1) : int(y);
++                    for (int c = 0; c < 4; c++) acc[c] += t[(size_t(yy) * W + xx) * 4 + c];
++                }
++                for (int c = 0; c < 4; c++) blur[(size_t(y) * W + x) * 4 + c] = acc[c] / float(2 * r + 1);
++            }
++    }
++    out.resize(size_t(W) * H * 4);
++    for (size_t i = 0; i < size_t(W) * H; i++) {
++        float v[4];
++        for (int c = 0; c < 4; c++) v[c] = std::clamp(big[i * 4 + c] + 0.8f * (big[i * 4 + c] - blur[i * 4 + c]), 0.0f, 1.0f);
++        float a = v[3];
++        for (int c = 0; c < 3; c++) out[i * 4 + c] = uint8_t(std::clamp(a > 0 ? v[c] / a : 0.0f, 0.0f, 1.0f) * 255 + 0.5f);
++        out[i * 4 + 3] = uint8_t(a * 255 + 0.5f);
++    }
++}
++
++void MakeLevels(Image& img) {
++    if (img.levels.empty() || (img.format != Format::RGBA8 && img.format != Format::BGRA8)) return;
++    img.levels.resize(1);
++    for (uint32_t lw = img.width, lh = img.height; lw > 1 || lh > 1;) {
++        uint32_t nw, nh;
++        std::vector<uint8_t> next = Halve(img.levels.back(), lw, lh, nw, nh);
++        img.levels.push_back(std::move(next));
++        lw = nw;
++        lh = nh;
++    }
++}
++
++bool DecodePng(const uint8_t* data, size_t size, Image& img) {
++    img = Image{};
++    int w = 0, h = 0, comp = 0;
++    stbi_uc* px = stbi_load_from_memory(data, int(size), &w, &h, &comp, 4);
++    if (!px) return false;
++    if (w <= 0 || h <= 0 || w > 16384 || h > 16384) {
++        stbi_image_free(px);
++        return false;
++    }
++    img.width = uint32_t(w);
++    img.height = uint32_t(h);
++    img.format = Format::RGBA8;
++    img.levels.emplace_back(px, px + size_t(w) * size_t(h) * 4);
++    stbi_image_free(px);
++    for (uint32_t lw = img.width, lh = img.height; lw > 1 || lh > 1;) {
++        uint32_t nw, nh;
++        std::vector<uint8_t> next = Halve(img.levels.back(), lw, lh, nw, nh);
++        img.levels.push_back(std::move(next));
++        lw = nw;
++        lh = nh;
++    }
++    return true;
++}
++
++bool WritePng(const std::filesystem::path& file, uint32_t width, uint32_t height, const std::vector<uint8_t>& rgba) {
++    if (!width || !height || rgba.size() < size_t(width) * height * 4) return false;
++    std::vector<uint8_t> out;
++    auto sink = [](void* ctx, void* data, int size) {
++        auto* v = static_cast<std::vector<uint8_t>*>(ctx);
++        v->insert(v->end(), static_cast<uint8_t*>(data), static_cast<uint8_t*>(data) + size);
++    };
++    if (!stbi_write_png_to_func(sink, &out, int(width), int(height), 4, rgba.data(), int(width * 4))) return false;
++    std::error_code ec;
++    std::filesystem::create_directories(file.parent_path(), ec);
++    // written beside it and moved into place, so a pack maker never sees half a file
++    std::filesystem::path tmp = file;
++    tmp += ".part";
++    {
++        std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
++        if (!f) return false;
++        f.write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
++        if (!f) return false;
++    }
++    std::filesystem::rename(tmp, file, ec);
++    return !ec;
++}
++
++void WritePngLater(std::filesystem::path file, uint32_t width, uint32_t height, std::vector<uint8_t> rgba) {
++    Writes& q = Queue();
++    std::lock_guard lock(q.lock);
++    q.queue.push_back({std::move(file), width, height, std::move(rgba)});
++    q.cv.notify_one();
++    if (q.thread) return;
++    q.thread = true;
++    std::thread([&q] {
++        for (;;) {
++            PendingPng p;
++            {
++                std::unique_lock lock(q.lock);
++                q.cv.wait(lock, [&q] { return !q.queue.empty(); });
++                p = std::move(q.queue.front());
++                q.queue.pop_front();
++            }
++            std::error_code ec;
++            if (!std::filesystem::exists(p.file, ec)) WritePng(p.file, p.w, p.h, p.rgba);
++        }
++    }).detach();
++}
++
++bool ReadDds(const std::filesystem::path& file, Image& img) {
++    img = Image{};
++    std::ifstream f(file, std::ios::binary);
++    if (!f) return false;
++    std::vector<uint8_t> b((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
++    if (b.size() < 4 + kHeaderBytes || Get(b, 0) != kMagic) return false;
++    const size_t o = 4;
++    if (Get(b, o) != kHeaderBytes || Get(b, o + kPfSize) != 32) return false;
++    uint32_t w = Get(b, o + kHdrWidth), h = Get(b, o + kHdrHeight);
++    uint32_t mips = (Get(b, o + kHdrFlags) & kFlagMips) ? std::max(Get(b, o + kHdrMips), 1u) : 1;
++    uint32_t pf = Get(b, o + kPfFlags), cc = Get(b, o + kPfFourCC);
++    size_t data = 4 + kHeaderBytes;
++    Format fmt = Format::Unknown;
++    if (pf & kPfFourCCFlag) {
++        if (cc == kDxt1) fmt = Format::BC1;
++        else if (cc == kDxt3) fmt = Format::BC2;
++        else if (cc == kDxt5) fmt = Format::BC3;
++        else if (cc == kDx10 && b.size() >= data + kDx10Bytes) {
++            fmt = FromDxgi(Get(b, data));
++            if (Get(b, data + 4) != kDimension2D || Get(b, data + 12) > 1) return false;  // 2D, one image
++            data += kDx10Bytes;
++        }
++    } else if ((pf & kPfRgb) && Get(b, o + kPfBits) == 32) {
++        uint32_t r = Get(b, o + kPfR), bl = Get(b, o + kPfB);
++        if (r == 0x00FF0000u && bl == 0x000000FFu) fmt = Format::BGRA8;
++        else if (r == 0x000000FFu && bl == 0x00FF0000u) fmt = Format::RGBA8;
++    }
++    if (!Supported(fmt) || !w || !h || w > 16384 || h > 16384) return false;
++    img.width = w;
++    img.height = h;
++    img.format = fmt;
++    for (uint32_t l = 0; l < mips && l < 15; l++) {
++        uint32_t lw = std::max(w >> l, 1u), lh = std::max(h >> l, 1u);
++        size_t n = size_t(RowBytes(fmt, lw)) * Rows(fmt, lh);
++        if (data + n > b.size()) break;  // a truncated chain keeps the levels it has
++        img.levels.emplace_back(b.begin() + std::ptrdiff_t(data), b.begin() + std::ptrdiff_t(data + n));
++        data += n;
++        if (lw == 1 && lh == 1) break;
++    }
++    return !img.levels.empty();
++}
++
++void Library::Scan(const std::filesystem::path& dir, const std::string& skip) {
++    files_.clear();
++    std::error_code ec;
++    if (!std::filesystem::is_directory(dir, ec)) return;
++    for (auto it = std::filesystem::recursive_directory_iterator(dir, ec);
++         !ec && it != std::filesystem::recursive_directory_iterator(); it.increment(ec)) {
++        if (it.depth() == 0 && it->is_directory(ec) && it->path().filename() == skip) {
++            it.disable_recursion_pending();
++            continue;
++        }
++        if (!it->is_regular_file(ec)) continue;
++        const auto& p = it->path();
++        std::string ext = p.extension().string();
++        std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) { return char(std::tolower(c)); });
++        std::string stem = p.stem().string();
++        if ((ext != ".dds" && ext != ".png") || stem.size() < 16) continue;
++        auto hex = [&](size_t at, uint64_t& h) {
++            h = 0;
++            for (size_t i = at; i < at + 16; i++) {
++                char c = stem[i];
++                uint32_t v = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : 99;
++                if (v >= 16) return false;
++                h = h << 4 | v;
++            }
++            return true;
++        };
++        auto sep = [](char c) { return c == '_' || c == '-' || c == ' '; };
++        uint64_t h;
++        size_t tail = stem.size() - 16;
++        // ROTK Fix's names end in the 16 digits (256x64_0123456789abcdef, any prefix); older ones here began with them
++        if ((hex(tail, h) && (tail == 0 || sep(stem[tail - 1]))) || (hex(0, h) && (stem.size() == 16 || sep(stem[16]))))
++            files_.emplace_back(h, p);
++    }
++    std::sort(files_.begin(), files_.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
++}
++
++const std::filesystem::path* Library::Find(uint64_t hash) const {
++    auto it = std::lower_bound(files_.begin(), files_.end(), hash,
++                               [](const auto& e, uint64_t h) { return e.first < h; });
++    return it != files_.end() && it->first == hash ? &it->second : nullptr;
++}
++
++// ---- live AI upscaling ----
++LiveTexture g_live = nullptr;
++LiveInfer g_live_infer = nullptr;
++
++namespace {
++struct LiveJob {
++    uint64_t hash;
++    uint32_t w, h;
++    std::vector<uint8_t> rgba;
++};
++struct Live {
++    std::mutex lock;
++    std::condition_variable cv;
++    std::deque<LiveJob> todo;
++    std::deque<std::pair<uint64_t, Image>> done;
++    std::unordered_set<uint64_t> asked;
++    std::filesystem::path tool, cache;
++    bool thread = false, broken = false;
++};
++Live& L() {
++    static Live* l = new Live;
++    return *l;
++}
++
++// the upscaler over a folder of PNGs: true when it ran and ended well. No window, lowest priority, so the game keeps
++// the processor; it shares the GPU, a tile at a time
++bool RunTool(const std::filesystem::path& tool, const std::filesystem::path& in, const std::filesystem::path& out) {
++    std::wstring cmd = L"\"" + tool.wstring() + L"\" -i \"" + in.wstring() + L"\" -o \"" + out.wstring() +
++                       L"\" -n realesrgan-x4plus-anime -s 4 -t 0 -j 2:2:4 -f png";
++    STARTUPINFOW si{sizeof(si)};
++    si.dwFlags = STARTF_USESHOWWINDOW;
++    si.wShowWindow = SW_HIDE;
++    PROCESS_INFORMATION pi{};
++    std::wstring dir = tool.parent_path().wstring();
++    if (!CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW | IDLE_PRIORITY_CLASS, nullptr,
++                        dir.c_str(), &si, &pi))
++        return false;
++    WaitForSingleObject(pi.hProcess, 120000);
++    DWORD code = 1;
++    GetExitCodeProcess(pi.hProcess, &code);
++    CloseHandle(pi.hThread);
++    CloseHandle(pi.hProcess);
++    return code == 0;
++}
++
++void Worker() {
++    Live& l = L();
++    std::error_code ec;
++    if (g_live_infer) {
++        // the model loaded now (LiveWarm), on a tiny picture whose result is dropped
++        std::vector<uint8_t> dummy(8 * 8 * 4, 0), out;
++        auto t0 = std::chrono::steady_clock::now();
++        g_live_infer(dummy, 8, 8, out);
++        LOGR("live upscale: model loaded in %.0f ms",
++             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
++    }
++    for (;;) {
++        std::vector<LiveJob> batch;
++        {
++            std::unique_lock lock(l.lock);
++            l.cv.wait(lock, [&l] { return !l.todo.empty(); });
++        }
++        if (g_live_infer) {
++            // the model built in and kept loaded: one picture at a time, straight away
++            LiveJob j;
++            {
++                std::lock_guard lock(l.lock);
++                j = std::move(l.todo.front());
++                l.todo.pop_front();
++            }
++            auto t0 = std::chrono::steady_clock::now();
++            Image img;
++            img.width = j.w * 4;
++            img.height = j.h * 4;
++            img.format = Format::RGBA8;
++            if (!g_live_infer(j.rgba, j.w, j.h, img.levels.emplace_back())) continue;
++            const std::vector<uint8_t> top = img.levels[0];
++            MakeLevels(img);
++            double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
++            static int told = 0;
++            if (told++ < 20) LOGR("live upscale: %ux%u picture done in %.0f ms (built in)", j.w, j.h, ms);
++            WritePngLater(l.cache / PngName(j.w, j.h, j.hash), img.width, img.height, top);  // a pack file from now on
++            {
++                std::lock_guard lock(l.lock);
++                l.done.emplace_back(j.hash, std::move(img));
++            }
++            // a pause between pictures (about two frames at 180 fps), so a burst of new text never holds the GPU
++            // from the game for long (Shagg's test: 120 fps while 16 lines went through back to back)
++            std::this_thread::sleep_for(std::chrono::milliseconds(12));
++            continue;
++        }
++        // job 173: most of a run is the upscaler starting (2-4 s), so pictures are gathered until none has come for
++        // a second (a level's or a menu's pictures arrive together as it loads), then all go in one run
++        for (size_t seen = 0;;) {
++            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
++            std::lock_guard lock(l.lock);
++            if (l.todo.size() == seen || l.todo.size() >= 512) break;
++            seen = l.todo.size();
++        }
++        {
++            std::lock_guard lock(l.lock);
++            while (!l.todo.empty() && batch.size() < 512) {
++                batch.push_back(std::move(l.todo.front()));
++                l.todo.pop_front();
++            }
++        }
++        std::filesystem::path in = l.cache / "work_in", out = l.cache / "work_out";
++        std::filesystem::remove_all(in, ec);
++        std::filesystem::remove_all(out, ec);
++        std::filesystem::create_directories(in, ec);
++        std::filesystem::create_directories(out, ec);
++        for (const LiveJob& j : batch) WritePng(in / PngName(j.w, j.h, j.hash), j.w, j.h, j.rgba);
++        auto t0 = std::chrono::steady_clock::now();
++        bool ran = RunTool(l.tool, in, out);
++        double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
++        int got = 0;
++        for (const LiveJob& j : batch) {
++            std::filesystem::path f = out / PngName(j.w, j.h, j.hash);
++            Image img;
++            if (!ran || !ReadPng(f, img)) continue;
++            std::filesystem::rename(f, l.cache / PngName(j.w, j.h, j.hash), ec);  // a pack file from now on
++            got++;
++            std::lock_guard lock(l.lock);
++            l.done.emplace_back(j.hash, std::move(img));
++        }
++        static int told = 0;
++        if (told++ < 20 || !ran)
++            LOGR("live upscale: %d of %zu pictures done in %.0f ms%s", got, batch.size(), ms,
++                 ran ? "" : " (the upscaler did not run: is realesrgan beside the exe?)");
++        if (!ran) {
++            std::lock_guard lock(l.lock);
++            l.broken = true;  // not tried again this session
++            l.todo.clear();
++            return;
++        }
++    }
++}
++}  // namespace
++
++void LiveConfigure(const std::filesystem::path& tool, const std::filesystem::path& cache) {
++    Live& l = L();
++    std::lock_guard lock(l.lock);
++    l.tool = tool;
++    l.cache = cache;
++}
++
++void LiveWarm() {
++    Live& l = L();
++    std::lock_guard lock(l.lock);
++    if (l.broken || l.tool.empty() || l.thread) return;
++    l.thread = true;
++    std::error_code ec;
++    std::filesystem::create_directories(l.cache, ec);
++    std::thread(Worker).detach();
++}
++
++void LiveSubmit(uint64_t hash, uint32_t width, uint32_t height, std::vector<uint8_t> rgba) {
++    Live& l = L();
++    std::lock_guard lock(l.lock);
++    if (l.broken || l.tool.empty() || !l.asked.insert(hash).second) return;
++    l.todo.push_back({hash, width, height, std::move(rgba)});
++    l.cv.notify_one();
++    if (l.thread) return;
++    l.thread = true;
++    std::error_code ec;
++    std::filesystem::create_directories(l.cache, ec);
++    std::thread(Worker).detach();
++}
++
++bool LiveTake(uint64_t& hash, Image& img) {
++    Live& l = L();
++    std::lock_guard lock(l.lock);
++    if (l.done.empty()) return false;
++    hash = l.done.front().first;
++    img = std::move(l.done.front().second);
++    l.done.pop_front();
++    return true;
++}
++
++}  // namespace gpu::pack
+diff --git "a/C:\\CrimsonSkies-Recomp\\work\\171\\orig\\vk.cpp" "b/C:\\CrimsonSkies-Recomp\\sdk\\runtime\\gpu\\vk.cpp"
+index 4a1511a..23d3e82 100644
+--- "a/C:\\CrimsonSkies-Recomp\\work\\171\\orig\\vk.cpp"
++++ "b/C:\\CrimsonSkies-Recomp\\sdk\\runtime\\gpu\\vk.cpp"
+@@ -346,6 +346,8 @@ bool VkBackend::Init(uint32_t width, uint32_t height) {
+     }
+     if (app::Get().texture_replace) pack_lib_.Scan(app::TextureDir(), "dump");
+     if (pack_lib_.Size()) LOGR("texture pack: %zu replacement files under %s", pack_lib_.Size(), app::TextureDir().string().c_str());
++    // live AI upscaling (pack::g_live): the upscaler beside the exe, its results kept under textures/live
++    pack::LiveConfigure(app::ExeDir() / "realesrgan" / "realesrgan-ncnn-vulkan.exe", app::TextureDir() / "live");
+     if (app::Get().texture_dump) LOGR("texture pack: dumping textures to %s", (app::TextureDir() / "dump").string().c_str());
+     LOGR("vulkan: phase 1 backend: targets, clears, draws and the front buffer; copies and read-backs not yet");
+     return true;
+@@ -1692,9 +1694,10 @@ bool VkBackend::UploadTexture(Tex& tx, const uint8_t* p, const uint32_t* colours
+                       : fi.host == Host::BC3 ? pack::Format::BC3
+                                              : pack::Format::Unknown;
+     // linear textures only for a game's own replacements (g_builtin_contents), never dumped
+-    bool packable = !d.cube && d.depth == 1 && (!d.linear || pack::g_builtin_contents) && pack::Supported(pf) &&
++    bool packable = !d.cube && d.depth == 1 && (!d.linear || pack::g_builtin_contents || pack::g_live) &&
++                    pack::Supported(pf) &&
+                     (pack_lib_.Size() || app::Get().texture_dump || pack::g_builtin || pack::g_builtin_contents ||
+-                     pack::g_upscale);
++                     pack::g_upscale || pack::g_live);
+     std::vector<std::vector<uint8_t>> levels;
+     for (uint32_t f = 0; f < (d.cube ? 6u : 1u); f++) {
+         for (uint32_t l = 0; l < tx.levels; l++) {
+@@ -1774,7 +1777,18 @@ void VkBackend::TexturePack(Tex& tx, const uint8_t* p, const uint32_t* colours,
+     }
+     tx.pack_hash = h;
+     const std::filesystem::path* file = pack_lib_.Find(h);
+-    if (!file && !pack::g_builtin && !pack::g_builtin_contents && !pack::g_upscale) return;
++    if (!file && pack::g_live && !pack_cache_.count(h) && pack::g_live(h, d.width, d.height, d.format, d.linear)) {
++        // live AI upscaling: level 0 to the upscaler's thread; drawn as it is until the result comes back
++        std::vector<uint8_t> px, rgba;
++        uint32_t pitch = 0;
++        DecodeLevel(d, 0, 0, p, colours, px, pitch);
++        uint32_t rb = pack::RowBytes(pf, d.width), rows = pack::Rows(pf, d.height);
++        std::vector<uint8_t> packed(size_t(rb) * rows);
++        for (uint32_t y = 0; y < rows && size_t(y + 1) * pitch <= px.size(); y++)
++            std::memcpy(&packed[size_t(y) * rb], &px[size_t(y) * pitch], std::min(rb, pitch));
++        if (pack::ToRgba(pf, d.width, d.height, packed, rgba)) pack::LiveSubmit(h, d.width, d.height, std::move(rgba));
++    }
++    if (!file && !pack::g_builtin && !pack::g_builtin_contents && !pack::g_upscale && !pack::g_live) return;
+     if (!file && d.linear && tx.own.image && tx.own_hash == h) {
+         // the same contents as last time: the picture made then
+         tx.repl = tx.own.view;
+@@ -2947,6 +2961,28 @@ void VkBackend::Present(const Surface& front) {
+     VkCommandBuffer cb = Cmd();
+     if (!cb) return;
+     EndRendering();
++    {
++        // live AI upscaling: the pictures finished since the last frame, drawn from the next one by every texture
++        // showing those contents (a texture pack file from now on, kept under textures/live)
++        uint64_t lh = 0;
++        pack::Image limg;
++        while (pack::LiveTake(lh, limg)) {
++            PackTex& pt = pack_cache_[lh];
++            if (pt.img.view) continue;
++            if (!CreatePackTexture(limg, pack::Name(lh), pt.img)) continue;
++            pt.w = limg.width;
++            pt.h = limg.height;
++            for (auto& [key, t2] : textures_)
++                if (t2.pack_hash == lh && !t2.repl) {
++                    t2.repl = pt.img.view;
++                    t2.repl_w = pt.w;
++                    t2.repl_h = pt.h;
++                }
++        }
++        cb = Cmd();  // a texture's upload may have begun a new command buffer
++        if (!cb) return;
++        EndRendering();
++    }
+     Frame& f = frames_[frame_];
+     uint32_t index = 0;
+     VkResult r = vkAcquireNextImageKHR(device_, swap_, UINT64_MAX, f.acquired, VK_NULL_HANDLE, &index);

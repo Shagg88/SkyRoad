@@ -1,0 +1,178 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index 2de9dd6..eb79e73 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -96,7 +96,7 @@ struct Settings {
+     uint32_t frame_generation = 0;
+     uint32_t frame_generation_frames = 2;  // 2x, 3x, 4x: the drawn frame and 1-3 made up (3x and 4x with DLSS on RTX 50, XeSS on Intel)
+     bool hdr = false;                      // HDR output on an HDR screen (Windows HDR on), read at start
+-    uint32_t renderer = 0;                 // 0 Direct3D 12, 1 Vulkan (in development; Direct3D 12 if it can't start), read at start
++    uint32_t renderer = 0;                 // 0 Direct3D 12, 1 Vulkan (Direct3D 12 if it can't start), read at start
+     uint32_t colour_look = 0;              // 0 original, 1 film, 2 vivid, 3 dark fantasy
+     uint32_t look_strength = 100;          // 0 to 100, how much of the look
+     // [input], as ROTK Fix's controller options; 0 deadzone and threshold leave it to the game, as on the console
+@@ -199,7 +199,7 @@ float FrameAspect();
+ extern float g_max_frame_aspect;
+ // the narrowest frame a game draws at its own shape (16:9 unless it handles narrower ones, 16:10 say: 3:2 at least)
+ extern float g_min_frame_aspect;
+-// Direct3D 12 couldn't start and the Vulkan renderer (still in development) took over: a note in the corner says so
++// Direct3D 12 couldn't start and the Vulkan renderer took over: a note in the corner says so
+ // for the first seconds (d3d8.cpp, overlay.cpp; the Wine / Mac review)
+ extern bool g_vulkan_fallback;
+ 
+@@ -301,7 +301,7 @@ struct GameInfo {
+     const char* discord_app_id = nullptr;
+     std::string (*activity)() = nullptr;        // "Helm's Deep"
+     std::string (*activity_state)() = nullptr;  // "As Gandalf", "Co-op"
+-    // [graphics] renderer: the Vulkan choice's name in this game (nullptr: "Vulkan (in development)")
++    // [graphics] renderer: the Vulkan choice's name in this game (nullptr: "Vulkan")
+     const char* vulkan_label = nullptr;
+ };
+ extern const GameInfo kGame;
+diff --git a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+index 7eb30c1..abedba3 100644
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -530,8 +530,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
+         // exit code the launcher shows in the player's language, not the log's addresses (a Reddit report, 1 Nov)
+         if (kernel::g_boot_wrong_release)
+             app::Fail(app::kExitWrongRelease,
+-                      L"This copy of the game is a different version from the US release this port was made from, so it "
+-                      L"can't start. Only the US version is supported for now (Athelas' language packs work on top of it).");
++                      L"This copy of the game is a different version from the one this port was made from, so it can't "
++                      L"start. Check that the disc's files are in the folder for that disc (see the README).");
+         MessageBoxW(app::g_hwnd, L"The game failed to start, see the log in the logs folder.", app::kGame.short_title,
+                     MB_ICONERROR);
+         return 1;
+diff --git a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+index 8d64a6b..95363b6 100644
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -694,14 +694,14 @@ void DrawOverlay(double) {
+         ImGui::GetForegroundDrawList()->AddText(nullptr, f, ImVec2(v->Pos.x + v->Size.x - w - f, v->Pos.y + f * 0.8f),
+                                                 IM_COL32(255, 220, 90, 230), text);
+     }
+-    if (g_vulkan_fallback) {   // the first 12 s: Direct3D 12 couldn't start, so Vulkan (in development) draws the game
++    if (g_vulkan_fallback) {   // the first 12 s: Direct3D 12 couldn't start, so Vulkan draws the game
+         static const double t0 = ImGui::GetTime();
+         if (ImGui::GetTime() - t0 < 12.0) {
+             const ImGuiViewport* v = ImGui::GetMainViewport();
+             float f = ImGui::GetFontSize() * UiScale();
+             ImGui::GetForegroundDrawList()->AddText(nullptr, f, ImVec2(v->Pos.x + f, v->Pos.y + v->Size.y - f * 2.0f),
+                                                     IM_COL32(255, 220, 90, 230),
+-                                                    "Direct3D 12 couldn't start: the Vulkan renderer (still in development) is drawing the game");
++                                                    "Direct3D 12 couldn't start: the Vulkan renderer is drawing the game");
+         }
+     }
+     DrawSubtitles(UiScale());
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 9c43c0d..5da22ed 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -115,10 +115,10 @@ std::vector<cfg::Desc> SettingsList() {
+          "screens, so this brightens what it drew rather than adding detail. On other screens the picture stays as it is.",
+          &s.hdr},
+         {"graphics", "renderer", Type::Choice, "Renderer",
+-         "Direct3D 12 is the tested renderer. Vulkan is still being made: it draws the game but is untested and lacks "
+-         "anti-aliasing, HDR and the upscalers. If it can't start, Direct3D 12 is used; if Direct3D 12 can't start (some "
+-         "Wine and Mac set-ups), Vulkan is used and a note says so. Takes effect at the next start.",
+-         nullptr, &s.renderer, nullptr, 0, 0, {"0", "1"}, nullptr, nullptr, {"Direct3D 12", kGame.vulkan_label ? kGame.vulkan_label : "Vulkan (in development)"}},
++         "Direct3D 12 has every option. Vulkan has every option but the upscalers (DLSS, FSR) and frame generation. If "
++         "Vulkan can't start, Direct3D 12 is used; if Direct3D 12 can't start (some Wine and Mac set-ups), Vulkan is used "
++         "and a note says so. Takes effect at the next start.",
++         nullptr, &s.renderer, nullptr, 0, 0, {"0", "1"}, nullptr, nullptr, {"Direct3D 12", kGame.vulkan_label ? kGame.vulkan_label : "Vulkan"}},
+         {"graphics", "widescreen", Type::Bool, "Widescreen correction",
+          "Shows more at the sides. Off keeps the original 4:3 picture, with bars at the sides.", &s.widescreen, nullptr,
+          nullptr, 0, 0, {}, "widescreen"},
+@@ -271,10 +271,11 @@ std::vector<cfg::Desc> SettingsList() {
+                  "While the ranged attack is held, moving the mouse aims, as the left stick does on a controller.",
+                  &s.mouse_aim});
+     l.push_back({"keyboard", "mouse_sensitivity", Type::Int, "Mouse sensitivity",
+-                 "How far a mouse movement turns the aim, in % (100 is the default).", nullptr, &s.mouse_sensitivity,
++                 "How far a mouse movement steers while the left trigger's key is held (the mouse steers only then), in "
++                 "% (100 is the default).", nullptr, &s.mouse_sensitivity,
+                  nullptr, 10, 400});
+     l.push_back({"keyboard", "mouse_invert_y", Type::Bool, "Invert mouse up/down",
+-                 "Reverses up and down for mouse aiming: moving the mouse forward aims down.", &s.mouse_invert_y});
++                 "Reverses up and down for mouse steering: moving the mouse forward points the nose down.", &s.mouse_invert_y});
+     l.push_back({"keyboard", "mouse_menus", Type::Bool, "Mouse in the menus",
+                  "In the game's menus the mouse wheel moves up and down, a left click chooses and a right click goes "
+                  "back.",
+diff --git a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+index f245ef5..8cf4c8f 100644
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -1,6 +1,8 @@
+-// The Vulkan backend ([graphics] renderer = 1), phase 1 of notes/vulkan-plan.md: instance, device, swapchain, a frame
+-// ring, render targets by console address, Clear, and Present showing the front buffer. Draws are not done yet: every
+-// other call is a safe no-op, logged once.
++// The Vulkan backend ([graphics] renderer = 1): instance, device, swapchain, a frame ring, render targets by console
++// address (multisampled twins for anti-aliasing), clears, draws, copies and read-backs, texture packs, and the screen
++// pass (gamma, sharpening, colour looks, HDR), SMAA and cutscene films, as Direct3D 12 has them. Not here: the upscalers
++// (DLSS, FSR) and frame generation, which are Direct3D 12's. It needs dynamic rendering (Vulkan 1.3, or 1.2 with
++// VK_KHR_dynamic_rendering): without it draws are skipped, logged once.
+ // Init failing (no Vulkan, no 1.2 device, no swapchain) leaves the game on Direct3D 12 (xdk/d3d8.cpp).
+ #ifndef NOMINMAX
+ #define NOMINMAX
+@@ -252,7 +254,7 @@ private:
+     VkDevice device_ = VK_NULL_HANDLE;
+     VkQueue queue_ = VK_NULL_HANDLE;
+     uint32_t family_ = 0;
+-    bool dynamic_rendering_ = false;  // VK 1.3 or VK_KHR_dynamic_rendering; else render passes (for later phases)
++    bool dynamic_rendering_ = false;  // VK 1.3 or VK_KHR_dynamic_rendering (needed: no render-pass path)
+     bool timeline_ = false;           // VK 1.2 timeline semaphores
+ 
+     VkSwapchainKHR swap_ = VK_NULL_HANDLE;
+@@ -399,7 +401,7 @@ bool VkBackend::Init(uint32_t width, uint32_t height) {
+     // live AI upscaling (pack::g_live): the upscaler beside the exe, its results kept under textures/live
+     pack::LiveConfigure(app::ExeDir() / "realesrgan" / "realesrgan-ncnn-vulkan.exe", app::TextureDir() / "live");
+     if (app::Get().texture_dump) LOGR("texture pack: dumping textures to %s", (app::TextureDir() / "dump").string().c_str());
+-    LOGR("vulkan: phase 1 backend: targets, clears, draws and the front buffer; copies and read-backs not yet");
++    LOGR("vulkan: ready (%s)", dynamic_rendering_ ? "dynamic rendering" : "no dynamic rendering: nothing will be drawn");
+     return true;
+ }
+ 
+@@ -1184,7 +1186,7 @@ void VkBackend::ToLayout(VkImage image, bool depth, VkImageLayout& cur, VkImageL
+ }
+ 
+ bool VkBackend::BeginRendering(Target* rt, Target* ds) {
+-    if (!dynamic_rendering_ || !vkCmdBeginRenderingKHR) return false;  // render passes: a later step
++    if (!dynamic_rendering_ || !vkCmdBeginRenderingKHR) return false;  // no render-pass path (see the top)
+     if (rt && ds && (rt->w != ds->w || rt->h != ds->h)) ds = nullptr;
+     if (!rt && !ds) return false;
+     // anti-aliasing: into the twins when all the targets' twins hold the picture; else into the images themselves,
+@@ -1505,10 +1507,10 @@ void VkBackend::Clear(const State& s, uint32_t count, const uint8_t* rects, uint
+         vkCmdClearAttachments(Cmd(), n, at, uint32_t(rs.size()), rs.data());
+         return;
+     }
+-    LOG_FIRST(1, "vulkan: clears need dynamic rendering (render passes are a later step)");
++    LOG_FIRST(1, "vulkan: clears need dynamic rendering, which this graphics driver lacks");
+ }
+ 
+-// ---- phase 1b: draws
++// ---- draws
+ 
+ // D3DBLEND (GL values) as a Vulkan factor; alpha: for the alpha channel, where colour factors read alpha
+ VkBlendFactor VkBlend(uint32_t v, bool alpha) {
+@@ -2374,7 +2376,7 @@ VkPipeline VkBackend::Pipeline(const PipeKey& k) {
+ void VkBackend::Draw(const State& s, uint32_t prim, uint32_t start, uint32_t count, const uint8_t* indices) {
+     if (lost_ || !device_) return;
+     if (!dynamic_rendering_) {
+-        LOG_FIRST(1, "vulkan: draws need dynamic rendering (render passes are a later step)");
++        LOG_FIRST(1, "vulkan: draws need dynamic rendering, which this graphics driver lacks");
+         return;
+     }
+     if (g_draw_observer) g_draw_observer(s);
+diff --git a/sdk/runtime/xdk/d3d8.cpp b/sdk/runtime/xdk/d3d8.cpp
+index b22a811..6eb9308 100644
+--- a/sdk/runtime/xdk/d3d8.cpp
++++ b/sdk/runtime/xdk/d3d8.cpp
+@@ -479,7 +479,7 @@ HLE_STDCALL(Direct3D_CreateDevice, 6) {
+         } else if (!ok) {
+             // Direct3D 12 couldn't start (no d3d12.dll, as under Wine with DXVK alone, or no capable driver):
+             // Vulkan before giving up
+-            LOGR("d3d12: not used, Vulkan instead (the renderer still in development: some effects are missing)");
++            LOGR("d3d12: not used, Vulkan instead (no upscalers or frame generation on Vulkan)");
+             g_backend.reset();
+             g_backend = gpu::CreateVulkanBackend();
+             ok = g_backend->Init(w, h);

@@ -1,0 +1,419 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index dcf384f..015afa4 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -113,6 +113,17 @@ struct Settings {
+     // [keyboard]: keys and mouse buttons press the controller's buttons on one player's port (keys.h)
+     bool keyboard = true;
+     uint32_t keyboard_player = 1;          // 1 or 2
++    // [flight_stick] (patch 0034, Shagg 2026-11-14): a flight stick or HOTAS - a joystick SDL doesn't know as a gamepad
++    // - plays on one player's port, alongside a pad if there is one. Axes are numbered from 1 across the sticks in the
++    // order they were found (a HOTAS whose throttle is a device of its own continues the count); 0 is none.
++    bool flight_stick = true;
++    uint32_t stick_player = 1;             // 1 to 4
++    uint32_t stick_x = 1, stick_y = 2;     // the axes that steer (as the left stick)
++    uint32_t stick_roll = 0;               // the axis that rolls (as the right stick left/right): a twist grip or pedals
++    uint32_t stick_throttle = 0;           // the throttle lever: pushed far forward boosts, pulled far back brakes
++    bool stick_invert_y = false, stick_invert_roll = false, stick_invert_throttle = false;
++    uint32_t stick_axis_deadzone = 4;      // 0 to 50, % of each axis read as centred
++    std::string stick_buttons;             // the stick's buttons 1, 2, ... each an Xbox control (A, RT, Back...); empty: the default
+     std::string keys[keys::kCount];        // each action's keys, comma separated; keys::kDefaults and the game's
+     bool mouse_aim = true;                 // [keyboard] mouse_aim: while the ranged attack is held, the mouse aims (the left stick)
+     uint32_t mouse_sensitivity = 100;      // [keyboard] mouse_sensitivity, percent
+diff --git a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+index 6102342..eb04e98 100644
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -172,7 +172,9 @@ constexpr const char* kLive[] = {
+     "graphics.colour_look", "graphics.look_strength", "graphics.brightness", "graphics.movie_display",
+     "graphics.movie_sharpening", "graphics.cutscene_audio_delay", "input.vibration", "input.stick_deadzone",
+     "input.trigger_threshold", "window.pause_unfocused", "window.mute_unfocused", "window.background_input", "keyboard.mouse_aim", "keyboard.mouse_sensitivity", "keyboard.mouse_invert_y", "keyboard.mouse_menus", "keyboard.enabled",
+-    "keyboard.player", "achievements.notify", "discord.enabled", "system.fast_forward_speed", "system.fast_forward_toggle"};
++    "keyboard.player", "flight_stick.enabled", "flight_stick.player", "flight_stick.steer_x", "flight_stick.steer_y",
++    "flight_stick.roll", "flight_stick.throttle", "flight_stick.invert_y", "flight_stick.invert_roll",
++    "flight_stick.invert_throttle", "flight_stick.deadzone", "achievements.notify", "discord.enabled", "system.fast_forward_speed", "system.fast_forward_toggle"};
+ 
+ bool IsLive(const cfg::Desc& d) {
+     std::string k = std::string(d.section) + "." + d.key;
+@@ -187,7 +189,7 @@ bool IsLive(const cfg::Desc& d) {
+ int PageOf(const cfg::Desc& d) {
+     std::string s = d.section;
+     if (s == "display" || s == "graphics" || s == "textures") return 0;
+-    if (s == "input" || s == "keyboard" || s == "controls" || s == "window") return 1;
++    if (s == "input" || s == "keyboard" || s == "controls" || s == "window" || s == "flight_stick") return 1;
+     if (s == "achievements" || s == "discord") return 2;
+     return 2;
+ }
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index c9c0e0f..9097dad 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -227,6 +227,39 @@ std::vector<cfg::Desc> SettingsList() {
+                  "Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in co-op "
+                  "while the other uses a controller.",
+                  nullptr, &s.keyboard_player, nullptr, 0, 0, {"1", "2"}, nullptr, nullptr, {"Player 1", "Player 2"}});  // stores 1 or 2
++    // [flight_stick] (patch 0034)
++    l.push_back({"flight_stick", "enabled", Type::Bool, "Flight stick",
++                 "Play with a flight stick or HOTAS (Thrustmaster, Logitech, Saitek, VKB...) as well as a controller.",
++                 &s.flight_stick});
++    l.push_back({"flight_stick", "player", Type::Choice, "Flight stick player", "Which player the flight stick plays as.",
++                 nullptr, &s.stick_player, nullptr, 0, 0, {"1", "2", "3", "4"}, nullptr, nullptr,
++                 {"Player 1", "Player 2", "Player 3", "Player 4"}});  // stores 1 to 4
++    l.push_back({"flight_stick", "steer_x", Type::Int, "Stick axis: left / right",
++                 "The stick's axis that steers left and right (as the left stick). The game's log names each axis as "
++                 "you first move it. 0: none.",
++                 nullptr, &s.stick_x, nullptr, 0, 64});
++    l.push_back({"flight_stick", "steer_y", Type::Int, "Stick axis: up / down",
++                 "The stick's axis that steers up and down. 0: none.", nullptr, &s.stick_y, nullptr, 0, 64});
++    l.push_back({"flight_stick", "roll", Type::Int, "Stick axis: roll",
++                 "The axis that rolls the plane (as the right stick left / right): a twist grip or rudder pedals. 0: "
++                 "none.",
++                 nullptr, &s.stick_roll, nullptr, 0, 64});
++    l.push_back({"flight_stick", "throttle", Type::Int, "Stick axis: throttle",
++                 "The throttle lever: fly with it in the middle; pushed far forward it boosts (Y), pulled far back it brakes "
++                 "(B). 0: none.",
++                 nullptr, &s.stick_throttle, nullptr, 0, 64});
++    l.push_back({"flight_stick", "invert_y", Type::Bool, "Invert stick up / down", "", &s.stick_invert_y});
++    l.push_back({"flight_stick", "invert_roll", Type::Bool, "Invert roll", "", &s.stick_invert_roll});
++    l.push_back({"flight_stick", "invert_throttle", Type::Bool, "Invert throttle",
++                 "For a throttle that reads backwards (boosting when pulled back).", &s.stick_invert_throttle});
++    l.push_back({"flight_stick", "deadzone", Type::Int, "Stick deadzone",
++                 "How far each stick axis must move before it counts, in % of its travel.", nullptr,
++                 &s.stick_axis_deadzone, nullptr, 0, 50});
++    l.push_back({"flight_stick", "buttons", Type::String, "Stick buttons",
++                 "What the stick's buttons do, from button 1 on, separated by commas: A, B, X, Y, Black, White, LT, "
++                 "RT, Back, Start, LS, RS, Up, Down, Left, Right or none. Empty: trigger RT, thumb LT, then A, X, Y, "
++                 "B, Black, White, Back, Start, RS, LS. The first hat is the D-pad.",
++                 nullptr, nullptr, &s.stick_buttons});
+     l.push_back({"keyboard", "mouse_aim", Type::Bool, "Mouse aiming",
+                  "While the ranged attack is held, moving the mouse aims, as the left stick does on a controller.",
+                  &s.mouse_aim});
+diff --git a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+index 778b429..8801733 100644
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -2,7 +2,10 @@
+ #include "core/input.h"
+ 
+ #include <algorithm>
++#include <cctype>
+ #include <cmath>
++#include <string>
++#include <vector>
+ #include <cstdlib>
+ #include <cstring>
+ #include <iterator>
+@@ -57,6 +60,89 @@ bool g_sdl = false;
+ bool g_wine = false;   // Init: running under Wine / Proton
+ bool g_steam_launched = false;   // Init: Steam started the game with Steam Input (Wine/Proton)
+ SDL_Gamepad* g_pads[4] = {};
++// [flight_stick] (patch 0034): joysticks SDL doesn't know as gamepads (flight sticks, throttles, pedals). Each keeps
++// its place (slot) while unplugged, so the axis and button numbers of the others don't shift, and takes it again when
++// it comes back; at start they are placed in a fixed order (vendor, product, name), not the order Windows lists them.
++struct Stick {
++    SDL_Joystick* js = nullptr;   // null while unplugged
++    SDL_GUID guid{};
++    bool known = false;           // the slot is taken (by a device present or one that was)
++    int axes = 0, buttons = 0;
++    uint64_t opened = 0;          // SDL_GetTicks when opened: its resting state is read once SDL has reported it
++    bool ready = false, used = false;
++    int rest[64] = {};
++    bool centred[64] = {};
++    bool held[128] = {};          // buttons down when first read: they count only after being let go
++};
++Stick g_sticks[4];
++
++bool SameGuid(const SDL_GUID& a, const SDL_GUID& b) { return std::memcmp(a.data, b.data, sizeof(a.data)) == 0; }
++
++void AddStick(SDL_JoystickID id) {
++    if (SDL_IsGamepad(id)) return;
++    // pads SDL has no mapping for, and pads' parts listed on their own (motion sensors; a Steam Deck or Steam
++    // Controller's other listings), are not flight sticks (review)
++    const char* name0 = SDL_GetJoystickNameForID(id);
++    if (SDL_GetJoystickTypeForID(id) == SDL_JOYSTICK_TYPE_GAMEPAD || SDL_GetJoystickVendorForID(id) == 0x28DE ||
++        (name0 && std::strstr(name0, "Motion Sensors")))
++        return;
++    for (const Stick& k : g_sticks)
++        if (k.js && SDL_GetJoystickID(k.js) == id) return;
++    SDL_GUID guid = SDL_GetJoystickGUIDForID(id);
++    Stick* slot = nullptr;
++    for (Stick& k : g_sticks)
++        if (k.known && !k.js && SameGuid(k.guid, guid)) { slot = &k; break; }   // back in its own place
++    if (!slot)
++        for (Stick& k : g_sticks)
++            if (!k.known) { slot = &k; break; }
++    if (!slot) {
++        LOGR("input: %s left out: four flight sticks already", name0 ? name0 : "a joystick");
++        return;
++    }
++    SDL_Joystick* js = SDL_OpenJoystick(id);
++    if (!js) return;
++    int axes = SDL_GetNumJoystickAxes(js), buttons = SDL_GetNumJoystickButtons(js), hats = SDL_GetNumJoystickHats(js);
++    if (axes < 1 && buttons < 1) {
++        SDL_CloseJoystick(js);
++        return;
++    }
++    if (slot->known && (slot->axes != axes || slot->buttons != buttons)) *slot = Stick{};
++    slot->js = js;
++    slot->guid = guid;
++    slot->known = true;
++    slot->axes = std::min(axes, 64);
++    slot->buttons = std::min(buttons, 128);
++    slot->opened = SDL_GetTicks();
++    slot->ready = slot->used = false;
++    int first = 1;
++    for (Stick* o = g_sticks; o != slot; o++) first += o->axes;
++    LOGR("input: flight stick %d plugged in: %s (vendor %04X product %04X, type %d): axes %d to %d, %d buttons, %d hats",
++         int(slot - g_sticks) + 1, name0 ? name0 : "?", SDL_GetJoystickVendor(js), SDL_GetJoystickProduct(js),
++         int(SDL_GetJoystickType(js)), first, first + slot->axes - 1, buttons, hats);
++}
++
++void RemoveStick(SDL_JoystickID id) {
++    for (int i = 0; i < 4; i++)
++        if (g_sticks[i].js && SDL_GetJoystickID(g_sticks[i].js) == id) {
++            SDL_CloseJoystick(g_sticks[i].js);
++            g_sticks[i].js = nullptr;   // the place is kept for it
++            LOGR("input: flight stick %d unplugged", i + 1);
++        }
++}
++
++// at start: in a fixed order (vendor, product, name), so the numbers don't change with Windows' listing order
++void AddSticks(SDL_JoystickID* ids, int n) {
++    std::vector<SDL_JoystickID> v(ids, ids + n);
++    std::sort(v.begin(), v.end(), [](SDL_JoystickID a, SDL_JoystickID b) {
++        uint32_t ka = (uint32_t(SDL_GetJoystickVendorForID(a)) << 16) | SDL_GetJoystickProductForID(a);
++        uint32_t kb = (uint32_t(SDL_GetJoystickVendorForID(b)) << 16) | SDL_GetJoystickProductForID(b);
++        if (ka != kb) return ka < kb;
++        const char* na = SDL_GetJoystickNameForID(a);
++        const char* nb = SDL_GetJoystickNameForID(b);
++        return std::strcmp(na ? na : "", nb ? nb : "") < 0;
++    });
++    for (SDL_JoystickID id : v) AddStick(id);
++}
+ 
+ // a pad that can stand in for Steam's virtual one (above)
+ bool IsSubstitute(SDL_Gamepad* p) {
+@@ -166,6 +252,8 @@ void UpdatePads() {
+     while (SDL_PeepEvents(&e, 1, SDL_GETEVENT, SDL_EVENT_FIRST, SDL_EVENT_LAST) == 1) {
+         if (e.type == SDL_EVENT_GAMEPAD_ADDED) AddPad(e.gdevice.which);
+         else if (e.type == SDL_EVENT_GAMEPAD_REMOVED) RemovePad(e.gdevice.which);
++        else if (e.type == SDL_EVENT_JOYSTICK_ADDED) AddStick(e.jdevice.which);    // a gamepad is left to AddPad
++        else if (e.type == SDL_EVENT_JOYSTICK_REMOVED) RemoveStick(e.jdevice.which);
+     }
+ }
+ 
+@@ -211,10 +299,206 @@ void Init() {
+         for (int i = 0; i < count; i++) AddPad(ids[i]);
+         SDL_free(ids);
+     }
++    if (SDL_JoystickID* ids = SDL_GetJoysticks(&count)) {
++        AddSticks(ids, count);
++        SDL_free(ids);
++    }
++    // the sticks', pads' and joysticks' state is read directly; their motion events would only fill the queue
++    // between reads and could push out the device notices (review)
++    for (Uint32 e : {SDL_EVENT_JOYSTICK_AXIS_MOTION, SDL_EVENT_JOYSTICK_BALL_MOTION, SDL_EVENT_JOYSTICK_HAT_MOTION,
++                     SDL_EVENT_JOYSTICK_BUTTON_DOWN, SDL_EVENT_JOYSTICK_BUTTON_UP, SDL_EVENT_GAMEPAD_AXIS_MOTION,
++                     SDL_EVENT_GAMEPAD_BUTTON_DOWN, SDL_EVENT_GAMEPAD_BUTTON_UP, SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN,
++                     SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION, SDL_EVENT_GAMEPAD_TOUCHPAD_UP, SDL_EVENT_GAMEPAD_SENSOR_UPDATE})
++        SDL_SetEventEnabled(e, false);
+ }
+ 
+ namespace {
+ // the controller on that port; remap: the Xbox buttons as [controls] sets them, else as on the Xbox
++// Other things Windows lists as joysticks (some keyboards, headsets, lighting controllers, a wheel's pedals at rest)
++// could hold an axis off centre or a button down for good: a device counts only once it has been used (an axis moved
++// well away from where it rested, or a button let go and pressed), and a steering axis only once it has been seen
++// near its centre. Its resting state is read once SDL has had a report from it (review: a device opened that moment
++// read all zero).
++void Settle(Stick& k) {
++    if (k.ready || !k.js) return;
++    bool all = true;
++    for (int a = 0; a < k.axes; a++) {
++        Sint16 v = 0;
++        if (SDL_GetJoystickAxisInitialState(k.js, a, &v)) k.rest[a] = v;
++        else all = false;
++    }
++    uint64_t age = SDL_GetTicks() - k.opened;
++    if ((all && age >= 300) || age >= 1500) {
++        k.ready = true;
++        for (int a = 0; a < k.axes; a++)
++            { Sint16 dummy = 0; if (!SDL_GetJoystickAxisInitialState(k.js, a, &dummy)) k.rest[a] = SDL_GetJoystickAxis(k.js, a); }
++        for (int b = 0; b < k.buttons; b++) k.held[b] = SDL_GetJoystickButton(k.js, b);
++    }
++}
++
++// axis n (from 1, across the sticks' places), -32768 to 32767; 0 when there is none, the device isn't in use (or is
++// unplugged), or (centre) a steering axis not yet seen near its centre
++int StickAxis(uint32_t n, bool centre = true) {
++    if (!n) return 0;
++    for (Stick& k : g_sticks) {
++        if (!k.known) continue;
++        if (n <= uint32_t(k.axes)) {
++            if (!k.js || !k.used) return 0;
++            int a = int(n - 1);
++            int v = SDL_GetJoystickAxis(k.js, a);
++            if (std::abs(v) < 6000) k.centred[a] = true;
++            return centre && !k.centred[a] ? 0 : v;
++        }
++        n -= uint32_t(k.axes);
++    }
++    return 0;
++}
++
++int Flip(int v) { return v == -32768 ? 32767 : -v; }
++
++int AxisDeadzone(int v, uint32_t pct) {
++    if (!pct || pct >= 100) return v;
++    int dz = int(pct * 32767 / 100);
++    if (std::abs(v) <= dz) return 0;
++    int out = (std::abs(v) - dz) * 32767 / (32767 - dz);
++    return v < 0 ? -std::min(out, 32768) : std::min(out, 32767);
++}
++
++// one of [flight_stick] buttons' names: an analog button (0 A ... 7 RT), or 8 + a digital bit (Up ... RS); -1 none,
++// -2 not a name
++int Control(const std::string& w) {
++    static const char* kNames[] = {"a", "b", "x", "y", "black", "white", "lt", "rt",
++                                   "up", "down", "left", "right", "start", "back", "ls", "rs"};
++    std::string l;
++    for (char c : w)
++        if (c != ' ' && c != '\t') l += char(std::tolower(static_cast<unsigned char>(c)));
++    if (l.empty() || l == "none") return -1;
++    if (l == "rb") l = "black";
++    if (l == "lb") l = "white";
++    for (int i = 0; i < 16; i++)
++        if (l == kNames[i]) return i;
++    return -2;
++}
++
++std::string Trim(const std::string& t) {
++    size_t a = t.find_first_not_of(" \t"), b = t.find_last_not_of(" \t");
++    return a == std::string::npos ? std::string() : t.substr(a, b - a + 1);
++}
++
++// a flight stick on this port (with the lock): its steering over the left stick and its roll over the right stick
++// where it moves further, its throttle's ends as boost (Y) and brake (B), its buttons and first hat on top
++void MergeSticks(int port, Pad& p) {
++    const app::Settings& set = app::Get();
++    if (!set.flight_stick || port != int(std::clamp(set.stick_player, 1u, 4u)) - 1) return;
++    // which devices are in use; the first real move of each axis in the release log (how a player finds an axis's
++    // number)
++    static bool moved[256] = {};
++    bool any_used = false;
++    uint32_t n = 1;
++    for (int i = 0; i < 4; i++) {
++        Stick& k = g_sticks[i];
++        if (!k.known) continue;
++        if (!k.js) {
++            n += uint32_t(k.axes);
++            continue;
++        }
++        Settle(k);
++        if (!k.ready) {
++            n += uint32_t(k.axes);
++            continue;
++        }
++        for (int a = 0; a < k.axes; a++, n++)
++            if (std::abs(SDL_GetJoystickAxis(k.js, a) - k.rest[a]) > 12000) {
++                if (!k.used) LOGR("input: flight stick %d in use", i + 1);
++                k.used = true;
++                if (n < 256 && !moved[n]) {
++                    moved[n] = true;
++                    LOGR("input: flight stick axis %u moved (Flight stick settings: steer, roll, throttle)", n);
++                }
++            }
++        for (int b = 0; b < k.buttons; b++) {
++            bool down = SDL_GetJoystickButton(k.js, b);
++            if (!down) k.held[b] = false;
++            else if (!k.held[b] && !k.used) {
++                k.used = true;
++                LOGR("input: flight stick %d in use", i + 1);
++            }
++        }
++        any_used = any_used || k.used;
++    }
++    if (!any_used) return;   // a device never used doesn't make the port look plugged in (review)
++    p.connected = true;
++    const uint32_t dz = set.stick_axis_deadzone;
++    int x = AxisDeadzone(StickAxis(set.stick_x), dz), y = AxisDeadzone(StickAxis(set.stick_y), dz);
++    if (set.stick_invert_y) y = Flip(y);
++    int ly = -1 - y;  // SDL's axes have y down, the Xbox's up
++    if (std::abs(x) > std::abs(p.lx)) p.lx = int16_t(std::clamp(x, -32768, 32767));
++    if (std::abs(ly) > std::abs(p.ly)) p.ly = int16_t(std::clamp(ly, -32768, 32767));
++    if (set.stick_roll) {
++        int r = AxisDeadzone(StickAxis(set.stick_roll), dz);
++        if (set.stick_invert_roll) r = Flip(r);
++        if (std::abs(r) > std::abs(p.rx)) p.rx = int16_t(r);
++    }
++    if (set.stick_throttle) {
++        // most throttles read -32768 pushed fully forward. Its ends press only once the lever has been in its middle
++        // since the last press there (review: a lever left at idle held the brake, and B in menus, for good)
++        static bool armed = false;
++        int t = Flip(StickAxis(set.stick_throttle, false));
++        if (set.stick_invert_throttle) t = Flip(t);
++        if (std::abs(t) < 16000) armed = true;
++        static int pressing = 0;   // 1 boost, -1 brake: held while the lever stays at that end
++        if (armed && t > 22000) pressing = 1, armed = false;
++        if (armed && t < -22000) pressing = -1, armed = false;
++        if ((pressing == 1 && t <= 22000) || (pressing == -1 && t >= -22000)) pressing = 0;
++        if (pressing == 1) p.analog[3] = 0xFF;   // Y: boost
++        if (pressing == -1) p.analog[1] = 0xFF;  // B: brake
++    }
++    // the buttons, from 1, across the sticks' places; empty: the default list
++    static std::string list_was = "\x01";
++    static int map[256];
++    const std::string list = Trim(set.stick_buttons);
++    if (list != list_was) {
++        list_was = list;
++        static const int kDefault[] = {7, 6, 0, 2, 3, 1, 4, 5, 13, 12, 15, 14};  // RT LT A X Y B Black White Back Start RS LS
++        std::fill(std::begin(map), std::end(map), -1);
++        if (list.empty()) std::copy(std::begin(kDefault), std::end(kDefault), map);
++        else {
++            size_t at = 0;
++            for (int i = 0; i < 256; i++) {
++                size_t comma = list.find(',', at);
++                std::string w = list.substr(at, comma == std::string::npos ? std::string::npos : comma - at);
++                int c = Control(w);
++                if (c == -2) LOGR("input: flight stick button %d: \"%s\" isn't a control name; it does nothing", i + 1, Trim(w).c_str());
++                map[i] = std::max(c, -1);
++                if (comma == std::string::npos) break;
++                at = comma + 1;
++            }
++        }
++    }
++    int b = 0;
++    bool hat_done = false;
++    for (Stick& k : g_sticks) {
++        if (!k.known) continue;
++        if (!k.js || !k.used) {
++            b += k.buttons;
++            continue;
++        }
++        for (int i = 0; i < k.buttons && b < 256; i++, b++) {
++            if (!SDL_GetJoystickButton(k.js, i) || map[b] < 0 || k.held[i]) continue;
++            if (map[b] < 8) p.analog[map[b]] = 0xFF;
++            else p.buttons |= uint16_t(1u << (map[b] - 8));
++        }
++        if (!hat_done && SDL_GetNumJoystickHats(k.js) > 0) {
++            hat_done = true;
++            Uint8 h = SDL_GetJoystickHat(k.js, 0);
++            if (h & SDL_HAT_UP) p.buttons |= 1u << 0;
++            if (h & SDL_HAT_DOWN) p.buttons |= 1u << 1;
++            if (h & SDL_HAT_LEFT) p.buttons |= 1u << 2;
++            if (h & SDL_HAT_RIGHT) p.buttons |= 1u << 3;
++        }
++    }
++}
++
+ Pad Read(int port, bool remap) {
+     Pad p;
+     {
+@@ -282,6 +566,7 @@ Pad Read(int port, bool remap) {
+                     LOGR("input: controller %d first %s (right stick %d, %d)", port + 1, kStick[k], rx, ry);
+                 }
+         }
++        if (port >= 0 && port < 4) MergeSticks(port, p);
+     }
+     return p;
+ }

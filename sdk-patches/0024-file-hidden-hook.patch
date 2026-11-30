@@ -1,0 +1,39 @@
+﻿diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index de0b544..d4798a3 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -248,6 +248,8 @@ struct GameInfo {
+     void (*file_read)(const char* name) = nullptr;    // each read from a file (any thread): a game's movie streaming
+     // the bytes of each plain read (patch 0023): file name, offset in the file, the data (may be changed), length
+     void (*file_data)(const char* name, uint64_t offset, uint8_t* data, uint32_t length) = nullptr;
++    // true: the file looks missing to the game (patch 0024), asked as each file is opened
++    bool (*file_hidden)(const char* name) = nullptr;
+     // a file the game cannot play without (true): when it is missing the run ends with kExitNoGame, naming it, instead
+     // of the game crashing on it (an incomplete copy of the game)
+     bool (*required_file)(const char* name) = nullptr;
+diff --git a/sdk/runtime/kernel/files.cpp b/sdk/runtime/kernel/files.cpp
+index 3646009..485dd62 100644
+--- a/sdk/runtime/kernel/files.cpp
++++ b/sdk/runtime/kernel/files.cpp
+@@ -391,6 +391,10 @@ KERNEL_EXPORT(190, NtCreateFile, 9) {
+     (void)access;
+     uint32_t root;
+     std::string name = ObjectName(attrs, &root);
++    if ((disposition == 1 || disposition == 3) && app::kGame.file_hidden && app::kGame.file_hidden(name.c_str())) {
++        IoStatus(iosb, kObjectNameNotFound, 5);  // patch 0024: the game hides this one
++        return kObjectNameNotFound;
++    }
+     if (disposition == 1 || disposition == 3)
+         if (FileData m = Provided(name, root)) return OpenInMemory(std::move(m), name, handle_out, iosb, options);
+     Target t = Resolve(name, root);
+@@ -498,6 +502,10 @@ KERNEL_EXPORT(202, NtOpenFile, 6) {
+     uint32_t handle_out = a[0], attrs = a[2], iosb = a[3], options = a[5];
+     uint32_t root;
+     std::string name = ObjectName(attrs, &root);
++    if (app::kGame.file_hidden && app::kGame.file_hidden(name.c_str())) {
++        IoStatus(iosb, kObjectNameNotFound, 5);  // patch 0024: the game hides this one
++        return kObjectNameNotFound;
++    }
+     if (FileData m = Provided(name, root)) return OpenInMemory(std::move(m), name, handle_out, iosb, options);
+     Target t = Resolve(name, root);
+     if (t.disc) return OpenOnDisc(t.entry, name, handle_out, iosb, 1, options);

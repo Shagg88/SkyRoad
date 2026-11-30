@@ -1,0 +1,714 @@
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -6,6 +6,7 @@
+ #define NOMINMAX
+ #endif
+ #include <windows.h>
++#include <dxgi1_6.h>
+ 
+ #include <algorithm>
+ #include <atomic>
+@@ -31,6 +32,9 @@
+ #include "core/log.h"
+ #include "gpu/backend.h"
+ #include "gpu/common.h"
++#include "gpu/smaa_core.inc"
++#include "third_party/smaa/AreaTex.h"
++#include "third_party/smaa/SearchTex.h"
+ #include "gpu/shaders.h"
+ #include "gpu/spirv.h"
+ #include "gpu/vertex.h"
+@@ -295,6 +299,33 @@
+     VkPipelineLayout gamma_layout_ = VK_NULL_HANDLE;
+     VkPipeline gamma_pipe_ = VK_NULL_HANDLE;
+     Target* GammaPass(Target* front);
++    // cutscene films, as Direct3D 12: each movie frame kept (at up to twice the console's size) with its time, the one
++    // [graphics] movie_delay ms old shown (the picture waits for late sound), placed by movie_display
++    static constexpr uint32_t kMovieKeep = 32;
++    std::array<Target, kMovieKeep> movie_ring_{};
++    std::array<double, kMovieKeep> movie_time_{};
++    uint32_t movie_n_ = 0;
++    bool movie_on_ = false;
++    Target* MovieFrame(Target* front);
++    // SMAA ([graphics] smaa), as Direct3D 12: three passes at the frame's size
++    VkPipeline PassPipeline(VkShaderModule vs, VkShaderModule ps, const char* entry, VkFormat fmt, VkPipelineLayout layout);
++    bool PassTarget(Target& t, VkFormat fmt, uint32_t w, uint32_t h);
++    bool SmaaSetup();
++    Target* Smaa(Target* src);
++    bool smaa_ready_ = false, smaa_failed_ = false;
++    // [graphics] hdr, as Direct3D 12: on an HDR screen an FP16 scRGB swapchain, the screen pass raising highlights
++    bool colorspace_ext_ = false;
++    bool hdr_ = false;
++    VkColorSpaceKHR swap_cs_ = VK_COLOR_SPACE_SRGB_NONLINEAR_KHR;
++    float hdr_paper_ = 200.0f / 80.0f;  // normal scenes and the HUD at 200 nits, in scRGB units
++    float hdr_peak_ = 600.0f / 80.0f;   // the screen's peak
++    VkFormat gamma_fmt_ = VK_FORMAT_UNDEFINED;
++    Image smaa_area_, smaa_search_;
++    Target smaa_edges_, smaa_weights_, smaa_out_;
++    VkSampler smaa_smp_[2] = {};
++    VkDescriptorSetLayout smaa_set_layout_ = VK_NULL_HANDLE;
++    VkPipelineLayout smaa_layout_ = VK_NULL_HANDLE;
++    VkPipeline smaa_pipe_[3] = {};
+     uint8_t Brighten(uint8_t v) const;
+     VkPipeline clear_pipes_[16] = {};                 // by colour write mask
+     VkDeviceSize ubo_align_ = 256;
+@@ -366,14 +397,17 @@
+     ext.resize(n);
+     for (const char* need : {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_WIN32_SURFACE_EXTENSION_NAME})
+         if (!HasExtension(ext, need)) return Fail(std::string("the instance has no ") + need);
+-    const char* names[] = {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_WIN32_SURFACE_EXTENSION_NAME};
++    const char* names[3] = {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_WIN32_SURFACE_EXTENSION_NAME, nullptr};
++    // [graphics] hdr: scRGB swapchains need the colour space extension
++    colorspace_ext_ = HasExtension(ext, VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME);
++    if (colorspace_ext_) names[2] = VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME;
+     VkApplicationInfo app_info{VK_STRUCTURE_TYPE_APPLICATION_INFO};
+     app_info.pApplicationName = app::kGame.log;
+     app_info.pEngineName = "taxbox";
+     app_info.apiVersion = VK_API_VERSION_1_2;
+     VkInstanceCreateInfo ci{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
+     ci.pApplicationInfo = &app_info;
+-    ci.enabledExtensionCount = 2;
++    ci.enabledExtensionCount = colorspace_ext_ ? 3 : 2;
+     ci.ppEnabledExtensionNames = names;
+     VkResult r = vkCreateInstance(&ci, nullptr, &instance_);
+     if (r != VK_SUCCESS) return Fail("vkCreateInstance", r);
+@@ -514,6 +548,38 @@
+     return true;
+ }
+ 
++// the window's screen shows HDR (Windows HDR on), as Direct3D 12 asks DXGI: max_nits its peak brightness
++bool VkHdrScreen(HWND hwnd, float& max_nits) {
++    HMONITOR mon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
++    IDXGIFactory1* f = nullptr;
++    if (FAILED(CreateDXGIFactory1(__uuidof(IDXGIFactory1), reinterpret_cast<void**>(&f))) || !f) return false;
++    bool hdr = false, found = false;
++    IDXGIAdapter1* ad = nullptr;
++    for (UINT a = 0; !found && SUCCEEDED(f->EnumAdapters1(a, &ad)) && ad; a++) {
++        IDXGIOutput* out = nullptr;
++        for (UINT o = 0; !found && SUCCEEDED(ad->EnumOutputs(o, &out)) && out; o++) {
++            DXGI_OUTPUT_DESC od{};
++            out->GetDesc(&od);
++            if (od.Monitor == mon) {
++                found = true;
++                IDXGIOutput6* o6 = nullptr;
++                DXGI_OUTPUT_DESC1 d1{};
++                if (SUCCEEDED(out->QueryInterface(__uuidof(IDXGIOutput6), reinterpret_cast<void**>(&o6))) && o6) {
++                    if (SUCCEEDED(o6->GetDesc1(&d1))) {
++                        max_nits = d1.MaxLuminance;
++                        hdr = d1.ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020;
++                    }
++                    o6->Release();
++                }
++            }
++            out->Release();
++        }
++        ad->Release();
++    }
++    f->Release();
++    return hdr;
++}
++
+ bool VkBackend::CreateSwapchain() {
+     VkSurfaceCapabilitiesKHR caps{};
+     VkResult r = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(gpu_, surface_, &caps);
+@@ -541,6 +607,32 @@
+         if (n) vkGetPhysicalDeviceSurfaceFormatsKHR(gpu_, surface_, &n, fmts.data());
+         fmts.resize(n);
+         if (fmts.empty()) return Fail("the window has no surface formats");
++        // [graphics] hdr on an HDR screen: FP16 scRGB, as Direct3D 12
++        float nits = 0;
++        if (app::Get().hdr) {
++            bool screen = VkHdrScreen(static_cast<HWND>(app::Window()), nits);
++            if (!screen) LOGR("vulkan: HDR is on in the settings, but this screen has HDR off (or none): the normal picture");
++            for (const VkSurfaceFormatKHR& f : fmts)
++                if (screen && colorspace_ext_ && f.format == VK_FORMAT_R16G16B16A16_SFLOAT &&
++                    f.colorSpace == VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT) {
++                    swap_fmt_ = f.format;
++                    swap_cs_ = f.colorSpace;
++                    hdr_ = true;
++                    float peak = std::clamp(nits, 400.0f, 1000.0f);
++                    hdr_peak_ = peak / 80.0f;
++                    LOGR("vulkan: HDR on (screen peak %.0f nits, highlights up to %.0f, normal scenes at %.0f)", nits, peak,
++                         hdr_paper_ * 80.0f);
++                    break;
++                }
++            if (screen && !hdr_) LOGR("vulkan: HDR could not be set up on this screen (no scRGB swapchain): the normal picture");
++        }
++    }
++    if (swap_fmt_ == VK_FORMAT_UNDEFINED) {
++        uint32_t n = 0;
++        vkGetPhysicalDeviceSurfaceFormatsKHR(gpu_, surface_, &n, nullptr);
++        std::vector<VkSurfaceFormatKHR> fmts(n);
++        if (n) vkGetPhysicalDeviceSurfaceFormatsKHR(gpu_, surface_, &n, fmts.data());
++        fmts.resize(n);
+         swap_fmt_ = fmts[0].format;
+         for (const VkSurfaceFormatKHR& f : fmts)
+             if ((f.format == VK_FORMAT_B8G8R8A8_UNORM || f.format == VK_FORMAT_R8G8B8A8_UNORM) &&
+@@ -571,7 +663,7 @@
+     ci.surface = surface_;
+     ci.minImageCount = count;
+     ci.imageFormat = swap_fmt_;
+-    ci.imageColorSpace = VK_COLOR_SPACE_SRGB_NONLINEAR_KHR;
++    ci.imageColorSpace = swap_cs_;
+     ci.imageExtent = ext;
+     ci.imageArrayLayers = 1;
+     ci.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+@@ -734,6 +826,18 @@
+             DestroyImage(g);
+             gamma_t_ = Target{};
+         }
++        for (Target& m : movie_ring_) DestroyTarget(m);
++        movie_on_ = false;
++        for (VkPipeline& p : smaa_pipe_) if (p) vkDestroyPipeline(device_, p, nullptr);
++        for (VkSampler& sm : smaa_smp_) if (sm) vkDestroySampler(device_, sm, nullptr);
++        if (smaa_layout_) vkDestroyPipelineLayout(device_, smaa_layout_, nullptr);
++        if (smaa_set_layout_) vkDestroyDescriptorSetLayout(device_, smaa_set_layout_, nullptr);
++        DestroyImage(smaa_area_);
++        DestroyImage(smaa_search_);
++        DestroyTarget(smaa_edges_);
++        DestroyTarget(smaa_weights_);
++        DestroyTarget(smaa_out_);
++        smaa_ready_ = false;
+         if (set_layout_) vkDestroyDescriptorSetLayout(device_, set_layout_, nullptr);
+         pipe_cache_ = VK_NULL_HANDLE;
+         pipe_layout_ = VK_NULL_HANDLE;
+@@ -1066,7 +1170,7 @@
+ constexpr const char* kGammaHlsl = R"(
+ [[vk::binding(0)]] Texture2D<float4> src;
+ [[vk::binding(1)]] Texture2D<float4> lut;
+-struct P { float4 opts; float4 look; float4 look2; float4 shade; float4 light; };
++struct P { float4 opts; float4 look; float4 look2; float4 shade; float4 light; float4 hdr; };
+ [[vk::push_constant]] P pc;
+ float4 vs(uint id : SV_VertexID) : SV_Position {
+     float2 p = float2((id << 1) & 2, id & 2);
+@@ -1106,6 +1210,15 @@
+         float3 v = l + (x - l) * sat + ws * pc.shade.rgb + l * pc.light.rgb;
+         c.rgb = lerp(in0, saturate(v), pc.opts.z);
+     }
++    // HDR (hdr.x), as Direct3D 12: the picture to linear light on an scRGB screen, normal scenes at paper white
++    // (hdr.y, in scRGB's 80 nit units), the brightest tops raised smoothly to the screen's peak (hdr.z x paper white)
++    if (pc.hdr.x > 0) {
++        float3 lin = pow(saturate(c.rgb), 2.2);
++        float hi = max(lin.r, max(lin.g, lin.b));
++        float s = saturate((hi - 0.6) / 0.4);
++        lin *= 1 + (pc.hdr.z - 1) * s * s * s;
++        c.rgb = lin * pc.hdr.y;
++    }
+     return c;
+ }
+ )";
+@@ -1982,6 +2095,11 @@
+     si.addressModeV = VkAddress(t[kTssAddressV]);
+     si.addressModeW = VkAddress(t[kTssAddressW]);
+     si.mipLodBias = Bits(t[kTssMipLodBias]) + (target ? 0.0f : app::Get().lod_bias);
++    // console_textures (as Direct3D 12): a 3D draw's textures one mip level softer per doubling of the console's 480
++    // lines, so they show the detail they had on a TV (2D pictures, render targets and the shadow maps keep theirs)
++    float lines = scale_ * float(guest_h_);
++    if (!target && !info.shadow && app::Get().console_textures && lines > 480.0f && !(g_screen_space_test && g_screen_space_test(s)))
++        si.mipLodBias += std::log2(lines / 480.0f);
+     si.minLod = float(t[kTssMaxMipLevel]);
+     si.maxLod = mip ? VK_LOD_CLAMP_NONE : si.minLod;
+     // Vulkan's border is one of three colours: the nearest of transparent black, opaque black, opaque white
+@@ -2191,6 +2309,22 @@
+             if (Describe(s.textures[size_t(i)], td) && (td.format == 0x19 || td.format == 0x1F)) t.flags |= kTexCrisp;
+         }
+     }
++    // HUD sharpening, as Direct3D 12: with [graphics] sharpening on, the pictures of 2D draws are sharpened at their
++    // own texel size, more the larger they are drawn (40% per 480 lines past the first 480, up to 90%)
++    float hud = 0;
++    if (g_screen_space_test && app::Get().sharpening && !g_sharpen_off && !g_movie)
++        hud = std::clamp(0.4f * (scale_ * float(guest_h_) / 480.0f - 1.0f), 0.0f, 0.9f);
++    float hud_sharp[4] = {};
++    if (hud > 0 && g_screen_space_test(s)) {
++        LOG_FIRST(1, "vulkan: sharper HUD on (%.0f%% at %.0f lines)", hud * 100, scale_ * float(guest_h_));
++        for (int i = 0; i < 4; i++) {
++            TexInfo& t = info[i];
++            if (!sb[i].view || sb[i].target || t.kind != kTex2D || t.rect || t.shadow || (t.flags & (kTexWide | kTexSmooth)))
++                continue;
++            t.flags |= kTexSharp;
++            hud_sharp[i] = hud;
++        }
++    }
+     PixelKey pk = MakePixelKey(s, info);
+     pk.quad = sh.quad;
+     uint64_t pkey = Hash(&pk, sizeof(pk)) ^ kPixelKeySalt;
+@@ -2297,9 +2431,10 @@
+             c.texsize[i][0] = float(sb[i].width);
+             c.texsize[i][1] = float(sb[i].height);
+             // smooth_2d's taps step one texel of the image bound, a replacement's own size
+-            if (info[i].flags & kTexSmooth) {
++            if (info[i].flags & (kTexSmooth | kTexSharp)) {
+                 c.spread[i][0] = 1.0f / float(std::max(sb[i].host_w, 1u));
+                 c.spread[i][1] = 1.0f / float(std::max(sb[i].host_h, 1u));
++                c.spread[i][2] = hud_sharp[i];  // kTexSharp's strength (the HUD's)
+             }
+             // the console samples pixels at integer positions: targets are read half a texel back, as on D3D12
+             if (sb[i].target && !(info[i].flags & kTexExact)) {
+@@ -2823,9 +2958,11 @@
+     float sharpen = g_sharpen_off ? 0.0f : std::min(g_movie ? stg.movie_sharpening : stg.sharpening, 100u) / 100.0f;
+     uint32_t li = std::min<uint32_t>(stg.colour_look, std::size(kVkLooks) - 1);
+     float strength = li ? std::min(stg.look_strength, 100u) / 100.0f : 0.0f;
+-    if (!gamma_ && sharpen <= 0.0f && strength <= 0.0f) return front;
++    if (!gamma_ && sharpen <= 0.0f && strength <= 0.0f && !hdr_) return front;
++    // in HDR the pass writes FP16 for the scRGB swapchain
++    VkFormat out_fmt = hdr_ ? VK_FORMAT_R16G16B16A16_SFLOAT : kColorFormat;
+     // the output, at the front buffer's size
+-    if (!gamma_t_.image || gamma_t_.w != front->w || gamma_t_.h != front->h) {
++    if (!gamma_t_.image || gamma_t_.w != front->w || gamma_t_.h != front->h || gamma_fmt_ != out_fmt) {
+         Image old;
+         old.image = gamma_t_.image;
+         old.memory = gamma_t_.memory;
+@@ -2835,11 +2972,12 @@
+         Image im;
+         VkImageCreateInfo ci{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
+         ci.imageType = VK_IMAGE_TYPE_2D;
+-        ci.format = kColorFormat;
++        ci.format = out_fmt;
+         ci.extent = {front->w, front->h, 1};
+         ci.mipLevels = ci.arrayLayers = 1;
+         ci.samples = VK_SAMPLE_COUNT_1_BIT;
+         ci.usage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
++        gamma_fmt_ = out_fmt;
+         if (!MakeImage(im, ci, VK_IMAGE_VIEW_TYPE_2D, VK_IMAGE_ASPECT_COLOR_BIT)) {
+             LOG_FIRST(2, "vulkan: the gamma pass's %ux%u image could not be made", front->w, front->h);
+             return front;
+@@ -2865,15 +3003,15 @@
+         sli.pBindings = bd;
+         if (!gamma_set_layout_ && vkCreateDescriptorSetLayout(device_, &sli, nullptr, &gamma_set_layout_) != VK_SUCCESS)
+             return front;
+-        VkPushConstantRange pr{VK_SHADER_STAGE_FRAGMENT_BIT, 0, 80};
++        VkPushConstantRange pr{VK_SHADER_STAGE_FRAGMENT_BIT, 0, 96};
+         VkPipelineLayoutCreateInfo pli{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+         pli.setLayoutCount = 1;
+         pli.pSetLayouts = &gamma_set_layout_;
+         pli.pushConstantRangeCount = 1;
+         pli.pPushConstantRanges = &pr;
+         if (!gamma_layout_ && vkCreatePipelineLayout(device_, &pli, nullptr, &gamma_layout_) != VK_SUCCESS) return front;
+-        VkShaderModule vs = ShaderModule(0x6A44A010ull, kGammaHlsl, spirv::Stage::Vertex, "vs");
+-        VkShaderModule ps = ShaderModule(0x6A44A011ull, kGammaHlsl, spirv::Stage::Pixel, "ps");
++        VkShaderModule vs = ShaderModule(0x6A44A020ull, kGammaHlsl, spirv::Stage::Vertex, "vs");
++        VkShaderModule ps = ShaderModule(0x6A44A021ull, kGammaHlsl, spirv::Stage::Pixel, "ps");
+         if (!vs || !ps) {
+             LOG_FIRST(2, "vulkan: the gamma pass's shaders did not compile");
+             return front;
+@@ -2900,7 +3038,7 @@
+         VkPipelineDynamicStateCreateInfo dy{VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO};
+         dy.dynamicStateCount = 2;
+         dy.pDynamicStates = dyn;
+-        VkFormat color_fmt = kColorFormat;
++        VkFormat color_fmt = out_fmt;
+         VkPipelineRenderingCreateInfoKHR ri{VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO_KHR};
+         ri.colorAttachmentCount = 1;
+         ri.pColorAttachmentFormats = &color_fmt;
+@@ -2948,11 +3086,12 @@
+     vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, gamma_pipe_);
+     vkCmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, gamma_layout_, 0, 1, &set, 0, nullptr);
+     const VkColourLook& L = kVkLooks[li];
+-    float pcv[20] = {gamma_ ? 1.0f : 0.0f, sharpen, strength, 0,
++    float pcv[24] = {gamma_ ? 1.0f : 0.0f, sharpen, strength, 0,
+                      L.contrast, L.pivot, L.sat, L.vibrance,
+                      L.gamma, 0, 0, 0,
+                      L.shadow[0], L.shadow[1], L.shadow[2], 0,
+-                     L.light[0], L.light[1], L.light[2], 0};
++                     L.light[0], L.light[1], L.light[2], 0,
++                     hdr_ ? 1.0f : 0.0f, hdr_paper_, hdr_peak_ / hdr_paper_, 0};
+     vkCmdPushConstants(cb, gamma_layout_, VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(pcv), pcv);
+     VkViewport v{0, 0, float(gamma_t_.w), float(gamma_t_.h), 0.0f, 1.0f};
+     VkRect2D r{{0, 0}, {gamma_t_.w, gamma_t_.h}};
+@@ -2963,6 +3102,350 @@
+     return &gamma_t_;
+ }
+ 
++// SMAA ([graphics] smaa), as Direct3D 12: the reference SMAA.hlsl, "high" preset, luma edges, three full-screen
++// passes (edges, blending weights from the area and search tables, the frame blended along them) at the frame's
++// size, before the screen pass. Not on movies. A failure turns it off with a log line; the frame is shown as it was.
++const std::string& VkSmaaSource() {
++    static const std::string s = [] {
++        std::string h = R"(
++#define SMAA_CUSTOM_SL 1
++#define SMAA_PRESET_HIGH 1
++SamplerState LinearSampler : register(s0);
++SamplerState PointSampler : register(s1);
++struct SP { float4 rtm; float4 pad; };
++[[vk::push_constant]] SP sp;
++#define SMAA_RT_METRICS sp.rtm
++#define SMAATexture2D(tex) Texture2D tex
++#define SMAATexturePass2D(tex) tex
++#define SMAASampleLevelZero(tex, coord) tex.SampleLevel(LinearSampler, coord, 0)
++#define SMAASampleLevelZeroPoint(tex, coord) tex.SampleLevel(PointSampler, coord, 0)
++#define SMAASampleLevelZeroOffset(tex, coord, offset) tex.SampleLevel(LinearSampler, coord, 0, offset)
++#define SMAASample(tex, coord) tex.Sample(LinearSampler, coord)
++#define SMAASamplePoint(tex, coord) tex.Sample(PointSampler, coord)
++#define SMAASampleOffset(tex, coord, offset) tex.Sample(LinearSampler, coord, offset)
++#define SMAA_FLATTEN [flatten]
++#define SMAA_BRANCH [branch]
++#define SMAAGather(tex, coord) tex.Gather(LinearSampler, coord, 0)
++)";
++        for (const char* c : kSmaaCore) h += c;
++        // Vulkan's clip space has y down: uv (0, 0) is the top left as it is in the images
++        h += R"(
++Texture2D t0 : register(t0);
++Texture2D t1 : register(t1);
++Texture2D t2 : register(t2);
++struct O { float4 p : SV_Position; float2 uv : TEXCOORD0; };
++O vs(uint id : SV_VertexID) {
++    O o;
++    o.uv = float2((id << 1) & 2, id & 2);
++    o.p = float4(o.uv * 2 - 1, 0, 1);
++    return o;
++}
++float4 edges(O i) : SV_Target {
++    float4 off[3];
++    SMAAEdgeDetectionVS(i.uv, off);
++    return float4(SMAALumaEdgeDetectionPS(i.uv, off, t0), 0, 0);
++}
++float4 weights(O i) : SV_Target {
++    float2 pix;
++    float4 off[3];
++    SMAABlendingWeightCalculationVS(i.uv, pix, off);
++    return SMAABlendingWeightCalculationPS(i.uv, pix, off, t0, t1, t2, float4(0, 0, 0, 0));
++}
++float4 blend(O i) : SV_Target {
++    float4 off;
++    SMAANeighborhoodBlendingVS(i.uv, off);
++    return SMAANeighborhoodBlendingPS(i.uv, off, t0, t1);
++}
++)";
++        return h;
++    }();
++    return s;
++}
++
++// a full-screen pass's pipeline: three vertices, no blending, drawn into one colour image of format fmt
++VkPipeline VkBackend::PassPipeline(VkShaderModule vs, VkShaderModule ps, const char* entry, VkFormat fmt, VkPipelineLayout layout) {
++    VkPipelineShaderStageCreateInfo st[2]{};
++    st[0] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_VERTEX_BIT, vs, "vs", nullptr};
++    st[1] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_FRAGMENT_BIT, ps, entry, nullptr};
++    VkPipelineVertexInputStateCreateInfo vi{VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO};
++    VkPipelineInputAssemblyStateCreateInfo ia{VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO};
++    ia.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
++    VkPipelineViewportStateCreateInfo vp{VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO};
++    vp.viewportCount = vp.scissorCount = 1;
++    VkPipelineRasterizationStateCreateInfo rs{VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO};
++    rs.cullMode = VK_CULL_MODE_NONE;
++    rs.lineWidth = 1.0f;
++    VkPipelineMultisampleStateCreateInfo ms{VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO};
++    ms.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
++    VkPipelineColorBlendAttachmentState cba{};
++    cba.colorWriteMask = 0xF;
++    VkPipelineColorBlendStateCreateInfo bs{VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO};
++    bs.attachmentCount = 1;
++    bs.pAttachments = &cba;
++    VkDynamicState dyn[] = {VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR};
++    VkPipelineDynamicStateCreateInfo dy{VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO};
++    dy.dynamicStateCount = 2;
++    dy.pDynamicStates = dyn;
++    VkPipelineRenderingCreateInfoKHR ri{VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO_KHR};
++    ri.colorAttachmentCount = 1;
++    ri.pColorAttachmentFormats = &fmt;
++    VkGraphicsPipelineCreateInfo pi{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
++    pi.pNext = &ri;
++    pi.stageCount = 2;
++    pi.pStages = st;
++    pi.pVertexInputState = &vi;
++    pi.pInputAssemblyState = &ia;
++    pi.pViewportState = &vp;
++    pi.pRasterizationState = &rs;
++    pi.pMultisampleState = &ms;
++    pi.pColorBlendState = &bs;
++    pi.pDynamicState = &dy;
++    pi.layout = layout;
++    VkPipeline p = VK_NULL_HANDLE;
++    if (vkCreateGraphicsPipelines(device_, pipe_cache_, 1, &pi, nullptr, &p) != VK_SUCCESS) return VK_NULL_HANDLE;
++    return p;
++}
++
++// a pass's own colour image at w x h (made again when the size changes): drawn into, read, cleared
++bool VkBackend::PassTarget(Target& t, VkFormat fmt, uint32_t w, uint32_t h) {
++    if (t.image && t.w == w && t.h == h) return true;
++    if (t.image) {
++        Image old;
++        old.image = t.image;
++        old.memory = t.memory;
++        old.view = t.view;
++        Retire(old);
++    }
++    t = Target{};
++    Image im;
++    VkImageCreateInfo ci{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
++    ci.imageType = VK_IMAGE_TYPE_2D;
++    ci.format = fmt;
++    ci.extent = {w, h, 1};
++    ci.mipLevels = ci.arrayLayers = 1;
++    ci.samples = VK_SAMPLE_COUNT_1_BIT;
++    ci.usage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
++               VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
++    if (!MakeImage(im, ci, VK_IMAGE_VIEW_TYPE_2D, VK_IMAGE_ASPECT_COLOR_BIT)) return false;
++    t.image = im.image;
++    t.memory = im.memory;
++    t.view = im.view;
++    t.w = t.gw = w;
++    t.h = t.gh = h;
++    return true;
++}
++
++bool VkBackend::SmaaSetup() {
++    if (smaa_ready_) return true;
++    if (smaa_failed_) return false;
++    auto fail = [&](const char* why) {
++        smaa_failed_ = true;
++        LOGR("vulkan: %s; SMAA off", why);
++        return false;
++    };
++    // the tables
++    auto table = [&](Image& im, VkFormat f, uint32_t w, uint32_t h, uint32_t pitch, const unsigned char* bytes) {
++        VkImageCreateInfo ci{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
++        ci.imageType = VK_IMAGE_TYPE_2D;
++        ci.format = f;
++        ci.extent = {w, h, 1};
++        ci.mipLevels = ci.arrayLayers = 1;
++        ci.samples = VK_SAMPLE_COUNT_1_BIT;
++        ci.usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
++        if (!MakeImage(im, ci, VK_IMAGE_VIEW_TYPE_2D, VK_IMAGE_ASPECT_COLOR_BIT)) return false;
++        VkDeviceSize off;
++        uint8_t* cpu;
++        if (!Upload(VkDeviceSize(pitch) * h, 16, true, off, cpu)) return false;
++        std::memcpy(cpu, bytes, size_t(pitch) * h);
++        VkImageSubresourceRange all{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
++        Barrier(im.image, all, im.layout, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
++        VkBufferImageCopy c{};
++        c.bufferOffset = off;
++        c.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
++        c.imageExtent = {w, h, 1};
++        vkCmdCopyBufferToImage(Cmd(), frames_[frame_].upload, im.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &c);
++        Barrier(im.image, all, im.layout, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
++        return true;
++    };
++    if (!table(smaa_area_, VK_FORMAT_R8G8_UNORM, AREATEX_WIDTH, AREATEX_HEIGHT, AREATEX_PITCH, areaTexBytes) ||
++        !table(smaa_search_, VK_FORMAT_R8_UNORM, SEARCHTEX_WIDTH, SEARCHTEX_HEIGHT, SEARCHTEX_PITCH, searchTexBytes))
++        return fail("SMAA's tables could not be made");
++    // samplers: linear and point, clamped (s0, s1: bindings 16, 17)
++    for (int i = 0; i < 2; i++) {
++        VkSamplerCreateInfo si{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
++        si.magFilter = si.minFilter = i ? VK_FILTER_NEAREST : VK_FILTER_LINEAR;
++        si.mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST;
++        si.addressModeU = si.addressModeV = si.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
++        si.maxLod = 0;
++        if (vkCreateSampler(device_, &si, nullptr, &smaa_smp_[i]) != VK_SUCCESS) return fail("SMAA's samplers could not be made");
++    }
++    // the layout: t0-t2 at bindings 8-10, s0-s1 at 16-17 (spirv.cpp's shifts), the metrics as push constants
++    VkDescriptorSetLayoutBinding bd[5]{};
++    for (uint32_t i = 0; i < 5; i++) {
++        bd[i].binding = i < 3 ? 8 + i : 16 + (i - 3);
++        bd[i].descriptorType = i < 3 ? VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE : VK_DESCRIPTOR_TYPE_SAMPLER;
++        bd[i].descriptorCount = 1;
++        bd[i].stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT;
++    }
++    VkDescriptorSetLayoutCreateInfo sli{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
++    sli.bindingCount = 5;
++    sli.pBindings = bd;
++    if (vkCreateDescriptorSetLayout(device_, &sli, nullptr, &smaa_set_layout_) != VK_SUCCESS) return fail("SMAA's layout could not be made");
++    VkPushConstantRange pr{VK_SHADER_STAGE_FRAGMENT_BIT, 0, 32};
++    VkPipelineLayoutCreateInfo pli{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
++    pli.setLayoutCount = 1;
++    pli.pSetLayouts = &smaa_set_layout_;
++    pli.pushConstantRangeCount = 1;
++    pli.pPushConstantRanges = &pr;
++    if (vkCreatePipelineLayout(device_, &pli, nullptr, &smaa_layout_) != VK_SUCCESS) return fail("SMAA's layout could not be made");
++    // the three passes' shaders and pipelines
++    const std::string& src = VkSmaaSource();
++    VkShaderModule vs = ShaderModule(0x53AA0000ull, src, spirv::Stage::Vertex, "vs");
++    const char* entries[3] = {"edges", "weights", "blend"};
++    const VkFormat fmts[3] = {VK_FORMAT_R8G8_UNORM, VK_FORMAT_R8G8B8A8_UNORM, kColorFormat};
++    for (int i = 0; i < 3; i++) {
++        VkShaderModule ps = ShaderModule(0x53AA0001ull + i, src, spirv::Stage::Pixel, entries[i]);
++        if (!vs || !ps) return fail("SMAA's shaders did not compile");
++        smaa_pipe_[i] = PassPipeline(vs, ps, entries[i], fmts[i], smaa_layout_);
++        if (!smaa_pipe_[i]) return fail("SMAA's pipelines could not be made");
++    }
++    smaa_ready_ = true;
++    LOGR("vulkan: SMAA on");
++    return true;
++}
++
++VkBackend::Target* VkBackend::Smaa(Target* src) {
++    if (!src || src->depth || !dynamic_rendering_ || !vkCmdBeginRenderingKHR || !SmaaSetup()) return src;
++    uint32_t w = src->w, h = src->h;
++    if (!PassTarget(smaa_edges_, VK_FORMAT_R8G8_UNORM, w, h) || !PassTarget(smaa_weights_, VK_FORMAT_R8G8B8A8_UNORM, w, h) ||
++        !PassTarget(smaa_out_, kColorFormat, w, h)) {
++        LOG_FIRST(1, "vulkan: SMAA's images could not be made at %ux%u", w, h);
++        return src;
++    }
++    float pc[8] = {1.0f / float(w), 1.0f / float(h), float(w), float(h), 0, 0, 0, 0};
++    auto pass = [&](int i, Target& out, Target* in0, VkImageView v1, VkImageView v2, bool clear) {
++        EndRendering();
++        VkCommandBuffer cb = Cmd();
++        if (!cb) return false;
++        if (clear) {
++            ToLayout(out.image, false, out.layout, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
++            VkClearColorValue zero{};
++            VkImageSubresourceRange all{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
++            vkCmdClearColorImage(cb, out.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &zero, 1, &all);
++        }
++        ToLayout(in0->image, false, in0->layout, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
++        Frame& f = frames_[frame_];
++        VkDescriptorSetAllocateInfo dai{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
++        dai.descriptorPool = f.sets;
++        dai.descriptorSetCount = 1;
++        dai.pSetLayouts = &smaa_set_layout_;
++        VkDescriptorSet set = VK_NULL_HANDLE;
++        if (vkAllocateDescriptorSets(device_, &dai, &set) != VK_SUCCESS) return false;
++        f.sets_used++;
++        VkDescriptorImageInfo ii[5] = {{VK_NULL_HANDLE, in0->view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL},
++                                       {VK_NULL_HANDLE, v1 ? v1 : in0->view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL},
++                                       {VK_NULL_HANDLE, v2 ? v2 : in0->view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL},
++                                       {smaa_smp_[0], VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED},
++                                       {smaa_smp_[1], VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED}};
++        VkWriteDescriptorSet wr[5]{};
++        for (uint32_t k = 0; k < 5; k++) {
++            wr[k] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
++            wr[k].dstSet = set;
++            wr[k].dstBinding = k < 3 ? 8 + k : 16 + (k - 3);
++            wr[k].descriptorCount = 1;
++            wr[k].descriptorType = k < 3 ? VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE : VK_DESCRIPTOR_TYPE_SAMPLER;
++            wr[k].pImageInfo = &ii[k];
++        }
++        vkUpdateDescriptorSets(device_, 5, wr, 0, nullptr);
++        if (!BeginRendering(&out, nullptr)) return false;
++        cb = Cmd();
++        vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, smaa_pipe_[i]);
++        vkCmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, smaa_layout_, 0, 1, &set, 0, nullptr);
++        vkCmdPushConstants(cb, smaa_layout_, VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(pc), pc);
++        VkViewport v{0, 0, float(w), float(h), 0.0f, 1.0f};
++        VkRect2D r{{0, 0}, {w, h}};
++        vkCmdSetViewport(cb, 0, 1, &v);
++        vkCmdSetScissor(cb, 0, 1, &r);
++        vkCmdDraw(cb, 3, 1, 0, 0);
++        EndRendering();
++        return true;
++    };
++    if (!pass(0, smaa_edges_, src, VK_NULL_HANDLE, VK_NULL_HANDLE, true)) return src;
++    ToLayout(smaa_edges_.image, false, smaa_edges_.layout, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
++    if (!pass(1, smaa_weights_, &smaa_edges_, smaa_area_.view, smaa_search_.view, true)) return src;
++    ToLayout(smaa_weights_.image, false, smaa_weights_.layout, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
++    if (!pass(2, smaa_out_, src, smaa_weights_.view, VK_NULL_HANDLE, false)) return src;
++    return &smaa_out_;
++}
++
++double VkMovieClock() {
++    using namespace std::chrono;
++    return duration<double>(steady_clock::now().time_since_epoch()).count();
++}
++
++VkBackend::Target* VkBackend::MovieFrame(Target* front) {
++    if (!g_movie || !front || front->depth) {
++        movie_on_ = false;
++        return front;
++    }
++    if (!movie_on_) {
++        movie_on_ = true;
++        movie_n_ = 0;
++    }
++    uint32_t kw = std::min(front->w, std::max(front->gw, 1u) * 2), kh = std::min(front->h, std::max(front->gh, 1u) * 2);
++    uint32_t slot = movie_n_ % kMovieKeep;
++    Target& k = movie_ring_[slot];
++    if (!k.image || k.w != kw || k.h != kh) {
++        if (k.image) {
++            Image old;
++            old.image = k.image;
++            old.memory = k.memory;
++            old.view = k.view;
++            Retire(old);
++        }
++        k = Target{};
++        Image im;
++        VkImageCreateInfo ci{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
++        ci.imageType = VK_IMAGE_TYPE_2D;
++        ci.format = kColorFormat;
++        ci.extent = {kw, kh, 1};
++        ci.mipLevels = ci.arrayLayers = 1;
++        ci.samples = VK_SAMPLE_COUNT_1_BIT;
++        ci.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
++        if (!MakeImage(im, ci, VK_IMAGE_VIEW_TYPE_2D, VK_IMAGE_ASPECT_COLOR_BIT)) {
++            LOG_FIRST(2, "vulkan: a movie frame's %ux%u image could not be made", kw, kh);
++            return front;
++        }
++        k.image = im.image;
++        k.memory = im.memory;
++        k.view = im.view;
++        k.w = kw;
++        k.h = kh;
++        k.gw = front->gw;
++        k.gh = front->gh;
++    }
++    ToLayout(front->image, false, front->layout, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
++    ToLayout(k.image, false, k.layout, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
++    VkImageBlit b{};
++    b.srcSubresource = b.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
++    b.srcOffsets[1] = {int32_t(front->w), int32_t(front->h), 1};
++    b.dstOffsets[1] = {int32_t(kw), int32_t(kh), 1};
++    vkCmdBlitImage(Cmd(), front->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, k.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
++                   1, &b, VK_FILTER_LINEAR);
++    movie_time_[slot] = VkMovieClock();
++    movie_n_++;
++    // the newest frame old enough, else the oldest kept
++    double due = VkMovieClock() - app::Get().movie_delay / 1000.0;
++    uint32_t kept = std::min(movie_n_, kMovieKeep);
++    uint32_t pick = (movie_n_ - kept) % kMovieKeep;
++    for (uint32_t i = movie_n_; i-- > movie_n_ - kept;)
++        if (movie_time_[i % kMovieKeep] <= due) {
++            pick = i % kMovieKeep;
++            break;
++        }
++    return movie_ring_[pick].image ? &movie_ring_[pick] : front;
++}
++
+ void VkBackend::BlitToScreen(VkCommandBuffer cb, Target* front, uint32_t index) {
+     VkImageSubresourceRange range{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+     VkImageLayout swap_layout = VK_IMAGE_LAYOUT_UNDEFINED;
+@@ -2974,11 +3457,25 @@
+         ToLayout(front->image, false, front->layout, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+         float aspect = app::FrameAspect();
+         float sw = float(extent_.width), sh = float(extent_.height);
++        // a cutscene film: the part of its frame movie_display shows, at that part's shape (or the whole screen)
++        float uv[4] = {0, 0, 1, 1};
++        bool stretch = false;
++        if (movie_on_) {
++            MoviePlace place = PlaceMovie(app::Get().movie_display, g_movie_shape);
++            std::memcpy(uv, place.uv, sizeof(uv));
++            aspect = place.aspect;
++            stretch = place.stretch;
++        }
+         float w = std::min(sw, sh * aspect), h = std::min(sh, sw / aspect);
++        if (stretch) {
++            w = sw;
++            h = sh;
++        }
+         int32_t x0 = int32_t((sw - w) / 2), y0 = int32_t((sh - h) / 2);
+         VkImageBlit blit{};
+         blit.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+-        blit.srcOffsets[1] = {int32_t(front->w), int32_t(front->h), 1};
++        blit.srcOffsets[0] = {int32_t(uv[0] * float(front->w)), int32_t(uv[1] * float(front->h)), 0};
++        blit.srcOffsets[1] = {int32_t((uv[0] + uv[2]) * float(front->w)), int32_t((uv[1] + uv[3]) * float(front->h)), 1};
+         blit.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+         blit.dstOffsets[0] = {x0, y0, 0};
+         blit.dstOffsets[1] = {x0 + int32_t(w), y0 + int32_t(h), 1};
+@@ -3059,11 +3556,16 @@
+         return;
+     }
+     presents_++;
+-    t = GammaPass(t);  // patch 0014: the gamma ramp and brightness, when they are not the identity
++    if (app::Get().smaa && !g_movie) t = Smaa(t);  // the edges smoothed, before the screen pass
++    t = MovieFrame(t);  // a cutscene film: the frame movie_delay old
++    t = GammaPass(t);  // the screen pass: sharpening, the gamma ramp and brightness, the colour look, HDR
++    cb = Cmd();  // the same command buffer unless an upload finished it
++    if (!cb) return;
+     BlitToScreen(cb, t, index);
+     // \: the picture as shown (before the menu), copied out and saved once this frame's work is done
+     const bool pressed = g_screenshot.exchange(false);
+-    const bool shot = pressed && swap_src_ && ShotBuffer(VkDeviceSize(extent_.width) * extent_.height * 4);
++    const bool shot = pressed && swap_src_ && !hdr_ && ShotBuffer(VkDeviceSize(extent_.width) * extent_.height * 4);
++    if (pressed && hdr_) LOG_FIRST(1, "screenshot: not taken while Vulkan shows HDR (its picture is FP16)");
+     if (shot) {
+         VkImageLayout l = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;  // as the blit leaves it
+         ToLayout(images_[index], false, l, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);

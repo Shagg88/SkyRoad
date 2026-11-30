@@ -1,0 +1,20 @@
+diff --git a/runtime/gpu/d3d12.cpp b/runtime/gpu/d3d12.cpp
+index dbb216a..0a5ea06 100644
+--- a/runtime/gpu/d3d12.cpp
++++ b/runtime/gpu/d3d12.cpp
+@@ -5312,6 +5312,15 @@ bool D3D12Backend::Upscale(Target& t, uint32_t ow, uint32_t oh, D3D12_CPU_DESCRI
+         auto kind = up::Kind(st.upscaler);
+         up_ = up::Create(kind, up::Quality(std::min(st.upscaler_quality, 4u)), dev_.Get(), queue_.Get(), adapter_.Get(), ow,
+                          oh, t.w, t.h, hdr, why);
++        // patch 0029: DLSS can't start (a card other than NVIDIA, or Wine / CrossOver): FSR instead of no upscaler.
++        // up_kind_ stays the asked-for kind, so the upscaler is not remade every frame.
++        if (!up_ && st.upscaler == up::kDlss) {
++            std::string why2;
++            up_ = up::Create(up::Kind(up::kFsr), up::Quality(std::min(st.upscaler_quality, 4u)), dev_.Get(), queue_.Get(),
++                             adapter_.Get(), ow, oh, t.w, t.h, hdr, why2);
++            if (up_) LOGR("upscaler: DLSS is not available here (%s); AMD FSR instead", why.c_str());
++            else why += "; FSR: " + why2;
++        }
+         if (!up_) {
+             LOGR("upscaler: %s is not available: %s; the normal picture (Render resolution) instead", up::KindName(kind),
+                  why.c_str());

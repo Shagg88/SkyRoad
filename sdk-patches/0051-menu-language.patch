@@ -1,0 +1,253 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index 811fcc7..426310c 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -317,6 +317,12 @@ void Pace();
+ 
+ // the in-game menu (overlay.cpp): F10 or Back + Start open it, and the game stands still behind it
+ bool OverlayOpen();
++// the in-game menu's words in another language (set before the menu starts): fn gives an English line's translation,
++// or null to keep it; fonts, a list ending in null, are font files in Windows' Fonts folder tried in turn for letters
++// the menu's own fonts lack (Japanese), the first found merged in
++using Translate = const char* (*)(const char* english);
++void SetTranslation(Translate fn, const wchar_t* const* fonts = nullptr);
++const char* Tr(const char* english);
+ void OverlayPad(int port, input::Pad& pad);  // input::Poll: the menu's stick-click combination, and its masks
+ void DrawOverlay(double fps);                // the renderer's ImGui frame, UiLock held
+ bool OverlayMessage(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp, intptr_t* result);  // window thread first
+diff --git a/sdk/runtime/app/menu_look.cpp b/sdk/runtime/app/menu_look.cpp
+index 8dcd69b..d05cda8 100644
+--- a/sdk/runtime/app/menu_look.cpp
++++ b/sdk/runtime/app/menu_look.cpp
+@@ -493,8 +493,9 @@ bool Button(const Look& L, const char* label, ImVec2 size, bool primary) {
+ bool Toggle(const Look& L, const char* id, bool* v, ImVec2 size) {
+     // the game's value chooser ("< Dogfight >"): the value in gold between two small gold arrows, at the right
+     const float u = L.u, fs = 34 * u, ar = 11 * u;
+-    const char* word = *v ? "On" : "Off";
+-    const float ww = L.fonts.head->CalcTextSizeA(fs, FLT_MAX, 0, "Off").x;
++    const char *on = app::Tr("On"), *off = app::Tr("Off");   // in the menu's language
++    const char* word = *v ? on : off;
++    const float ww = std::max(L.fonts.head->CalcTextSizeA(fs, FLT_MAX, 0, off).x, L.fonts.head->CalcTextSizeA(fs, FLT_MAX, 0, on).x);
+     const float w = std::min(size.x, ww + 4 * ar + 40 * u);
+     const ImVec2 c = ImGui::GetCursorScreenPos();
+     ImGui::SetCursorScreenPos(V(c.x + size.x - w, c.y));
+diff --git a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+index e0160f5..35f2905 100644
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -57,6 +57,8 @@ std::atomic<uint8_t> g_mask_analog[4];
+ std::atomic<bool> g_combo[4];
+ std::atomic<bool> g_ff_combo[4];  // Back + right stick click held: fast forward toggled once per press
+ ImFont* g_font = nullptr;
++Translate g_translate = nullptr;       // SetTranslation: the menu's words in another language
++const wchar_t* const* g_extra_fonts = nullptr;
+ look::Fonts g_look;                   // the menu's own fonts (the launcher's)
+ std::atomic<bool> g_feed_fresh{true};
+ std::atomic<uint8_t> g_shoulders{0};   // FeedPads: LB (1) / RB (2) held on any controller
+@@ -377,7 +379,7 @@ bool Control(const cfg::Desc& d, bool label) {
+ void KeyList() {
+     const Settings& s = Get();
+     if (!s.keyboard) return;
+-    ImGui::SeparatorText("Keyboard and mouse");
++    ImGui::SeparatorText(Tr("Keyboard and mouse"));
+     if (ImGui::BeginTable("##keys", 2, ImGuiTableFlags_SizingStretchProp)) {
+         for (uint32_t i = 0; i < keys::kCount; i++) {
+             if (s.keys[i].empty()) continue;
+@@ -387,13 +389,13 @@ void KeyList() {
+                 label = kGame.button_actions[i - keys::kA];
+             ImGui::TableNextRow();
+             ImGui::TableNextColumn();
+-            ImGui::TextUnformatted(label);
++            ImGui::TextUnformatted(Tr(label));
+             ImGui::TableNextColumn();
+             ImGui::TextDisabled("%s", s.keys[i].c_str());
+         }
+         ImGui::EndTable();
+     }
+-    ImGui::TextDisabled("The keys can be changed in the launcher.");
++    ImGui::TextDisabled("%s", Tr("The keys can be changed in the launcher."));
+ }
+ 
+ // the controllers while the menu is open, into ImGui's gamepad keys (the game reads none of it)
+@@ -647,6 +649,31 @@ void OverlayInit() {
+                                                       kFontPixels, &fc, kRanges);
+     io.FontDefault = g_font;
+     g_look = look::AddFonts(io.Fonts, g_font);
++    // letters none of these have (Japanese): a font of Windows' own, merged in behind each (SetTranslation)
++    for (const wchar_t* const* name = g_extra_fonts; name && *name; name++) {
++        static std::vector<char> data;
++        wchar_t dir[MAX_PATH] = L"";
++        GetWindowsDirectoryW(dir, MAX_PATH);
++        std::ifstream f(std::wstring(dir) + L"\\Fonts\\" + *name, std::ios::binary);
++        if (!f) continue;
++        data.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
++        ImFont* done[5] = {};
++        int n = 0;
++        for (ImFont* to : {g_font, g_look.title, g_look.head, g_look.body, g_look.hint}) {
++            if (!to || std::find(done, done + n, to) != done + n) continue;
++            done[n++] = to;
++            ImFontConfig m;
++            m.FontData = data.data();
++            m.FontDataSize = int(data.size());
++            m.FontDataOwnedByAtlas = false;
++            m.MergeMode = true;
++            m.DstFont = to;
++            m.OversampleH = 1;
++            io.Fonts->AddFont(&m);
++        }
++        LOGI("menu: letters from %ls", *name);
++        break;
++    }
+     io.BackendFlags |= ImGuiBackendFlags_HasGamepad;  // FeedPads; the Win32 backend's XInput reading is compiled out
+     ImGuiStyle& st = ImGui::GetStyle();
+     ImGui::StyleColorsDark(&st);
+@@ -686,7 +713,7 @@ void DrawOverlay(double) {
+         const ImGuiViewport* v = ImGui::GetMainViewport();
+         float f = ImGui::GetFontSize() * UiScale();
+         ImGui::GetForegroundDrawList()->AddText(nullptr, f, ImVec2(v->Pos.x + f, v->Pos.y + f * 0.8f), IM_COL32(255, 220, 90, 230),
+-                                                "Texture packs off (F8)");
++                                                Tr("Texture packs off (F8)"));
+     }
+     if (uint32_t times = kernel::Speed(); times > 1 && !g_open) {  // sped up (fast forward, a game's battle speed)
+         const ImGuiViewport* v = ImGui::GetMainViewport();
+@@ -704,7 +731,7 @@ void DrawOverlay(double) {
+             float f = ImGui::GetFontSize() * UiScale();
+             ImGui::GetForegroundDrawList()->AddText(nullptr, f, ImVec2(v->Pos.x + f, v->Pos.y + v->Size.y - f * 2.0f),
+                                                     IM_COL32(255, 220, 90, 230),
+-                                                    "Direct3D 12 couldn't start: the Vulkan renderer is drawing the game");
++                                                    Tr("Direct3D 12 couldn't start: the Vulkan renderer is drawing the game"));
+         }
+     }
+     DrawSubtitles(UiScale());
+@@ -738,10 +765,17 @@ void DrawOverlay(double) {
+     look::Backdrop(dl, L);
+     char game[256] = "";
+     if (kGame.title) WideCharToMultiByte(CP_UTF8, 0, kGame.title, -1, game, int(sizeof game), nullptr, nullptr);
+-    const float rule = look::Header(dl, L, game, "The game waits");
++    const float rule = look::Header(dl, L, game, Tr("The game waits"));
+ 
+     static const char* const kPages[4] = {"Picture", "Controls", "Game", "Achievements"};
+     std::vector<cfg::Desc> list = SettingsList();
++    if (g_translate)   // the words shown, in the menu's language (the file still stores the choices themselves)
++        for (cfg::Desc& d : list) {
++            if (d.label) d.label = Tr(d.label);
++            if (d.help) d.help = Tr(d.help);
++            if (d.labels.empty()) d.labels = d.choices;
++            for (const char*& l : d.labels) l = Tr(l);
++        }
+     bool has[4] = {false, Get().keyboard, false, !kGame.achievements.empty()};
+     for (const cfg::Desc& d : list)
+         if (IsLive(d)) has[PageOf(d)] = true;
+@@ -771,7 +805,7 @@ void DrawOverlay(double) {
+     for (int i = 0; i < 4; i++)
+         if (has[i]) {
+             if (i == page) cur = int(names.size());
+-            names.push_back(kPages[i]);
++            names.push_back(Tr(kPages[i]));
+             idx.push_back(i);
+         }
+     const float x0 = L.c0.x + 64 * u, x1 = L.c1.x - 64 * u;
+@@ -914,9 +948,9 @@ void DrawOverlay(double) {
+         float y = da.y + 26 * u;
+         const float tx = da.x + 28 * u, tw = db.x - da.x - 56 * u;
+         if (page == 3) {
+-            y += look::Heading(dl, L, ImVec2(tx, y), "Achievements");
++            y += look::Heading(dl, L, ImVec2(tx, y), Tr("Achievements"));
+             dl->AddText(g_look.body, 36 * u, ImVec2(tx, y + 6 * u), look::Dim(),
+-                        "Deeds done in this game, and those still ahead. They are kept with your saves.", nullptr, tw);
++                        Tr("Deeds done in this game, and those still ahead. They are kept with your saves."), nullptr, tw);
+         } else if (about) {
+             y += look::Heading(dl, L, ImVec2(tx, y), about->label, 24, tw);
+             if (about->help && *about->help) {
+@@ -939,29 +973,39 @@ void DrawOverlay(double) {
+             if (now.size() > 6 && now[5] == '"' && now.back() == '"') now = "Now: " + now.substr(6, now.size() - 7);
+             if (now == "Now: true") now = "Now: On";
+             if (now == "Now: false") now = "Now: Off";
++            if (g_translate) {   // "Now: " as the language has it: the words of "Now: On" up to its colon
++                if (now == "Now: On" || now == "Now: Off") now = Tr(now.c_str());
++                else {
++                    std::string on = Tr("Now: On");
++                    size_t c = on.rfind(':');
++                    size_t w = on.rfind("\xEF\xBC\x9A");   // the full-width colon (Japanese)
++                    std::string pre = w != std::string::npos ? on.substr(0, w + 3) : c != std::string::npos ? on.substr(0, c + 1) + " " : "Now: ";
++                    now = pre + now.substr(5);
++                }
++            }
+             dl->AddText(g_look.body, 33 * u, ImVec2(tx, y), look::Dim(), now.c_str());
+             y += 40 * u;
+-            dl->AddText(g_look.body, 33 * u, ImVec2(tx, y), look::Dim(), "Takes effect at once, and is kept when the menu closes.", nullptr, tw);
++            dl->AddText(g_look.body, 33 * u, ImVec2(tx, y), look::Dim(), Tr("Takes effect at once, and is kept when the menu closes."), nullptr, tw);
+         } else {
+-            y += look::Heading(dl, L, ImVec2(tx, y), kPages[page]);
++            y += look::Heading(dl, L, ImVec2(tx, y), Tr(kPages[page]));
+             dl->AddText(g_look.body, 36 * u, ImVec2(tx, y + 6 * u), look::Dim(),
+-                        "These take effect at once. The rest are in the launcher.", nullptr, tw);
++                        Tr("These take effect at once. The rest are in the launcher."), nullptr, tw);
+         }
+         dl->PopClipRect();
+     }
+     // the buttons
+     ImGui::SetCursorScreenPos(ImVec2(ra.x, rb2.y - 2 * btn_h - btn_gap));
+-    if (look::Button(L, "Back to the game", ImVec2(right_w, btn_h), true)) Close();
++    if (look::Button(L, Tr("Back to the game"), ImVec2(right_w, btn_h), true)) Close();
+     ImGui::SetCursorScreenPos(ImVec2(ra.x, rb2.y - btn_h));
+-    if (look::Button(L, "Quit the game", ImVec2(right_w, btn_h), false)) ImGui::OpenPopup("##quit");
++    if (look::Button(L, Tr("Quit the game"), ImVec2(right_w, btn_h), false)) ImGui::OpenPopup("##quit");
+ 
+     // the hints along the bottom
+     if (pad)
+-        look::Hints(dl, L, {{"A", "Choose"}, {"B", "Back to the game"}, {"LB", "Previous page"}, {"RB", "Next page"},
+-                            {"Back + Start", "Close"}});
++        look::Hints(dl, L, {{"A", Tr("Choose")}, {"B", Tr("Back to the game")}, {"LB", Tr("Previous page")}, {"RB", Tr("Next page")},
++                            {"Back + Start", Tr("Close")}});
+     else
+-        look::Hints(dl, L, {{"Enter", "Choose"}, {"Esc", "Back to the game"}, {"PgUp", "Previous page"}, {"PgDn", "Next page"},
+-                            {"F10", "Close"}});
++        look::Hints(dl, L, {{"Enter", Tr("Choose")}, {"Esc", Tr("Back to the game")}, {"PgUp", Tr("Previous page")}, {"PgDn", Tr("Next page")},
++                            {"F10", Tr("Close")}});
+ 
+     // quitting: asked first
+     ImGui::SetNextWindowPos(ImVec2(vp->Pos.x + vp->Size.x * 0.5f, vp->Pos.y + vp->Size.y * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+@@ -970,13 +1014,13 @@ void DrawOverlay(double) {
+         ImDrawList* pl = ImGui::GetWindowDrawList();
+         const ImVec2 pa = ImGui::GetWindowPos(), pb(pa.x + 620 * u, pa.y + 250 * u);
+         look::Panel(pl, ImVec2(pa.x + 8 * u, pa.y + 16 * u), ImVec2(pb.x - 8 * u, pb.y - 8 * u), L);
+-        look::Heading(pl, L, ImVec2(pa.x + 40 * u, pa.y + 40 * u), "Quit the game?");
++        look::Heading(pl, L, ImVec2(pa.x + 40 * u, pa.y + 40 * u), Tr("Quit the game?"));
+         if (ImGui::IsKeyPressed(ImGuiKey_GamepadFaceRight, false)) ImGui::CloseCurrentPopup();   // B: stay
+         pl->AddText(g_look.body, 34 * u, ImVec2(pa.x + 40 * u, pa.y + 96 * u), look::Text(0.9f),
+-                    "Progress since the last save is lost.");
++                    Tr("Progress since the last save is lost."));
+         const float bw = 250 * u, bh = 60 * u;
+         ImGui::SetCursorScreenPos(ImVec2(pa.x + 40 * u, pb.y - bh - 34 * u));
+-        if (look::Button(L, "Quit", ImVec2(bw, bh), false)) {
++        if (look::Button(L, Tr("Quit"), ImVec2(bw, bh), false)) {
+             if (g_dirty.exchange(false)) {
+                 if (kGame.save_settings) kGame.save_settings();
+                 else Save();
+@@ -984,7 +1028,7 @@ void DrawOverlay(double) {
+             PostMessageW(static_cast<HWND>(Window()), WM_CLOSE, 0, 0);
+         }
+         ImGui::SetCursorScreenPos(ImVec2(pb.x - bw - 40 * u, pb.y - bh - 34 * u));
+-        if (look::Button(L, "Stay", ImVec2(bw, bh), true)) ImGui::CloseCurrentPopup();
++        if (look::Button(L, Tr("Stay"), ImVec2(bw, bh), true)) ImGui::CloseCurrentPopup();
+         if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere(-1);   // Stay: the safe one first
+         ImGui::EndPopup();
+     }
+@@ -993,6 +1037,16 @@ void DrawOverlay(double) {
+     look::PopStyle();
+ }
+ 
++void SetTranslation(Translate fn, const wchar_t* const* fonts) {
++    g_translate = fn;
++    g_extra_fonts = fonts;
++}
++const char* Tr(const char* english) {
++    if (!g_translate || !english) return english;
++    const char* t = g_translate(english);
++    return t ? t : english;
++}
++
+ MenuArt g_menu_art = nullptr;
+ std::filesystem::path MenuArtDir() { return TextureDir() / "menu_art"; }
+ 

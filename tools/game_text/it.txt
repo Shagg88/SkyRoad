@@ -1,0 +1,1659 @@
+# Crimson Skies: the game's text in Italian (menus, mission goals, the films' and missions' lines).
+# Each line: the FNV-1a 64 of the game's English line (UTF-8, ends trimmed; a player's name as {P}), a tab, the
+# translation. Machine-made by Claude, please check: corrections welcome. ~[...], %[...] and %s are the game's
+# own marks (button pictures, names, numbers) and stay as they are.
+8a7f3b6afcb79d19	Troppo lento. Riprova.
+d1e1a646894a168b	Congratulazioni! Hai vinto la gara!
+ebe19932fb349f08	1 porta su 10 superata.
+febec0393aed911b	2 porte su 10 superate.
+0801e1d607295816	3 porte su 10 superate.
+7b1613a082149081	4 porte su 10 superate.
+dccf048822f56bb4	5 porte su 10 superate.
+801f235a8b230587	6 porte su 10 superate.
+ff01792e16ecdf62	7 porte su 10 superate.
+a60131492ef8ddbd	8 porte su 10 superate.
+654695652e475700	9 porte su 10 superate.
+c631aa288854e756	ingresso nella regione 1
+4808dccb10b28833	1 porta su 2 superata.
+2da296c07d5e25de	2 porte su 2 superate.
+7a26b98d1e0e9ea9	Elimina le difese perché la Pandora possa attraccare
+6dc4fef984206825	Difendi la Pandora
+784d9e807a91a339	Missione compiuta
+76b81ee60183c286	Pandora distrutta: missione fallita
+b92d0d40219bdcd0	La Pandora ha perso tutti i motori: missione fallita
+2018f37dceb21f15	Sconfiggi i fascisti
+52725e8d94058f8b	Distruggi i cannoni dello zeppelin fascista
+4dcc9e6f902027c8	Il minigiro è ora disponibile sulla Pandora.
+0f372af39c4870c4	OTTIMO LAVORO!!!
+fe5e56d7fe13dfdb	proteggi tutti e quattro gli autotaxi
+ea902a7757a5b844	Usa il cannone antiaereo
+a1ed425e6481a157	Tutti i taxi sono andati...
+2954c570628de465	Missione compiuta!
+73515c51a42160b3	Trova ed elimina i poliziotti corrotti
+23c645506538b493	Sali sul minigiro
+98600c74731f0677	Missione compiuta. Vinci 2000 $.
+142c0b5b54e7a3fa	SEI UN VINCITORE!!! DILLO AI TUOI AMICI!!!
+530f42b0193821f6	Missione fallita
+578e171fae1006f9	Premi A per usare le armi posteriori.
+038eeb667555099e	Distruggi gli aerei nemici.
+4a534b4db35b3619	Missione compiuta -- ricompensa: 5000 $
+97510d68d5b84bd6	Missione fallita
+72340c3a537f03bc	Obiettivo bonus fallito
+89acbe981dece6ec	HAI OTTENUTO LA MISSIONE BONUS!!!
+96d42a78464be5ca	Rapina lo zeppelin.
+feb0e076100f6993	distruggi il velivolo sconosciuto
+aeab8c6b017018f2	Aiuta la Pandora a fuggire!!!
+f0beb4ce45ad9155	La Pandora è perduta.
+145c7be3a302feb3	Hai vinto!!!
+2d45400b68b5c624	Alla Pandora non restano motori.
+b5da26c748364f62	Trova il tuo amico nel quartiere dei magazzini.
+2219ed733893ab5f	Sbarazzati degli aerei DeCarlo.
+740dcf333d6a044d	Parla con il tuo amico tassista.
+d847e78257886ac7	Distruggi i cannoni antiaerei di difesa.
+ad8c004500fb214d	Ruba l'aereo.
+0bdfd38a12ec2934	Elimina gli aerei nemici rimasti prima di tornare alla Pandora.
+a3c50804cfb89103	Esplora Sea Haven
+e8eb5c9914f52de2	Le attività appaiono come punti blu sulla mappa.
+3fe2d94f05640f69	Premi %[x] vicino agli indicatori per iniziare le attività.
+5216291a13ee9ac9	Torna al %[home] per comprare armi e recuperare salute.
+249a10b86726f818	Vai verso le attività segnate sulla mappa.
+53fbf5b9b7e59d96	Distruggi tutti i cannoni e i motori per rapinare lo zeppelin.
+c511bfb7a283f991	Atterra sullo zeppelin per rubare il bottino
+d9df100223730726	La Palla di fuoco è ora disponibile sulla Pandora
+95e07226d83aac8a	civile: AHH!!! ti prego, non uccidermi!!
+f8ec85a69aad2c4e	Civile: AHHHH!!!
+88d8d1eef1eb40a2	Betty: Da quando sei così assetato di sangue?
+568f8625fb7f9dbd	Betty: Comincio ad avere paura di te, Nathan.
+f046e1c0388298c1	Civile: Non uccidermi!! Facciamo amicizia!!
+c82917814c1254c7	Il cannone Tesla è ora disponibile sulla Pandora
+1c30b6899339a522	Vai verso i punti blu sulla mappa.
+7cde55e87fc04b84	Amico pirata: Ehi, non sparare Nathan, sono io.
+6f5b97496dfa4fa6	Amico pirata: AHHHH!!!
+acce7bf3331d9ca5	La Pandora è stata distrutta.
+2fce140358634a7c	Hai trovato un segreto!
+9353d9cbcd53bbfb	hai trovato tutto il tesoro!!
+9ef73a87397894e4	Scorta i camion navajo fino alla miniera.
+a4e96d938265a93f	Scorta lo zeppelin navajo in salvo.
+bab49fc4cacc399b	Distruggi il Tunnel Zug di Die Spinne.
+ce16b34676d8e405	Spazza via la base dei Teschi.
+3ae29202b4cf07d5	Lo zeppelin navajo è stato distrutto.
+c8b8fdf18476b823	Sono andati persi troppi camion navajo.
+7d0b9aaaf48d623a	Sgombra il posto di blocco.
+b8c3d94fdbb8f4d1	Tieni in movimento i camion! La miniera è proprio davanti.
+cc95b588a05c85d3	Proteggi la Pandora distruggendo il Tunnel Zug di Die Spinne.
+0c52bd967ce24adf	~[upgrade] Hai ricevuto due gettoni potenziamento.
+134361a96a1aa685	La Pandora è stata distrutta.
+d195e6bafc33433f	Con 12 gettoni ~[upgrade] e 3.600 $ puoi potenziare questo aereo sulla Pandora.
+ede8423689a318f3	Scorta lo zeppelin di Roy in territorio ostile.
+3ee82f9d8fa42c38	Dai la caccia ai Banditos nelle Badlands.
+cf16fb97ea18c68c	Distruggi l'accampamento dei Banditos.
+c184e0c9ffd166ff	Trova e distruggi gli accampamenti dei Banditos.
+56022c06bed9a071	Trova e distruggi i due accampamenti dei Banditos rimasti.
+7dcb5a2479bbca90	Trova e distruggi l'ultimo accampamento dei Banditos.
+1df54aa7a044a115	Distruggi gli altri accampamenti dei Banditos.
+b8477b01b3a873e1	Distruggi gli aerei nemici rimasti.
+68c535ec9e381856	~[dpad] Premi su per accelerare. Premi giù per rallentare.
+ccf9a7a0d183da5f	Elimina El Muerte.
+902603618c7c4d11	~[upgrade] Hai ricevuto un gettone potenziamento.
+8d224067dbe0abab	Distruggi gli zeppelin dei Banditos rimasti.
+854082e00c668f04	Lo zeppelin di Roy è stato distrutto!
+3500a4262cdf003b	Lo zeppelin di Roy ha perso tutti i motori!
+0748e03bd5a51bcb	Attira lo zeppelin dei Banditos nell'imboscata.
+3064bd67693d9205	Distruggi lo zeppelin con il cannone antiaereo!
+4e64687b87146dc9	Hai superato la Prova del Coraggio.
+31a22bd9bfd90c1e	Sei fuggito dallo zeppelin dei Banditos.
+939838c1c1889a6b	Non sei riuscito a distruggere lo zeppelin dei Banditos.
+8e510c8343875be7	Non hai rispettato le regole della prova.
+c90c22ff80c7b677	Devi distruggere 17 bersagli.
+1ec4892cd6ffc641	Devi distruggere 19 bersagli.
+ead317002362a848	Devi distruggere 21 bersagli.
+7af898c1b13f0a92	Devi distruggere 23 bersagli.
+5f2f273b82c0538a	Abbatti il numero di bersagli richiesto.
+6bb2868a060f4519	Distruggi i bersagli lontani.
+7c69d301621efa12	Distruggi tutti i bersagli tranne quelli con le croci blu ~[bluecross].
+bf63d6522eab221f	Attento ai bersagli sopra e sotto. Premi ~[Y] o ~[B] per cambiare arma.
+e2fbc49bcaf3f2b1	Distruggi i bersagli lontani. Premi ~[A] per lo zoom.
+8a0cb691280135ab	Hai superato la Prova di Mira.
+a8df08c964fc1beb	Hai abbandonato la prova.
+cd482da1cbaef8ca	Hai abbattuto un pilota navajo.
+d23f4d887dc8c20d	Hai distrutto troppe esche.
+16a0c7be4cd4f78a	Non hai distrutto il numero di bersagli richiesto.
+9e1af0f3a2e68ead	Segui la rotta di Soloho esattamente come la vola!
+810750a0e55240a8	Hai superato la Prova di Abilità.
+eeb0adedb76c8679	Non sei rimasto vicino all'aereo di Soloho.
+a35a23deba99442a	Non hai seguito la rotta di Soloho.
+2d27327f37d8e700	Aiuta i navajo a combattere i Banditos.
+240de1f7f4663f59	Prova di Abilità
+c33cf3641dfad538	Prova del Coraggio
+5cd0b046e183466c	Prova di Mira
+38b029a6ca937dd3	Supera le prove di Soloho.
+cdd5b3aa635b7204	Supera le prove.
+dc0aa0dbb37a68b8	Vai al villaggio navajo.
+20861daaca77d57f	Proteggi le statue navajo.
+210841ae380c3062	Salva l'ultima statua!
+3765f8a74fe28832	Non sei riuscito a proteggere le statue navajo.
+a04b79e8f3a37aea	Non hai impedito ai Banditos di sconfiggere i piloti navajo.
+bc9e022b186154c5	Hai abbandonato lo scontro con i piloti dei Banditos.
+13bc1738bfca4567	Hai distrutto proprietà navajo.
+134362a96a1aa838	La Pandora è stata distrutta!
+ba7a590dffce9666	Hai abbattuto unità alleate.
+2434ec19cad1be1f	Maria è stata abbattuta!
+329321aec49a0d85	Betty è stata abbattuta!
+b1c694c771e223e8	Hai danneggiato le sacre statue navajo.
+f6f53b250ecc664c	Annienta l'accampamento di Los Muertos.
+ea87d40c8c02d2b1	Elimina tutte le unità di Los Muertos all'attacco.
+b14f3ecc274f369d	Conquista la fiducia dello sceriffo. Salva il vice dalla banda di Red.
+ac54e6838ef89523	Distruggi gli autogiri di Red e salva il vice.
+1f98d87c076eda17	Il vice è stato abbattuto.
+ca80c15885a05ca0	Salva il treno dalla banda di Los Muertos.
+8b395149dd38adb5	La locomotiva è stata distrutta!
+9c5d64c20407cf14	Distruggi tutti gli aerei di Los Muertos prima che distruggano la locomotiva.
+9b5d55fa7eba39d3	Salva almeno un serbatoio eliminando gli attaccanti di Los Muertos.
+e841e0cb867007aa	Scorta lo zeppelin delle consegne in salvo.
+5463a6fe820c7aa3	Proteggi lo zeppelin di Roy dalla banda di Red.
+4bb3ff50f08201bf	Difendi lo zeppelin di Roy dalla banda di Los Muertos.
+b25dc62dd0eb35c1	Finisci la banda di Red.
+e9fdc4ded193cc6c	Vola al nascondiglio di Red.
+a77ba45c5d118aaf	Distruggi tutti i cannoni e gli autogiri di difesa.
+987b583e730ab79d	Ruba il minigiro.
+4af851d80b1b82d0	Premi il pulsante ~[Y] per accelerare.
+fa6944013ef8b362	Vola sopra l'edificio in cima alla mesa.
+ca3b46730c58e43a	Tieni premuto ~[B] per fermarti e restare sospeso.
+4c22098217d85426	Mentre sei sospeso, trova la cassa segnata ruotando con la levetta sinistra ~[thnorm] a sinistra, destra, su o giù.
+33d13b97d827e151	Quando vedi la cassa, distruggila con l'arma principale.
+7c52433212607d85	Bene. Punta la cassa lontana e premi ~[a] per lo zoom.
+e0a28afd027d495b	~[A]ZOOM
+0c40dca613c55092	~[B]AVANTI
+a176891cc64e4955	~[Y]INDIETRO
+0e87490744c7f5f3	Ricollega il controller e premi START per continuare.
+2f3e17488054ca71	Ricollega il controller alla porta %s e premi START per continuare.
+fdb14e7569bfb51b	Connessione di rete persa
+5e6184f7fd44c2c8	Attenzione: memoria disponibile superata
+e58cbad2a8595bba	Tempo:
+ff83edece17e79cf	Sei stato rimosso dalla partita multigiocatore perché la tua connessione è troppo lenta.
+b07fb6ea04ff82d1	%s è stato rimosso perché la sua connessione Xbox era troppo lenta.
+e63ec43e6faf7ad4	%s è stato espulso dalla partita.
+9998b161492800c1	Aiuto aereo 1
+9998ae614927fba8	Aiuto aereo 2
+9998af614927fd5b	Aiuto aereo 3
+08c538f487efe24a	Info 1
+08c537f487efe097	Info 2
+08c536f487efdee4	Info 3
+6de31d5fe0b536ce	Premi A per iniziare la missione
+ecd051920c39ed09	2 min
+7c80ce52590cc372	3 min
+74d98f538fb6fcac	5 min
+619c213c4b109eb2	Immediato
+95488253118d3675	5 s
+4c5942953a79c2c1	10 s
+7b3baf8a8283c26c	Tempo di rientro
+48e186fb300e5464	Tempo
+715b635b168ee537	Tempo per vincere
+3ec62135ef02b7c3	IMPOSTAZIONI KEEP AWAY
+fc63e31ac7c956ed	Scegli
+c16e00a7a8b2fde2	Indietro
+c4218e7dd221dc8a	Scegli il tuo aereo
+fd7723be3225a703	Scegli l'aereo e premi A
+9998649b3618c10c	Premi Start per continuare o Back per scegliere di nuovo
+302cbb19bf9a174a	No
+091d5807b5b33550	Sì
+db73788b3c975f16	Auto
+967b3abf2608649a	Immediato
+956c5a9fb7ee0b23	Manuale
+1c85fcfc68e41349	Penalità uccisioni alleati
+bd037b19c34d8c4f	Bandiera alla base
+201f87113b80092f	Ritorno bandiera
+d94e58fff8df5232	Difese automatiche
+097d36d2a050ab5f	Bandiere per vincere
+2de7890b100c4f4c	Bandiere
+0170430ee7e19d5b	IMPOSTAZIONI FLAG HEIST
+0c024c0024360a2d	Infinite
+5865278f7bae0fca	Giocatori del computer
+bcee30b56cb48e94	Vite
+5be8bde05f953dd9	Punti per vincere
+423bda98ae10c1c4	Aiuto Dogfight
+3e2778e2b3e37a85	IMPOSTAZIONI TEAM DOGFIGHT
+29a43bca2cf728eb	Aiuto Team Dogfight
+7a6e97af17be4ccd	Squadre
+3817fd31d1f7a5c3	Giocatore 1
+3817fe31d1f7a776	Giocatore 2
+279e52e71f16e30e	Computer 2
+3817ff31d1f7a929	Giocatore 3
+279e53e71f16e4c1	Computer 3
+38180031d1f7aadc	Giocatore 4
+279e54e71f16e674	Computer 4
+d5f01a5f826f250c	Scegli la squadra e premi A
+9ee508d4ca2b37dc	Tutti i giocatori nella stessa squadra
+d1c1c0a2b27e671b	IMPOSTAZIONI WILD CHICKEN
+3fe8f447e3d1f3bf	SCEGLI TIPO DI PARTITA
+d1d159b732436dc4	SYSTEM LINK
+4b8d003e89803e2f	A o Y = Crea partita
+9facf68b2e3a3380	Ricerca partite...
+56de44f32168f6b1	A=Scegli partita  Y=Crea partita
+654ef7638afb4e2d	CREA PARTITA
+6b559c5413de7cf6	C'è del bottino sulla mappa. Tienilo per il tempo indicato per vincere.
+8b86e54927b784a8	C'è un solo bottino sulla mappa. La tua squadra deve tenerlo per il tempo indicato per vincere.
+13ed2b38b5695141	Distruggi gli altri aerei per segnare.
+7d684b6257284e55	Punteggio
+d4c14f55acd2ecd3	Abbatti gli aerei dell'altra squadra! Vince la squadra con più punti.
+87f46aef947bb23c	Ottieni 1 punto per ogni aereo abbattuto e 7 se riporti la gallina sana e salva alla base nemica. Vince chi ha più punti.
+93432b6a7c6a4a6d	Tipo di partita
+c7e4110e49817c69	Vola tra i canyon di Arixo.
+62888de21363dfbe	Fatti strada nella Città del Vento.
+e118b32662842df9	Sfiora gli edifici del centro di Chicago.
+999ad73d330dc87e	Manovra tra i misteri della Città Perduta.
+13f0177bdb70807c	Vola alto su Sea Haven.
+9027f22bbf291b29	Città del Vento
+e5a80b29383dddf6	Città Perduta
+1e187919b52639f1	Mappa
+a774f747bbc3db32	Limita la partita a un massimo di %s giocatori, te compreso.
+cee8f9f328c5b0bb	Giocatori max
+829e7317cb727976	Riserva %s posti per gli amici che vogliono unirsi.
+ea46131d160ae8c3	Riservati agli amici
+0f54076904ada8fa	I risultati di questa partita non verranno registrati.
+170e85e9a3deedc8	I risultati di questa partita verranno inviati ai server Xbox.
+e991bf84eea54de9	La partita conta per le statistiche
+e9ef1815463f8000	Illimitato
+37f88679091ece04	Questa partita non avrà limite di tempo.
+2a742d736afd2c71	La partita durerà 3 minuti.
+8b78e39d904e0893	La partita durerà 5 minuti.
+cc0d781c1ddf6893	La partita durerà 10 minuti.
+df77d4e4a8c024ce	La partita durerà 15 minuti.
+271b1b5f03e10056	La partita durerà 20 minuti.
+458ae96394c34b09	La partita durerà 30 minuti.
+bcae1579170a1059	La partita durerà 45 minuti.
+1b2dc9cbb2b84fda	La partita durerà 60 minuti.
+48a54f94a76c0700	10 min
+33bf962d9c2a150b	15 min
+f859a6e24979b77f	20 min
+bac4ab62a43de756	30 min
+fa3c6dcb4eab0932	45 min
+e9344b66af36c01b	60 min
+2eda8ec3492b2e2f	Limite di tempo
+3eceb9543b650355	Tieni il bottino per 2 minuti per vincere.
+7d1d3b2de145f388	Tieni il bottino per 3 minuti per vincere.
+6464480970ab29ce	Tieni il bottino per 5 minuti per vincere.
+6fd04f8459e2f356	Le vite sono illimitate.
+31ca2b05c6a71bfe	Ogni giocatore ha solo 1 aereo.
+0129c41c6ac0589b	Ogni giocatore ha 3 aerei.
+60cb393274edfee9	Ogni giocatore ha 5 aerei.
+1f2ae6e510c18b26	Numero di vite
+b76f8b27d909894f	Servono 5 punti per vincere la partita.
+9c092438a1f3562b	Servono 10 punti per vincere la partita.
+2a0d98c8992d1dca	Servono 15 punti per vincere la partita.
+bb70c0cb6a70d51f	Servono 25 punti per vincere la partita.
+59706384da6aacbf	Servono 50 punti per vincere la partita.
+a94bfe76219ac158	Vince la prima squadra che conquista 1 bandiera nemica.
+68a5a222dbf9d079	Vince la prima squadra che conquista 3 bandiere nemiche.
+823a24f76239bad3	Vince la prima squadra che conquista 5 bandiere nemiche.
+82a8a915ec8a3b1d	Vince la prima squadra che conquista 7 bandiere nemiche.
+ec71eceb38f2ee63	Vince la prima squadra che conquista 10 bandiere nemiche.
+6907cf5b6d0a7698	Ottieni 3 punti per vincere.
+879f3fc2d1572f2a	Ottieni 5 punti per vincere.
+658ab707c67e263a	Ottieni 10 punti per vincere.
+e0355269d21ad8db	Ottieni 15 punti per vincere.
+43e4b68c0684f5b2	Conquista i 3 cannoni antiaerei e tienili per 60 secondi per vincere. Allo scadere del tempo vince la squadra con più cannoni.
+e4d1b712126359c4	C'è una gallina ogni tre giocatori. Prendi una gallina e abbatti gli altri, OPPURE abbatti chi ha una gallina per SEGNARE!
+7b95b7047059f3ec	SEA HAVEN
+30e77e312823da87	RITORNO AL LABORATORIO
+2d1dcef89616f635	SCEGLI LA MISSIONE
+9239650bde0b32da	Prova una missione di ricognizione!
+591d68bee8c75bd9	Combatti contro il misterioso boss!
+362e51fd750b7df6	Buon atteggiamento
+22cef251c74b4d8e	Ottima sessione
+d226453e56ac678b	Nome inappropriato
+8769cd46dba4bf4c	Imbrogli
+529187da4db1af3c	Urla
+2f2232cdeeb04dcf	Minacce o molestie
+a9c6c9aaa1b753ee	Volgarità o oscenità
+a575ab06589bb00e	GIOCATORE:
+850c629772980b37	FEEDBACK GIOCATORE
+b966cb435540046d	Scegli il feedback adatto e premi A
+1bc32fa2cf4113eb	Rimuovi amico
+a1d6d0cb0a45dc7f	Unisciti all'amico
+6b5dcdca7588b5e1	Invita amici a una partita
+47a9f592c61daa59	Voce
+48062a4f63d78c56	Accetta invito
+c2220e26e6bd5806	Rifiuta invito
+be3dc9a15dc64d30	INVITO A PARTITA
+0bba8d3a68e5b634	Accetta richiesta
+235e430a4101d504	Rifiuta richiesta
+3f2a0640e2d8bbcb	Blocca richiesta
+3454729dcc897547	INVITO RICEVUTO
+d4c7c07dfab11961	INVITA AMICI
+5d59e84886d502af	~[A] = INVIA
+13a4587f6f5620d4	~[X] INVITA AMICO  ~[A] INVIA INVITO
+0fd0d10347193f32	~[X] INVITA AMICO
+a3bd1018cfaab8a8	~[A] INVIA INVITI
+613ad6ca5688560e	~[A] Invia
+d6338bce1dc28a75	~[X]INVITA AMICO ~[A]INVIA INVITI
+f4092c0af78c18b0	~[X]INVITA AMICO
+9df6775bf75bab08	~[A]INVIA INVITI
+700df87ad096cf35	OPZIONI AMICO
+f23664bb955120c2	Revoca invito a partita
+ad6b2190b0b0df48	INVITO A PARTITA INVIATO
+d028b6187e3b268e	Revoca richiesta
+710b9ac6810fec28	INVITO INVIATO
+a9fc23a7f6288413	SALA D'ATTESA
+8e35875a7c7cbfae	~[B] Indietro
+4374a08a3eb9beca	MENU AMICI
+0d764293a2b48291	Per rimuovere %s dagli amici o unirti alla sua partita, premi ~[A]
+d1261414ec85219e	Per rimuovere %s dagli amici o invitarlo alla tua partita, premi ~[A]
+5f0b8aeaae475088	Per rimuovere %s dagli amici, premi ~[A]
+c1f239c9d3f74454	Per rimuovere %s dagli amici, unirti alla sua partita o invitarlo alla tua, premi ~[A]
+3399f220950014c6	%s vuole che ti unisca alla sua partita. Per accettare premi ~[A] per aprire le opzioni
+1225715c6781c6ff	%s vuole essere tuo amico. Per accettare premi ~[A] per aprire le opzioni
+a74fa1fdf8290bcf	Hai invitato %s alla tua partita. Per annullare l'invito premi ~[A] per aprire le opzioni
+b5003faa31e3eca8	Hai invitato %s a essere tuo amico. Per annullare l'invito premi ~[A] per aprire le opzioni
+6c10576661997054	Nome:
+87b58c50cbf473fd	Gioca a:
+8df5c8e9c2341e22	Attività:
+7c7a1ba0b1e94c85	Tempo rimasto:
+9a78ed75c7d3eb3a	Tempo trascorso:
+c92905d14a9421f3	Inattivo
+7c557a9cb9a109c7	Download
+fa1175a081947583	Cerca una partita
+8e14384f09b5e6b1	Rigioca una partita
+308604b3ae13fbb5	In gioco
+f496b51f4c73dafe	Gioca offline
+77c08759de68cace	~[B] INDIETRO
+5df0985bb2e6c858	Per rimuovere %s dagli amici, premi ~[A]
+0fce4f0b2ca5abe7	Hai invitato %s alla tua partita. Per annullare l'invito premi ~[A] per aprire le opzioni
+6832a305902d3ee8	IMPOSTAZIONI PARTITA
+8d6421d0849f1e5b	~[dpad] SCORRI
+dced596ff47b1e7d	~[B]ANNULLA
+8fc8e4b3a139cc30	~[A]CONFERMA
+383e3d3bf8bc714f	RIEPILOGO MULTIGIOCATORE
+1104143d4efabc75	RIEPILOGO MISSIONE
+97ea19f9cf3c78c8	~[A]SCEGLI
+9fe052a5904adfbe	~[A]OPZIONI
+e863baab25bff56d	~[white]IMPOSTAZIONI PARTITA
+1cdda0b55ee450dc	~[white]IMPOSTAZIONI GIOCATORE
+e98edf9794503faf	~[A]RITARDA
+5a6233c50c7f6d94	~[B]INDIETRO
+9353836cba428e8d	~[B] FATTO
+22c959d4bac3f9fc	~[A]INIZIA
+e7ddce9c6c67bbde	~[B]MIE IMPOSTAZIONI
+e8f5f53df1d48032	~[start]AVVIA
+794a27aa1ef58e02	~[A]GIOCA
+fc6197cb92898070	~[A]ACCEDI
+77df509224a93607	~[dpad]SCORRI
+18a81ca9804eed77	~[dpad]SCORRI/REGOLA
+37aeb9a2a30e49b9	~[X]INVITA AMICI
+cfeb39688361f221	~[Y]MENU GIOCATORI
+f131c01d787415c9	~[X]MENU AMICI
+215e2397934807de	~[Y]CREA PARTITA
+fa514a32eb477cde	~[Y]AGGIUNGI AMICI
+64064e713ecebbb5	~[Y] IMPOSTAZIONI
+f992aae7538146b1	~[A] INVIA FEEDBACK
+8b10fd8316d7fce7	~[A]OSPITA/UNISCITI
+b3e59564b9521272	~[A]OSPITA
+4aed1d9b1d37cdc9	Vuoi davvero tornare al menu?
+3d9b375571a07db0	~[A] Vai alla risoluzione dei problemi di rete della Dashboard Xbox
+f91c17a3430ab1fd	~[B] Accedi con un altro account.
+128b9820f2fbce2a	~[B] Esci al multigiocatore
+955428e4e9d1dadd	~[A] Esci da Xbox Live.
+17588f53d8238a8c	La tua console Xbox non riesce a connettersi a Xbox Live. Premi ~[A] per la risoluzione dei problemi o ~[B] per annullare.
+15a1db256c0a04fd	~[B] Continua l'accesso a Xbox Live
+e67ffde6f0065e15	Questo account non è aggiornato. Premi ~[A] per aggiornarlo in Recupero account o ~[B] per annullare.
+76f3d6be97350296	~[A] Aggiorna account
+20b229c16ee19272	Il servizio Xbox Live è molto occupato. Premi ~[A] per riprovare o ~[B] per annullare.
+03edb7a0146207cf	Premi ~[A] per continuare
+24d2e97905bb81ba	~[A] Scarica l'aggiornamento.
+1f9fe39e9cc375b4	~[A] Vai alla gestione account della Dashboard Xbox
+d563635739c09b23	%s ha un messaggio importante da Xbox Live. Premi ~[A] per leggerlo.
+c4f85bd511541171	È disponibile un aggiornamento obbligatorio per Xbox Live. Premi ~[A] per aggiornare o ~[B] per annullare. Non potrai connetterti finché non lo installi.
+e3e7ab6811d2f437	%s ha un nuovo messaggio Xbox Live. Premi ~[A] per leggerlo ora o ~[B] per dopo.
+e5a892e8ea4a4be7	Hai perso la connessione a Xbox Live.
+0c39fe95ea4d2bfc	Sei stato disconnesso da Xbox Live perché qualcun altro ha effettuato l'accesso con il tuo account. Premi ~[A] per continuare.
+ef5f5e5aa6389903	~[A]Esci da Xbox Live.
+2a6f9eb893de93fd	Uscire terminerà la partita per tutti. Sei sicuro?
+ec58600f561a8a9f	~[B] ANNULLA
+7f8e18ae2d06f2d2	Unirti a questa partita espellerà tutti i giocatori dalla tua. Vuoi davvero unirti?
+c6d3f6962b3d67d6	Vuoi davvero uscire dalla partita?
+26474ece5a90c820	Vuoi davvero uscire dalla partita e da Xbox Live?
+4bc8cca04f8c3e85	Vuoi uscire da Xbox Live?
+782001de6c798934	Vuoi davvero espellere %s dalla partita?
+0635176c99ad0c99	L'host ti ha rimosso dalla partita
+846ddcb760a40d4c	Impossibile accedere. %s ha già effettuato l'accesso.
+679a4519e2ab7906	~[A] Crea partita
+6238c7d2cbb70c52	~[B] Scegli un altro tipo di partita
+a93bc3e565210572	Spiacenti, non ci sono partite di questo tipo. Vuoi crearne una o cercare un altro tipo?
+c8ee974888b6293a	Impossibile entrare nella partita scelta. Puoi cercarla, o un'altra, con Optimatch.
+b63cb6d104f370a4	La tua lista amici è vuota
+73430dcba0318acc	Gli ospiti non possono usare le funzioni amici
+50087aaeb6d0789b	Gli ospiti non possono usare la lista giocatori
+40ccf308eb6e216e	Gli ospiti non possono ospitare partite
+61742f2f7e44baf2	~[A]accedi a Xbox Live.
+7fd3375b2126f63e	La classificazione ESRB può cambiare online perché i giocatori reali possono fare cose che l'IA non fa, ad esempio imprecare in chat vocale, uccidere alleati o attaccare nemici abbattuti.
+27ad09cf071433ef	Richiesta inviata a %s
+177aeb5a31471bdf	Feedback inviato su %s
+40672635a266c03f	Sei sicuro di non voler essere amico di %s?
+2753b7fa04f5f083	Vuoi davvero rifiutare l'invito di %s?
+c9797fd5d85e22ad	Sei sicuro di non voler mai ricevere richieste di amicizia da %s?
+3886478879adb27d	Vuoi davvero essere amico di %s?
+e9d5a19786037691	Vuoi davvero revocare l'invito a %s?
+8ca524ef3ed30757	Sei sicuro di non volere %s nella partita?
+af6d4808c5ca9037	Vuoi davvero eliminare %s?
+e5c89d7f86fb1be8	Amici invitati alla partita
+9a8cef061d89de58	~[A] Unisciti a questa partita.
+0cccd47338b7ead9	~[B] Non unirti a questa partita.
+122657a2c3a378f6	Vuoi unirti alla partita di %s?
+965fc64960d58442	Questa sessione di gioco non è più disponibile. Premi A per continuare.
+4b03e816d8d4fa5c	~[A] Trova un'altra partita.
+8aa0ed1e99f37299	Impossibile entrare nella partita
+068e891f83d24141	La partita non ha abbastanza posti per tutti i giocatori della tua console.
+53553e93c3b4056f	Errore di rete
+8fccbea899d3ca4f	Inserisci il disco di gioco di %s.
+2de4b7ab8b0cbd6c	Vuoi terminare questa partita?
+593272406a5c8e21	Vuoi uscire da questa partita?
+0156d7df16a51ce8	Vuoi uscire dalla partita e dal System Link?
+a8484faec1dfeaad	...Disconnessione...
+cc61555fdf447d44	~[B] Trova un'altra partita.
+5181d12607df08e5	Nome partita già in uso. Riprova.
+6a71eb9bf2ad7f5a	~[B] Rifiuta l'invito.
+fe55f0375feb38ed	ATTENZIONE. Le condizioni di rete possono influire sul gioco. Premi ~[A] per unirti comunque o ~[B] per cercare un'altra partita.
+4b2a995e42e3782e	~[A] Prova a unirti a questa partita.
+cb489a1a173ac3f0	Sì
+09205907b5b56cda	No
+2371a29083e63526	Errore: timeout dell'host
+c592307ea80f16b9	Sconosciuto
+9876a87eae94f2be	ATTENZIONE. Le condizioni di rete possono influire sul gioco. Premi ~[A] per unirti comunque o ~[B] per rifiutare l'invito.
+05a732b9ab2e5d9f	Impossibile unirsi all'amico
+2fbfea3a1df7c263	Vuoi terminare la partita? Tutti gli altri giocatori verranno espulsi.
+19698e75d0e49982	Potresti perdere i progressi. Vuoi continuare?
+bd83c31f824a0156	Minigiro
+a33c35609359d197	La tua squadra deve tenere il bottino per il tempo indicato per vincere.
+25a0bbf34bce05eb	Distruggi gli altri aerei per segnare. Vince il primo che raggiunge i punti richiesti.
+f134ee431e426ba4	Ogni giocatore ha %s aerei.
+2964602f05a0eec8	Servono %s punti per vincere la partita.
+ce39ef478fd8c9e8	Vince la prima squadra che conquista %s bandiere nemiche.
+0b0b201ee2006df3	Tieni il bottino per %s minuti per vincere.
+962bd668339c7805	Ottieni %s punti per vincere.
+3e8d2a3007dcaf0c	Gioca sulla mappa di Arixo.
+b617510e28481637	Gioca sulla mappa della Città del Vento.
+9c1dab173151f30d	Gioca sulla mappa di Chicago.
+153d57242b5575ae	Gioca sulla mappa della Città Perduta.
+0935c330e693e854	Gioca sulla mappa di Sea Haven.
+4768239491d136c8	La partita durerà %s minuti.
+34bc7b0b84f5f7ac	Questa partita non avrà limite di tempo.
+d63647c7bf0edc57	Tempo per vincere
+98d39817129acc66	Normale
+93b38b71b79d98c1	Invertito
+c221faca1ecb4aee	Anonimo
+94c7a671f0960f40	Squadre insufficienti
+44281a204a85a6be	Impossibile caricare il salvataggio. Premi ~[A] per continuare.
+1511b97cac95e591	~[A] Continua
+e47170e39ec587a3	~[B] Ignora e continua
+9fac78d11175013a	~[A] Vai ai download
+c04ad5bee6957915	Il contenuto scaricabile di Crimson Skies è danneggiato e non può essere usato.
+e498db622ead50a9	Opzioni del giocatore: %s
+e4bee83e3fefca4c	~[A] Ignora e continua
+853756902e79bb45	~[B] Vai alla Dashboard Xbox per liberare blocchi
+7166d011e23e5f99	La tua Xbox non ha abbastanza blocchi liberi per salvare. Blocchi necessari: 8. Premi A per continuare senza salvare o B per liberare blocchi.
+1dc4bce81752be01	Le condizioni di rete possono compromettere il gioco. In caso di problemi, prova con meno giocatori.
+83cd32b685ccc9b7	Comandi
+598c7839e7feb2c9	Vibrazione
+3cfe78c5cbe5a262	Effetti sonori
+9ca372a6096ddd54	Musica
+c43eabc5a66b8450	Difficoltà
+0a01aa8c927033e8	IMPOSTAZIONI
+ea2c08c2e31fc9dd	~[A]SALVA
+46f4439f78be8310	PREMI START
+248d945fab534fb6	IMPOSTA PARTITA
+fb5ce76a7a9fdc18	~[A] ACCETTA
+68281b80a65aecad	C'è del bottino sulla mappa. La tua squadra deve tenerlo per il tempo indicato per vincere.
+a631122c5ce22789	Città del Vento
+d41321169bdeca88	Nessun limite di tempo
+09754ecab6181f65	La partita durerà 3 minuti
+8bf2ee7f7abdad8f	La partita durerà 5 minuti
+0c8dfa055c76cd8f	La partita durerà 10 minuti
+ba12c3e319b194d4	La partita durerà 15 minuti
+d9defa93eef1377c	La partita durerà 20 minuti
+670edc7266274a7d	La partita durerà 30 minuti
+8eed2eae79dfa7ed	La partita durerà 45 minuti
+69b082ace6843f90	La partita durerà 60 minuti
+17a84d2424bd4b4b	Nessun aereo controllato dall'IA.
+f6a07a6404f6af06	C'è 1 aereo controllato dall'IA.
+2ad9d6db1681dcc2	Ci sono 2 aerei controllati dall'IA.
+85ce050553b55733	Ci sono 3 aerei controllati dall'IA.
+9939aed8836dd028	Ci sono 4 aerei controllati dall'IA.
+e3de7c6279914679	Numero di bot
+9ab2641156fdd99b	Vince la prima squadra che conquista %s bandiere nemiche.
+291871f9d629adb7	Sì, termina la partita
+f9b8d0518b22f078	No, torna alla partita
+0e009d136fba4e8e	~[Y] CREA PARTITA
+56a96127406f084a	~[A] SCEGLI PARTITA
+fabf6a3acc88dbcd	Impostazioni giocatore
+d43b869defc3686f	Aereo
+df802bc9902402cc	Sensibilità
+24b1dafb1b20370c	Squadra
+7794e0600f8147dc	~[a]INIZIA
+156b4fcffb8c021d	~[b]ANNULLA
+8b45b6a5c2c34614	~[B]MIE IMPOSTAZIONI
+6c2c62cde315bf70	Premi ~[A] per iniziare la partita
+fb2e52836b190789	In attesa di giocatori
+3262993a2f3982ca	In attesa che l'host avvii la partita
+0dc7ac1fd2f658d9	La partita inizia tra %s
+a84429d744cba974	Servono due squadre per iniziare
+9b195f931a838b5d	Avvio partita...
+6b05f9d8801fc14f	Host
+ef49aec68fd1dc66	Nome
+9c13a2548d254014	Pronto
+13a2f9afa077c0b5	Aereo
+ee721b8cf558ef73	~[Black] ESCI DALLA PARTITA
+ffdf54b575876859	~[White] IMPOSTAZIONI PARTITA
+454bc245aed1a9d0	~[A]FATTO
+5ee33847a7218554	~[B]ESCI
+01f54d2ed21fe74b	~[B]TERMINA PARTITA
+669b18c6d2d9c95b	Nessuno
+b568a67e05a19907	Partita
+cabf78417c4e5d86	Punti
+c6a802cf14808432	Tempo vittoria
+08cf4d07b571014e	vs
+3f620f86a93f4352	Sì, esci dalla partita
+0deaa6d0c7807083	ACCEDI
+66e1044b9a0be65a	Premi ~[A] per accedere
+6904a37971872c72	Avvio della partita. Attendi...
+88c6c497d98fe113	~[black] ESCI DALLA PARTITA
+eb1305182a029af9	~[white] IMPOSTAZIONI PARTITA
+64903241596c8a9a	L'host ha cambiato le impostazioni della partita.
+ec7a3e92f158f627	~[A]RITARDA    ~[B]ANNULLA
+df3a69e8a2648447	~[Y]GIOCATORI     ~[X]AMICI
+8d1b41826332b7c2	Attendi che l'host avvii la partita
+714b87351f247138	~[A]ACCETTA
+ecfda581c3346f36	~[B]ESCI DALLA PARTITA
+036d9df7e7fde5db	~[B] TORNA
+c30b1e898f013d20	~[A] TERMINA
+0a48bf5cb1d536a2	Vuoi terminare la partita? Tutti gli altri giocatori verranno espulsi.          ~[A] Termina  ~[B] Torna
+3febb08f98ee3e53	Se esci dalla partita verrai disconnesso da Xbox LIVE. Per restare connesso e tornare al menu Live, l'host deve terminare la partita.        ~[A] Esci  ~[B] Indietro
+d03d417b225e4264	Vuoi davvero uscire dalla partita?  ~[A] Sì  ~[B] No
+229c82b090d9796d	Limite giocatori: %s
+dea2c02a53db400a	vs %s
+333dc56ddffd8ea0	Giocatore
+b730e0a376b9a296	Abilità
+98fa92d950e7af96	Premi A per accedere.
+286956fafec8fd41	Scegli un account e premi A per accedere a Xbox LIVE.
+4d7b732bdbaf9187	Premi A per continuare o B per accedere con un altro account.
+3f113a5a57f9226c	Scegli un account e premi A per accedere a Xbox LIVE.
+f36d562c2c3c02e4	ha effettuato l'accesso.
+768a0e3eddd7faf2	Codice non valido. Premi ~[A] per continuare.
+36db1b89a7b5dbe6	NUOVO ACCOUNT
+fef68afb650a44f7	Inserisci il codice
+40693cd70aa34f94	Vuoi disconnetterti?            ~[A] ESCI  ~[B] TORNA
+fd20c172a10fbe74	Annulla richiesta di amicizia
+daefa54af2f4044a	Invia feedback
+bd0c101995fbcbb6	Il giocatore è:
+baf91ace0356b521	non silenziato
+d60f4b3f93ff6b70	silenziato
+a214ccb48e1db2c8	OPZIONI GIOCATORE
+1172433f071d080a	Elimina amico
+a091b6d060968b80	Invia richiesta di amicizia
+cecb8115e0965a25	~[Dpad] SCORRI / REGOLA
+09352207b5c76b6f	TV
+650c3df26231ca61	Cuffie
+eadeb3a807d7478a	Online
+cde3342a428aaee8	Offline
+bbb57e6415458db8	Altoparlante voce
+ce9b81d499ffce44	Mostrati
+62d4d5b623c615e5	PARTITA RAPIDA
+febfe48a0960e232	OPTIMATCH
+e1c6fc26808fbc7a	AMICI
+8a7fd5f720cddbfc	SCARICA CONTENUTI
+1005dfa9b9d1b78a	STATISTICHE
+132733c2f4002790	ESCI
+75c51ffd47260c6a	XBOX LIVE
+bdeedc1c60306b35	Messaggi
+2aff35083a89ea4c	Entra subito in una partita.
+55d6dfad9574f9f8	Scegli la partita che vuoi.
+3af6e2a2a0d708d0	Crea la tua partita.
+df3e6ee5b763ad88	Scarica nuovi contenuti.
+2729e998ad976403	Vedi i punteggi migliori.
+2111704c9198ac7a	Esci da Xbox Live.
+8a7a03f6f3735b83	Ingresso nella partita...
+11cdace150ed12da	GIOCATORE SINGOLO
+1be96fdb4d2e98ab	MULTIGIOCATORE
+8ebc7ba52ba611bf	ESCI DAL GIOCO
+aeb206b0a52768bf	MENU PRINCIPALE
+2a042c05351afc16	Modalità giocatore singolo. Vola nei panni di Nathan nella sua ultima avventura.
+c658ca0ebe3b512c	Gioca contro i tuoi amici.
+e9fee20f8996d481	Cambia qui le impostazioni del gioco.
+ceaa1829a9104307	Chiudi il gioco e torna a Windows.
+e13475e8aae7ce63	Ricollega il controller n.
+05ef6b29aef22757	Premi Start per continuare dopo averlo ricollegato
+9d8b8aa2b404c2c8	Impostazioni
+02972bd747a2c383	Questa missione
+51f0a382c736be93	Assi totali
+84ecd28b0b9c4241	Assi
+41121c9df4121efe	Abbattimenti
+71f64f48ae717e63	Invio statistiche...
+f861c0b77e1b1ad2	RIEPILOGO KEEP AWAY
+15db65153b13c2da	Morti
+959d66c668d94247	RIEPILOGO CHICKEN POX
+2bdda5d34ce1c051	RIEPILOGO DOGFIGHT
+51ef3d8356ee548d	RIEPILOGO TEAM KEEP AWAY
+9ac2c1df178e1fea	RIEPILOGO FLAG HEIST
+16ed58682ab69d90	RIEPILOGO TEAM DOGFIGHT
+1079ace66c02a094	RIEPILOGO GUN HEIST
+1abc787e3e47f562	Cannoni
+e0fa440bac430d2c	RIEPILOGO WILD CHICKEN
+d58c4f1e3749013d	SCHERMO DIVISO
+b6e02844cdbbf240	VOLUME
+d6ec2c3ad9d7235b	Gioca contro i tuoi amici sulla stessa Xbox.
+bbd8a5f1ac325b63	Gioca contro i tuoi amici tramite System Link.
+0b6aeb2b42945216	Gioca online con Xbox Live!
+897ac9edec246018	Cambia il volume di voce, effetti sonori e musica.
+8901ec74fbb2ee8e	REGISTRA PILOTA
+a5f736f7acdebf0d	Controller Xbox rilevati
+08723e7827dd7c8a	Premi Start quando tutti i giocatori si sono uniti
+b708e009295f4215	~[X]CREA PARTITA
+52fce5838153d363	~[Y]AGGIORNA
+48466f5f3a705fb3	~[A]UNISCITI A UNA PARTITA
+9fcca67d684594e7	PARTITA
+545fbd561c107276	MIGLIOR CORRISPONDENZA
+760335037df1f945	DETTAGLI
+618f4b76916b209f	Nessuna partita corrisponde alle opzioni scelte. Premi ~[X] per crearne una o ~[B] per scegliere altre opzioni.
+d5406df5fdcebb64	RISULTATI OPTIMATCH
+7214082d25233435	Uccisioni per vincere
+29f2027f942ff3ab	Bandiere per vincere
+85f3e4986d3c49ed	Punti per vincere
+51ecf9257a604de6	Tempo di possesso per vincere
+b32a82ad4a5a5a88	Nome mappa
+dc45331402b4eb7f	Livello di abilità
+12a7601760ae845e	Conta per le statistiche
+69f9cceae61b5f58	Num. vite
+6f8f60ed87c16144	~[B] per annullare.
+4730f4e2d135033c	~[A]CERCA
+72bfaa0115b7e29a	Il tipo di partita non conta.
+fa06b419a050efad	QUALSIASI
+239a59e3684aee76	CITTÀ PERDUTA
+b0bd8b0952961217	NUVOLE
+8b187b8fc42f84cb	La mappa non conta.
+743db4a769035d25	Il numero di giocatori non conta.
+24521229011b58cb	I risultati di questa partita potrebbero essere registrati o no.
+e7043e0e866f29a9	La durata della partita non conta.
+831eece21285b373	Tieni il sacco di soldi per %s minuti per vincere.
+b11476987a8ddd2b	Il tempo di possesso del sacco non conta.
+e20c2c7fe9e4ae4f	Il numero di vite è limitato.
+b768ed3557a999bc	Ogni giocatore ha solo 1 aereo: non farti abbattere!
+affdb7d34c7e7140	Il numero di aerei per giocatore non conta.
+2062018377c5d9c5	Servono %s punti per vincere la partita.
+8a2316aef04dc6c8	I punti per vincere non contano.
+ba8c3feaea8dfd26	Le bandiere nemiche per vincere non contano.
+b8930085a02afc5d	Tempo max per vincere
+05dd62f92edc6823	Uccisioni max per vincere
+4556ea499a6febf5	Limite di tempo max
+f4a35e4648d2745d	Bandiere max per vincere
+4d27467830ada09b	Punti max per vincere
+b3466eb581bf4a9e	Vite max
+31f8b51bab0966a5	Limitato
+182f975f3f723238	~[bullet]Scorta il convoglio
+90851b57b933e9d6	~[bullet]Distruggi ogni resistenza
+bfe45a60b6e8da5b	~[bullet]Esplora Sea Haven
+b1a84017533b40cc	~[bullet]Proteggi lo zeppelin dai Banditos
+b6474a3029292075	~[bullet]Trova informazioni sulla miniera
+0d2eb5e32874f462	Soloho e le tre prove
+72ca6673c940aae7	~[bullet]Consegna il dono a Salawa Soloho, capo della nazione navajo
+6f8e8e336c8820cc	~[bullet]Ottieni il permesso di attraversare le terre navajo per raggiungere la miniera
+7da8b9f417a86b75	Un dono per i navajo
+02ffddc78d320edc	~[bullet]Distruggi le forze di Los Muertos a guardia del treno
+bad353fceddabc74	~[bullet]Rimetti in moto il treno
+b9c86b66c5298c40	~[bullet]Riporta il treno in città sano e salvo.
+d2bce7a88c4638c9	~[bullet]Guadagna un po' di soldi
+2862398b1762edb4	~[bullet]Rapina qualche zeppelin
+16dfef01e1da92d2	~[bullet]Perlustra la zona
+79ae8bcaf88c2f9a	Una miniera nel deserto
+e544bb9e9907e6c8	~[bullet]Trova la miniera di titanio.
+6d752946dc64c345	~[bullet]Aiuta la gente del posto. Potrebbero sapere qualcosa della miniera.
+45c46c0aa76947fe	~[bullet]È territorio sconosciuto: esploralo.
+ba4b8d35f170c870	Appuntamento al laboratorio di Doc
+2726fd6025e22647	Ritorno al laboratorio
+cb0a9e57f7f6f47f	~[bullet]Ferma l'attacco di Die Spinne
+c34b3d3b089767bb	~[bullet]Distruggi gli zeppelin Tesla
+d8097290b489e9b6	~[bullet]Salva la città
+95ddf69d2aa82694	Il ragno e la mosca
+9131a6e5be11cb0f	~[bullet]Affronta Kahn nel suo club
+49062da342d000ad	~[bullet]Scopri se è responsabile della morte di Doc
+bfde0e529ddfdd76	Ora distruggi la cassa con l'arma secondaria.
+c19b2c7d3e7a74f4	OK, ora con entrambe le armi distruggi le altre casse sulla mesa.
+cad586467e2f253e	Per altra pratica di tiro, trova la cassa nei canyon qui sotto.
+0772f7c8bdf28821	Torna da Carl. Esercitati con entrambe le armi sulle casse che trovi lungo la strada.
+2d885e995a74e6e4	Premi ~[a] per togliere lo zoom.
+65023290c27e1271	Premi ~[a] per tornare alla visuale normale.
+99d00ff6da80a7dd	Premi ~[a] per allontanare lo zoom.
+dabd2a135f0f675d	Muovi la levetta destra ~[thnorm] a sinistra e destra per scivolare di lato.
+cba74142533c0d75	Vola in un punto sopra l'edificio in cima alla mesa.
+fe404760c67d5c71	Vola al segnalino sopra l'edificio in cima alla mesa.
+ff0d14d14b2d52af	Trova e raccogli la cassa di merce rubata.
+c929ffff2d969c94	Riporta la cassa a Carl.
+34e1bf1398903800	Distruggi tutti i nemici rimasti.
+5283ba5c7d49d85b	Vola fino alla cassa segnata per raccoglierla.
+50881bc6f1e33c2a	Vola al segnalino giallo dell'obiettivo per lasciare la cassa.
+0afaf746f5ff86fe	Attacca il treno di Los Muertos e ruba la cassa di munizioni.
+9664169c799646ee	Distruggi gli aerei di Los Muertos rimasti.
+5d4a3d679303d182	Raccogli la cassa di munizioni.
+f581cc5bc2e77ae7	Consegna la cassa a Carl.
+a66d79910d50c9c4	Metti fuori uso i cannoni del treno di Los Muertos.
+b8666b18efd9a1c6	Distruggi gli aerei di Los Muertos prima che riprendano la cassa!
+7d3d254313135ffe	Cassa distrutta!
+bcfd91ab4071f911	Hai condotto gli aerei di Los Muertos da Carl!
+0029a2a24cb7829d	Passa attraverso le porte per vincere la gara!
+1b7aaac895be3c62	Congratulazioni! Il tuo tempo migliore è ~[var_g_AXactRace02BestTime].
+de4e1884f28acbbf	La Pandora è stata distrutta!
+0d3af427d3e8db80	Lo zeppelin delle consegne di Roy è stato distrutto!
+0bd135d2052c619a	Non hai abbastanza soldi per gareggiare.
+1a8a59dea48641bb	Zeppelin delle consegne distrutto.
+72136f00a1fb2970	Procura dei soldi per Roy.
+912d9afd48bb0801	Esplora e cerca la miniera di titanio.
+159b15ce0a6989c7	Continua a cercare dove si trova la miniera di titanio.
+4af2f563cdabfa2d	Vai dallo sceriffo in cima alla mesa.
+fa6234d5895dac84	Scorta lo zeppelin delle consegne di Roy nei canyon sotto la città.
+99a690666881174f	Esplora Arixo.
+3cb68d92d1998700	Vai dallo sceriffo o da Carl se ti serve lavoro.
+dffdeba60d3672c9	Per lavorare, vai dallo sceriffo in cima alla mesa o cerca Carl nei canyon sotto la città.
+656c0d347bf79d37	Se ti serve lavoro, cerca Carl nei canyon sotto la città
+0b93b10587e3adb2	Scorta lo zeppelin delle consegne di Roy o chiedi lavoro allo sceriffo.
+44bb26b4b4d5b13a	Paga Roy o chiedi lavoro allo sceriffo.
+b1e383a41c10cd26	Racimola un po' di soldi per pagare Roy.
+a5b608911d81bb9a	Racimola un po' di contanti per pagare Roy. Lo sceriffo ha del lavoro, se ti serve.
+fe8d8b66a75d43c6	Paga Roy o esplora.
+58092191b5d3f3cd	Lo sceriffo ha del lavoro, se ti serve.
+a7fad81774331f03	Abbatti lo zeppelin di Los Muertos!
+4acb80713df20b16	Fai saltare quegli zeppelin di Los Muertos!
+4f7a4d15379020c3	Elimina i cannoni di quel treno di Los Muertos.
+7a7c78799417c490	Spazza via quel camion lanciarazzi.
+279435b19259dd7c	Metti fuori uso quei camion lanciarazzi.
+e0c85d49ba14a555	Metti fuori uso quei lanciarazzi.
+5d383a757d7b5497	Metti fuori uso i lanciarazzi del treno.
+d5a7c704db517b60	Metti fuori uso il treno.
+a41fb2898fb06f12	Distruggi gli aerei di Los Muertos.
+f7d2f3d60e6a7bee	Spazza via aerei e camion di Los Muertos.
+3850947310dd3443	Metti fuori uso aerei, camion e zeppelin di Los Muertos.
+f786c3341efdcf8d	Elimina aerei, camion e treni di Los Muertos.
+fd07054a782b87bb	Elimina aerei, camion, treni e zeppelin di Los Muertos.
+9855634a9c4cfd54	La locomotiva è stata distrutta!
+e5d56a05c93be41b	Distruggi i camion armati attorno al treno.
+16c823f3aeee20ae	Fai saltare il blocco.
+a1f284b120a118b0	Porta il treno e il manufatto in città. Respingi tutti gli attaccanti di Los Muertos.
+9a262b9087ec1ad1	Distruggi tutti gli aerei e gli zeppelin di Los Muertos rimasti.
+20d9567a1f5a4ef7	Distruggi gli zeppelin Tesla che attaccano la città.
+38db908a3b0abc84	Distruggi lo Zepeater.
+31aedb7c48df1b5b	Il Machiavelli è stato distrutto.
+5108a89ab77b52aa	Scorta la Pandora in salvo.
+5accfa4171f0df66	Distruggi lo zeppelin che blocca la Pandora.
+4668ee566854bdf1	Distruggi le torrette sulla rotta della Pandora.
+fb83fffe9dbcebee	Raggiungi la Pandora.
+52d97ef535afd882	Pandora distrutta!
+0f57cde19cb4acaa	Hai ucciso Maria!
+4a16d5ae40a8a472	Con 16 gettoni ~[upgrade] e 4.800 $ puoi potenziare questo aereo sulla Pandora.
+d0e920ae825f5938	Cerca Wally la Spia.
+882e5bb9c94688db	Elimina tutte le guardie del magazzino prima di parlare con la Spia.
+e1057584bdfd6d6b	Proteggi la Spia dai poliziotti corrotti.
+8d499aefe32064b3	Ascolta le informazioni della Spia.
+c0b2072fd3553ae6	Evita le vedette sui tetti, trova Frank ed entra nel magazzino.
+80b11827a6e3b180	Mancano due interruttori.
+6f9aa3e259eb1fdd	Ancora un interruttore da disattivare.
+59d43ba0d18d6f1f	È la tua occasione! Atterra nel magazzino.
+1662990017dd72a0	Disattiva i tre interruttori per aprire il portone del magazzino.
+86c2bd9946072043	Resta nascosto, colpisci gli interruttori ed entra in quel magazzino.
+13ff092e75451578	Copri la fuga e arriva alla Pandora tutto intero!
+9c6e65cdee072e23	Distruggi i Teschi!
+45c71b9b8a595f06	Proteggi i taxi dalla polizia.
+38b08dc9ee98539f	Usa il cannone antiaereo!
+d596464da2614ffc	Distruggi i camion dei Teschi!
+31c839a22b393fe1	Arraffa più bottino possibile.
+59530e476a42010e	Consegna il bottino ai DeCarlo.
+c21ad9ed8980f262	Tempo scaduto!
+6cd12f7587aaddd2	Non hai trovato alcun bottino. Riprova.
+a99bc3c87ba36103	Betty è praticamente trovata!
+0094ba97d7d6e780	Prendi tutte e tre le casse dal treno dei Teschi prima che arrivi in stazione.
+f0f36baf9b097473	Lascia le casse al magazzino dei DeCarlo.
+c7a1d9a83d33ceba	Prendi un'altra cassa!
+23317223838c437a	Prendi l'ultima cassa!
+8576353f2217ce1d	La Pandora è fuori uso!
+f57a6c0ce44a7560	Rintraccia la Spia.
+3778fbf7fcbebb6d	Cerca indizi su dove Kahn tiene Betty.
+aeaa1976bac88ee9	Crea guai a Kahn e ai suoi scagnozzi.
+76e019943f5fd2fe	~[bullet]Se è così, FAGLIELA PAGARE!!!
+d59b630de53db1e0	~[bullet]Trova la Spia
+30ddff6990d75836	~[bullet]Trova Betty
+53857ea550b1114f	~[bullet]Fai parlare i Teschi.
+f1728851dc3d38a4	~[bullet]Aiuta i DeCarlo. Dopotutto ti hanno aiutato.
+3661309b7cde9de6	~[bullet]Già che ci sei, raccogli un po' di contanti.
+afbf5135d106df2f	Cercando Brooklyn a Chicago
+ff03878960db0683	~[bullet]Ottieni l'aiuto della banda DeCarlo
+ba5eec68b3e58e88	~[bullet]Dai una lezione alla Legione dei Teschi Rossi
+66f74c0aee1e2348	~[bullet]Scopri dove tengono Betty
+9a60582f68b57636	La città dalle spalle larghe
+8e784925c6ebf4b5	~[bullet]Trova Big John
+ae91af94d9500797	~[bullet]Guadagna soldi
+e10ed1388009c0ec	~[bullet]Se vola, sparagli.
+731f5d9ba43b196d	~[bullet]Altrimenti usa un razzo
+d56a62bb85f10dd1	~[A]CONTINUA
+43ec9cbbf7f24c63	RIEPILOGO MISSIONE
+780dda05fdd296f6	Oggetti sbloccati:
+38c4e7b455b4b4a6	Gettoni attuali:
+8786095d7c4433cc	Soldi attuali:
+2c82b36f13bc714b	Nulla di sbloccato
+5c52ee638be444e0	~[bullet]Salva Chicago
+423b731ddc06838f	~[bullet]Sconfiggi Von Essen
+bb32023fb91591f3	~[bullet]Esci di lì prima che salti tutto in aria!
+22a14df15b1bb48f	~[bullet]Attraversa gli antichi tunnel fino alla base di Die Spinne
+deebf6b699c42dea	~[bullet]Attento, il posto è pieno di trappole, vecchie e nuove.
+205b459e6466ca60	L'enigma del Cerchio del Sole
+f02166b761d5d492	~[bullet]Controlla i turisti
+eee9305827fa3c72	~[bullet]Scopri il segreto del Cerchio del Sole
+2625cda904aa8132	~[bullet]Apri la strada verso la base di Die Spinne e Maria
+a1c87da302809424	~[bullet]Trova Maria
+3e99dc8933141280	~[bullet]Metti in sicurezza la zona
+1ddcb6749de6a5b1	Missione di addestramento
+b4dcf937ddfa35c6	Trova Thibodeaux
+54e28eb9fdcf222b	Il segreto della grotta marina
+37616c876cea9d35	Riepilogo missione
+11bb02a26c92a2ec	Incontra il capitano della barca per trovare il covo dei cajun.
+348f1e87a93e9ea9	Scambio di aerei
+a1d2ee321525e1a9	L'enigma del Disco del Sole
+1f855e362069d4ae	Scorta Soloho e il suo convoglio di camion armati nel cuore della miniera di Arixo. Potrebbe essere la chiave del mistero dell'omicidio di Doc.
+d125bfe1b768d117	Guadagna un po' di soldi e continua a cercare la miniera.
+7f920e8f1c1032e0	Scorta lo zeppelin delle consegne nel deserto in cambio di informazioni sulla miniera di titanio.
+533498dbf52f82f0	Consegna il manufatto ai navajo e ottieni un passaggio sicuro verso la miniera.
+dee8656e5e3f7be2	Los Muertos hanno fermato un treno che trasporta un prezioso manufatto navajo. Salva il treno e metti al sicuro il manufatto.
+16e9e93ed737ca51	Trova la miniera di titanio di Arixo.
+c7423063633152f4	Unisci le forze con Kahn e metti fine ai piani malvagi di Von Essen.
+06520628132d6e80	Betty sarà anche al sicuro, ma il legame tra i Teschi e Die Spinne resta un mistero.
+8414528bfa2440d6	Scopri dove Kahn tiene Betty.
+65bd4c1043e4cb77	Scendi nel quartiere dei magazzini di Chicago per trovare la Spia. Ha una pista su dove si trova Betty.
+d44931bae0cbb4fc	Scopri dove Kahn tiene Betty
+41880327fb82ff69	È ora di affrontare Kahn!
+bdc2f1d2327cfed0	È ora di sabotare il magazzino di Kahn con l'aiuto dei gangster.
+9b48553fc32cc035	L'attacco di Von Essen a Chicago è cominciato. Va fermato!
+fb23d22175a28740	L'enigma del Cerchio del Sole
+352d2580577483aa	Come tutti i folli della storia, Von Essen brucia i ponti alle sue spalle. Purtroppo tu sei bloccato su uno di quei ponti.
+1d61a693020ccf86	Entra nella Città Perduta per combattere Die Spinne e recuperare i progetti di Doc.
+0a04207b10cf2653	Ora che il Cerchio del Sole è al sicuro, usalo per entrare nella Città Perduta.
+ba08105be2ec66ea	Rintraccia Maria e Von Essen. Recupera i progetti di Doc.
+32b22edd58e08f4b	Proteggi un vecchio amico da un nuovo male.
+d32523f433d2c13d	Sea Haven è un ottimo posto per guadagnare qualche soldo in più.
+7a3a505f90b2c2c9	Una nave senza capitano
+f7116ed3e708784e	Sea Haven può essere un posto duro, soprattutto senza soldi, senza equipaggio e con i postumi di una sbornia. Fai lavoretti e guadagna più che puoi mentre cerchi Big John.
+161ebb27cb163b72	Trova la base operativa degli Hollywood Knights e distruggila.
+e5ec300fd1a1f586	Proteggi la nave di Eddie mentre ti accompagna da Thibodeaux. Recupera l'aereo di Betty.
+e7cac5b8d6063671	SCEGLI IL TUO AEREO
+0ee636533e19b31c	~[A] INIZIA
+5f65cf424f846d84	~[Y] POTENZIA
+1d68eea03360fff0	POTENZIA IL TUO AEREO
+d0bba5a8ecf20a93	GETTONI
+3dcd2d97a8080f34	NECESSARI
+c9765d9c4bd3f352	CONTANTI
+033060d2e0c8b0f6	~[A] POTENZIA AEREO
+d0cee0862ef3c680	Non basta per potenziare l'aereo
+96fb2219ad3070ba	ATTUALE
+b7879e6949e0f8c9	POTENZIATO
+2557e0c7df07c1a8	~[A] SCEGLI
+3380112f490c2337	Attiva o disattiva la vibrazione del controller.
+42d9aee50eb1fa4d	Invertito: avanti è PICCHIATA. Normale: avanti è CABRATA.
+4680d1a051440292	Sposta il cursore per alzare o abbassare il volume della voce.
+1d71ed174cbe0e95	Sposta il cursore per alzare o abbassare il volume degli effetti.
+67ca4089c0f0999f	Sposta il cursore per alzare o abbassare il volume della musica.
+f73860db0b856d67	Scegli il livello di difficoltà.
+16099b4c05063652	Entra a Sea Haven ed esplora la zona.
+99572f126100d149	Segui uno zeppelin fino a un luogo segreto
+aec644e9b30681e8	~[bullet]Aiuta Doc
+ad7276e1fb90853a	~[bullet]Distruggi tutti i nemici
+0ee3637bcb9eaba7	~[bullet]Raggiungi Eddie
+8fdfb4c0bc6078a7	~[bullet]Trova un modo per entrare nella base dei Knights
+92d481347ff4b0d6	~[bullet]Distruggi la loro base
+1813484e49bf9382	~[bullet]Esci di lì
+eb41929363cf4272	~[bullet]Proteggi la nave cargo dai Rajin' Cajuns
+c5484536855642b3	~[bullet]Recupera l'aereo di Betty
+317571646385a803	~[bullet]Vendicati dei Rajin' Cajuns
+9683972226b22f89	Raggiungi Betty e riprenditi la Pandora.
+47e65f4f8332798f	Addestramento
+e14ede3bc78d9599	Principale
+d3cb6b8b1a427c31	Secondaria
+4d878795b8976cd0	Nessun'arma extra
+ef6b9badc335ca53	Arma bloccata
+ab26199a68d4bb6a	Fondi insufficienti - Minirazzi - Costo 250 $
+b59227c886e363ec	Minirazzi - Costo 250 $
+f6b67690c4ed7374	Fondi insufficienti - Cannone Tesla - Costo 500 $
+1a1c0ec99f54f0e2	Cannone Tesla - Costo 500 $
+2b8fdee1220f71e5	Fondi insufficienti - Lanciafiamme - Costo 750 $
+59ed3cdfee9b1e3f	Lanciafiamme - Costo 750 $
+6349b957ad97dace	Fondi insufficienti - Razzo teleguidato - Costo 1500 $
+8066d444e6bec489	Razzo teleguidato - Costo 1500 $
+685b5f96a0a03ecd	Fondi insufficienti - Razzo magnetico - Costo 7500 $
+668976ba1715562b	Razzo magnetico - Costo 7500 $
+42205cab5be62ec6	Fondi insufficienti - Nitro - Costo 500 $
+a26995e9fd6e7654	Nitro - Costo 500 $
+4073f1576af795be	Speciale:
+63c7bdbc7d258f41	I tuoi soldi
+ef157700edb556e4	CONTINUA
+173cf34401b670b8	Termina la partita
+a575c406589bda89	GIOCATORI
+3206621315ca57b6	ESCI
+87cc05b46a17cf65	OPZIONI
+61bf60127869c719	INVITI:
+81ecf2d4386b8e84	Continua
+45156213b0fb2396	Esci
+1191a517e22b3921	INVERTITO
+0ed0fabc4d063026	NORMALE
+08a773944f314b2a	RIPRENDI
+fd3e6f0855a9428c	RICOMINCIA
+8bcbd3ea0acc0527	TORNA ALLA PANDORA
+80c2f43f7c22212b	GIOCO IN PAUSA
+e3ae68c23456b051	OBIETTIVO ATTUALE:
+6c702b9a0fb7992b	ABBANDONA MISSIONE
+979958d1fd4f50b2	~[X]AMICI
+6b94e7012255fe01	~[Black] ESPELLI GIOCATORE
+5c77ae8c7c579d79	MENU GIOCATORE
+f581dcedcfb10933	Partite precedenti:
+02a13c610df85f1e	Livello di abilità:
+7a6e4eaf17bdd0c2	Squadra:
+d5aed46dab7c32fd	Aereo:
+4743f762bcb89862	Per aggiungere %s agli amici, inviare un feedback o silenziarlo, premi ~[A]
+f888cb04d00c3bad	Per revocare l'invito di amicizia a %s, premi ~[A]
+97439a145a88128f	Per rimuovere %s dagli amici, premi ~[A]
+c24c619a2cca739e	Per rimuovere %s dagli amici, inviare un feedback o silenziarlo, premi ~[A]
+f481affe691f7332	~[A] UNISCITI
+35427cf876a7913c	~[X] Puntata massima
+f653670326c609df	~[Y] Puntata minima
+05737fc46b2cc825	~[A] Gareggia
+441639b44a42c07f	~[B] Annulla
+33e1edd9a8984f98	Scommetti sulla tua gara!
+d18adab0e3bfd579	Tempo da battere: %s:%s
+9997f6edf08ea932	NUOVO GIOCATORE
+53c1c38a5a1e6723	NOME GIOCATORE
+41db8f1ef0bf1f2f	SCEGLI UN GIOCATORE
+0329d05435992857	Crea un nuovo profilo giocatore o riprendi una partita salvata.
+2845580cc445d95e	~[A]INIZIA PARTITA
+dba8808119368a9a	Facile: non farti ingannare. È facile, ma non è gratis.
+c38b2e48f9d04a17	Normale: facci vedere di che pasta sei fatto, pirata dell'aria.
+b46d9cfa87ed965b	Difficile: rendiamo le cose un po' più interessanti.
+0cb424117981ee68	Incubo: ora sei da solo, amico.
+85948d4c72806230	~[A] FATTO
+d524ffbc6a695c6c	Scorri / Regola
+130469284d292442	Premi ~[A] per unirti
+397b7f331f02f2b3	Premi START per avviare la partita.
+571cf280b6c47500	MIGLIORI ASSI
+a9d52a294cd40860	Migliori assi
+affb67081e7c1488	Punteggi Dogfight
+8500482566c0033d	Punteggi Flag Heist
+a4230aa7a549877d	Punteggi Wild Chicken
+7ef4e118bbd2ae95	Punteggi Keep Away
+a72ce21f063f6b06	Punteggi Chicken Pox
+977a704dde3c217f	Punteggi Gun Heist
+9841212bd35bac27	Posizione
+3eb382e9a4ff4e27	Totale: %s
+02419a2d8df31265	Gamertag
+054966d49be9edd1	~[A]SIMILI
+3e8298b30a7857f6	~[Y]MIGLIORI
+e69176a2eff5fbe8	~[White]GIOCATORI
+1ed5bb575207cece	Settimanale
+046a35bfdd88a596	Mensile
+b1ce5c54fea65aed	Di sempre
+488ea5c58564dd82	I migliori
+0683686a16a2c346	Simili
+4c675180cc54b9ba	Amici
+0f854cb39bd9b089	Giocatori
+0183e03f29cbca3e	Distruggi lo zeppelin prima che scappi.
+c4fb120e50e5cd3f	E adesso?
+f7805e332124fec3	Aiuta Jackie o insegui gli scagnozzi di Kahn. A te la scelta.
+05affa1430f87c94	Impedisci agli zeppelin di lasciare la zona.
+bce30e8032c952cb	Impedisci ai grandi zeppelin di fuggire dalla zona.
+502cb356bea6f425	Abbatti gli zeppelin prima che lascino la zona.
+9a3024801b8ad7ae	Ferma il treno che lascia la stazione.
+dda0b5afebfd148e	Distruggi i tre pilastri per far crollare il ponte.
+4b1135b0f2edf282	Prendi una bomba e portala sul tetto del magazzino.
+89537fc87ed69f09	Sgancia la bomba sul tetto.
+677529fb7402d447	Prendi un'altra bomba!
+a8cdc0b97ed3acb2	Prendi la terza bomba!
+46d2cf943d96de30	Restano due bombe!
+36646b372a12aa07	Prendi l'ultima bomba!
+5e72440d5c204ee5	Betty è stata uccisa!
+7077600e12f8ab1d	Il treno è scappato!
+50a5f2d24729b68c	Uno zeppelin cargo è scappato!
+8bc0f00a6c1b6e19	Nathan! Non puoi abbandonare lo scontro!
+c95f9d5b2d3b6b50	Ti servono tutte e cinque le casse di TNT per abbattere il magazzino di Kahn.
+126a7b6b38b27153	Sei stato troppo lento!
+e1bee4ea94b9a980	Scorta la Pandora in salvo
+e961d988cedd5582	capogruppo
+2c09384ef3928653	produttore/program manager
+c8c68945367b9937	capo design
+52edeb33f16b693e	direttore artistico
+8f3aee372fe3a149	responsabile filmati/storia
+ae0ee3f293eea914	capo sviluppo
+77ea5255018cdf65	capo audio
+8bb24aa40f128f41	capo test
+ea669b0beca2e857	ARTISTI
+04e6dd7682608135	DESIGNER
+303d8ea1cd7be6c0	PER ORA È TUTTO
+9580b967e43c99a8	inserisci qui il tuo nome
+8f9535876d12a204	Grazie per aver giocato!
+7c290cd9a681a215	dal team di Crimson Skies II
+32fbea4149a2f2da	Distruggi il carro armato di Die Spinne.
+362fd514a2df0562	Salva Chicago.
+d190caf7a3b7c7b7	Distruggi tutti gli zeppelin Tesla.
+8201baddf926f661	Distruggi i generatori esterni.
+d612ac7cde9d6c3b	Distruggi i generatori interni.
+142c491ad1775c0f	Distruggi i generatori delle ventole.
+ee0fc43354112ff0	Distruggi il nucleo!
+f85449b8ac5213f3	Columbia Tower distrutta.
+da1220839d13835c	Municipio distrutto.
+e96763b8e52020a6	Centro governativo distrutto.
+bb4082152ae738f4	Campidoglio distrutto.
+bac75556fb8a47e5	Torre della banca distrutta.
+afc89e9ade9105af	Recupera la prima chiave
+ba54e1401b97654f	Consegna la prima chiave
+3cd36018ff6c82bc	Trova la seconda chiave
+8d00e56e38ca95a9	Consegna la seconda chiave
+74c60e2309108727	Trova la terza chiave
+29ef25e765c4c2b8	Consegna la terza chiave
+f1c0644fae13f2ab	Distruggi tutte le forze di Die Spinne
+08bfe03dda7697d3	Breve filmato dei turisti che se ne vanno
+f679ea483a6bf115	Dagli una lezione, Nathan
+c4a83e3eed4f9033	Trova e aziona gli interruttori
+31b5455126b14549	Quando sei pronto, attiva l'indicatore
+ffcb543b53f57604	Controlla i turisti e attendi altre informazioni
+a7da223bdaacbf6d	Trova la base di Die Spinne al centro dei tunnel.
+09718ad12281d3c1	Prosegui verso la base di Die Spinne.
+57eb39f686790e06	Distruggi tutti gli aerei di Die Spinne.
+c5d754d5cbd2d3da	Con 14 gettoni ~[upgrade] e 4.200 $ puoi potenziare questo aereo sulla Pandora.
+f4105515f0b6fba5	Esci dalla trappola di Die Spinne.
+041b058d4c6eec7b	Esci dal Guanto di sfida tutto intero!
+975c1a7bcc5473fb	~[upgrade] Hai ricevuto quattro gettoni potenziamento.
+db52226d9c45131e	Neutralizza la base di Die Spinne.
+00bd008d6f589080	Riporta tre casse alla stazione di riparazione.
+fd5db3c7189e748a	Riporta la cassa alla stazione di riparazione.
+f338819800d10fad	Raccogli un'altra cassa.
+cc7c4a981c92ebc6	Neutralizza la zona attorno alla Città Perduta.
+795219f0e7aa0a06	~[upgrade] Hai ricevuto un gettone potenziamento.
+bd4adf8a85e9ec05	~[upgrade] Hai ricevuto un gettone potenziamento
+7b1363a49ba36896	Proteggi la Pandora.
+d7ce799cc6de8b14	Difendi i turisti da Die Spinne.
+59bf38e6b9f7a9ce	Proteggi quello zeppelin.
+445659b86ca4e1d2	Tutti gli zeppelin alleati devono sopravvivere.
+ff343f946bfdac35	La Pandora deve restare in movimento per vincere.
+4d01dfb15f8704cc	Metti al sicuro il Cerchio del Sole per il professor Hancock.
+a5fdb004d6be4c43	Metti al sicuro più manufatti possibile.
+93bb15756f24f815	Consegna il manufatto al dott. Hancock.
+c21adced8980f77b	Tempo scaduto.
+dc399689712c6b30	Non hai trovato alcun tesoro. Riprova.
+c6584107723adc3c	Controlla i turisti.
+6b52230edbccce62	Abbatti i cargo di Die Spinne.
+75012e15c4df8dcf	Tempo scaduto! Vince Nathan.
+d1f861d7301bafc0	Tempo scaduto! Vincono i turisti.
+19f6ca0a280abf7d	Tempo scaduto! PAREGGIO!!!
+7df0d8aadede5437	Tutti i bersagli abbattuti! Vince Nathan.
+1f898cc702cbc4f8	Tutti i bersagli abbattuti! Vincono i turisti.
+1598f24c92f9b235	Tutti i bersagli abbattuti! PAREGGIO!!!
+8e6cea02e2eeb46c	Reginald ha QUATTRO abbattimenti.
+1cbefd7eed5f959f	Reginald ha OTTO abbattimenti.
+7d40f1054e4c98db	Reginald ha DODICI abbattimenti.
+4636df75b90fdd9a	Reginald ha SEDICI abbattimenti.
+c1fa49df317fe857	Reginald ha VENTI abbattimenti.
+519d7f179a8244ae	Reginald ha VENTIQUATTRO abbattimenti.
+ff5f2d887421d963	Hai QUATTRO abbattimenti.
+2cec5e372b3e38ca	Hai OTTO abbattimenti.
+0b917fdc690f3b54	Hai DODICI abbattimenti.
+a7187dc78974ecbb	Hai SEDICI abbattimenti.
+f12ab08076f2106c	Hai VENTI abbattimenti.
+79b55ad584243d77	Hai VENTIQUATTRO abbattimenti.
+e944362ca8a28dc4	Colpisci una combinazione dei tre interruttori.
+a7265ab30ad19567	Vola fino all'imboccatura.
+d67846b33f5254c7	Trova e aziona gli interruttori.
+d91c6687347b1573	Recupera la prima chiave.
+85096b9d92b1a85e	Consegna la prima chiave.
+98663318ed3813d6	Trova la seconda chiave.
+e20bc3178c25214a	Consegna la seconda chiave.
+41b73f680d9f138b	Trova la terza chiave.
+c35caa7cbd5fc2c7	Consegna la terza chiave.
+36a691e6ae31a53f	Distruggi tutte le forze di Die Spinne.
+980b2f9c8d28eab8	~[upgrade] Ti sono stati assegnati due gettoni potenziamento.
+3fdcbf35498022a1	Tutte le unità alleate devono sopravvivere
+2b89d5712c2c40cb	Controlla i turisti e attendi altre informazioni dal dott. Hancock.
+ded5986a03842a32	Prendi il bottino!
+09b0009b59a66409	Manca un minuto.
+b6935e516dcc1437	Mancano 30 secondi.
+6c1a45e32db3ab6c	Mancano 15 secondi.
+4d306e5a344181a8	Tempo scaduto! Partita finita.
+33911361a9f152b6	Tempo scaduto! Partita finita
+2c0f0b43ad7f6fdb	Ruba la bandiera nemica e riportala alla tua base. Per segnare, la tua bandiera deve essere alla tua base.
+15bf38473df1b319	La tua squadra segna!
+2f0b233c0b056d46	La squadra nemica segna!
+c02a57c01e6ed5a1	Hai vinto!
+1cd12307a2b2dd0c	Hai perso!
+6dc15d74fec476ba	La tua squadra ha perso la bandiera.
+928b4f8e2f605f09	La squadra nemica ha perso la bandiera.
+fd3e7732cec24486	La tua bandiera è tornata alla base.
+606080d5be8b0458	La bandiera della squadra nemica è tornata alla base.
+6062a638e2742b0e	La tua squadra ha ancora la bandiera.
+a9ac281cb9ca5561	La squadra nemica ha ancora la bandiera.
+745799ebbaf5d8e1	La tua squadra ha la bandiera!
+9baf9a1d520dba36	La squadra nemica ha la bandiera!
+bac0e871b1bf5bad	Alla tua squadra manca una bandiera per vincere!
+2662177ecca63c96	Alla squadra nemica manca una bandiera per vincere!
+8d83115edde27e47	Vince la squadra rossa!
+c3f0676228ee7a1c	Vince la squadra blu!
+e38b5bf2fb1f9f86	Pareggio!
+23cf417426c8c983	Squadra rossa: prendete il bottino!
+b181a79d7c3793b8	Squadra blu: prendete il bottino!
+925c56481fc404ce	La tua squadra ha il bottino!
+239186a22b49130b	La squadra nemica ha il bottino!
+64c50cccbf13a5e1	La tua squadra ha ancora il bottino.
+5f186c645fc5093c	La squadra nemica ha ancora il bottino.
+f834388660f6f2a9	La tua squadra ha perso il bottino.
+8d90a4d1b536e45c	La squadra nemica ha perso il bottino.
+23be43412192fb6d	La tua squadra ha 30 secondi per vincere!
+e299c42eff0d4ae8	La squadra nemica ha 30 secondi per vincere!
+6c57657aa4ba9e5c	La tua squadra ha 15 secondi per vincere!
+0da1e768c5fc774d	La squadra nemica ha 15 secondi per vincere!
+1c20dab91e8192f0	La squadra nemica ha 30 secondi per vincere!
+9961918659ef1001	Alla tua squadra servono altre tre uccisioni!
+4972df96c405c95e	Alla squadra nemica servono altre tre uccisioni!
+4fd24c83ec187d6c	Alla tua squadra serve un'altra uccisione!
+f4ce628be04b3451	Alla squadra nemica serve un'altra uccisione!
+3ae6757913974f4f	Vince la squadra che controlla più cannoni!
+0faa12135f526883	La squadra rossa ha conquistato un cannone!
+9bd8c2139d250690	La squadra blu ha conquistato un cannone!
+adb4d750dc6db460	La squadra rossa controlla tutti i cannoni!
+3281645eaafb0a91	La squadra blu controlla tutti i cannoni!
+c1fdb69017342573	Ottieni 1 punto per ogni aereo abbattuto e 7 se riporti la gallina sana e salva alla base nemica. Vince chi ha più punti.
+6f02a4c5ff2e23c9	La tua squadra ottiene 7 punti!
+b1768ef7261790a8	La squadra nemica ottiene 7 punti!
+14913a4d368f3879	La tua squadra ha perso la gallina.
+64e82263afe59730	La squadra nemica ha perso la gallina.
+df016ea7e463d5ca	La tua squadra ha la gallina!
+c396711bd1d3d3bb	La squadra nemica ha la gallina!
+df0161a7e463bfb3	La tua squadra ha la gallina.
+c3966e1bd1d3cea2	La squadra nemica ha la gallina.
+3f4ca16301470952	Annienta tutte le forze nemiche.
+f591ebccd04487d7	Distruggi il carro armato di Die Spinne.
+1b943b4e1906fa1f	Distruggi lo zeppelin non identificato.
+cc7c58fcd712a0b5	La Pandora è perduta.
+b551d3334259da37	Distruggi il carro armato di Die Spinne.
+fe51819753a4527e	Difendi il carico dalla Nazione di Hollywood.
+a208c4fb618d9e20	Il carico è stato distrutto.
+3f5f13d218009f79	Raggiungi Big John sulla Pandora.
+2a70e86964a04dce	Premi ~[b] per cambiare arma.
+f16e0436012fce04	Scorta la Pandora mentre Big John trasporta merce per un trafficante d'armi locale.
+9135bc39ff26deb5	Trova il capitano della barca.
+40ba004e8821d31f	Trova e affonda la barca spia.
+b44078ba6e9a7ca7	Elimina la minaccia della milizia.
+005dcd2cf69eaf77	Esplora Sea Haven.
+c5036bec0b1b090b	Distruggi i predoni prima che devastino tutto!
+9ac5471ddadd91a9	Distruggi tutte le barche dei predoni
+6984743d88671afd	È terribile! Stanno distruggendo tutto!
+eeaae1f0951be654	Metà dei serbatoi di carburante!
+671db6fbde3c4e61	Resta un solo serbatoio!
+b159eb386e4e10af	Resta una barca!
+b86f8a860c6b1916	HAI VINTO!!! 1000 $
+351919454e6abf71	Bonus di 1000 $! Danni ridotti al minimo!
+508df11775a00602	È stato distrutto tutto!
+dbfa8b08d7d3e595	Doc: Nathan, che piacere vederti.
+7a5145cbe1b25354	Doc: Ho modificato il tuo minigiro.
+301ae8939819743e	Doc: Ti va di fare un giro?
+d47d773cbbd46d76	Nathan: Certo, vecchio mio.
+3db6a729a731d444	premi X e sali sul minigiro
+72b2795a98f6b16f	Distruggi tutte le casse
+2307dabf2f5ff255	spingi in su la levetta destra per avanzare
+c9e8776904cffe85	spingi in giù la levetta destra per indietreggiare
+809900f9575e67f7	spingi la levetta destra a sinistra e destra per spostarti di lato
+18be1563f7a7e3a0	usa la levetta sinistra per mirare
+f3e18887fad9c500	premi la levetta destra per lo zoom
+2f52ceffeb3e73c7	Nathan: Ma che...?!
+6d3e7c0592a8d596	Doc: Nathan, attento!!
+e2f7d9b9993ba9f5	Nathan: Lo vedo.
+0c1962c5eb54e8ec	Distruggi tutti i caccia nemici
+fdbba55d0c1327eb	Hai ottenuto il minigiro!!
+f0c22cedd9853f72	Passa tutte le porte in ordine ed entro il tempo limite per vincere.
+7e16da9167dd9cce	Gara!!
+3208918c0870e437	Congratulazioni! Il tuo tempo migliore è ~[var_g_SHactRace02BestTime] secondi.
+18f9f49cc23c78bc	Proteggi Doc.
+9a2398792b193716	Segui Doc fino alla sua stazione di riparazione.
+d95743f61807846f	Atterra alla stazione di riparazione.
+4eac0c777b29c26d	Quando l'icona ~[Repair] lampeggia, premi ~[x] per atterrare.
+62b7a43c4535c656	Cerca Big John a Sea Haven.
+5d5e8fb7265c9910	Aiuta Betty a smantellare il traffico di carburante cajun.
+d424fc53c482b9f9	Distruggi tutti i serbatoi di carburante cajun.
+2195cb9bebc44ff4	Betty è morta!
+bba5c9c54c565e0d	Le missioni sono indicate dai punti blu sulla mappa.
+4002543f058cfdc3	Vola verso i punti blu sulla mappa.
+80b83d1bafb47fba	Vicino a una ~[X] lampeggiante, premi il pulsante ~[XButton] per attivare una missione.
+7803b39f611d86d0	Non hai abbastanza soldi per gareggiare
+2195c29bebc440a9	Betty è morta.
+a632c3172f28d83f	Arrivano aerei da quella direzione.
+cbd3ce1ea0ac7034	Abbatti gli aerei.
+076034589244f663	Usa la croce direzionale ~[dpad] per controllare la velocità.
+79a919af7e0f77a1	Entra nella base degli Hollywood Knights.
+1e61e984786c23cf	Distruggi la base degli Hollywood Knights.
+3f61d49688dd336f	Esci dalla grotta!
+3e9a7074e4f12ec7	Missione fallita. Hai ucciso Betty!
+989fac85210d6f98	Proteggi la nave fino a Thibodeaux.
+2e9e23aac5171fba	Ruba l'idrovolante di Thibodeaux.
+5aacce581bcc5f93	Elimina gli aerei cajun.
+3a2eb90d1703d1ac	Attacca lo zeppelin dei cajun.
+a113eb88ba3cc7bc	Distruggi gli aerei cajun rimasti.
+b4efb324b8e2b4fe	La nave cargo è stata distrutta.
+765c41654c7056dd	L'aereo di Betty è stato distrutto.
+de4e1d84f28ad43e	La Pandora è stata distrutta.
+dac31d624beb1679	La Pandora è fuori uso.
+95e24f779cce7293	Con 10 gettoni ~[upgrade] e 3.000 $ puoi potenziare questo aereo sulla Pandora.
+9e669fdbdc31d8c6	Una X verde nel mirino indica un'unità alleata o neutrale.
+88f88fa1ee171642	Sarai vulnerabile durante una vite piatta.
+e36f8d03210a2c04	Uno scontro frontale può causare una vite piatta che ti rende molto vulnerabile.
+dc288d9e1c92f102	Puoi raccogliere riparazioni, munizioni secondarie o sacchi di soldi. I nemici possono lasciarli quando esplodono.
+3bb73aa51f6a591a	Segui Betty.
+631739a23135e543	Le parentesi gialle evidenziano i tuoi obiettivi.
+077c804ee814319d	Gli obiettivi appaiono anche sulla mappa come cerchi gialli.
+45aa572af14b9fb9	Abbatti tutti e tre i palloni sonda.
+e1244a0c97fcd5e8	Usa il grilletto destro per sparare.
+3f3452a713e2a2f0	I bersagli nemici sono evidenziati in rosso.
+718072bc7d1e74e4	Usa il grilletto sinistro per l'arma secondaria. Le armi secondarie hanno munizioni limitate.
+ca624fc5d541567a	Usa le armi secondarie.
+6f8c01e672d39244	Il tuo Devastator ha razzi magnetici che inseguono il bersaglio per un breve tratto.
+80bdb5ca09060454	Tieni premuto ~[B] per rallentare ed essere più agile nei duelli.
+bf4da53c5f6af48a	Premi il pulsante ~[B] per frenare.
+c4146a2f81d80df0	I freni sono ottimi per le manovre strette.
+5ab1d0ff53047489	Esegui un Immelmann.
+bf85493945934122	Un Immelmann ti permette di invertire la rotta in fretta.
+1b126e54a34c621c	Premi la levetta destra mentre tiri indietro entrambe le levette.
+3341eb5ddd43f3bd	Premi la levetta destra mentre muovi le due levette in direzioni diverse.
+30349decd7400ec9	Esegui altre manovre speciali.
+3c1c4c3becd062f0	Le manovre speciali svuotano l'indicatore Speciali in basso sugli strumenti. Se è basso potresti perdere il controllo per un attimo.
+4cf7abdb8b0d8a65	Raggiungi Betty quando hai finito.
+fb2356be076376fe	Split S
+8c241cafd683d9f4	Virata secca
+8562fb233e0d51a1	Variante del tonneau
+482a9e06db29f04d	Variante del tonneau veloce
+455e3336ade4a874	Yo-yo ad alta velocità
+f9a5e2e7171c893e	Quello era uno stallo.
+4e587f43b2f68733	Cabrata potente
+007069e309be9a36	Looping in stallo
+e3eb54a339a2b6d4	Tieni premuto ~[Y] per accelerare.
+47d010e36158c7fc	Premi il pulsante ~[Y] per usare i propulsori.
+cbb04d56ca086834	Anche questo svuota l'indicatore Speciali.
+2fcfd5a943b924e7	Recupera la Pandora.
+37d67a6ce1f0dd60	Le unità nemiche appaiono come punti rossi sulla mappa.
+555147656e09e3fb	Controlla la mappa per vedere se compaiono nuovi nemici.
+2a69567d6ff61211	Distruggi gli aerei nemici in arrivo.
+8edc8848dd2451c1	Distruggi l'ultimo cannone antiaereo nemico.
+d99d21a9ec315cc2	Distruggi l'aereo nemico.
+02e4bc5cf73cdcda	Distruggi l'ultimo aereo nemico.
+9c19872ca7009818	Usa il pulsante ~[B] per rallentare ed essere più agile nei duelli.
+ec0b25b980aaac6f	~[upgrade] Hai ricevuto un gettone potenziamento. Raccoglili per comprare potenziamenti per l'aereo.
+7e6c4da8dd3ed3e8	L'icona ~[home] è la tua base, la Pandora. Appare anche sulla mappa.
+c1dce51008e93b15	Quando sei vicino, l'icona ~[home] lampeggia. Premi ~[Xbutton] vicino all'icona ~[home] lampeggiante per attraccare.
+c34f522799b62677	Sali a bordo della Pandora.
+183e4c91d91fa2dc	Premi ~[Xbutton] vicino a ~[home] per attraccare alla Pandora.
+a009fa688ef24d4d	Non abbattere i membri della tua squadra!
+1893dbb9b8ea2a68	Non lasciare che abbattano Betty!
+3695998398eb1d44	Raccogli la cassa!
+32f6aebe90b33cef	Cassa raccolta!
+357c32cac8cb38c1	Consegna la cassa!
+cf7ed1ee2b0f10a9	Ottimo lavoro! Ora raccogli la seconda cassa!
+70aeb604f1aeff47	Consegna la seconda cassa!
+98f41ae8d17fa3ab	Consegna completata!
+bf726458480eb863	Distruggi tutti gli autogiri
+1fd43770b49f3563	Segui quel giro!
+e60e3c725b6852f0	La fine della Grande Guerra prometteva speranza a una nazione,
+aa344e654d3d1876	ma il proibizionismo e la depressione corrosero il cuore dell'Unione.
+b9dbecb3dad5518e	Le nuove nazioni si volsero al cielo, inaugurando una nuova era di commerci...
+4dac7bf9e1ee0066	e con essa nacque la pirateria aerea.
+7c48fe00610539ab	Questo è un mondo in fiamme.
+381e865024b5f269	Questo è il mondo di Crimson Skies.
+131750c3d755c789	Domina i cieli
+327137046e45e438	Lo voglio morto, subito.
+0c40726628b3909c	Beh, spero non ti dispiaccia se tengo i calzini.
+e8648f3efa01518e	Maria?
+d255f01d42473be3	Calma, Nathan...
+4365371549f4ce37	Calma, ora...
+b772283fd6129e43	Niente movimenti bruschi.
+5f3847302356e85f	Calma...
+b4eb45b7a238c214	Il problema dei tavoli ad alta posta, Nathan...
+e1505f9b68f7e945	Qualche mano storta e puoi perdere tutto.
+646e90582dbf326b	Il tuo zeppelin,
+cb78474eaf26f20c	i tuoi soldi...
+d0b6a34a5686070a	Il tuo aereo.
+014e8226b740163e	Un uomo non dovrebbe mai mischiare champagne e poker,
+207b47a941f683e9	il buonumore porta a cattive scommesse.
+af3e62308ac3b4db	Perdona l'intrusione, cher,
+920494ab73f7fbc7	ma un giocatore accorto riscuote sempre presto i suoi debiti.
+1f49ef849988bc9b	Addio, Nathan.
+fdb48eaab0b93ba4	Beh, confido di essere stato un gentiluomo ieri sera.
+771ff26009ba5b4f	Ora, se vuoi scusarmi, ho un aereo da prendere.
+6fb780043864f210	Nathan! Sei coo-yon? Adesso questo aereo è mio.
+569032949b1d2488	Già, beh...
+5cf73486f996933c	A volte si vince...
+40974648a2212a33	...a volte si perde.
+25491b616e764111	Ho ancora il tuo zeppelin!
+05e6f0bd69c8b769	Betty, ci sei?
+24010ca40ea57704	Ti ricevo forte e chiaro...
+9233694d45733a47	Dove diavolo eri, Nathan? Ho dovuto colpire da Joe da sola.
+877a1b4334b2cc43	Scusa, sono rimasto un po' impelagato...
+8ccaf1aeff896336	Quanto hai portato via?
+f00ea58db0e29e90	Un paio di migliaia.
+28d30149ecfffa3b	Temo che ci servirà più di questo.
+4ac13e8d442a1111	Che vuoi dire?
+0f0da98caf855280	Ieri sera ho avuto un problemino nella sala poker ad alta posta.
+c8f39d58fdac5dac	Che tipo di problema?
+a9f441afbc17bb8e	Un problema col gioco.
+7874b9ad782e03e7	Thibodeaux mi ha soffiato la Pandora barando.
+11a146cb288b378e	Ti sei giocato il nostro zeppelin!
+cb42bdd973a7a025	Ci vediamo sopra la baia di Calico...
+389adeccdc47db1e	Ti racconterò i dettagli...
+4e87e82a4d6d39fa	Appena me li ricordo.
+a9f2cdc8e8e20584	Nathan. Entra.
+c516a51bf75a035f	Presto.
+5e468074751ee407	Doc, che ti prende?
+80d2d4c6f4545828	Guarda.
+194aea9b035aca02	Der Einbruch! Il laboratorio è stato messo a soqquadro!
+009d39fea9f76c7b	Sai cosa cercavano?
+64346adf5b885f03	Oh, so esattamente cosa cercavano...
+d6b7465614c2beff	Che cos'è?
+012bc86da6311c31	Una turbina eolica.
+029b5cecf6e19923	Solo di recente ho trovato un metallo adatto a costruirla.
+7566baf6983875bc	È leggero.
+420c053d649c8dcb	È titanio, di una miniera di Arixo.
+a557cd348041e827	Ero laggiù per assicurarmi una spedizione quando hanno fatto irruzione nel laboratorio.
+93fa1dad7094329b	E pensi che chi è entrato cercasse questi progetti.
+afacd77d50210b29	Cosa fa esattamente questa turbina?
+e8f28c7d30d9799f	Simula condizioni meteorologiche estreme
+12f91516031c5fdc	manipolando attivamente le correnti convettive della troposfera.
+a8760f51760ad397	Genera tempeste?
+2ff4510ddb74b22d	Si potrebbero annullare le siccità...
+d42f5b0de01432ad	le terre aride rese adatte alla coltivazione...
+3a36c8219dba46a1	Quello che sto per dirti non deve mai uscire da questa stanza.
+2479714e76b422d6	Inteso.
+08c6a264e09508c6	Durante la Grande Guerra mi chiesero di lavorare al progetto STARKER STURM,
+07fc17e50a46a1e1	un'arma che generava vento, frutto della mente
+37471de144aaebcc	di un ingegnere piuttosto senza scrupoli, il dottor Nikolaus von Essen.
+48912cefe45df0af	Era un uomo brillante ma malvagio.
+595f7933f4b36049	Si rifiutava di riconoscere il bene che quella tecnologia poteva portare
+660cbe1dd4e2474f	e pensava solo al suo potere distruttivo.
+7d196cf5db8ab24d	In un tornado c'è più energia cinetica che in dieci milioni di tonnellate di esplosivo convenzionale!
+792946a7493622f1	Per fortuna la guerra finì prima che la sua visione si realizzasse...
+5d9dd2c6043e298e	Nella confusione che seguì me ne andai con le mie ricerche e Von Essen fuggì in Sudamerica.
+4822f3b72a0468f0	Speravo di non sentirne più parlare.
+ec07ef0def808240	E poi questo...
+c98f1113101e9b64	È lui, Nathan.
+96dcb5cf30131a57	È tornato...
+325a7cbdd1395c7f	Lo sento...
+169d974935d3d369	Ho bisogno che tu tenga questi finché non scopro cos'è successo qui...
+cdc119deb0c8888a	Posso contare su di te?
+90c44eaa8314843e	Doc, certo che puoi.
+1bb17a703df86cf0	Bene, allora prendili subito, Nathan.
+715f83589b9fec80	Vai. Non dire a nessuno quello che ti ho detto.
+fe95777d379bdeea	Non fidarti di nessuno.
+1339e276a0ae27c9	Nathan, va tutto bene con Doc?
+cee5e2d01ade87a2	Sta bene.
+6f96e2993027ab89	Hanno fatto irruzione nel laboratorio, è un po' scosso.
+51ecdaa37bb655a5	Ho notizie sulla Milizia di Hollywood.
+6cd56c5c9889d957	Vieni nella sala mappe e ti aggiorno.
+036fc2736082025e	Doc?
+036fcc736082135c	Doc!
+5e74ccd982b53188	No...
+34ab18a1718420a7	Posso aiutarti?
+54827bdcb8868054	Mi servirebbe un po' di carburante.
+c7ae77446693ee7b	E una chiave a cricchetto da un quarto di pollice, se ne hai una a portata...
+82a8e1fb77ad5641	Oh, scusa. Il... proprietario della stazione è qui?
+68210d13773edf45	Ce l'hai davanti.
+16fbfa720458a740	Mi chiamo Maria.
+455fd2c80672785c	Questo posto è tuo?
+8401a68d3a5844ba	Se non sapessi come stanno le cose, direi che sto vedendo un miraggio del deserto.
+d34a0f91cd5c8656	Se non sapessi come stanno le cose... direi che ci stai provando.
+117f831d1487cb6e	Hai un nome, aviatore?
+8a2dd429f5615e03	Nathan Zachary.
+96e3835b050ebd2d	Il Nathan Zachary... dei Fortune Hunters?
+446e671362ba5e32	In persona.
+cb89e00e57088e90	Bene, Nathan Zachary, ora che le presentazioni sono fatte...
+7086fd1d12d7232c	Ho una domanda per te.
+a1e9661a8a79ec6a	Certo.
+2a86498a44a19c40	Hai avuto a che fare con Los Dos Muertos?
+287107b2cf6d4dba	Temo di sì.
+ea7b8f2b70c83e31	Corri!
+87352ac7d225f751	Adios, muchachos!
+968dfda1eb74b836	Il mio hangar... Ma che meraviglia!
+4d3f42bafd894e03	Per uno con la fama di seduttore, fai davvero una pessima prima impressione.
+8bfac2d81f83f69b	Questo è un servizio di Eye in the Sky News.
+208af2e6891f563b	La tensione tra i DeCarlo e i Teschi Rossi di Jonathan Kahn
+d990b02513536860	è esplosa all'inizio della settimana scorsa
+b16008cb2341f32f	quando le fazioni rivali si sono scontrate in una presunta 'guerra per il territorio' sopra le strade della città...
+fbf3747c533b5880	Eye in the Sky, linea alla regia.
+fca4a91e88290bdb	Sembra che a Chicago la situazione sia rovente.
+9c9ae4888a0aefaf	È ora di fare una visitina a Kahn.
+bd7e27bcf65fabfe	Se sei qui per cena, mi spiace, ma non accettiamo clienti senza prenotazione.
+e3c396f664bf353f	Serve la prenotazione?
+1ab6bb4267e6f8c3	Strano... pensavo che Arixo fosse un preavviso sufficiente del nostro arrivo.
+c596d5e5bbc653c6	Ah, ah, attento Nathan. Solo uno sciocco scherza quando dovrebbe dare spiegazioni...
+359a9548eed6ec5f	la tua sparatoria mi è costata parecchio denaro.
+5fc6f6eeeef8a351	Forse hai fatto il passo più lungo della gamba. Estrarre titanio non è il tuo mestiere.
+1229f8ea2de5cd52	Dovevo diversificare i miei interessi...
+0948e9340db51870	I tuoi interessi? Da quando ti conosco sei sempre stato un ubriacone, un attaccabrighe e un donnaiolo imbroglione.
+e5ce1a9434895282	Per questo andavamo d'accordo. Ma aggiungere fascista alla lista?... beh, non ho rispetto per i fascisti.
+f4b69b9ff23ebc0c	Non ho la minima idea di cosa tu stia blaterando.
+fedcf5c2feaa8ddf	Forse questo ti rinfrescherà la memoria.
+caf43862c3253dd5	Nathan, temo che sia tu ad aver fatto il passo più lungo della gamba.
+af29e14a70a4345f	Betty, la finestra!
+9fdfe94ebb8877a1	Forse hai fatto il passo più lungo della gamba. Estrarre titanio non è il tuo mestiere.
+306ee490801bd971	Nathan, temo che sia tu ad aver fatto il passo più lungo della gamba.
+85a06b71f5e357b9	Betty ti saluta.
+b51973a8de4d2cfc	Attento Nathan. La mia pazienza con te si sta esaurendo.
+eb091687905b10d5	Hai cercato di farmi uccidere!
+babd8d29eb5bb91f	Se può consolarti, la cosa mi era indifferente.
+0c25df8c08b89a6b	Per chi lavori, Kahn? Von Essen?
+940d9ea5528f2355	Come conosci quel nome?
+0e2899302d7eff6c	Doc mi ha detto molte cose prima che tu lo facessi uccidere.
+bf1f7b6bcb06d8ae	La rabbia ti offusca il giudizio, Nathan. Come l'avidità offuscò il mio.
+c0bf3e4730c8db62	Non ho niente a che fare con la morte di Doc...
+d9f317f13d7cf751	Non prendermi in giro, Kahn...
+a77a2bee3e1ea942	Due mesi fa Von Essen mi ha avvicinato...
+641a673e72d65366	L'accordo era che io fornivo il titanio e lui mi aiutava a sgominare il cartello DeCarlo.
+3633232147d6f0b3	Che comodo... ti sbarazzi dei DeCarlo e Chicago è tua.
+056762d18071d022	È quello che pensavo... Ma una volta tolti di mezzo, Von Essen è rimasto...
+e8f7e529af94cd24	ha cominciato a fare domande... a usarmi per raccogliere informazioni sugli Stati Industriali...
+54dbbcc91ed076e9	È un bel salto fin laggiù... Ti consiglio di continuare a parlare.
+bf9b8ef3e5e24a02	Non illuderti, Nathan... Parlo per scelta... non per paura...
+592ad82965438fd0	È stato un errore collaborare con Von Essen...
+98ed6cc8b0a11391	Lo capisco, ora che ha mostrato le sue intenzioni...
+7224d6cca725986a	Sta ammassando forze nella parte sud della città...
+6c23253b77e44914	Ha una specie di zeppelin elettrico... tecnologia rubata a Tesla...
+36480f7c123bd9ce	Nathan... vuole prendersi Chicago...
+cd729fd03be0965c	Betty e il resto dell'equipaggio dovrebbero già essere giù al casinò...
+3d8275e7b84c4b89	Non mi piace la città. È così fredda... anonima...
+55c0751a3d592325	Molto lontano dal deserto di Arixo.
+ae9bd9ba524e958d	Ora che è tutto finito,
+d1a6e661550cafbb	pensi di tornare?
+d780c899a10999e6	Laggiù non c'è più niente per me...
+64ec3e7c5b5f0b40	Quel vecchio distributore era tutto ciò che avevo.
+ab4058ca25ae86eb	Sei riuscito a tenere i progetti di Doc lontano da Von Essen, eh?
+5a34030c8f23684a	E ora che abbiamo mandato all'aria il suo sogno di conquistare Chicago...
+75c9cdc7d5c2aca9	dubito che lo risentiremo.
+ef9fe1743e0238b2	Forse è solo un pio desiderio...
+e8880a054b63723c	Ai pii desideri.
+1d000bc93b27867d	Allora è vero quello che si dice...
+58be1a5d2c447b5a	Non so, cosa si dice?
+9587639ee3afc404	Che hai un debole per le donne.
+b3ed6110c0811f43	Pensi di approfittare di questo debole?
+8cb3ad162a0faf4c	Forse.
+0c841a88c3391d4f	Ti si stropiccerà lo smoking.
+2ae987156d8b7fe3	Importa?
+133000a0640f96c1	Nathan, è la tua grande serata. Devi essere presentabile...
+21ad0d5bf3020430	Perché non ti togli questa roba...
+723cc26af762512b	Torno subito.
+3b9ba23225ae823b	Mi manchi già.
+a125dd1e04fbd9e6	Spero non ti dispiaccia se tengo i calzini...
+c3a29595750a792c	Maria?...
+e864793efa012c2c	Maria!
+6a26da03d843583f	È ora che tu mi dia i miei soldi.
+7f84967c4767e0de	Se ne occuperanno.
+c971b87e3baa9800	Non è accettabile!
+82bccd82a845247e	Quando mi hai avvicinata a Chicago,
+d7b33c4cdde0f720	hai promesso il pagamento alla consegna.
+a6cd9838bb2b4289	Hai i progetti...
+954f1a34989b7717	ci lavori da tre giorni!
+d7ae819123b456c4	Cariche piazzate e innescate
+03cbffbbd279e069	nelle bocche vulcaniche B2 e C6.
+963417c6961d38be	In attesa di ulteriori istruzioni.
+c5b71f328f41c8c6	Mi stai almeno ascoltando?!
+dc2463d64815d6e6	Vattene, per favore.
+88bfddb2692c57a3	Non ho tempo per queste minuzie.
+6a3fad659e14c7a7	Trovalo, il tempo!
+772ce1233576b774	Pretendo il mio pagamento!
+e0501c16b87daad8	Vuoi il tuo pagamento?
+a721ab5578dabc23	Sì!
+88eae2cfb5d32db3	Considera la questione chiusa.
+87233d3ea566ef38	Ah, Nathan Zachary...
+1e33ad1aaca22e94	giusto in tempo per i fuochi d'artificio.
+1c40be90baa27a0f	Che effetto ti ha fatto, Nathan...
+5e9b8d3277ee34c8	trovare il tuo caro amico Doc Fassenbeinder morto sul pavimento?..
+270a6248dbc3d3bd	L'hai deluso, Nathan...
+6fefc6994fba57d1	hai fatto esattamente il mio gioco.
+23b72831edb0a819	Era solo questione di tempo.
+ea405e38b4da1c45	Un uomo assetato di vendetta ha sempre un punto debole.
+d68b77395a6f9ec8	Ammetto che mi ha un po' sorpreso scoprire che il tuo fosse una semplice ragazza di un distributore.
+e54b5097e8576fd0	Ci è voluto un po' per convincerla...
+5b45e5217b1141ae	ma tutti hanno un prezzo.
+3f636380f5be9a08	Il gioco è finito, Von Essen,
+497dfdd55272e63a	il tuo nascondiglio è stato scoperto.
+e020553099351764	Cosa, questo piccolo scavo archeologico?
+add78e6984abb528	Non mi serve più.
+e5e55111b3dcda19	Chicago sarà la mia nuova sede di potere...
+b4a67be8f6368f6e	...Con Chicago sotto il mio controllo
+62b34fe25c400b86	gli Stati Industriali si uniranno sotto la potenza di DIE SPINNE!
+c38a360335f5974c	E guiderò la grande ondata del fascismo a ovest, nel Collettivo del Popolo...
+16415e0f79d3c5c5	E poi a est per travolgere l'Empire State...
+678c11ac2422ed2a	Corri troppo, Von Essen,
+5c4a47ce9633da9c	non prenderai mai Chicago...
+417b1b35db2e1e12	Oh, invece sì. Doc se n'è assicurato.
+237143252734d4f6	Le sue modifiche al progetto sono semplicemente squisite!
+f48b52249be58df4	Sei in ritardo...
+067ca2fcbb4c6355	la turbina è stata completamente integrata!
+cb8d733aa6b971e9	Lo ZEPPELIN STARKER STURM è finalmente completo!
+78396cb519d84add	E in meno di venti ore Chicago cederà alle mie richieste...
+63967a310b31deb2	O la 'Città del Vento' soffierà come mai prima!
+6d7d0a971936b8b6	Cerca di goderti la morte, Nathan...
+7dd443b3a4f3946e	Mi dispiace, Nathan.
+4099f73af43daf6c	mi dispiace.
+16dd380a5ea25c64	J2, raggrupparsi al punto d'incontro di North Shore!
+c45da65d0eb3df7d	Squadriglia sei, confermate lo stato!
+b467be18fdbbc8fb	Qui, idiota!
+5760af0af7942f96	Sali sull'aereo!
+70822d0c90d7035a	Questa statua di pietra è sacra per il mio popolo.
+4fafde131978d89e	Ti siamo grati per averla riportata.
+10b3b7fb283bd3b4	Ehm... ho un favore da chiederti.
+bca3293ff13475a9	Mi serve il permesso di attraversare il territorio navajo.
+14be82900daab2b0	Non è così semplice.
+e33490b1e6ef0804	Da quando sono comparsi i banditi predoni,
+605d8c431286947a	i nostri confini sono chiusi a tutti gli stranieri.
+525dabf6aa146044	Anche se ti sei dimostrato amico della nazione navajo,
+03d3b2cd0b1f5df5	potrà passare solo chi ha superato 3 prove di abilità e coraggio.
+6594bf499cc9797c	La battaglia alla miniera aveva chiarito una cosa:
+79527d0b936a2b79	i Teschi Rossi e Die Spinne lavoravano insieme.
+71cba0ee34939b57	Fino a che punto, e a quale scopo, era ignoto.
+9f3f3fe81b826d3e	Andammo a Chicago in cerca di risposte,
+1b7cdaf895b1b25b	e dell'uomo che poteva darle: Jonathan Kahn.
+48c43b2e83f93c96	L'amaro sapore del tradimento di Maria ci accompagnava mentre la inseguivamo a sud.
+52168bd020d20db9	Con i progetti di Doc in mano,
+a70f6c026e5eb50e	viaggiava in fretta ed era sempre un passo avanti.
+ed481f7e21754add	Ma mentre la sua pista ci portava sempre più a fondo nei Territori del Sud,
+ded2a4ce0bcc9c9e	una cosa diventava chiara:
+40bd3e2fbee72a4e	ci stava portando dritti da Von Essen.
+8d26d566367fca62	Quando riportammo l'energia ai motori della Pandora,
+b26b4eeb8fe6e375	avevamo perso ore preziose.
+a2c7f755900ed922	La turbina di Doc era stata completamente integrata,
+d057bc2974ced680	e lo Starker Sturm di Von Essen si avvicinava a Chicago.
+96c2e1900b90a797	Facemmo rifornimento, preparammo gli aerei e partimmo in silenzio...
+fbece93b9af0cb74	sperando solo di arrivare a Chicago in tempo.
+44e0585e2f04eff6	Quella notte feci una promessa.
+e2e8d799847e8ed2	L'assassino di Doc sarebbe stato trovato e assicurato alla giustizia.
+ec4363460fb4eed9	Il giorno dopo caricammo la Pandora e partimmo per Arixo,
+3ecea82a763a4d82	l'ultimo posto che Doc aveva visitato prima di morire.
+f34da273be5310d9	Ce l'abbiamo fatta, Nathan.
+daf3fd8ac6d5119e	Von Essen, Die Spinne... è tutto finito.
+67673b385e2dba67	La città ha molto da ricostruire.
+a48e8bd60964d25b	Allora che si cominci domani. Stanotte si festeggia.
+aa6e4c80663efd30	Chiamerò via radio il mio casinò: che mettano lo champagne in fresco.
+5dfecd45863b5123	Nathan!?
+cd5724853d3b9c51	Grazie Kahn, ma credo che starò alla larga dai tavoli da gioco per un po'.
+9c1bd48acf48cc73	Attento Nathan, ho un brutto presentimento.
+bfd4f00e3b4d7481	Capo, le porte!
+d4d3f606f4ca09cc	Nathan, sbrigati!
+e1d52dc745c5399c	Siamo stati colpiti.
+ed97e82be0c6458d	Dovremo farla atterrare.
+faf7d96b17112991	Von Essen sta scappando!
+20f0d0833f393ec6	Lo voglio morto, subito
+39d48ef0bb33128c	Domina il mondo
+0392aa124101b32f	Già, beh... A volte si vince...
+6709a233dfdf1635	Temo di sì.
+8c8f495f77d19a3f	Il mio hangar... Ma che meraviglia!
+863cd7baa8e8d351	Ehm... ho un favore da chiederti.
+84d44cf03adc60bf	Ah, ah, attento Nathan.
+abf4b28f6db5d6e8	Solo uno sciocco scherza quando dovrebbe dare spiegazioni...
+6d0b604b56350898	Forse hai fatto il passo più lungo della gamba.
+5cbf9103a67d19b8	Estrarre titanio non è il tuo mestiere.
+87ec30e696713fc6	I tuoi interessi?
+bf1536d019477181	Da quando ti conosco sei sempre stato un ubriacone, un attaccabrighe e un donnaiolo imbroglione.
+3b58b04c87bae07b	Per questo andavamo d'accordo.
+9b243cb9b69f2eae	Ma aggiungere fascista alla lista?... beh, non ho rispetto per i fascisti.
+3582e4289baa2654	La rabbia ti offusca il giudizio, Nathan.
+9ae65376701648b9	Come l'avidità offuscò il mio.
+949c84686237c961	Quando mi hai avvicinata a Chicago, hai promesso il pagamento alla consegna.
+f53ab2ef770d756d	Hai i progetti... ci lavori da tre giorni!
+c95dbefdd4b44d08	Cariche piazzate e innescate nelle bocche vulcaniche B2 e C6.
+4abb78b6041176ea	Vattene, per favore. Non ho tempo per queste minuzie.
+9dbe8147ad321d8e	Trovalo, il tempo! Pretendo il mio pagamento!
+4c83a5b7de326453	L'hai deluso, Nathan... hai fatto esattamente il mio gioco.
+b0401af08ff7cc6a	Mi dispiace, Nathan...
+5fb62981a007109d	Allora che si cominci domani. Stanotte si festeggia.
+5b10283ada618055	Missione fallita!
+aceffe7e9aecc0e9	Una nave senza capitano
+9ef6b1e83cff0683	Ritorno a Sea Haven
+3396f28a4c5cb1f5	Uomo in mare
+c680660316066b33	Rispediti a casa
+73f090d1d5f7fb1e	Una notte buia
+e7a5b5f2031e9f1a	Una miniera nel deserto
+f9f993cd0fb10b5b	Ritorno ad Arixo
+3413427a494cf834	Un miraggio nel deserto
+1bf576e714505cf5	Un dono per i navajo
+83913adebc078062	Soloho e le tre prove
+57573a8aed746a48	Il mistero della miniera
+ee18a1ffb1b6d814	Il ragno e la mosca
+fa6cf514948bc68f	Cercando Brooklyn a Chicago
+ec27fc2aae33397c	Ritorno a Chicago
+df8921f75250d076	Evasione
+db5e37bc0e0e50e6	Resa dei conti
+6ab71e422a0bf9b8	La minaccia del ragno
+316546c7483aa881	La Città Perduta
+3d10687ad94f5fc0	L'enigma del Cerchio del Sole
+c9669c85f8344065	Oscurità interiore
+c586be5cd0c518e5	Fuga!
+8fc439f881b4e534	La Città del Vento
+2485d4fd4c7af16e	Il mattino dopo
+f4f4e9776f9f3922	Uscita dall'arena...
+bd63e641d0ab5210	Uscita dalla zona della missione...
+ef71e2ffcbe84f2b	Oh oh, niente soldi per riparare l'aereo.
+45defb328cae2fcb	Il tuo aereo non ha bisogno di riparazioni.
+2d7a1bb95a9c2954	Obiettivo fallito!
+ce137ad992d65d5b	Checkpoint...
+4d6183c6efed87a4	Hai lasciato la partita.
+2f4c4bfe422f2a9c	Ti sei autodistrutto.
+01aede5d6800b442	Abbattuto dal fuoco nemico.
+4f62647ae6e6444e	Hai abbattuto un aereo alleato.
+96a835643c64f79c	Hai tradito %s.
+e9caba15b49fa27f	Hai distrutto un'unità alleata.
+7a9e3a0c21453d80	Hai abbattuto un caccia nemico.
+b3772986895f9176	Hai distrutto un'unità nemica.
+b6edb837801710ea	Distrutto: %s.
+bb19bc92e66fce19	Abbattuto: %s.
+aa7cc10aaae6ddfe	Abbattuto da %s.
+e60a12a7915ff10e	Ucciso da %s.
+0ef6e602a2936353	Premi ~[A] per continuare.
+765f572c98cf1921	%s ha lasciato la partita.
+b407b527e9ef82ed	~[X]ESCI
+ccbd27975a34db0b	{P} ha perso il bottino.
+183a7435079cdc2a	{P} ha 30 secondi per vincere.
+2b962681a6fb8d2f	{P} ha 15 secondi per vincere.
+98074a6cd7c94dfb	{P} vince!
+d1fbf952ffbdd529	{P} ha il bottino.
+2a3e987d635b0abb	A {P} servono altre tre uccisioni per vincere.
+ad4e251f891c7d38	A {P} serve un'altra uccisione per vincere.

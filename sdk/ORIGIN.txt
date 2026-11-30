@@ -1,0 +1,1 @@
+Athelas (XboxXBE-Recomp SDK) 1.8.4, commit 8967098, 2026-11-14, merged with sdk-patches 0001-0033 (job 220).

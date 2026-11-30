@@ -1,0 +1,480 @@
+# Crimson Skies launcher: ko. English<TAB>translation; \n is a new line. Machine-made: corrections welcome.
+Getting the AI upscaler from GitHub (once, about 60 MB)...	GitHub에서 AI 업스케일러를 받는 중 (한 번만, 약 60 MB)...
+Real-ESRGAN's download isn't the published file (its checksum differs)	Real-ESRGAN 다운로드가 배포된 파일과 다릅니다 (체크섬이 다름)
+Getting ncnn (the AI's graphics-card engine) from GitHub...	GitHub에서 ncnn(AI의 그래픽 카드 엔진)을 받는 중...
+ncnn's download isn't the published file (its checksum differs)	ncnn 다운로드가 배포된 파일과 다릅니다 (체크섬이 다름)
+The AI upscaler could not be downloaded (	AI 업스케일러를 다운로드할 수 없습니다 (
+). The game will start without it.	). 게임은 AI 업스케일러 없이 시작됩니다.
+Your settings file is in use by another program (OneDrive or an antivirus?), so it was left as it is. Close that program, or wait a moment, and open the launcher again.	설정 파일을 다른 프로그램(OneDrive 또는 백신?)이 사용 중이라 그대로 두었습니다. 그 프로그램을 닫거나 잠시 기다린 뒤 런처를 다시 여세요.
+Add the newest crash file (	최신 충돌 파일을 추가할까요 (
+)?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	)?\n\n충돌 원인을 찾는 데 도움이 되지만, 게임 메모리의 스냅샷입니다: Windows 사용자 이름, PC 이름, 네트워크 주소 등 게임 메모리에 있던 모든 것이 들어 있으며, 로그처럼 지울 수 없습니다. 이를 공유해도 괜찮을 때만 예를 누르세요.
+Report a problem	문제 보고
+These couldn't be read (another program had them open): 	다음 파일을 읽을 수 없습니다 (다른 프로그램이 사용 중): 
+Your report is ready:\n	보고서가 준비되었습니다:\n
+\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing was sent: attach it where you report the problem, and say what happened.	\n\n최신 로그, 설정, 이 PC에 대한 설명이 들어 있으며, 사용자 이름, PC 이름, 인터넷 주소는 지웠습니다. 아무것도 전송하지 않았습니다: 문제를 보고하는 곳에 첨부하고 무슨 일이 있었는지 적어 주세요.
+The report couldn't be made: 	보고서를 만들 수 없습니다: 
+There are no saves yet: they appear once the game has saved.	아직 저장 파일이 없습니다: 게임이 저장하면 생깁니다.
+Crimson Skies saves (the hdd folder), backed up 	Crimson Skies 저장 파일(hdd 폴더), 백업 시각 
+ by the launcher. Restore them with Restore saves.	 , 런처가 백업함. 저장 파일 복원으로 되돌릴 수 있습니다.
+The game is running: a save it is writing right now could stop the backup. Back up anyway?	게임이 실행 중입니다: 지금 쓰고 있는 저장 파일 때문에 백업이 망가질 수 있습니다. 그래도 백업할까요?
+Back up saves	저장 파일 백업
+The backup couldn't be made: 	백업할 수 없습니다: 
+Close the game first.	먼저 게임을 닫으세요.
+Restore saves	저장 파일 복원
+Save backups (*.zip)|*.zip	저장 파일 백업 (*.zip)|*.zip
+Restore saves from a backup	백업에서 저장 파일 복원
+this zip isn't a save backup made by the launcher	이 zip은 런처가 만든 저장 파일 백업이 아닙니다
+this zip isn't a save backup	이 zip은 저장 파일 백업이 아닙니다
+this zip is far bigger than a save backup	이 zip은 저장 파일 백업보다 훨씬 큽니다
+Saves restored from 	저장 파일을 복원했습니다: 
+.\n\nThe saves you had are kept beside them (hdd-before-restore-...) and in Backups.	.\n\n기존 저장 파일은 옆(hdd-before-restore-...)과 Backups에 보관되어 있습니다.
+your saves are where they were	저장 파일은 원래 위치에 있습니다
+your saves are in 	저장 파일 위치: 
+ beside the game	 (게임 옆)
+The saves couldn't be restored: 	저장 파일을 복원할 수 없습니다: 
+\n\nNothing was lost: 	\n\n잃어버린 것은 없습니다: 
+The last update stopped before it finished, so it was undone: this is the version you had.	지난 업데이트가 끝나기 전에 멈춰서 되돌렸습니다: 원래 쓰던 버전입니다.
+The last update stopped before it finished and couldn't all be undone yet (	지난 업데이트가 끝나기 전에 멈췄고 아직 모두 되돌리지 못했습니다 (
+). It will try again next time; the files it replaced are in _old-files.	). 다음에 다시 시도합니다. 교체된 파일은 _old-files에 있습니다.
+the download is empty	다운로드가 비어 있습니다
+the download has a file outside the game folder	다운로드에 게임 폴더 밖의 파일이 있습니다
+the download has a file name Windows can't hold: 	다운로드에 Windows가 쓸 수 없는 파일 이름이 있습니다: 
+the download has the same file twice: 	다운로드에 같은 파일이 두 번 있습니다: 
+7-Zip's unpacker didn't download as published (its checksum differs)	7-Zip 압축 해제 프로그램이 배포된 대로 받아지지 않았습니다 (체크섬이 다름)
+7-Zip couldn't unpack it (	7-Zip이 압축을 풀 수 없습니다 (
+the download has a link in it	다운로드에 링크가 들어 있습니다
+it stopped part way and couldn't all be put back yet (	중간에 멈췄고 아직 모두 되돌리지 못했습니다 (
+); the launcher finishes putting it back the next time it starts	); 런처를 다음에 시작할 때 마저 되돌립니다
+Update	업데이트
+An earlier update isn't finished: start the launcher again and it will be undone first.	이전 업데이트가 끝나지 않았습니다: 런처를 다시 시작하면 먼저 되돌립니다.
+Downloading...	다운로드 중...
+Installing...	설치 중...
+the download isn't the published file (its checksum differs)	다운로드가 배포된 파일과 다릅니다 (체크섬이 다름)
+The update couldn't be installed: 	업데이트를 설치할 수 없습니다: 
+\n\nNothing changed: this is still the version you had.	\n\n바뀐 것은 없습니다: 여전히 원래 쓰던 버전입니다.
+Controller	컨트롤러
+Vibration (%)	진동 (%)
+Controller rumble. 0 turns it off.	컨트롤러 진동. 0이면 끕니다.
+Stick deadzone (%)	스틱 데드존 (%)
+How far a stick must move before it counts. 0 leaves it to the game; raise it if your plane drifts.	스틱을 얼마나 움직여야 인식하는지. 0이면 게임에 맡깁니다. 비행기가 저절로 흘러가면 올리세요.
+Trigger sensitivity (%)	트리거 감도 (%)
+How far a trigger must be pulled to count. 0 leaves it to the game.	트리거를 얼마나 당겨야 인식하는지. 0이면 게임에 맡깁니다.
+Controller works in the background	백그라운드에서도 컨트롤러 사용
+Controllers still play the game while another window is in front.	다른 창이 앞에 있어도 컨트롤러로 게임을 조작합니다.
+Keyboard and mouse	키보드와 마우스
+Keyboard and mouse on	키보드와 마우스 켜기
+Play with the keyboard and mouse as well as a controller.	컨트롤러와 함께 키보드와 마우스로도 플레이합니다.
+Mouse sensitivity (%)	마우스 감도 (%)
+How far a mouse movement steers while the left trigger's key is held (the mouse steers only then). 100 is the default.	왼쪽 트리거 키를 누르고 있는 동안 마우스 움직임으로 조종하는 정도 (그때만 마우스로 조종). 기본값은 100.
+Invert mouse up/down	마우스 위아래 반전
+For mouse steering: moving the mouse forward points the nose down.	마우스 조종: 마우스를 앞으로 밀면 기수가 내려갑니다.
+Mouse in the menus	메뉴에서 마우스
+Wheel moves up and down, left click chooses, right click goes back.	휠로 위아래 이동, 왼쪽 클릭으로 선택, 오른쪽 클릭으로 뒤로.
+Picture	화면
+Brightness	밝기
+100 is the game's own picture. Higher lifts dark scenes.	100은 게임 원래 화면입니다. 높을수록 어두운 장면이 밝아집니다.
+Colour look	색감
+Original: the game's colours. Film: richer contrast. Vivid: stronger colour. Dark fantasy: cooler and moodier. ] switches while playing.	원본: 게임의 색. 영화: 더 강한 대비. 선명: 더 진한 색. 다크 판타지: 더 차갑고 분위기 있게. 플레이 중 ]로 바꿉니다.
+Look strength (%)	색감 강도 (%)
+How strongly the colour look is applied.	색감을 얼마나 강하게 적용할지.
+Sharpening	샤프닝
+Crisper picture. 0 is off. [ toggles it while playing.	더 선명한 화면. 0이면 끕니다. 플레이 중 [로 켜고 끕니다.
+Smooth menus and HUD	부드러운 메뉴와 HUD
+Menu pictures, icons and text are upscaled smoothly instead of turning blocky.	메뉴 그림, 아이콘, 글자가 각지지 않고 부드럽게 확대됩니다.
+HDR (HDR screens with Windows HDR on)	HDR (HDR 화면, Windows HDR 켜짐)
+Fire, sky and lights shine brighter on an HDR screen.	HDR 화면에서 불, 하늘, 빛이 더 밝게 빛납니다.
+Cutscenes	컷신
+Movie subtitles (from .srt files)	영상 자막 (.srt 파일)
+Subtitles for the film clips from .srt files in the subtitles folder.	subtitles 폴더의 .srt 파일로 영상에 자막을 넣습니다.
+Sharper cutscenes	더 선명한 컷신
+Sharpens the 640x480 movies before they are stretched. 0 is off.	640x480 영상을 늘이기 전에 선명하게 합니다. 0이면 끕니다.
+System link	System link
+Play with the US version (Japanese disc)	미국판과 함께 플레이 (일본판 디스크)
+System link with players on the US disc. Everyone on the Japanese disc must turn it on. Chicken Pox and Gun Heist are played as Dogfight / Team Dogfight; don't pick the Badlands, Caverns or Lost Plateau maps (the US disc doesn't have them).	미국판 디스크 플레이어와 System link. 일본판 디스크를 쓰는 모두가 켜야 합니다. Chicken Pox와 Gun Heist는 Dogfight / Team Dogfight로 진행됩니다. Badlands, Caverns, Lost Plateau 맵은 고르지 마세요 (미국판 디스크에 없습니다).
+Window and system	창과 시스템
+Sharper HUD, menus and text (AI)	더 선명한 HUD, 메뉴, 글자 (AI)
+Redraws the HUD, menus and text 4x sharper with Real-ESRGAN on your graphics card while you play. Each picture is done once, a moment after it first appears, and kept for next time.	플레이하는 동안 그래픽 카드의 Real-ESRGAN으로 HUD, 메뉴, 글자를 4배 선명하게 다시 그립니다. 각 그림은 처음 나타난 직후 한 번 처리되고 다음을 위해 보관됩니다.
+Skip intro films	인트로 영상 건너뛰기
+Starts at the title screen, without the Microsoft Game Studios and FASA logo films.	Microsoft Game Studios와 FASA 로고 영상 없이 타이틀 화면에서 시작합니다.
+Pause when in the background	백그라운드에서 일시정지
+The game stops while another window is in front, and carries on when you come back.	다른 창이 앞에 있으면 게임이 멈추고, 돌아오면 계속합니다.
+Mute when in the background	백그라운드에서 음소거
+No sound while another window is in front.	다른 창이 앞에 있으면 소리를 끕니다.
+Fast forward speed (hold F9)	빨리 감기 속도 (F9 누르기)
+How many times faster the game runs while F9 is held.	F9를 누르고 있는 동안 게임이 몇 배 빨라지는지.
+Help and saves	도움말과 저장 파일
+Open logs	로그 열기
+Makes one zip with the newest logs, your settings and a description of this PC (your Windows user name taken out). Nothing is sent.	최신 로그, 설정, 이 PC에 대한 설명을 zip 하나로 만듭니다 (Windows 사용자 이름은 지움). 아무것도 전송하지 않습니다.
+No logs yet: they appear after the game has run once.	아직 로그가 없습니다: 게임을 한 번 실행하면 생깁니다.
+Restore saves...	저장 파일 복원...
+Zips your saves into the Backups folder.	저장 파일을 Backups 폴더에 zip으로 묶습니다.
+Puts back saves from a backup. The saves you have now are zipped and kept first, so nothing is lost.	백업에서 저장 파일을 되돌립니다. 지금 있는 저장 파일은 먼저 zip으로 보관하므로 잃어버리는 것은 없습니다.
+Check this PC	이 PC 확인
+Checks that the game and your game files are in place.	게임과 게임 파일이 제자리에 있는지 확인합니다.
+Desktop shortcut	바탕화면 바로가기
+Puts a Crimson Skies shortcut to this launcher on your desktop.	이 런처로 가는 Crimson Skies 바로가기를 바탕화면에 만듭니다.
+This product uses NVIDIA DLSS and AMD FSR. NVIDIA, NVIDIA RTX and DLSS are trademarks of NVIDIA Corporation. Button pictures by Kenney.	이 제품은 NVIDIA DLSS와 AMD FSR을 사용합니다. NVIDIA, NVIDIA RTX, DLSS는 NVIDIA Corporation의 상표입니다. 버튼 그림은 Kenney가 만들었습니다.
+Couldn't open a network port on this PC.	이 PC에서 네트워크 포트를 열 수 없습니다.
+No answer from the free test servers: offline, or a VPN or firewall is in the way.	무료 테스트 서버의 응답이 없습니다: 오프라인이거나 VPN 또는 방화벽이 막고 있습니다.
+Only one test server answered (internet address 	테스트 서버 하나만 응답했습니다 (인터넷 주소 
+). Try again in a moment.	). 잠시 후 다시 시도하세요.
+Your router gives each connection a new port (a strict router). Others can join you only with 'Open ports on my router automatically' working, ports 1000-1003 and 1016-1019 (UDP) opened by hand, or a VPN such as Radmin VPN.	공유기가 연결마다 새 포트를 줍니다 (엄격한 공유기). '공유기 포트 자동으로 열기'가 작동하거나, 1000-1003과 1016-1019 (UDP) 포트를 직접 열거나, Radmin VPN 같은 VPN을 써야만 다른 사람이 참가할 수 있습니다.
+Good: your router keeps the game's ports. Friends can join with your code; if they can't see your game, swap codes both ways.	좋음: 공유기가 게임 포트를 유지합니다. 친구가 코드로 참가할 수 있습니다. 게임이 보이지 않으면 서로 코드를 교환하세요.
+OK: your router changes port numbers but keeps them steady. Swap codes both ways (Host: 'Friend's code'), and it should connect.	괜찮음: 공유기가 포트 번호를 바꾸지만 일정하게 유지합니다. 서로 코드를 교환하면 (호스트: '친구 코드') 연결될 것입니다.
+ is a Public network in Windows, so its firewall hides your game from players on it. Make it Private: Windows Settings > Network & internet > 	 은(는) Windows에서 공용 네트워크라서 방화벽이 이 네트워크의 플레이어에게 게임을 숨깁니다. 개인 네트워크로 바꾸세요: Windows 설정 > 네트워크 및 인터넷 > 
+ > Private network.	 > 개인 네트워크.
+Windows Firewall blocks the game on this network (probably its first question was cancelled). Allow it: Windows Security > Firewall & network protection > Allow an app through firewall > Change settings, tick CrimsonSkies for Private and Public.	이 네트워크에서 Windows 방화벽이 게임을 막고 있습니다 (처음 질문을 취소했을 수 있습니다). 허용하세요: Windows 보안 > 방화벽 및 네트워크 보호 > 방화벽을 통해 앱 허용 > 설정 변경, CrimsonSkies의 개인과 공용에 체크.
+Windows will ask about the firewall the first time you host: choose Allow, with both Private and Public ticked.	처음 호스트할 때 Windows가 방화벽에 대해 묻습니다: 개인과 공용 모두 체크하고 허용을 누르세요.
+Host a game	게임 호스트
+Your code: give it to your friend. Then press Host and pick System Link in the game's menu.	내 코드: 친구에게 알려 주세요. 그다음 호스트를 누르고 게임 메뉴에서 System Link를 고르세요.
+Copy	복사
+Host	호스트
+Your internet address (search 'what is my IP' in a browser), to turn into a code.	코드로 바꿀 내 인터넷 주소 (브라우저에서 '내 IP' 검색).
+Your friends need the game's ports reachable: 'Open ports on my router automatically' does that on most routers.	친구들이 게임 포트에 접속할 수 있어야 합니다: 대부분의 공유기에서는 '공유기 포트 자동으로 열기'가 해 줍니다.
+Couldn't find your internet address (offline, or a VPN?). Type it below to make a code:	인터넷 주소를 찾을 수 없습니다 (오프라인이거나 VPN?). 아래에 입력해 코드를 만드세요:
+Automatic address finding is off. Type your internet address below to make a code:	주소 자동 찾기가 꺼져 있습니다. 아래에 인터넷 주소를 입력해 코드를 만드세요:
+Finding your internet address...	인터넷 주소를 찾는 중...
+Couldn't copy (another program has the clipboard): select the code and press Ctrl+C.	복사할 수 없습니다 (다른 프로그램이 클립보드를 사용 중): 코드를 선택하고 Ctrl+C를 누르세요.
+Friend's code, if they can't find your game	친구 코드 (친구가 내 게임을 못 찾을 때)
+When a router doesn't open ports by itself, both players type in each other's code: the game then opens the way from both ends.	공유기가 스스로 포트를 열지 않으면 두 플레이어가 서로의 코드를 입력하세요: 그러면 게임이 양쪽에서 길을 엽니다.
+Your friend's code doesn't look right: check each letter.	친구 코드가 올바르지 않아 보입니다: 글자를 하나씩 확인하세요.
+Join a friend	친구 게임에 참가
+Type the code your friend gave you, press Join, then pick System Link in the game's menu and choose their game. Not there? Give them your code (above) to type in too.	친구가 준 코드를 입력하고 참가를 누른 다음, 게임 메뉴에서 System Link를 골라 친구의 게임을 선택하세요. 안 보이나요? 내 코드(위)도 친구에게 입력하게 하세요.
+Join	참가
+That code doesn't look right: check each letter with your friend.	코드가 올바르지 않아 보입니다: 친구와 글자를 하나씩 확인하세요.
+Find my internet address automatically (free public STUN, no account)	인터넷 주소 자동으로 찾기 (무료 공용 STUN, 계정 필요 없음)
+Asks a free public server (Google or Cloudflare) what address it sees this PC at. Nothing is signed up for or stored. Off: type your address in yourself.	무료 공용 서버(Google 또는 Cloudflare)에 이 PC가 어떤 주소로 보이는지 묻습니다. 가입하거나 저장하는 것은 없습니다. 끄면: 주소를 직접 입력하세요.
+Test connection	연결 테스트
+Asks two free public servers how your router passes the game's traffic, and checks Windows' network and firewall settings for the game (a few seconds; the game must be closed). Nothing is changed.	무료 공용 서버 두 곳에 공유기가 게임 트래픽을 어떻게 전달하는지 묻고, 게임을 위한 Windows 네트워크와 방화벽 설정을 확인합니다 (몇 초; 게임은 닫혀 있어야 함). 아무것도 바꾸지 않습니다.
+Testing...	테스트 중...
+There's already a Crimson Skies shortcut on your desktop.	바탕화면에 이미 Crimson Skies 바로가기가 있습니다.
+This PC can't make shortcuts.	이 PC에서는 바로가기를 만들 수 없습니다.
+Done: Crimson Skies is on your desktop.	완료: Crimson Skies가 바탕화면에 있습니다.
+The shortcut couldn't be made: 	바로가기를 만들 수 없습니다: 
+ is missing. Unzip the whole release into one folder.	 이(가) 없습니다. 배포 파일 전체를 한 폴더에 압축 해제하세요.
+Your game files are the 	게임 파일은 
+Japanese	일본판
+US	미국판
+ disc. Set Game version to match.	 디스크입니다. 게임 버전을 같게 맞추세요.
+This folder can't save settings. Move it somewhere like C:\Games.	이 폴더에는 설정을 저장할 수 없습니다. C:\Games 같은 곳으로 옮기세요.
+Everything's ready.	모든 준비가 끝났습니다.
+Before you play	플레이하기 전에
+dev build	개발 빌드
+Display	디스플레이
+Graphics	그래픽
+View	시야
+Flight stick	비행 스틱
+Controls	조작
+More	더 보기
+Game version	게임 버전
+Which copy of the game to play: the Japanese or the US / European disc. For system link everyone must pick the same one, unless the Japanese-disc players turn on 'Play with the US version' (the More page). The European disc is the same game as the US one.	어떤 게임을 플레이할지: 일본판 또는 미국판 / 유럽판 디스크. System link를 하려면 모두 같은 것을 골라야 합니다. 단, 일본판 디스크 플레이어가 '미국판과 함께 플레이'(더 보기 페이지)를 켜면 예외입니다. 유럽판 디스크는 미국판과 같은 게임입니다.
+Automatic (as Windows)	자동 (Windows 설정 따름)
+Language	언어
+Aspect ratio	화면 비율
+4:3 keeps the original picture with bars at the sides. Widescreen fits your screen's shape (16:9, 21:9 or wider) and shows more of the world at the sides.	4:3은 양옆에 검은 띠가 있는 원래 화면을 유지합니다. 와이드스크린은 화면 모양(16:9, 21:9 이상)에 맞추고 양옆으로 세상을 더 보여 줍니다.
+Resolution	해상도
+The size of the picture. 'Screen's own size' matches your monitor.	화면 크기. '화면 고유 크기'는 모니터에 맞춥니다.
+Display mode	디스플레이 모드
+Borderless fills the screen and Alt-Tabs instantly.	테두리 없음은 화면을 채우고 Alt-Tab이 즉시 됩니다.
+Render scale	렌더 배율
+Above 100% draws the game bigger then shrinks it: a much cleaner picture, costs speed.	100%보다 크면 게임을 크게 그린 뒤 줄입니다: 훨씬 깨끗한 화면, 속도는 떨어집니다.
+Anti-aliasing (MSAA)	안티앨리어싱 (MSAA)
+Smooths jagged edges.	계단 현상을 부드럽게 합니다.
+SMAA edge smoothing	SMAA 가장자리 다듬기
+Cheap extra edge smoothing, works with MSAA.	부담이 적은 추가 가장자리 다듬기, MSAA와 함께 작동합니다.
+Anisotropic filtering	이방성 필터링
+Keeps the ground, sea and runways sharp at an angle.	비스듬히 보이는 땅, 바다, 활주로를 선명하게 유지합니다.
+Texture detail	텍스처 디테일
+Sharp uses the most detailed texture levels at a distance. Original matches the Xbox.	선명: 먼 곳에도 가장 자세한 텍스처 단계를 씁니다. 원본: Xbox와 같습니다.
+Prevents tearing.	화면 찢어짐을 막습니다.
+Graphics API	그래픽 API
+Steam Deck / Linux / Mac: Direct3D 12 is the one tested there. Vulkan has every option but DLSS, FSR and frame generation.	Steam Deck / Linux / Mac: 그곳에서 테스트한 것은 Direct3D 12입니다. Vulkan은 DLSS, FSR, 프레임 생성을 뺀 모든 옵션이 있습니다.
+Direct3D 12 has every option. Vulkan has every option but DLSS, FSR and frame generation.	Direct3D 12는 모든 옵션이 있습니다. Vulkan은 DLSS, FSR, 프레임 생성을 뺀 모든 옵션이 있습니다.
+Frame rate	프레임 레이트
+Higher is smoother at the same game speed. V-Sync caps it at your screen's refresh rate.	같은 게임 속도에서 높을수록 부드럽습니다. V-Sync는 화면 주사율로 제한합니다.
+Field of view	시야각
+How wide the camera sees. Original is the console's view; more shows more around you.	카메라가 얼마나 넓게 보는지. 원본은 콘솔의 시야이고, 더 넓히면 주변이 더 보입니다.
+Draw distance	그리기 거리
+How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.	세상을 얼마나 멀리까지 그리는지. 늘리면 먼 물체가 더 일찍 보이지만 (갑자기 나타나는 현상 감소) 속도가 조금 떨어집니다.
+Off	끄기
+AMD FSR (any card)	AMD FSR (모든 그래픽 카드)
+NVIDIA DLSS (RTX cards)	NVIDIA DLSS (RTX 카드)
+NVIDIA DLSS (no RTX card found)	NVIDIA DLSS (RTX 카드를 찾지 못함)
+Upscaler	업스케일러
+Draws the game smaller and rebuilds a sharp picture: faster, and smooths edges. Replaces Render scale and MSAA while on.	게임을 작게 그리고 선명한 화면으로 다시 만듭니다: 더 빠르고 가장자리도 부드러워집니다. 켜면 렌더 배율과 MSAA를 대신합니다.
+ DLSS doesn't run on a Mac.	 DLSS는 Mac에서 실행되지 않습니다.
+ DLSS needs an NVIDIA RTX card.	 DLSS는 NVIDIA RTX 카드가 필요합니다.
+Upscaler quality	업스케일러 품질
+Native: full size, only smoothing. Quality is the best balance.	네이티브: 원래 크기, 다듬기만. 품질: 가장 좋은 균형.
+Cutscene display	컷신 표시
+How the 640x480 movies fill a wide screen.	640x480 영상이 넓은 화면을 채우는 방식.
+Frame rate counter	프레임 레이트 표시
+Shows FPS in the corner.	구석에 FPS를 표시합니다.
+Settings that suit most PCs, at 60 frames a second.	대부분의 PC에 맞는 설정, 초당 60프레임.
+System link players	System link 플레이어
+Other players' addresses for system link past your own network (Radmin VPN, NordVPN Meshnet, ZeroTier), comma separated. Empty: your local network only.	내 네트워크 밖의 System link 플레이어 주소 (Radmin VPN, NordVPN Meshnet, ZeroTier), 쉼표로 구분. 비워 두면: 로컬 네트워크만.
+Network adapter address	네트워크 어댑터 주소
+This PC's address on the VPN used for system link. Empty picks Radmin VPN or Hamachi if present, else your normal network.	System link에 쓰는 VPN에서 이 PC의 주소. 비워 두면 Radmin VPN이나 Hamachi가 있으면 고르고, 없으면 일반 네트워크를 씁니다.
+Game's own (256 kbit/s)	게임 기본 (256 kbit/s)
+ kbit/s (set by hand)	 kbit/s (직접 설정)
+Host upload	호스트 업로드
+The game plans a match's traffic for 2003 home internet (256 kbit/s): with 15 or 16 players it sends to only 13 of them in full. 512 or more sends to them all. Only the host's setting counts; smaller matches don't change.	게임은 대전 트래픽을 2003년 가정용 인터넷 (256 kbit/s) 기준으로 계획합니다: 15~16명일 때는 13명에게만 전부 보냅니다. 512 이상이면 모두에게 보냅니다. 호스트의 설정만 적용되며, 작은 대전은 바뀌지 않습니다.
+None	없음
+Axis 	축 
+ The game numbers the axes from 1 (a HOTAS's separate throttle carries on the count); its log names each one as you first move it.	 게임은 축 번호를 1부터 매깁니다 (HOTAS의 별도 스로틀은 번호가 이어집니다). 각 축을 처음 움직이면 로그에 그 이름이 남습니다.
+Play with a flight stick or HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) as well as a controller. It is found when you plug it in.	컨트롤러와 함께 비행 스틱이나 HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...)로 플레이합니다. 꽂으면 인식됩니다.
+Plays as	플레이어
+Which player the stick flies for. With a controller on the same player, both work.	스틱이 어느 플레이어로 비행하는지. 같은 플레이어에 컨트롤러가 있으면 둘 다 작동합니다.
+Steer left / right	좌우 조종
+The stick's side to side axis (usually Axis 1).	스틱의 좌우 축 (보통 축 1).
+Steer up / down	상하 조종
+The stick's forward and back axis (usually Axis 2).	스틱의 앞뒤 축 (보통 축 2).
+Roll	롤
+Rolls the plane, as the right stick does: a twist grip or rudder pedals.	오른쪽 스틱처럼 비행기를 회전시킵니다: 비틀기 손잡이나 러더 페달.
+Throttle	스로틀
+The throttle lever: fly with it in the middle; pushed far forward it boosts, pulled far back it brakes.	스로틀 레버: 가운데에 두고 비행합니다. 끝까지 앞으로 밀면 부스트, 끝까지 당기면 브레이크.
+Invert up / down	상하 반전
+Pushing the stick forward pulls the nose up instead of down.	스틱을 앞으로 밀면 기수가 내려가는 대신 올라갑니다.
+The button on your controller that does this. As on the Xbox by default (the Xbox's Black and White buttons are the bumpers). The in-game menu changes the same setting.	이 동작을 하는 컨트롤러 버튼. 기본은 Xbox와 같습니다 (Xbox의 블랙과 화이트 버튼은 범퍼). 게임 내 메뉴도 같은 설정을 바꿉니다.
+ONLINE PLAY	온라인 플레이
+Upscaler on: Render scale and MSAA are not used.	업스케일러 켜짐: 렌더 배율과 MSAA는 쓰지 않습니다.
+PLAY	플레이
+Online	온라인
+Save	저장
+Exit	종료
+Saves your settings and closes the launcher.	설정을 저장하고 런처를 닫습니다.
+Settings in use	설정 사용 중
+Settings not saved	설정이 저장되지 않음
+Saved	저장됨
+Version 	버전 
+ is out (you have 	 이(가) 나왔습니다 (현재 
+). Your settings and saves stay as they are.	). 설정과 저장 파일은 그대로 유지됩니다.
+Settings	설정
+\n\nClose without saving your changes?	\n\n변경 사항을 저장하지 않고 닫을까요?
+ was not found next to the launcher.	 을(를) 런처 옆에서 찾을 수 없습니다.
+Original	원본
+Film	영화
+Vivid	선명
+Dark fantasy	다크 판타지
+Japanese disc (v4)	일본판 디스크 (v4)
+US / European disc (v1)	미국판 / 유럽판 디스크 (v1)
+4:3 (original)	4:3 (원본)
+Widescreen (fills your screen)	와이드스크린 (화면을 채움)
+Screen's own size	화면 고유 크기
+Borderless (recommended)	테두리 없음 (권장)
+Fullscreen	전체 화면
+Windowed	창 모드
+100% (native)	100% (네이티브)
+200% (supersampling)	200% (슈퍼샘플링)
+300% (supersampling)	300% (슈퍼샘플링)
+On	켜기
+Sharp (PC)	선명 (PC)
+High	높음
+Original (console softness)	원본 (콘솔의 부드러움)
+30 (original)	30 (원본)
+No limit	제한 없음
+100% (original)	100% (원본)
+Native (DLAA / FSR AA)	네이티브 (DLAA / FSR AA)
+Quality	품질
+Balanced	균형
+Performance	성능
+Ultra performance	울트라 성능
+Small zoom (recommended)	약간 확대 (권장)
+Fit	맞춤
+Stretch	늘이기
+Player 1	플레이어 1
+Player 2	플레이어 2
+Player 3	플레이어 3
+Player 4	플레이어 4
+Left stick click	왼쪽 스틱 누르기
+Right stick click	오른쪽 스틱 누르기
+Nothing	없음
+Yes	예
+No	아니요
+OK	확인
+This is a fan-made recompilation of Crimson Skies: High Road to Revenge. It is not made, endorsed or supported by Microsoft, FASA or anyone who owns the game.	이것은 팬이 만든 Crimson Skies: High Road to Revenge 리컴파일입니다. Microsoft, FASA 또는 게임 소유자가 만들거나 보증하거나 지원하지 않습니다.
+It comes with no game files: you play it with files from a copy of the game you own.	게임 파일은 들어 있지 않습니다: 직접 소유한 게임의 파일로 플레이합니다.
+Accept to use the launcher. Decline closes it.	동의하면 런처를 사용합니다. 거부하면 닫힙니다.
+Before you start	시작하기 전에
+Don't show this again	다시 보지 않기
+Accept	동의
+Decline	거부
+ h 	 시간 
+ min	 분
+Add a mod (.zip)...	모드 추가 (.zip)...
+As on the Xbox: 4:3, 30 frames a second, the console's textures.	Xbox와 같음: 4:3, 초당 30프레임, 콘솔의 텍스처.
+Clear shaders	셰이더 지우기
+Down	아래로
+For a strong graphics card: drawn at twice the size, no frame limit (V-Sync caps it), the most draw distance.	강력한 그래픽 카드용: 두 배 크기로 그리기, 프레임 제한 없음 (V-Sync가 제한), 최대 그리기 거리.
+If the picture looks wrong after a driver update: sets the saved shaders aside (in _old-files) so the game makes them again.	드라이버 업데이트 후 화면이 이상하면: 저장된 셰이더를 (_old-files로) 치워서 게임이 다시 만들게 합니다.
+Mod (*.zip)	모드 (*.zip)
+Mods	모드
+Open mods folder	모드 폴더 열기
+Played	플레이 시간
+Preset	프리셋
+Sharper and smoother: 120 frames a second, 4x MSAA, sharp textures, more draw distance.	더 선명하고 부드럽게: 초당 120프레임, 4x MSAA, 선명한 텍스처, 더 먼 그리기 거리.
+The mod could not be added: 	모드를 추가할 수 없습니다: 
+The saved shaders were moved to _old-files. The game makes them again as you play, so the first minutes may stutter a little.	저장된 셰이더를 _old-files로 옮겼습니다. 플레이하면서 게임이 다시 만들기 때문에 처음 몇 분은 조금 끊길 수 있습니다.
+The shaders could not be moved: 	셰이더를 옮길 수 없습니다: 
+There are no saved shaders to clear.	지울 저장된 셰이더가 없습니다.
+Ticked mods are used, in this order: one lower in the list wins over one above it. A mod is laid out like the game's files; the game's own files are never changed.	체크한 모드가 이 순서로 쓰입니다: 목록에서 아래에 있는 것이 위의 것보다 우선합니다. 모드는 게임 파일과 같은 구조이며, 게임 원래 파일은 절대 바뀌지 않습니다.
+Ultra	울트라
+Unpacks a mod's .zip into the mods folder and ticks it. Programs in it are never used.	모드의 .zip을 mods 폴더에 풀고 체크합니다. 그 안의 프로그램은 절대 쓰지 않습니다.
+Up	위로
+Gameplay	게임플레이
+Invincible	무적
+Your plane takes no damage (the game's own cheat). Single player only.	내 비행기가 피해를 입지 않습니다 (게임 자체 치트). 싱글 플레이 전용.
+Super guns	슈퍼 기관총
+Your guns do far more damage (the game's own cheat). Single player only.	기관총이 훨씬 큰 피해를 줍니다 (게임 자체 치트). 싱글 플레이 전용.
+All planes	모든 비행기
+Every plane can be chosen (the game's own cheat). Single player only.	모든 비행기를 고를 수 있습니다 (게임 자체 치트). 싱글 플레이 전용.
+Ultra Hard difficulty	울트라 하드 난이도
+Ultra Hard can be chosen for a new pilot (the game's own cheat).	새 파일럿에게 울트라 하드 난이도를 고를 수 있습니다 (게임 자체 치트).
+Damage taken (%)	받는 피해 (%)
+How much damage your plane takes: 100 is the game's own, lower is easier. Single player only.	내 비행기가 받는 피해: 100은 게임 기본값, 낮을수록 쉽습니다. 싱글 플레이 전용.
+Damage to others (%)	다른 비행기가 받는 피해 (%)
+How much damage the other planes take: 100 is the game's own, higher is easier. Single player only.	다른 비행기가 받는 피해: 100은 게임 기본값, 높을수록 쉽습니다. 싱글 플레이 전용.
+). The log says more.	). 로그에 자세한 내용이 있습니다.
+, by 	, 만든 이 
+Chosen for this PC: 	이 PC에 맞춰 선택: 
+Every release's notes, from this project's GitHub page.	이 프로젝트의 GitHub 페이지에 있는 모든 릴리스 노트.
+For making texture packs: every picture the game uses is saved as a PNG in textures\dump as you play.	텍스처 팩 제작용: 플레이하는 동안 게임이 쓰는 모든 그림을 textures\dump에 PNG로 저장합니다.
+For this PC	이 PC에 맞게
+Graphics card not found	그래픽 카드를 찾지 못함
+HUD on wide screens	와이드 화면의 HUD
+At the edges	화면 가장자리
+In the middle (4:3)	가운데 (4:3)
+Needs: 	필요: 
+Picks one of the others from your graphics card's memory and your screen.	그래픽 카드 메모리와 화면을 보고 다른 프리셋 중 하나를 고릅니다.
+Save game textures	게임 텍스처 저장
+The game closed	게임이 종료됨
+The game closed unexpectedly (it crashed). A crash report was saved: "Report a problem" on the More page puts it with the logs in one zip to send.	게임이 예기치 않게 종료되었습니다 (충돌). 충돌 보고서를 저장했습니다: 더 보기 페이지의 '문제 보고'가 로그와 함께 zip 하나로 묶어 보낼 수 있게 합니다.
+The game closed without saying why (it may have been stopped from outside, or crashed without a report).	게임이 이유를 알리지 않고 종료되었습니다 (외부에서 멈췄거나 보고서 없이 충돌했을 수 있습니다).
+The game stopped with an error (code 	게임이 오류로 멈췄습니다 (코드 
+The release notes couldn't be fetched (no internet, or no release yet). They are on the project's GitHub page.	릴리스 노트를 가져올 수 없습니다 (인터넷 없음 또는 아직 릴리스 없음). 프로젝트의 GitHub 페이지에 있습니다.
+What's new	새로운 내용
+With widescreen on: the gauge and the radar at the screen's edges, or kept where they are in the original 4:3 picture.	와이드스크린을 켰을 때: 계기와 레이더를 화면 가장자리에 두거나, 원래 4:3 화면의 위치에 그대로 둡니다.
+\n\nOpen the log folder?	\n\n로그 폴더를 열까요?
+A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is pulled.	PlayStation 5 컨트롤러의 트리거가 저항을 줍니다: 왼쪽은 꾸준히, 오른쪽은 당길 때 진동합니다.
+Different mods	다른 모드
+DualSense adaptive triggers	DualSense 적응형 트리거
+Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one (with a recent driver). Direct3D 12 only.	조작과 화면 사이의 지연을 줄입니다: NVIDIA 카드에서는 NVIDIA Reflex, AMD 카드에서는 AMD Anti-Lag 2 (최신 드라이버 필요). Direct3D 12 전용.
+Low latency	낮은 지연
+Your friend's game uses different mods from yours (the mods ticked on the More page). Playing together may go wrong: both of you need the same mods.\n\nJoin anyway?	친구의 게임이 나와 다른 모드를 씁니다 (더 보기 페이지에서 체크한 모드). 함께 플레이하면 문제가 생길 수 있습니다: 둘 다 같은 모드가 필요합니다.\n\n그래도 참가할까요?
+40 (Steam Deck)	40 (Steam Deck)
+1280 x 800 (Steam Deck)	1280 x 800 (Steam Deck)
+Unpack it first, then drop the folder or the .iso.	먼저 압축을 푼 다음 폴더나 .iso를 끌어다 놓으세요.
+That isn't Crimson Skies: no default.xbe with its title ID was found.	Crimson Skies가 아닙니다: 해당 타이틀 ID의 default.xbe를 찾지 못했습니다.
+Not enough free space here: the game needs 	여기에 여유 공간이 부족합니다: 게임에 필요한 공간 
+There's already a game in 	이미 게임이 있습니다: 
+. Replace it? The old files are moved to _old-files.	. 바꿀까요? 이전 파일은 _old-files로 옮겨집니다.
+Copying your game files...	게임 파일을 복사하는 중...
+The game files could not be copied: 	게임 파일을 복사할 수 없습니다: 
+The Japanese disc is installed.	일본판 디스크가 설치되었습니다.
+The US disc is installed.	미국판 디스크가 설치되었습니다.
+The European disc is installed (it plays as the US version).	유럽판 디스크가 설치되었습니다 (미국판으로 실행됩니다).
+No game files. Drag your disc's folder or .iso onto this window.	게임 파일이 없습니다. 디스크 폴더나 .iso를 이 창으로 끌어다 놓으세요.
+Xbox impulse triggers	Xbox 임펄스 트리거
+An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled. Works where Windows lets games use the trigger motors; on other connections nothing happens.	Xbox One 또는 Xbox Series 컨트롤러의 오른쪽 트리거가 당기는 동안 진동합니다. Windows가 게임에 트리거 모터를 허용하는 경우에만 작동하며, 다른 연결 방식에서는 아무 일도 일어나지 않습니다.
+Cancel	취소
+Copying stopped. Nothing was changed.	복사를 멈췄습니다. 바뀐 것은 없습니다.
+Nothing was changed.	바뀐 것은 없습니다.
+That game is already in its folder.	그 게임은 이미 폴더에 있습니다.
+The game could not be started: 	게임을 시작할 수 없습니다: 
+ncnn's download has no ncnn.dll	ncnn 다운로드에 ncnn.dll이 없습니다
+Drop the game's own folder or .iso, not a folder that holds the launcher.	런처가 들어 있는 폴더가 아니라 게임 자체의 폴더나 .iso를 끌어다 놓으세요.
+The AI upscaler needs Microsoft's Visual C++ runtime, which isn't on this PC. Open Microsoft's download? The game starts without the AI upscaler until it is installed.	AI 업스케일러에는 Microsoft의 Visual C++ 런타임이 필요한데 이 PC에 없습니다. Microsoft 다운로드를 열까요? 설치할 때까지 게임은 AI 업스케일러 없이 시작됩니다.
+Keyboard player	키보드 플레이어
+Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in split screen while another uses a controller.	키보드와 마우스로 어느 플레이어를 조작할지. 플레이어 2로 하면 화면 분할에서 한 사람은 키보드, 다른 사람은 컨트롤러를 씁니다.
+Click, then press the key or mouse button for this (click again for the left mouse button). Click elsewhere to leave it as it was.	클릭한 다음 이 동작에 쓸 키나 마우스 버튼을 누르세요 (다시 클릭하면 마우스 왼쪽 버튼). 다른 곳을 클릭하면 그대로 둡니다.
+(none)	(없음)
+Press a key or mouse button...	키나 마우스 버튼을 누르세요...
+Reset to defaults	기본값으로 되돌리기
+Steer: stick forward	조종: 스틱 앞으로
+Steer: stick back	조종: 스틱 뒤로
+Steer: left	조종: 왼쪽
+Steer: right	조종: 오른쪽
+Steer gently (hold)	살살 조종 (누르고 있기)
+Use / accept (A)	사용 / 확인 (A)
+Brake (B)	브레이크 (B)
+Steal a plane (X)	비행기 탈취 (X)
+Turbo boost (Y)	터보 부스트 (Y)
+Camera lock (Black)	카메라 고정 (Black)
+Broadcast, online (White)	방송, 온라인 (White)
+Fire secondary weapon (LT)	보조 무기 발사 (LT)
+Fire guns (RT)	기관총 발사 (RT)
+Pause menu (Start)	일시정지 메뉴 (Start)
+Back (Back)	뒤로 (Back)
+Stunts: right stick click	스턴트: 오른쪽 스틱 누르기
+View / menus: up	시점 / 메뉴: 위
+View / menus: down	시점 / 메뉴: 아래
+View / menus: left	시점 / 메뉴: 왼쪽
+View / menus: right	시점 / 메뉴: 오른쪽
+Right stick up (stunts)	오른쪽 스틱 위 (스턴트)
+Right stick down (stunts)	오른쪽 스틱 아래 (스턴트)
+Roll left	왼쪽으로 롤
+Roll right	오른쪽으로 롤
+Automatic	자동
+Cross	가위표
+Circle	동그라미
+Square	네모
+Triangle	세모
+L stick click	L 스틱 누르기
+R stick click	R 스틱 누르기
+Button pictures	버튼 그림
+The game's own	게임 원래 그림
+The buttons shown as on your controller, here and in the game (the in-game menu has the same setting). Automatic: as the controller plugged in, PlayStation's for a Sony one, Nintendo's for a Nintendo one, Xbox's for any other.	버튼을 내 컨트롤러에 있는 모양대로 보여 줍니다, 여기와 게임 안 모두 (게임 내 메뉴에도 같은 설정이 있습니다). 자동: 꽂혀 있는 컨트롤러에 맞춰 Sony면 PlayStation, Nintendo면 Nintendo, 그 밖에는 Xbox 그림.
+ DLSS isn't available under Proton or Wine: choose FSR.	 Proton이나 Wine에서는 DLSS를 쓸 수 없습니다: FSR을 고르세요.
+ is also set for 	 은(는) 다음에도 설정되어 있습니다: 
+. Both actions now use it; change one of them if that isn't wanted.	. 이제 두 동작 모두 이 키를 씁니다. 원하지 않으면 하나를 바꾸세요.
+: rename it back to 	: 원래 이름으로 바꾸세요: 
+Black	블랙
+For a game started here (Host or Join) only: asks your router (UPnP) to let your friends' games reach yours, and closes it again when the game ends. Single player opens nothing.	여기서 시작한 게임 (호스트 또는 참가)에만: 친구의 게임이 내 게임에 닿을 수 있게 공유기(UPnP)에 요청하고, 게임이 끝나면 다시 닫습니다. 싱글 플레이는 아무것도 열지 않습니다.
+NVIDIA DLSS (not under Proton: FSR is used)	NVIDIA DLSS (Proton에서는 불가: FSR 사용)
+Open ports on my router automatically	공유기 포트 자동으로 열기
+The game folder is now named 	게임 폴더의 현재 이름: 
+The launcher's language. The game uses it too where it can: its menus, mission text and subtitles.	런처의 언어. 게임도 가능한 곳에서 이 언어를 씁니다: 메뉴, 임무 문구, 자막.
+White	화이트
+ (build 	 (빌드 
+An unfinished copy is in the way and couldn't be moved: 	완료되지 않은 복사본이 방해가 되어 옮길 수 없습니다: 
+The unfinished copy is in _old-files (delete it there to free the space).	완료되지 않은 복사본은 _old-files에 있습니다 (공간을 확보하려면 그곳에서 지우세요).
+Windows 11	Windows 11
+Windows 10	Windows 10
+512 kbit/s	512 kbit/s
+1 Mbit/s	1 Mbit/s
+2 Mbit/s	2 Mbit/s
+Frame generation (experimental)	프레임 생성 (실험적)
+Shows made-up frames between the game's own, for smoother motion: FSR's on any card, DLSS's on an RTX 40 or 50 (3x and 4x on an RTX 50 only). Adds a little control delay. Direct3D 12 only; needs the Upscaler set to FSR or DLSS.	게임의 프레임 사이에 만든 프레임을 보여 줘서 움직임이 더 부드러워집니다: FSR은 모든 카드에서, DLSS는 RTX 40 또는 50에서 (3x와 4x는 RTX 50 전용). 조작에 약간의 지연이 생깁니다. Direct3D 12 전용이며, 업스케일러를 FSR이나 DLSS로 설정해야 합니다.
+DLSS model	DLSS 모델
+Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.	화면을 그리는 DLSS 모델. 기본값은 품질 모드마다 NVIDIA가 고릅니다 (드라이버 업데이트로 바뀔 수 있음). K가 전반적으로 가장 좋고, L과 M은 더 선명하고 안정적이지만 느립니다. DLSS를 켰을 때만. 실험적.
+Default (NVIDIA's choice)	기본값 (NVIDIA 선택)
+K: best all-round (transformer)	K: 전반적으로 최고 (트랜스포머)
+J: like K, less ghosting, more flicker	J: K와 비슷, 잔상 적고 깜빡임 많음
+M: sharper, close to K's speed	M: 더 선명, K에 가까운 속도
+L: sharpest and steadiest, slowest	L: 가장 선명하고 안정적, 가장 느림
+Colour-blind help	색각 보조
+Shifts the colours your eyes mix up towards ones they tell apart, for red-weak (protanopia), green-weak (deuteranopia) or blue-weak (tritanopia) colour vision.	눈이 헷갈리는 색을 구별되는 색 쪽으로 옮깁니다. 적색약 (제1색약), 녹색약 (제2색약), 청색약 (제3색약) 색각용입니다.
+Red-weak (protanopia)	적색약 (제1색약)
+Green-weak (deuteranopia)	녹색약 (제2색약)
+Blue-weak (tritanopia)	청색약 (제3색약)
+Tilt to steer	기울여 조종
+Tilting a controller with motion sensors (DualSense, DualShock 4, Switch Pro, Joy-Con) steers like the left stick. However you hold it when this turns on is the centre; Back + left stick click centres it again. On a Steam Deck, set up its gyro in Steam Input instead. Experimental.	모션 센서가 있는 컨트롤러 (DualSense, DualShock 4, Switch Pro, Joy-Con)를 기울이면 왼쪽 스틱처럼 조종합니다. 켤 때 잡고 있던 자세가 가운데이며, Back + 왼쪽 스틱 누르기로 다시 맞춥니다. Steam Deck에서는 Steam 입력에서 자이로를 설정하세요. 실험적.
+Tilt range	기울기 범위
+How far you tilt, in degrees, for a full push of the stick. Smaller is more sensitive.	스틱을 끝까지 미는 데 기울이는 각도. 작을수록 민감합니다.
+Sound	소리
+Sound output	소리 출력
+Stereo, or 5.1 surround for surround speakers or a receiver: the game's sounds come from all around, as on the Xbox with Dolby Digital. Takes effect at the next start. Experimental.	스테레오, 또는 서라운드 스피커나 리시버용 5.1 서라운드: Xbox의 Dolby Digital처럼 게임 소리가 사방에서 들립니다. 다음 시작부터 적용. 실험적.
+Stereo	스테레오
+5.1 surround (experimental)	5.1 서라운드 (실험적)
+Add to Steam	Steam에 추가
+Adds Crimson Skies to your Steam library, so it starts from Steam (and a Steam Deck's Game Mode). Close Steam first.	Crimson Skies를 Steam 라이브러리에 추가해 Steam (그리고 Steam Deck의 게임 모드)에서 시작할 수 있게 합니다. 먼저 Steam을 끄세요.
+Close Steam first: it rewrites its list of games as it closes, which would undo this.	먼저 Steam을 끄세요: 종료할 때 게임 목록을 다시 써서 이 추가가 사라집니다.
+Steam wasn't found on this PC.	이 PC에서 Steam을 찾지 못했습니다.
+Crimson Skies is in your Steam library already.	Crimson Skies는 이미 Steam 라이브러리에 있습니다.
+Added to Steam. Start Steam to find it in your library.	Steam에 추가했습니다. Steam을 시작하면 라이브러리에 있습니다.
+ In its Properties, under Compatibility, choose Proton.	 속성의 호환성에서 Proton을 고르세요.
+Steam's list of games couldn't be read, so nothing was changed: 	Steam의 게임 목록을 읽을 수 없어 아무것도 바꾸지 않았습니다: 
+Couldn't add to Steam: 	Steam에 추가할 수 없습니다: 
+Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam이 꺼져 있나요? 종료할 때 게임 목록을 다시 써서 이 추가가 사라집니다.
+Slow motion	슬로 모션
+Single player missions run slower (the game's own slow motion). Experimental.	싱글 플레이 미션이 더 느리게 진행됩니다 (게임 자체 슬로 모션). 실험적.

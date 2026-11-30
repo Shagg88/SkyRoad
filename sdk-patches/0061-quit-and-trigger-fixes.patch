@@ -1,0 +1,170 @@
+diff --git a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+index 083e554..abd4665 100644
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -327,7 +327,10 @@ void Fail(int code, const std::wstring& message) {
+     }
+     // as kernel::Shutdown: NVIDIA's Streamline crashes in its own clean-up at exit, so with it loaded no DLL clean-up
+     g_exiting_with = code;   // only now (after the box): the renderer's teardown then doesn't wait for a thread the exit ends
+-    if (GetModuleHandleW(L"sl.interposer.dll")) TerminateProcess(GetCurrentProcess(), UINT(code));
++    ach::Flush();
++    input::Release();
++    // ncnn too, as kernel::Shutdown (review 2026-11-26: an error with the live HUD upscaler on crashed at exit)
++    if (GetModuleHandleW(L"sl.interposer.dll") || GetModuleHandleW(L"ncnn.dll")) TerminateProcess(GetCurrentProcess(), UINT(code));
+     ExitProcess(UINT(code));
+ }
+ 
+diff --git a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+index 514130e..c5761d9 100644
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -60,6 +60,12 @@ std::mutex g_lock;
+ bool g_sdl = false;
+ bool g_wine = false;   // Init: running under Wine / Proton
+ bool g_steam_launched = false;   // Init: Steam started the game with Steam Input (Wine/Proton)
++// what each port's controller was last told (review 2026-11-26): the DualSense trigger effect, the Xbox trigger motor;
++// after Release nothing more is sent (the game's threads still read the pads until the process ends)
++bool g_ds_on[4] = {};
++bool g_buzzing[4] = {};
++uint64_t g_renewed[4] = {};
++bool g_released = false;
+ SDL_Gamepad* g_pads[4] = {};
+ // [flight_stick] (patch 0034): joysticks SDL doesn't know as gamepads (flight sticks, throttles, pedals). Each keeps
+ // its place (slot) while unplugged, so the axis and button numbers of the others don't shift, and takes it again when
+@@ -218,10 +224,9 @@ void AddPad(SDL_JoystickID id) {
+     // in the release log: which driver took the pad decides how its triggers read
+     const char* path = *slot ? SDL_GetGamepadPath(*slot) : nullptr;
+     SDL_Joystick* js = *slot ? SDL_GetGamepadJoystick(*slot) : nullptr;
+-    if (*slot && app::Get().adaptive_triggers && SDL_GetGamepadType(*slot) == SDL_GAMEPAD_TYPE_PS5) {
+-        SetTriggers(*slot, true);
++    if (*slot) { g_ds_on[slot - g_pads] = false; g_buzzing[slot - g_pads] = false; }   // (set by the pad read, below)
++    if (*slot && app::Get().adaptive_triggers && SDL_GetGamepadType(*slot) == SDL_GAMEPAD_TYPE_PS5)
+         LOGR("input: controller %d: DualSense adaptive triggers on", int(slot - g_pads) + 1);
+-    }
+     if (*slot && app::Get().impulse_triggers && SDL_GetGamepadType(*slot) != SDL_GAMEPAD_TYPE_PS5)
+         LOGR("input: controller %d: Xbox impulse triggers %s", int(slot - g_pads) + 1,
+              SDL_GetBooleanProperty(SDL_GetGamepadProperties(*slot), SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN, false)
+@@ -260,6 +265,8 @@ void RemovePad(SDL_JoystickID id) {
+         if (g_wine && IsSubstitute(g_pads[i])) was_substitute = true;
+         SDL_CloseGamepad(g_pads[i]);
+         g_pads[i] = nullptr;
++        g_ds_on[i] = false;
++        g_buzzing[i] = false;
+         LOGI("input: controller %d unplugged", i + 1);
+     }
+     // Steam's virtual pad gone (Steam Input turned off mid-game): the real Steam controller back
+@@ -579,20 +586,26 @@ Pad Read(int port, bool remap) {
+             // Xbox impulse triggers (Shagg 2026-11-26, [input] impulse_triggers): the right trigger's own motor buzzes
+             // while it is pulled, as the DualSense's R2 does; scaled by [input] vibration. Each call runs 250 ms and is
+             // renewed every 150 ms while held, so a dropped call never leaves it buzzing
+-            if (st.impulse_triggers && SDL_GetGamepadType(pad) != SDL_GAMEPAD_TYPE_PS5) {
+-                static bool buzzing[4] = {};
+-                static uint64_t renewed[4] = {};
++            // (turned off in the in-game menu mid-buzz: stopped at once - review)
++            if (SDL_GetGamepadType(pad) != SDL_GAMEPAD_TYPE_PS5) {
+                 const uint32_t pct = std::min(st.vibration, 100u);
+                 const uint64_t t = SDL_GetTicks();
+-                if (rt > 4000 && pct) {
+-                    if (!buzzing[port] || t - renewed[port] >= 150) {
++                if (st.impulse_triggers && !g_released && rt > 4000 && pct) {
++                    if (!g_buzzing[port] || t - g_renewed[port] >= 150) {
+                         SDL_RumbleGamepadTriggers(pad, 0, uint16_t(0x6000u * pct / 100), 250);
+-                        buzzing[port] = true;
+-                        renewed[port] = t;
++                        g_buzzing[port] = true;
++                        g_renewed[port] = t;
+                     }
+-                } else if (buzzing[port]) {
++                } else if (g_buzzing[port]) {
+                     SDL_RumbleGamepadTriggers(pad, 0, 0, 0);
+-                    buzzing[port] = false;
++                    g_buzzing[port] = false;
++                }
++            } else {
++                // the DualSense's trigger effect follows the setting, also when it is changed in the in-game menu
++                const bool want = st.adaptive_triggers && !g_released;
++                if (want != g_ds_on[port]) {
++                    SetTriggers(pad, want);
++                    g_ds_on[port] = want;
+                 }
+             }
+             // SDL's sticks have y down
+@@ -654,7 +667,7 @@ void Rumble(int port, uint16_t left, uint16_t right) {
+         LOGR("input: rumble on controller %d (vibration %u%%)", port + 1, pct);
+     }
+     std::lock_guard lock(g_lock);
+-    if (port >= 0 && port < 4 && g_pads[port]) SDL_RumbleGamepad(g_pads[port], left, right, 0);
++    if (!g_released && port >= 0 && port < 4 && g_pads[port]) SDL_RumbleGamepad(g_pads[port], left, right, 0);
+ }
+ 
+ std::atomic<int> g_prompt_style{0};
+@@ -696,12 +709,20 @@ int Style(int port) {
+ 
+ // the DualSense's triggers back to normal as the game ends (they keep an effect until told otherwise); an Xbox pad's
+ // trigger motors stopped
++// (review 2026-11-26: every pad's motors stopped whatever the settings - the game's own rumble runs until told
++// otherwise, and the process may end without closing the pads; what was sent decides, not today's setting)
+ void Release() {
+-    if (!g_sdl || !(app::Get().adaptive_triggers || app::Get().impulse_triggers)) return;
++    if (!g_sdl) return;
+     std::lock_guard lock(g_lock);
+-    for (SDL_Gamepad* p : g_pads) {
+-        if (app::Get().adaptive_triggers) SetTriggers(p, false);
+-        if (p && app::Get().impulse_triggers && SDL_GetGamepadType(p) != SDL_GAMEPAD_TYPE_PS5) SDL_RumbleGamepadTriggers(p, 0, 0, 0);
++    if (g_released) return;
++    g_released = true;
++    for (int i = 0; i < 4; i++) {
++        SDL_Gamepad* p = g_pads[i];
++        if (!p) continue;
++        SDL_RumbleGamepad(p, 0, 0, 0);
++        if (g_ds_on[i]) { SetTriggers(p, false); g_ds_on[i] = false; }
++        if (SDL_GetGamepadType(p) != SDL_GAMEPAD_TYPE_PS5) SDL_RumbleGamepadTriggers(p, 0, 0, 0);
++        g_buzzing[i] = false;
+     }
+ }
+ 
+diff --git a/sdk/runtime/kernel/boot.cpp b/sdk/runtime/kernel/boot.cpp
+index 3fa8999..7225c0a 100644
+--- a/sdk/runtime/kernel/boot.cpp
++++ b/sdk/runtime/kernel/boot.cpp
+@@ -164,6 +164,8 @@ std::wstring HandoverEvent(unsigned long process) {
+ }
+ 
+ void Relaunch(const char* exe) {
++    ach::Flush();
++    input::Release();
+     logx::Flush();
+ #ifdef _WIN32
+     wchar_t self[MAX_PATH];
+@@ -193,8 +195,9 @@ void Relaunch(const char* exe) {
+     } else {
+         LOGE("relaunch: cannot start %s.exe (%lu)", exe, GetLastError());
+     }
+-    // as Shutdown: with Streamline (DLSS) loaded its clean-up at exit crashes, so no DLL clean-up (patch 0017)
+-    if (GetModuleHandleW(L"sl.interposer.dll")) TerminateProcess(GetCurrentProcess(), 0);
++    // as Shutdown: with Streamline (DLSS) or ncnn (the live HUD upscaler) loaded their clean-up at exit crashes, so no
++    // DLL clean-up (patch 0017; ncnn: review 2026-11-26)
++    if (GetModuleHandleW(L"sl.interposer.dll") || GetModuleHandleW(L"ncnn.dll")) TerminateProcess(GetCurrentProcess(), 0);
+     std::_Exit(0);
+ #else
+     char self[4096] = {};
+@@ -208,6 +211,7 @@ void Relaunch(const char* exe) {
+ 
+ void Shutdown(int code) {
+     TidyHardDisk();
++    ach::Flush();   // the game's own quit comes here, not through the window's close (review 2026-11-26)
+     input::Release();
+     LOGR("Exit (%d)", code);
+     logx::Flush();
+diff --git a/sdk/runtime/kernel/files.cpp b/sdk/runtime/kernel/files.cpp
+index 6dff2f7..9cdc8e0 100644
+--- a/sdk/runtime/kernel/files.cpp
++++ b/sdk/runtime/kernel/files.cpp
+@@ -613,6 +613,7 @@ KERNEL_EXPORT(211, NtQueryInformationFile, 5) {
+     std::error_code ec;
+     uint64_t size = f->dir ? 0 : f->mem ? f->mem->size() : f->entry ? f->entry->size : fs::file_size(f->host, ec);
+     if (f->fp) {
++        std::lock_guard<std::mutex> lock(f->io);   // as every other use of the FILE (review 2026-11-26)
+         std::fflush(f->fp);
+         size = fs::file_size(f->host, ec);
+     }

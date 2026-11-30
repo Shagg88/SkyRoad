@@ -1,0 +1,102 @@
+diff --git a/sdk/runtime/xdk/xnet.cpp b/sdk/runtime/xdk/xnet.cpp
+index 20a63bc..aad73cf 100644
+--- a/sdk/runtime/xdk/xnet.cpp
++++ b/sdk/runtime/xdk/xnet.cpp
+@@ -22,6 +22,9 @@
+ #include <atomic>
+ #include <chrono>
+ #include <condition_variable>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ #include <deque>
+ #include <random>
+ #include <thread>
+@@ -87,6 +90,13 @@ std::unordered_map<uint32_t, std::array<uint8_t, kXnAddrSize>> g_peers;
+ thread_local uint32_t t_error = 0;
+ 
+ std::atomic<uint32_t> g_remote{0};  // the last public address a packet came from
++// patch 0031 (one code for everyone): this PC's internet address, from the game (UPnP or STUN; xnet::SetPublicAddress).
++// It rides in our XNADDR's inaOnline, which system link titles copy around with the rest of the XNADDR (the host's
++// player list), so every player learns every other player's internet address from the host alone.
++std::atomic<uint32_t> g_public_ina{0};
++std::mutex g_mesh_lock;
++std::vector<uint32_t> g_mesh;  // other players' internet addresses learned that way: punched like join addresses
++constexpr uint32_t kXnAddrOnline = 0x04;  // inaOnline
+ std::mutex g_nat_lock;
+ std::unordered_map<uint64_t, uint16_t> g_nat;  // (peer address, our port) -> the port its packets come from
+ std::vector<uint32_t> g_public;                // public addresses packets came from, the latest last
+@@ -213,6 +223,7 @@ void Init() {
+         g_local = g_instance ? htonl(0x7F000000u | uint32_t(g_instance)) : PrimaryAddress();
+         LOGI("xnet: %s address %s", g_instance ? "loopback instance" : g_chosen ? "chosen adapter" : "LAN",
+              Ip(g_local).c_str());
++        if (const char* p = std::getenv("XBE_PUBLIC_INA")) g_public_ina = uint32_t(std::strtoul(p, nullptr, 10));  // patch 0031
+         std::thread(Pump).detach();
+         if (!g_instance) std::thread(Punch).detach();
+     });
+@@ -318,6 +329,11 @@ void Punch() {
+         std::vector<uint32_t> peers;
+         for (uint32_t a : JoinAddresses())  // before g_lock: it takes the settings lock
+             if (a != g_local && !Private(a)) peers.push_back(a);
++        {   // patch 0031: and every player the host's list told us about
++            std::lock_guard<std::mutex> m(g_mesh_lock);
++            for (uint32_t a : g_mesh)
++                if (std::find(peers.begin(), peers.end(), a) == peers.end()) peers.push_back(a);
++        }
+         if (peers.empty()) continue;
+         if (!told) {
+             LOGR("xnet: punching through to %zu join address(es) every 2 s", peers.size());
+@@ -575,6 +591,8 @@ void Pump() {
+ void OwnXnAddr(uint8_t* x) {
+     std::memset(x, 0, kXnAddrSize);
+     std::memcpy(x, &g_local, 4);
++    uint32_t pub = g_public_ina;
++    if (pub && !g_instance) std::memcpy(x + kXnAddrOnline, &pub, 4);  // patch 0031
+     // Microsoft's OUI, then the address's last three bytes
+     const uint8_t mac[6] = {0x00, 0x50, 0xF2, uint8_t(g_local >> 8), uint8_t(g_local >> 16), uint8_t(g_local >> 24)};
+     std::memcpy(x + kXnAddrEnet, mac, 6);
+@@ -592,6 +610,15 @@ void Random(uint32_t va, uint32_t n) {
+ 
+ namespace xnet {
+ 
++// patch 0031: this PC's internet address (network order), found by the game (UPnP's answer, or a STUN server)
++void SetPublicAddress(uint32_t ina) {
++    if (g_public_ina.exchange(ina) != ina && ina) LOGR("xnet: this PC's internet address is known (shared with the other players)");
++    // the copy the game relaunches into a match starts with it (it inherits this process's environment)
++    char v[16];
++    std::snprintf(v, sizeof(v), "%u", ina);
++    SetEnvironmentVariableA("XBE_PUBLIC_INA", ina ? v : nullptr);
++}
++
+ void CloseSockets() {
+     std::lock_guard<std::mutex> lock(g_lock);
+     for (auto& [id, socket] : g_sockets) ::closesocket(socket.s);
+@@ -643,10 +670,24 @@ HLE_STDCALL(XNetGetTitleXnAddr, 1) {
+ HLE_STDCALL(XNetXnAddrToInAddr, 3) {
+     uint32_t ina = R32(a[0]);
+     if (!ina) return WSAEINVAL;
+-    if (ina != g_local && Private(ina) && !g_instance) {
+-        uint32_t join = JoinAddress(), remote = g_remote;
+-        if (join && !Private(join)) ina = join;
+-        else if (remote) ina = remote;
++    // patch 0031: the player's own internet address when its XNADDR carries one and ours is known (the same as ours: the
++    // same home network, where its LAN address is right; ours not known yet: as before, so LAN play never depends on
++    // it). Checked before the "that's us" test: two homes can both use 192.168.1.100.
++    uint32_t online = R32(a[0] + kXnAddrOnline), pub = g_public_ina;
++    bool elsewhere = !g_instance && pub && online && !Private(online) && online != pub && Private(ina);
++    if (elsewhere) {
++        ina = online;
++        std::lock_guard<std::mutex> m(g_mesh_lock);
++        if (std::find(g_mesh.begin(), g_mesh.end(), online) == g_mesh.end()) {
++            g_mesh.push_back(online);
++            LOGR("xnet: another player found through the host's player list (%zu so far)", g_mesh.size());
++        }
++    } else if (ina != g_local && Private(ina) && !g_instance) {
++        if (!(online && online == pub)) {
++            uint32_t join = JoinAddress(), remote = g_remote;
++            if (join && !Private(join)) ina = join;
++            else if (remote) ina = remote;
++        }
+     }
+     {
+         std::lock_guard<std::mutex> lock(g_lock);

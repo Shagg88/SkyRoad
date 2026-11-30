@@ -1,0 +1,87 @@
+diff --git a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+index eb04e98..e60d2eb 100644
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -12,6 +12,7 @@
+ #define NOMINMAX
+ #endif
+ #include <windows.h>
++#include <dxgi1_4.h>
+ 
+ #include <algorithm>
+ #include <atomic>
+@@ -20,6 +21,7 @@
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++#include <cwchar>
+ #include <fstream>
+ #include <string>
+ #include <thread>
+@@ -194,6 +196,45 @@ int PageOf(const cfg::Desc& d) {
+     return 2;
+ }
+ 
++// an NVIDIA RTX card in this PC (DXGI's adapters, a laptop's second card too): DLSS runs on nothing else, nor on a Mac
++// under CrossOver (Wine shows the Mac's disk as Z:). When the adapters can't be listed, true, so nothing is hidden by
++// mistake. The launcher offers DLSS the same way (Shagg 2026-11-14)
++bool DlssCard() {
++    static int known = -1;
++    if (known >= 0) return known == 1;
++    known = 1;
++    // a Mac: asked of Wine itself, so a real Windows PC never touches a drive here (review: an offline Z: can stall)
++    using HostVersion = void(__cdecl*)(const char** sysname, const char** release);
++    if (HMODULE nt = GetModuleHandleW(L"ntdll.dll"))
++        if (auto host = reinterpret_cast<HostVersion>(reinterpret_cast<void*>(GetProcAddress(nt, "wine_get_host_version")))) {
++            const char* sys = nullptr;
++            const char* rel = nullptr;
++            host(&sys, &rel);
++            if (sys && std::strcmp(sys, "Darwin") == 0) return (known = 0) == 1;
++        }
++    IDXGIFactory1* f = nullptr;
++    if (FAILED(CreateDXGIFactory1(__uuidof(IDXGIFactory1), reinterpret_cast<void**>(&f))) || !f) return true;
++    bool any = false, rtx = false;
++    IDXGIAdapter1* a = nullptr;
++    for (UINT i = 0; SUCCEEDED(f->EnumAdapters1(i, &a)) && a; i++) {
++        DXGI_ADAPTER_DESC1 d{};
++        if (SUCCEEDED(a->GetDesc1(&d)) && !(d.Flags & DXGI_ADAPTER_FLAG_SOFTWARE)) {
++            any = true;
++            if (d.VendorId == 0x10DE && std::wcsstr(d.Description, L"RTX")) rtx = true;
++        }
++        a->Release();
++    }
++    f->Release();
++    known = (!any || rtx) ? 1 : 0;
++    return known == 1;
++}
++
++// a choice the menu leaves out on this PC: DLSS without an RTX card (one already chosen is still shown)
++bool ChoiceHidden(const cfg::Desc& d, size_t i) {
++    return std::strcmp(d.section, "graphics") == 0 && std::strcmp(d.key, "upscaler") == 0 &&
++           std::strcmp(d.choices[i], "2") == 0 && !DlssCard();
++}
++
+ bool NumberChoices(const cfg::Desc& d) {
+     for (const char* c : d.choices) {
+         char* end = nullptr;
+@@ -272,6 +313,7 @@ bool Control(const cfg::Desc& d, bool label) {
+             }
+             if (open) {
+                 for (int i = 0; i < int(d.choices.size()); i++) {
++                    if (i != cur && ChoiceHidden(d, size_t(i))) continue;
+                     if (ImGui::Selectable(label(i), i == cur) && i != cur) {
+                         if (d.flag) *d.flag = i != 0;
+                         else if (d.value) *d.value = numbers ? uint32_t(std::atoi(d.choices[size_t(i)])) : uint32_t(i);
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 33f1008..dfe234d 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -64,7 +64,7 @@ std::vector<cfg::Desc> SettingsList() {
+         {"graphics", "upscaler", Type::Choice, "Upscaler",
+          "Draws the game smaller and rebuilds a sharp, smooth picture from several frames: faster, and it smooths jagged "
+          "edges as well. FSR works on any graphics card (FSR 4 on the newest AMD ones); "
+-         "DLSS needs an NVIDIA RTX card. Replaces Render resolution and Anti-aliasing while on. DLSS takes effect at the "
++         "DLSS needs an NVIDIA RTX card and is left off the list on a PC without one. Replaces Render resolution and Anti-aliasing while on. DLSS takes effect at the "
+          "next start.",
+          nullptr, &s.upscaler, nullptr, 0, 0, {"0", "1", "2"}, nullptr, nullptr,
+          {"Off", "AMD FSR (experimental)", "NVIDIA DLSS (experimental)"}},

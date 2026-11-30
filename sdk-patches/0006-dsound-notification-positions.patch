@@ -1,0 +1,88 @@
+﻿diff --git a/sdk/runtime/xdk/dsound.cpp b/sdk/runtime/xdk/dsound.cpp
+index b016a0c..b14bbc1 100644
+--- a/sdk/runtime/xdk/dsound.cpp
++++ b/sdk/runtime/xdk/dsound.cpp
+@@ -152,6 +152,10 @@ X86Func* Find(uint32_t guest);
+ #define SYM_IDirectSound_CreateSoundStream FFFFFE50
+ #define HAS_IDirectSound_CreateSoundStream 0
+ #endif
++#ifndef SYM_IDirectSoundBuffer_SetNotificationPositions
++#define SYM_IDirectSoundBuffer_SetNotificationPositions FFFFFF0D
++#define HAS_IDirectSoundBuffer_SetNotificationPositions 0
++#endif
+ #ifndef SYM_IDirectSoundStream_SetEG
+ #define SYM_IDirectSoundStream_SetEG FFFFFF0C
+ #define HAS_IDirectSoundStream_SetEG 0
+@@ -198,6 +202,8 @@ struct Voice {
+     // ADPCM block cache
+     int64_t block = -1;
+     int16_t decoded[65 * 8];
++    // SetNotificationPositions: byte offset (0xFFFFFFFF = on stop), event handle
++    std::vector<std::pair<uint32_t, uint32_t>> notify;
+ };
+ 
+ struct Done {
+@@ -359,6 +365,24 @@ void Deactivate(Voice& v) {
+     if (v.active) v.active = v.paused = v.ending = false;
+ }
+ 
++// signal each notification event whose byte offset the play cursor passed in this mix (wrapping at the loop),
++// and the stop events (DSBPN_OFFSETSTOP) when the buffer stopped
++void Notifications(Voice& v, double from, bool was_playing) {
++    auto fire = [](uint32_t h) {
++        if (kernel::ObjectRef o = kernel::FromHandle(h)) kernel::SetEvent(*o);
++    };
++    uint32_t b0 = v.play_start + BytesOf(v, uint32_t(from)), b1 = v.play_start + BytesOf(v, uint32_t(v.pos));
++    bool stopped = was_playing && !v.playing;
++    for (auto& [off, ev] : v.notify) {
++        if (off == 0xFFFFFFFFu) {
++            if (stopped) fire(ev);
++            continue;
++        }
++        bool hit = stopped ? off > b0 : b1 >= b0 ? (off > b0 && off <= b1) : (off > b0 || off <= b1);
++        if (hit) fire(ev);
++    }
++}
++
+ void Render(float* out, uint32_t frames) {
+     std::memset(out, 0, frames * 2 * sizeof(float));
+     std::lock_guard<std::recursive_mutex> lock(g_lock);
+@@ -366,6 +390,8 @@ void Render(float* out, uint32_t frames) {
+     if (reverb) g_send.assign(frames, 0.0f);
+     for (auto& [obj, v] : g_voices) {
+         if (v.paused || v.sync || (!v.stream && !v.playing)) continue;
++        const double notify_from = v.pos;
++        const bool notify_was = v.playing;
+         float g[2][2];
+         Levels(v, g);
+         float send = reverb ? SendLevel(v) : 0.0f;
+@@ -430,6 +456,7 @@ void Render(float* out, uint32_t frames) {
+             if (send > 0) g_send[i] += (v.channels > 1 ? 0.5f * (a + b) : a) * send;
+             v.pos += step;
+         }
++        if (!v.stream && !v.notify.empty()) Notifications(v, notify_from, notify_was);
+     }
+     static const bool stats = std::getenv("DSOUND_STATS") != nullptr;  // send and wet levels, every 2 s below
+     static double send_e = 0, wet_e = 0, dry_e = 0;
+@@ -615,7 +642,7 @@ static void AuditExports() {
+         SYM(IDirectSound_DownloadEffectsImage), SYM(IDirectSound_GetEffectData), SYM(IDirectSound_CommitEffectData),
+         SYM(IDirectSound_GetOutputLevels), SYM(IDirectSoundBuffer_SetPlayRegion), SYM(IDirectSoundBuffer_SetAllParameters),
+         SYM(IDirectSoundBuffer_SetFormat), SYM(IDirectSoundBuffer_SetOutputBuffer), SYM(IDirectSoundBuffer_SetRolloffCurve),
+-        SYM(IDirectSoundBuffer_StopEx),
++        SYM(IDirectSoundBuffer_StopEx), SYM(IDirectSoundBuffer_SetNotificationPositions),
+         SYM(XAudioDownloadEffectsImage), SYM(DirectSoundCreateBuffer), SYM(IDirectSound_CreateSoundBuffer),
+         SYM(IDirectSoundBuffer_Release), SYM(IDirectSoundBuffer_Unlock), SYM(IDirectSoundBuffer_SetBufferData),
+         SYM(IDirectSoundBuffer_Play), SYM(IDirectSoundBuffer_Stop), SYM(IDirectSoundBuffer_SetLoopRegion),
+@@ -1166,6 +1193,12 @@ BUFFER(SetMode, 3) {
+     return 0;
+ }
+ BUFFER(SetDistanceFactor, 3) { return 0; }
++// (this, count, DSBPOSITIONNOTIFY array of {offset, event handle}): signalled by the mixer (Notifications)
++BUFFER(SetNotificationPositions, 3) {
++    v.notify.clear();
++    for (uint32_t i = 0; i < a[1]; i++) v.notify.emplace_back(R32(a[2] + 8 * i), R32(a[2] + 8 * i + 4));
++    return 0;
++}
+ BUFFER(SetDopplerFactor, 3) { return 0; }
+ BUFFER(SetRolloffFactor, 3) { return 0; }
+ STREAM(SetPitch, 2) {

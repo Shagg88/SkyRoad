@@ -1,0 +1,157 @@
+diff --git a/runtime/xdk/xnet.cpp b/runtime/xdk/xnet.cpp
+index 7c6c250..70f5548 100644
+--- a/runtime/xdk/xnet.cpp
++++ b/runtime/xdk/xnet.cpp
+@@ -25,6 +25,7 @@
+ #include <deque>
+ #include <random>
+ #include <thread>
++#include <unordered_set>
+ 
+ #include "app/app.h"
+ #include "xdk/hle.h"
+@@ -202,6 +203,7 @@ uint32_t PrimaryAddress() {
+ }
+ 
+ void Pump();
++void Punch();  // patch 0028, below
+ 
+ void Init() {
+     std::call_once(g_init, [] {
+@@ -212,6 +214,7 @@ void Init() {
+         LOGI("xnet: %s address %s", g_instance ? "loopback instance" : g_chosen ? "chosen adapter" : "LAN",
+              Ip(g_local).c_str());
+         std::thread(Pump).detach();
++        if (!g_instance) std::thread(Punch).detach();
+     });
+ }
+ 
+@@ -266,12 +269,108 @@ void NetLog(const char* dir, uint32_t sock, const sockaddr_in& peer, const uint8
+     LOGR("net: %s %X %s %d: %s", dir, sock, Addr(peer).c_str(), len, hex);
+ }
+ 
++// patch 0028: two players behind routers that don't open ports (no UPnP) each list the other ([network] join_ip, the
++// launcher's two-way code). Every 2 s each bound UDP socket sends this 8-byte datagram to every public join address at
++// each port bound here: the outgoing packets open each router for the other's packets ("hole punching"), and keep it open.
++// A punch carries the port its socket is bound to (network order, after the 8 magic bytes); one that arrives is dropped
++// before the title sees it, after "that port of theirs is reached at the port it came from" is learned (a NAT may
++// rewrite it). XBE_NET_PUNCH=0 turns it off.
++constexpr uint8_t kPunch[8] = {'X', 'N', 'E', 'T', 'P', 'N', 'C', 'H'};
++constexpr int kPunchSize = int(sizeof(kPunch)) + 2;
++std::unordered_set<uint64_t> g_punched;  // g_nat keys a punch taught (the peer's own port): ordinary traffic keeps off them
++
++// with g_lock held: a public peer's address, and the port its packets come from (a NAT may rewrite it)
++void Learn(uint32_t sock, const sockaddr_in& src) {
++    uint32_t peer = src.sin_addr.s_addr;
++    if (peer == g_local || Private(peer)) return;
++    if (g_remote.exchange(peer) != peer) LOGI("xnet: peer %s", Addr(src).c_str());
++    auto it = g_sockets.find(sock);
++    std::lock_guard<std::mutex> lock(g_nat_lock);
++    // assumes the peer sends from the port we receive on; a punch knows better, so its entries stay
++    if (it != g_sockets.end() && it->second.port && !g_punched.count(NatKey(peer, it->second.port)))
++        g_nat[NatKey(peer, it->second.port)] = src.sin_port;
++    std::erase(g_public, peer);
++    g_public.push_back(peer);
++    if (g_public.size() > kMaxPublic) g_public.erase(g_public.begin());
++}
++
++// with g_lock held: a punch from a public peer
++void LearnPunch(const sockaddr_in& src, uint16_t their_port) {
++    uint32_t peer = src.sin_addr.s_addr;
++    if (peer == g_local || Private(peer)) return;
++    if (g_remote.exchange(peer) != peer) LOGI("xnet: peer %s (punch)", Addr(src).c_str());
++    std::lock_guard<std::mutex> lock(g_nat_lock);
++    if (their_port) {
++        g_nat[NatKey(peer, their_port)] = src.sin_port;
++        g_punched.insert(NatKey(peer, their_port));
++    }
++    std::erase(g_public, peer);
++    g_public.push_back(peer);
++    if (g_public.size() > kMaxPublic) g_public.erase(g_public.begin());
++}
++
++void Punch() {
++    const char* off = std::getenv("XBE_NET_PUNCH");
++    if (off && off[0] == '0') return;
++    bool told = false;
++    for (;;) {
++        std::this_thread::sleep_for(std::chrono::seconds(2));
++        std::vector<uint32_t> peers;
++        for (uint32_t a : JoinAddresses())  // before g_lock: it takes the settings lock
++            if (a != g_local && !Private(a)) peers.push_back(a);
++        if (peers.empty()) continue;
++        if (!told) {
++            LOGR("xnet: punching through to %zu join address(es) every 2 s", peers.size());
++            told = true;
++        }
++        std::lock_guard<std::mutex> lock(g_lock);
++        // the peer's ports: the range bound here (titles use one block, but each side binds part of it: Crimson Skies'
++        // host 1001, its client 1002), at most 32 ports
++        int lo = 65536, hi = -1;
++        for (auto& [id, k] : g_sockets)
++            if (k.udp && k.port) {
++                int p = ntohs(k.port);
++                lo = std::min(lo, p);
++                hi = std::max(hi, p);
++            }
++        std::vector<uint16_t> ports;
++        for (int p = lo; p <= hi && p < lo + 32; p++) ports.push_back(htons(uint16_t(p)));
++        for (auto& [id, k] : g_sockets) {
++            if (!k.udp || !k.port || k.s == INVALID_SOCKET) continue;
++            uint8_t msg[kPunchSize];
++            std::memcpy(msg, kPunch, sizeof(kPunch));
++            std::memcpy(msg + sizeof(kPunch), &k.port, 2);
++            for (uint32_t a : peers) {
++                for (uint16_t port : ports) {  // every port the peer may use: a router may only let in the pair it saw
++                    sockaddr_in d{};
++                    d.sin_family = AF_INET;
++                    d.sin_addr.s_addr = a;
++                    d.sin_port = port;
++                    {
++                        std::lock_guard<std::mutex> nl(g_nat_lock);
++                        if (auto it = g_nat.find(NatKey(a, port)); it != g_nat.end()) d.sin_port = it->second;
++                    }
++                    ::sendto(k.s, reinterpret_cast<const char*>(msg), kPunchSize, 0,
++                             reinterpret_cast<const sockaddr*>(&d), sizeof(d));
++                }
++            }
++        }
++    }
++}
++
+ // one datagram into guest buffers: bytes, or -1 with err
+ int Recv(uint32_t sock, SOCKET s, const std::vector<Span>& spans, uint32_t from, uint32_t fromlen, int& err) {
+     thread_local std::vector<uint8_t> buf(65536);
+     sockaddr_in src{};
+-    int sl = sizeof(src);
+-    int n = ::recvfrom(s, reinterpret_cast<char*>(buf.data()), int(buf.size()), 0, reinterpret_cast<sockaddr*>(&src), &sl);
++    int n;
++    for (;;) {  // punches are taken out here, so a datagram behind one is read at once
++        int sl = sizeof(src);
++        n = ::recvfrom(s, reinterpret_cast<char*>(buf.data()), int(buf.size()), 0, reinterpret_cast<sockaddr*>(&src), &sl);
++        if (n != kPunchSize || std::memcmp(buf.data(), kPunch, sizeof(kPunch)) != 0) break;
++        uint16_t their = 0;
++        std::memcpy(&their, buf.data() + sizeof(kPunch), 2);
++        LearnPunch(src, their);
++    }
+     if (n < 0) {
+         err = HostError();
+         if (err != WSAEWOULDBLOCK) LOG_FIRST(20, "xnet: recv %X failed (%d)", sock, err);
+@@ -286,16 +385,7 @@ int Recv(uint32_t sock, SOCKET s, const std::vector<Span>& spans, uint32_t from,
+     }
+     if (done < n) LOG_FIRST(10, "xnet: %d byte datagram cut to %d", n, done);
+     NetLog("in ", sock, src, buf.data(), n);
+-    uint32_t peer = src.sin_addr.s_addr;
+-    if (peer != g_local && !Private(peer)) {
+-        if (g_remote.exchange(peer) != peer) LOGI("xnet: peer %s", Addr(src).c_str());
+-        auto it = g_sockets.find(sock);
+-        std::lock_guard<std::mutex> lock(g_nat_lock);
+-        if (it != g_sockets.end() && it->second.port) g_nat[NatKey(peer, it->second.port)] = src.sin_port;
+-        std::erase(g_public, peer);
+-        g_public.push_back(peer);
+-        if (g_public.size() > kMaxPublic) g_public.erase(g_public.begin());
+-    }
++    Learn(sock, src);
+     if (from) std::memcpy(HostPtr(from), &src, sizeof(src));
+     if (fromlen) W32(fromlen, sizeof(src));
+     return done;

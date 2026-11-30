@@ -1,0 +1,1659 @@
+# Crimson Skies: the game's text in Turkish (menus, mission goals, the films' and missions' lines).
+# Each line: the FNV-1a 64 of the game's English line (UTF-8, ends trimmed; a player's name as {P}), a tab, the
+# translation. Machine-made by Claude, please check: corrections welcome. ~[...], %[...] and %s are the game's
+# own marks (button pictures, names, numbers) and stay as they are.
+8a7f3b6afcb79d19	Çok yavaş. Yeniden dene.
+d1e1a646894a168b	Tebrikler! Yarışı kazandın!
+ebe19932fb349f08	10 kapıdan 1'i geçildi.
+febec0393aed911b	10 kapıdan 2'si geçildi.
+0801e1d607295816	10 kapıdan 3'ü geçildi.
+7b1613a082149081	10 kapıdan 4'ü geçildi.
+dccf048822f56bb4	10 kapıdan 5'i geçildi.
+801f235a8b230587	10 kapıdan 6'sı geçildi.
+ff01792e16ecdf62	10 kapıdan 7'si geçildi.
+a60131492ef8ddbd	10 kapıdan 8'i geçildi.
+654695652e475700	10 kapıdan 9'u geçildi.
+c631aa288854e756	1. bölgeye giriliyor
+4808dccb10b28833	2 kapıdan 1'i geçildi.
+2da296c07d5e25de	2 kapıdan 2'si geçildi.
+7a26b98d1e0e9ea9	Pandora'nın yanaşabilmesi için savunmaları temizle
+6dc4fef984206825	Pandora'yı savun
+784d9e807a91a339	Görev başarılı
+76b81ee60183c286	Pandora yok edildi: Görev başarısız
+b92d0d40219bdcd0	Pandora tüm motorlarını kaybetti: Görev başarısız
+2018f37dceb21f15	Faşistleri yen
+52725e8d94058f8b	Faşist zeplinindeki topları yok et
+4dcc9e6f902027c8	Minigyro artık Pandora'da.
+0f372af39c4870c4	AFERİN!!!
+fe5e56d7fe13dfdb	dört otomatik taksiyi de koru
+ea902a7757a5b844	Uçaksavar topunun başına geç
+a1ed425e6481a157	Taksilerin hepsi gitti...
+2954c570628de465	Görev başarılı!
+73515c51a42160b3	Yozlaşmış polisleri bul ve indir
+23c645506538b493	Minigyro'ya bin
+98600c74731f0677	Görev başarılı. 2000 $ kazandın.
+142c0b5b54e7a3fa	KAZANDIN!!!!!! ARKADAŞLARINA ANLAT!!!
+530f42b0193821f6	Görev başarısız
+578e171fae1006f9	Arka silahları kullanmak için A'ya bas.
+038eeb667555099e	Düşman uçaklarını yok et.
+4a534b4db35b3619	Görev başarılı -- ödül 5000 $
+97510d68d5b84bd6	Görev başarısız
+72340c3a537f03bc	Bonus hedef başarısız
+89acbe981dece6ec	BONUS GÖREVİ aldın!!!!
+96d42a78464be5ca	Zeplini soy.
+feb0e076100f6993	bilinmeyen uçağı yok et
+aeab8c6b017018f2	Pandora'nın kaçmasına yardım et!!!
+f0beb4ce45ad9155	Pandora öldü.
+145c7be3a302feb3	Kazandın!!!
+2d45400b68b5c624	Pandora'nın hiç motoru kalmadı.
+b5da26c748364f62	Arkadaşını depolar bölgesinde bul.
+2219ed733893ab5f	DeCarlo uçaklarından kurtul.
+740dcf333d6a044d	Taksici arkadaşınla konuş.
+d847e78257886ac7	Savunan uçaksavar toplarını yok et.
+ad8c004500fb214d	Uçağı çal.
+0bdfd38a12ec2934	Pandora'ya dönmeden önce kalan düşman uçaklarını indir.
+a3c50804cfb89103	Sea Haven'ı keşfet
+e8eb5c9914f52de2	Etkinlikler haritanda mavi noktalar olarak görünür.
+3fe2d94f05640f69	Etkinlikleri başlatmak için uyarıların yanında %[x]'e bas.
+5216291a13ee9ac9	Silah satın almak ve sağlığını geri kazanmak için %[home]'a dön.
+249a10b86726f818	Haritandaki etkinliklere doğru git.
+53fbf5b9b7e59d96	Zeplini soymak için tüm topları ve motorları yok et.
+c511bfb7a283f991	Ganimeti çalmak için zepline in
+d9df100223730726	Ateş topu artık Pandora'da
+95e07226d83aac8a	sivil: AAA!!! lütfen beni öldürme!!
+f8ec85a69aad2c4e	Sivil: AAAAH!!!
+88d8d1eef1eb40a2	Betty: Ne zaman bu kadar kana susadın?
+568f8625fb7f9dbd	Betty: Beni korkutmaya başlıyorsun Nathan.
+f046e1c0388298c1	Sivil: Beni öldürme!! arkadaş olalım!!
+c82917814c1254c7	Tesla silahı artık Pandora'da
+1c30b6899339a522	Haritandaki mavi noktalara doğru git.
+7cde55e87fc04b84	Korsan dostu: Dur, ateş etme Nathan, benim.
+6f5b97496dfa4fa6	Korsan dostu: AAAAH!!!
+acce7bf3331d9ca5	Pandora yok edildi.
+2fce140358634a7c	Bir sır buldun!
+9353d9cbcd53bbfb	tüm hazineyi buldun!!
+9ef73a87397894e4	Navajo kamyonlarına madene kadar eşlik et.
+a4e96d938265a93f	Navajo zeplinine güvenli yere kadar eşlik et.
+bab49fc4cacc399b	Die Spinne Tunnel Zug'unu yok et.
+ce16b34676d8e405	Kafatası üssünü yerle bir et.
+3ae29202b4cf07d5	Navajo zeplini yok edildi.
+c8b8fdf18476b823	Çok fazla Navajo kamyonu kaybedildi.
+7d0b9aaaf48d623a	Yol barikatını temizle.
+b8c3d94fdbb8f4d1	Kamyonları ilerlet! Maden hemen ileride.
+cc95b588a05c85d3	Die Spinne Tunnel Zug'unu yok ederek Pandora'yı koru.
+0c52bd967ce24adf	~[upgrade] İki geliştirme jetonu aldın.
+134361a96a1aa685	Pandora yok edildi.
+d195e6bafc33433f	12 ~[upgrade] jeton ve 3.600 $ karşılığında bu uçağı Pandora'da geliştirebilirsin.
+ede8423689a318f3	Roy'un zepline düşman bölgesinden geçerken eşlik et.
+3ee82f9d8fa42c38	Çorak topraklardaki Bandito'ları avla.
+cf16fb97ea18c68c	Bandito kampını yok et.
+c184e0c9ffd166ff	Bandito kamplarını bul ve yok et.
+56022c06bed9a071	Kalan iki Bandito kampını bul ve yok et.
+7dcb5a2479bbca90	Kalan Bandito kampını bul ve yok et.
+1df54aa7a044a115	Diğer Bandito kamplarını yok et.
+b8477b01b3a873e1	Kalan düşman uçaklarını yok et.
+68c535ec9e381856	~[dpad] Hızlanmak için yukarı bas. Yavaşlamak için aşağı bas.
+ccf9a7a0d183da5f	El Muerte'yi indir.
+902603618c7c4d11	~[upgrade] Bir geliştirme jetonu aldın.
+8d224067dbe0abab	Kalan Bandito zeplinlerini yok et.
+854082e00c668f04	Roy'un zeplini yok edildi!
+3500a4262cdf003b	Roy'un zeplini tüm motorlarını kaybetti!
+0748e03bd5a51bcb	Bandito zeplinini pusuya çek.
+3064bd67693d9205	Zeplini uçaksavar topuyla yok et!
+4e64687b87146dc9	Cesaret Sınavı'nı tamamladın.
+31a22bd9bfd90c1e	Bandito zeplininden kaçtın.
+939838c1c1889a6b	Bandito zeplinini yok edemedin.
+8e510c8343875be7	Sınavın kurallarına uymadın.
+c90c22ff80c7b677	17 hedefi yok etmen gerekiyor.
+1ec4892cd6ffc641	19 hedefi yok etmen gerekiyor.
+ead317002362a848	21 hedefi yok etmen gerekiyor.
+7af898c1b13f0a92	23 hedefi yok etmen gerekiyor.
+5f2f273b82c0538a	Gereken sayıda hedefi düşür.
+6bb2868a060f4519	Uzaktaki hedefleri yok et.
+7c69d301621efa12	Mavi çarpıyla ~[bluecross] işaretli olanlar dışındaki tüm hedefleri yok et.
+bf63d6522eab221f	Yukarıdaki ve aşağıdaki hedeflere dikkat et. Silah değiştirmek için ~[Y] ya da ~[B]'ye bas.
+e2fbc49bcaf3f2b1	Uzaktaki hedefleri yok et. Yakınlaştırmak için ~[A]'ya bas.
+8a0cb691280135ab	Nişancılık Sınavı'nı tamamladın.
+a8df08c964fc1beb	Sınavı bıraktın.
+cd482da1cbaef8ca	Bir Navajo pilotunu düşürdün.
+d23f4d887dc8c20d	Çok fazla yem hedef yok ettin.
+16a0c7be4cd4f78a	Gereken sayıda hedefi yok edemedin.
+9e1af0f3a2e68ead	Soloho'nun rotasını tam onun uçtuğu gibi izle!
+810750a0e55240a8	Beceri Sınavı'nı tamamladın.
+eeb0adedb76c8679	Soloho'nun uçağının hemen arkasında kalamadın.
+a35a23deba99442a	Soloho'nun uçuş rotasını izleyemedin.
+2d27327f37d8e700	Navajo'lara Bandito'larla savaşmada yardım et.
+240de1f7f4663f59	Beceri Sınavı
+c33cf3641dfad538	Cesaret Sınavı
+5cd0b046e183466c	Nişancılık Sınavı
+38b029a6ca937dd3	Soloho'nun sınavlarını tamamla.
+cdd5b3aa635b7204	Sınavları tamamla.
+dc0aa0dbb37a68b8	Navajo köyüne git.
+20861daaca77d57f	Navajo heykellerini koru.
+210841ae380c3062	Son heykeli kurtar!
+3765f8a74fe28832	Navajo heykellerini koruyamadın.
+a04b79e8f3a37aea	Bandito'ların Navajo pilotlarını yenmesini önleyemedin.
+bc9e022b186154c5	Bandito pilotlarına karşı savaşı bıraktın.
+13bc1738bfca4567	Navajo malını yok ettin.
+134362a96a1aa838	Pandora yok edildi!
+ba7a590dffce9666	Dost birlikleri düşürdün.
+2434ec19cad1be1f	Maria düşürüldü!
+329321aec49a0d85	Betty düşürüldü!
+b1c694c771e223e8	Kutsal Navajo heykellerine zarar verdin.
+f6f53b250ecc664c	Los Muertos kampını yok et.
+ea87d40c8c02d2b1	Saldıran tüm Los Muertos birliklerini yok et.
+b14f3ecc274f369d	Şerifin gözüne gir. Yardımcıyı Red'in çetesinden kurtar.
+ac54e6838ef89523	Red'in girokopterlerini yok et ve yardımcıyı kurtar.
+1f98d87c076eda17	Şerif yardımcısı düşürüldü.
+ca80c15885a05ca0	Treni Los Muertos çetesinden kurtar.
+8b395149dd38adb5	Trenin lokomotifi yok edildi!
+9c5d64c20407cf14	Lokomotifi yok etmeden önce tüm Los Muertos uçaklarını yok et.
+9b5d55fa7eba39d3	Los Muertos saldırganlarını indirerek en az bir yakıt tankını kurtar.
+e841e0cb867007aa	Teslimat zeplinine güvenli yere kadar eşlik et.
+5463a6fe820c7aa3	Roy'un zeplinini Red'in çetesinden koru.
+4bb3ff50f08201bf	Roy'un zeplinini Los Muertos çetesine karşı savun.
+b25dc62dd0eb35c1	Red'in çetesinin işini bitir.
+e9fdc4ded193cc6c	Red'in sığınağına uç.
+a77ba45c5d118aaf	Savunan tüm topları ve girokopterleri yok et.
+987b583e730ab79d	Minigyro'yu çal.
+4af851d80b1b82d0	Hızlanmak için ~[Y] düğmesine bas.
+fa6944013ef8b362	Mesanın tepesindeki binanın üstüne uç.
+ca3b46730c58e43a	Durup havada asılı kalmak için ~[B]'yi basılı tut.
+4c22098217d85426	Havada asılıyken, işaretli sandığı bulmak için sol çubukla ~[thnorm] sola, sağa, yukarı ya da aşağı dön.
+33d13b97d827e151	Sandık görüş alanına girince onu ana silahınla yok et.
+7c52433212607d85	Güzel. Uzaktaki sandığa nişan al ve yakınlaştırmak için ~[a]'ya bas.
+e0a28afd027d495b	~[A]YAKINLAŞTIR
+0c40dca613c55092	~[B]SONRAKİ
+a176891cc64e4955	~[Y]ÖNCEKİ
+0e87490744c7f5f3	Lütfen kumandayı yeniden bağla ve devam etmek için START'a bas.
+2f3e17488054ca71	Lütfen kumandayı %s numaralı girişe yeniden bağla ve devam etmek için START'a bas.
+fdb14e7569bfb51b	Ağ bağlantısı koptu
+5e6184f7fd44c2c8	Uyarı: Bellek bütçesi aşıldı
+e58cbad2a8595bba	Süre:
+ff83edece17e79cf	Bağlantı hızın çok yavaş olduğu için bu çok oyunculu oyundan çıkarıldın.
+b07fb6ea04ff82d1	%s, Xbox bağlantı hızı çok yavaş olduğu için çıkarıldı.
+e63ec43e6faf7ad4	%s oyundan atıldı.
+9998b161492800c1	Uçak yardımı 1
+9998ae614927fba8	Uçak yardımı 2
+9998af614927fd5b	Uçak yardımı 3
+08c538f487efe24a	Bilgi 1
+08c537f487efe097	Bilgi 2
+08c536f487efdee4	Bilgi 3
+6de31d5fe0b536ce	Görevi başlatmak için A'ya bas
+ecd051920c39ed09	2 dk
+7c80ce52590cc372	3 dk
+74d98f538fb6fcac	5 dk
+619c213c4b109eb2	Anında
+95488253118d3675	5 sn
+4c5942953a79c2c1	10 sn
+7b3baf8a8283c26c	Yeniden doğma süresi
+48e186fb300e5464	Süre
+715b635b168ee537	Kazanma süresi
+3ec62135ef02b7c3	KAÇ-KURTUL AYARLARI
+fc63e31ac7c956ed	Seç
+c16e00a7a8b2fde2	Geri
+c4218e7dd221dc8a	Uçağını seç
+fd7723be3225a703	Uçağını seç ve A'ya bas
+9998649b3618c10c	Devam etmek için Start'a, yeniden seçmek için Back'e bas
+302cbb19bf9a174a	Kapalı
+091d5807b5b33550	Açık
+db73788b3c975f16	Otomatik
+967b3abf2608649a	Hemen
+956c5a9fb7ee0b23	Elle
+1c85fcfc68e41349	Takım arkadaşını vurma cezası
+bd037b19c34d8c4f	Bayrak üste olsun
+201f87113b80092f	Bayrak dönüşü
+d94e58fff8df5232	Otomatik savunmalar
+097d36d2a050ab5f	Kazanmak için bayrak
+2de7890b100c4f4c	Bayraklar
+0170430ee7e19d5b	BAYRAK SOYGUNU AYARLARI
+0c024c0024360a2d	Sınırsız
+5865278f7bae0fca	Bilgisayar oyuncuları
+bcee30b56cb48e94	Canlar
+5be8bde05f953dd9	Kazanmak için puan
+423bda98ae10c1c4	İt dalaşı yardımı
+3e2778e2b3e37a85	TAKIM İT DALAŞI AYARLARI
+29a43bca2cf728eb	Takım it dalaşı yardımı
+7a6e97af17be4ccd	Takımlar
+3817fd31d1f7a5c3	Oyuncu 1
+3817fe31d1f7a776	Oyuncu 2
+279e52e71f16e30e	Bilgisayar 2
+3817ff31d1f7a929	Oyuncu 3
+279e53e71f16e4c1	Bilgisayar 3
+38180031d1f7aadc	Oyuncu 4
+279e54e71f16e674	Bilgisayar 4
+d5f01a5f826f250c	Takımını seç ve A'ya bas
+9ee508d4ca2b37dc	Tüm oyuncular aynı takımda
+d1c1c0a2b27e671b	VAHŞİ TAVUK AYARLARI
+3fe8f447e3d1f3bf	OYUN TÜRÜNÜ SEÇ
+d1d159b732436dc4	SİSTEM BAĞLANTISI
+4b8d003e89803e2f	A ya da Y = Oyun kur
+9facf68b2e3a3380	Oyunlar aranıyor...
+56de44f32168f6b1	A=Oyun seç  Y=Oyun kur
+654ef7638afb4e2d	OYUN KUR
+6b559c5413de7cf6	Haritada ganimet var. Kazanmak için ganimeti belirtilen süre boyunca elinde tut.
+8b86e54927b784a8	Haritada tek bir ganimet var. Kazanmak için takımın ganimeti belirtilen süre boyunca elinde tutmalı.
+13ed2b38b5695141	Puan almak için diğer uçakları yok et.
+7d684b6257284e55	Puan
+d4c14f55acd2ecd3	Diğer takımın uçaklarını düşür! En çok puanı toplayan takım oyunu kazanır.
+87f46aef947bb23c	Düşürdüğün her uçak için 1 puan kazan. Tavuğu düşman üssüne sağ salim götürürsen 7 puan kazan; en çok puan kazanır.
+93432b6a7c6a4a6d	Oyun türü
+c7e4110e49817c69	Arixo kanyonlarında uç.
+62888de21363dfbe	Rüzgârlı Şehir'de kanat çırp.
+e118b32662842df9	Chicago şehir merkezinin binalarının üstünden alçaktan geç.
+999ad73d330dc87e	Kayıp Şehir'in gizemleri arasında manevra yap.
+13f0177bdb70807c	Sea Haven'da süzül.
+9027f22bbf291b29	Rüzgârlı Şehir
+e5a80b29383dddf6	Kayıp Şehir
+1e187919b52639f1	Harita
+a774f747bbc3db32	Oyunu sen dahil en fazla %s oyuncuyla sınırla.
+cee8f9f328c5b0bb	En fazla oyuncu
+829e7317cb727976	Arkadaşlarının oyununa katılması için %s yer ayır.
+ea46131d160ae8c3	Arkadaşlara ayrılmış
+0f54076904ada8fa	Bu maçın sonuçları bildirilmeyecek.
+170e85e9a3deedc8	Bu maçın sonuçları Xbox sunucularına bildirilecek.
+e991bf84eea54de9	Oyun istatistiklere sayılır
+e9ef1815463f8000	Sınırsız
+37f88679091ece04	Bu oyunda süre sınırı olmayacak.
+2a742d736afd2c71	Oyun 3 dakika sürecek.
+8b78e39d904e0893	Oyun 5 dakika sürecek.
+cc0d781c1ddf6893	Oyun 10 dakika sürecek.
+df77d4e4a8c024ce	Oyun 15 dakika sürecek.
+271b1b5f03e10056	Oyun 20 dakika sürecek.
+458ae96394c34b09	Oyun 30 dakika sürecek.
+bcae1579170a1059	Oyun 45 dakika sürecek.
+1b2dc9cbb2b84fda	Oyun 60 dakika sürecek.
+48a54f94a76c0700	10 dk
+33bf962d9c2a150b	15 dk
+f859a6e24979b77f	20 dk
+bac4ab62a43de756	30 dk
+fa3c6dcb4eab0932	45 dk
+e9344b66af36c01b	60 dk
+2eda8ec3492b2e2f	Süre sınırı
+3eceb9543b650355	Oyunu kazanmak için ganimeti 2 dakika elinde tut.
+7d1d3b2de145f388	Oyunu kazanmak için ganimeti 3 dakika elinde tut.
+6464480970ab29ce	Oyunu kazanmak için ganimeti 5 dakika elinde tut.
+6fd04f8459e2f356	Sınırsız sayıda can var.
+31ca2b05c6a71bfe	Her oyuncunun yalnızca 1 uçağı var.
+0129c41c6ac0589b	Her oyuncunun 3 uçağı var.
+60cb393274edfee9	Her oyuncunun 5 uçağı var.
+1f2ae6e510c18b26	Can sayısı
+b76f8b27d909894f	Bu oyunu kazanmak için 5 puan gerekiyor.
+9c092438a1f3562b	Bu oyunu kazanmak için 10 puan gerekiyor.
+2a0d98c8992d1dca	Bu oyunu kazanmak için 15 puan gerekiyor.
+bb70c0cb6a70d51f	Bu oyunu kazanmak için 25 puan gerekiyor.
+59706384da6aacbf	Bu oyunu kazanmak için 50 puan gerekiyor.
+a94bfe76219ac158	1 düşman bayrağını ilk ele geçiren takım oyunu kazanır.
+68a5a222dbf9d079	3 düşman bayrağını ilk ele geçiren takım oyunu kazanır.
+823a24f76239bad3	5 düşman bayrağını ilk ele geçiren takım oyunu kazanır.
+82a8a915ec8a3b1d	7 düşman bayrağını ilk ele geçiren takım oyunu kazanır.
+ec71eceb38f2ee63	10 düşman bayrağını ilk ele geçiren takım oyunu kazanır.
+6907cf5b6d0a7698	Kazanmak için 3 puan topla.
+879f3fc2d1572f2a	Kazanmak için 5 puan topla.
+658ab707c67e263a	Kazanmak için 10 puan topla.
+e0355269d21ad8db	Kazanmak için 15 puan topla.
+43e4b68c0684f5b2	Kazanmak için 3 uçaksavar topunu ele geçir ve 60 saniye tut. Süre biterse en çok topu olan takım kazanır.
+e4d1b712126359c4	Her üç oyuncuya bir tavuk düşer. Bir tavuk kap ve diğer oyuncuları düşür, YA DA PUAN almak için tavuklu bir oyuncuyu düşür!
+7b95b7047059f3ec	SEA HAVEN
+30e77e312823da87	LABORATUVARA DÖN
+2d1dcef89616f635	GÖREVİNİ SEÇ
+9239650bde0b32da	Bir keşif görevi dene!
+591d68bee8c75bd9	Gizemli Patron'a karşı savaş!
+362e51fd750b7df6	İyi tavır
+22cef251c74b4d8e	Harika oturum
+d226453e56ac678b	Kötü ad
+8769cd46dba4bf4c	Hile
+529187da4db1af3c	Bağırma
+2f2232cdeeb04dcf	Tehdit ya da taciz
+a9c6c9aaa1b753ee	Küfür ya da müstehcenlik
+a575ab06589bb00e	OYUNCU:
+850c629772980b37	OYUNCU GERİ BİLDİRİMİ
+b966cb435540046d	Uygun geri bildirimi seç ve A'ya bas
+1bc32fa2cf4113eb	Arkadaşı kaldır
+a1d6d0cb0a45dc7f	Arkadaşa katıl
+6b5dcdca7588b5e1	Arkadaşları bir oyuna davet et
+47a9f592c61daa59	Ses
+48062a4f63d78c56	Oyun davetini kabul et
+c2220e26e6bd5806	Oyun davetini reddet
+be3dc9a15dc64d30	OYUN DAVETİ
+0bba8d3a68e5b634	İsteği kabul et
+235e430a4101d504	İsteği reddet
+3f2a0640e2d8bbcb	İsteği engelle
+3454729dcc897547	GELEN DAVET
+d4c7c07dfab11961	ARKADAŞLARI DAVET ET
+5d59e84886d502af	~[A] = GÖNDER
+13a4587f6f5620d4	~[X] ARKADAŞ DAVET ET  ~[A] DAVET GÖNDER
+0fd0d10347193f32	~[X] ARKADAŞ DAVET ET
+a3bd1018cfaab8a8	~[A] DAVETLERİ GÖNDER
+613ad6ca5688560e	~[A] Gönder
+d6338bce1dc28a75	~[X]ARKADAŞ DAVET ET ~[A]DAVETLERİ GÖNDER
+f4092c0af78c18b0	~[X]ARKADAŞ DAVET ET
+9df6775bf75bab08	~[A]DAVETLERİ GÖNDER
+700df87ad096cf35	ARKADAŞ SEÇENEKLERİ
+f23664bb955120c2	Oyun davetini geri al
+ad6b2190b0b0df48	GÖNDERİLEN OYUN DAVETİ
+d028b6187e3b268e	İsteği geri al
+710b9ac6810fec28	GÖNDERİLEN DAVET
+a9fc23a7f6288413	OYUN LOBİSİ
+8e35875a7c7cbfae	~[B] Geri
+4374a08a3eb9beca	ARKADAŞ MENÜSÜ
+0d764293a2b48291	%s ile arkadaşlığı bitirmek ya da onun oyununa katılmak için ~[A]'ya bas
+d1261414ec85219e	%s ile arkadaşlığı bitirmek ya da onu oyununa davet etmek için ~[A]'ya bas
+5f0b8aeaae475088	%s ile arkadaşlığı bitirmek için ~[A]'ya bas
+c1f239c9d3f74454	%s ile arkadaşlığı bitirmek, onun oyununa katılmak ya da onu oyununa davet etmek için ~[A]'ya bas
+3399f220950014c6	%s seni oyununa davet ediyor. Daveti kabul etmek için seçenekler menüsüne gitmek üzere ~[A]'ya bas
+1225715c6781c6ff	%s seninle arkadaş olmak istiyor. Daveti kabul etmek için seçenekler menüsüne gitmek üzere ~[A]'ya bas
+a74fa1fdf8290bcf	%s adlı oyuncuyu oyununa davet ettin. Bu daveti iptal etmek için seçenekler menüsüne gitmek üzere ~[A]'ya bas
+b5003faa31e3eca8	%s adlı oyuncuyu arkadaşın olmaya davet ettin. Bu daveti iptal etmek için seçenekler menüsüne gitmek üzere ~[A]'ya bas
+6c10576661997054	Ad:
+87b58c50cbf473fd	Oynuyor:
+8df5c8e9c2341e22	Etkinlik:
+7c7a1ba0b1e94c85	Kalan süre:
+9a78ed75c7d3eb3a	Geçen süre:
+c92905d14a9421f3	Boşta
+7c557a9cb9a109c7	İndiriliyor
+fa1175a081947583	Oyun aranıyor
+8e14384f09b5e6b1	Oyun tekrar oynatılıyor
+308604b3ae13fbb5	Oynuyor
+f496b51f4c73dafe	Çevrimdışı oynuyor
+77c08759de68cace	~[B] GERİ
+5df0985bb2e6c858	%s ile arkadaşlığı bitirmek için ~[A]'ya bas
+0fce4f0b2ca5abe7	%s adlı oyuncuyu oyununa davet ettin. Bu daveti iptal etmek için seçenekler menüsüne gitmek üzere ~[A]'ya bas
+6832a305902d3ee8	OYUN AYARLARI
+8d6421d0849f1e5b	~[dpad] KAYDIR
+dced596ff47b1e7d	~[B]İPTAL
+8fc8e4b3a139cc30	~[A]ONAYLA
+383e3d3bf8bc714f	ÇOK OYUNCULU ÖZET
+1104143d4efabc75	GÖREV ÖZETİ
+97ea19f9cf3c78c8	~[A]SEÇ
+9fe052a5904adfbe	~[A]SEÇENEKLER
+e863baab25bff56d	~[white]OYUN AYARLARI
+1cdda0b55ee450dc	~[white]OYUNCU AYARLARI
+e98edf9794503faf	~[A]GECİKME
+5a6233c50c7f6d94	~[B]GERİ
+9353836cba428e8d	~[B] TAMAM
+22c959d4bac3f9fc	~[A]BAŞLA
+e7ddce9c6c67bbde	~[B]AYARLARIM
+e8f5f53df1d48032	~[start]BAŞLAT
+794a27aa1ef58e02	~[A]OYNA
+fc6197cb92898070	~[A]OTURUM AÇ
+77df509224a93607	~[dpad]KAYDIR
+18a81ca9804eed77	~[dpad]KAYDIR/AYARLA
+37aeb9a2a30e49b9	~[X]ARKADAŞLARI DAVET ET
+cfeb39688361f221	~[Y]OYUNCULAR MENÜSÜ
+f131c01d787415c9	~[X]ARKADAŞLAR MENÜSÜ
+215e2397934807de	~[Y]OYUN KUR
+fa514a32eb477cde	~[Y]ARKADAŞ EKLE
+64064e713ecebbb5	~[Y] AYARLAR
+f992aae7538146b1	~[A] GERİ BİLDİRİM GÖNDER
+8b10fd8316d7fce7	~[A]KUR/KATIL
+b3e59564b9521272	~[A]KUR
+4aed1d9b1d37cdc9	Menü sistemine dönmek istediğinden emin misin?
+3d9b375571a07db0	~[A] Xbox Panosu'nun Ağ Sorun Giderme bölümüne git
+f91c17a3430ab1fd	~[B] Başka bir hesapla oturum aç.
+128b9820f2fbce2a	~[B] Çok oyunculuya çık
+955428e4e9d1dadd	~[A] Xbox Live'dan çık.
+17588f53d8238a8c	Xbox konsolun Xbox Live'a bağlanamıyor. Sorun gidericiyi başlatmak için ~[A]'ya, iptal etmek için ~[B]'ye bas.
+15a1db256c0a04fd	~[B] Xbox Live oturum açmaya devam et
+e67ffde6f0065e15	Bu hesap güncel değil. Hesabı Hesap Kurtarma'da güncellemek için ~[A]'ya, iptal etmek için ~[B]'ye bas.
+76f3d6be97350296	~[A] Hesabı güncelle
+20b229c16ee19272	Xbox Live hizmeti çok yoğun. Yeniden denemek için ~[A]'ya, iptal etmek için ~[B]'ye bas.
+03edb7a0146207cf	Devam etmek için ~[A]'ya bas
+24d2e97905bb81ba	~[A] Güncellemeyi indir.
+1f9fe39e9cc375b4	~[A] Xbox Panosu'nun Hesap Bakımı bölümüne git
+d563635739c09b23	%s için Xbox Live'dan önemli bir ileti var. İletiyi okumak için ~[A]'ya bas.
+c4f85bd511541171	Xbox Live hizmeti için gerekli bir güncelleme var. Güncellemek için ~[A]'ya, iptal etmek için ~[B]'ye bas. Güncelleme kurulana kadar Xbox Live'a bağlanamazsın.
+e3e7ab6811d2f437	%s için yeni bir Xbox Live iletisi var. Şimdi okumak için ~[A]'ya, sonra okumak için ~[B]'ye bas.
+e5a892e8ea4a4be7	Xbox Live bağlantın koptu.
+0c39fe95ea4d2bfc	Başka biri senin hesabınla oturum açtığı için Xbox Live oturumun kapatıldı. Devam etmek için ~[A]'ya bas.
+ef5f5e5aa6389903	~[A]Xbox Live oturumunu kapat.
+2a6f9eb893de93fd	Çıkmak oyunu tüm oyuncular için bitirir. Emin misin?
+ec58600f561a8a9f	~[B] İPTAL
+7f8e18ae2d06f2d2	Bu oyuna katılmak oyunundaki tüm oyuncuları atar. Katılmak istediğinden emin misin?
+c6d3f6962b3d67d6	Oyundan çıkmak istediğinden emin misin?
+26474ece5a90c820	Oyundan çıkıp Xbox Live oturumunu kapatmak istediğinden emin misin?
+4bc8cca04f8c3e85	Xbox Live oturumunu kapatmak istiyor musun?
+782001de6c798934	%s adlı oyuncuyu bu oyundan atmak istediğinden emin misin?
+0635176c99ad0c99	Sunucu seni bu oyundan çıkardı
+846ddcb760a40d4c	Oturum açılamıyor. %s zaten oturum açmış.
+679a4519e2ab7906	~[A] Oyun kur
+6238c7d2cbb70c52	~[B] Yeni bir oyun türü seç
+a93bc3e565210572	Üzgünüz. Bu türde oyun yok. Bir oyun kurmak mı, yoksa başka bir oyun türü aramak mı istersin?
+c8ee974888b6293a	Daha önce seçilen oyuna katılınamıyor. Onu ya da başka bir oyunu Optimatch ile arayabilirsin.
+b63cb6d104f370a4	Arkadaş listen şu an boş
+73430dcba0318acc	Konuklar arkadaş özelliklerini kullanamaz
+50087aaeb6d0789b	Konuklar oyuncu listesi özelliklerini kullanamaz
+40ccf308eb6e216e	Konuklar oyun kuramaz
+61742f2f7e44baf2	~[A]Xbox Live'da oturum aç.
+7fd3375b2126f63e	Gerçek kullanıcılar yapay zekânın yapmadığı şeyleri yapabileceği için ESRB derecelendirmesi çevrimiçinde değişebilir. Örneğin: sesli sohbette küfür, takım arkadaşını vurma, ölü düşmanlara saldırma vb.
+27ad09cf071433ef	İstek %s adlı oyuncuya gönderildi
+177aeb5a31471bdf	%s hakkında geri bildirim gönderildi
+40672635a266c03f	%s ile arkadaş olmak istemediğinden emin misin?
+2753b7fa04f5f083	%s adlı oyuncunun davetini reddetmek istediğinden emin misin?
+c9797fd5d85e22ad	%s adlı oyuncudan hiçbir zaman arkadaşlık isteği almak istemediğinden emin misin?
+3886478879adb27d	%s ile arkadaş olmak istediğinden emin misin?
+e9d5a19786037691	%s adlı oyuncuya gönderdiğin daveti geri almak istediğinden emin misin?
+8ca524ef3ed30757	%s adlı oyuncunun oyuna katılmasını istemediğinden emin misin?
+af6d4808c5ca9037	%s adlı oyuncuyu silmek istediğinden emin misin?
+e5c89d7f86fb1be8	Arkadaşlar oyuna davet edildi
+9a8cef061d89de58	~[A] Bu oyuna katıl.
+0cccd47338b7ead9	~[B] Bu oyuna katılma.
+122657a2c3a378f6	%s ile bir oyuna katılmak istiyor musun?
+965fc64960d58442	Bu oyun oturumu artık yok. Devam etmek için A'ya bas.
+4b03e816d8d4fa5c	~[A] Başka bir oyun bul.
+8aa0ed1e99f37299	Oyuna katılınamadı
+068e891f83d24141	Oyunda konsolundaki tüm oyuncular için yeterli yer yok.
+53553e93c3b4056f	Ağ hatası
+8fccbea899d3ca4f	Lütfen %s için oyun diskini tak.
+2de4b7ab8b0cbd6c	Bu oyunu sonlandırmak istiyor musun?
+593272406a5c8e21	Bu oyundan çıkmak istiyor musun?
+0156d7df16a51ce8	Bu oyundan çıkıp Sistem Bağlantısı oturumunu kapatmak istiyor musun?
+a8484faec1dfeaad	...Bağlantı kesiliyor...
+cc61555fdf447d44	~[B] Katılmak için başka bir oyun bul.
+5181d12607df08e5	Oyun adı zaten kullanılıyor. Yeniden dene.
+6a71eb9bf2ad7f5a	~[B] Daveti reddet.
+fe55f0375feb38ed	UYARI. Ağ koşulları oyunun kalitesini etkileyebilir. Yine de katılmak için ~[A]'ya, başka bir oyuna katılmayı denemek için ~[B]'ye bas.
+4b2a995e42e3782e	~[A] Bu oyuna katılmayı dene.
+cb489a1a173ac3f0	Evet
+09205907b5b56cda	Hayır
+2371a29083e63526	Sunucu zaman aşımı hatası
+c592307ea80f16b9	Bilinmiyor
+9876a87eae94f2be	UYARI. Ağ koşulları oyunun kalitesini etkileyebilir. Yine de katılmak için ~[A]'ya, oyun davetini reddetmek için ~[B]'ye bas.
+05a732b9ab2e5d9f	Arkadaşa katılınamadı
+2fbfea3a1df7c263	Bu oyunu sonlandırmak istiyor musun? Diğer tüm oyuncular oyundan çıkarılacak.
+19698e75d0e49982	Oyundaki ilerlemeni kaybedebilirsin. Devam etmek istiyor musun?
+bd83c31f824a0156	Mini-Gyro
+a33c35609359d197	Kazanmak için takımın ganimeti belirtilen süre boyunca elinde tutmalı.
+25a0bbf34bce05eb	Puan almak için diğer uçakları yok et. Gereken puan sayısına ilk ulaşan kazanır.
+f134ee431e426ba4	Her oyuncunun %s uçağı var.
+2964602f05a0eec8	Bu oyunu kazanmak için %s puan gerekiyor.
+ce39ef478fd8c9e8	%s düşman bayrağını ilk ele geçiren takım oyunu kazanır.
+0b0b201ee2006df3	Oyunu kazanmak için ganimeti %s dakika elinde tut.
+962bd668339c7805	Kazanmak için %s puan topla.
+3e8d2a3007dcaf0c	Arixo haritasında oyna.
+b617510e28481637	Rüzgârlı Şehir haritasında oyna.
+9c1dab173151f30d	Chicago haritasında oyna.
+153d57242b5575ae	Kayıp Şehir haritasında oyna.
+0935c330e693e854	Sea Haven haritasında oyna.
+4768239491d136c8	Oyun %s dakika sürecek.
+34bc7b0b84f5f7ac	Bu oyunda süre sınırı olmayacak.
+d63647c7bf0edc57	Kazanma süresi
+98d39817129acc66	Ters çevirme yok
+93b38b71b79d98c1	Ters çevir
+c221faca1ecb4aee	Anonim
+94c7a671f0960f40	Yeterli takım yok
+44281a204a85a6be	Kayıtlı oyun yüklenemiyor. Devam etmek için ~[A]'ya bas.
+1511b97cac95e591	~[A] Devam et
+e47170e39ec587a3	~[B] Yoksay ve devam et
+9fac78d11175013a	~[A] İndiriciye git
+c04ad5bee6957915	Crimson Skies'ın indirilebilir içeriği bozuk ve kullanılamıyor.
+e498db622ead50a9	Oyuncu seçenekleri: %s
+e4bee83e3fefca4c	~[A] Yoksay ve devam et
+853756902e79bb45	~[B] Daha fazla blok boşaltmak için Xbox Panosu'na git
+7166d011e23e5f99	Xbox'ında oyun kaydetmek için yeterli boş blok yok. Gereken ek blok: 8. Kaydetmeden devam etmek için A'ya, daha fazla blok boşaltmak için B'ye bas.
+1dc4bce81752be01	Ağ koşulları oynanışı bozabilir. Sorun yaşarsan oturumu daha az oyuncuyla sınırlamayı dene.
+83cd32b685ccc9b7	Kontroller
+598c7839e7feb2c9	Titreşim
+3cfe78c5cbe5a262	Ses efektleri
+9ca372a6096ddd54	Müzik
+c43eabc5a66b8450	Zorluk
+0a01aa8c927033e8	AYARLAR
+ea2c08c2e31fc9dd	~[A]KAYDET
+46f4439f78be8310	START'A BAS
+248d945fab534fb6	OYUN KURULUMU
+fb5ce76a7a9fdc18	~[A] KABUL ET
+68281b80a65aecad	Haritada ganimet var. Kazanmak için takımın ganimeti belirtilen süre boyunca elinde tutmalı.
+a631122c5ce22789	Rüzgârlı Şehir
+d41321169bdeca88	Süre sınırı yok
+09754ecab6181f65	Oyun 3 dakika sürecek
+8bf2ee7f7abdad8f	Oyun 5 dakika sürecek
+0c8dfa055c76cd8f	Oyun 10 dakika sürecek
+ba12c3e319b194d4	Oyun 15 dakika sürecek
+d9defa93eef1377c	Oyun 20 dakika sürecek
+670edc7266274a7d	Oyun 30 dakika sürecek
+8eed2eae79dfa7ed	Oyun 45 dakika sürecek
+69b082ace6843f90	Oyun 60 dakika sürecek
+17a84d2424bd4b4b	Yapay zekâ uçağı yok.
+f6a07a6404f6af06	1 yapay zekâ uçağı var.
+2ad9d6db1681dcc2	2 yapay zekâ uçağı var.
+85ce050553b55733	3 yapay zekâ uçağı var.
+9939aed8836dd028	4 yapay zekâ uçağı var.
+e3de7c6279914679	Bot sayısı
+9ab2641156fdd99b	%s düşman bayrağını ilk ele geçiren takım oyunu kazanır.
+291871f9d629adb7	Evet, oyunu sonlandır
+f9b8d0518b22f078	Hayır, oyuna dön
+0e009d136fba4e8e	~[Y] OYUN KUR
+56a96127406f084a	~[A] OYUN SEÇ
+fabf6a3acc88dbcd	Oyuncu ayarları
+d43b869defc3686f	Uçak
+df802bc9902402cc	Hassasiyet
+24b1dafb1b20370c	Takım
+7794e0600f8147dc	~[a]BAŞLA
+156b4fcffb8c021d	~[b]İPTAL
+8b45b6a5c2c34614	~[B]KURULUMUM
+6c2c62cde315bf70	Oyunu başlatmak için ~[A]'ya bas
+fb2e52836b190789	Oyuncular bekleniyor
+3262993a2f3982ca	Sunucunun oyunu başlatması bekleniyor
+0dc7ac1fd2f658d9	Oyun %s içinde başlayacak
+a84429d744cba974	Oyunu başlatmak için iki takım gerekiyor
+9b195f931a838b5d	Oyun başlıyor...
+6b05f9d8801fc14f	Sunucu
+ef49aec68fd1dc66	Ad
+9c13a2548d254014	Hazır
+13a2f9afa077c0b5	Uçak
+ee721b8cf558ef73	~[Black] OYUNDAN ÇIK
+ffdf54b575876859	~[White] OYUN AYARLARI
+454bc245aed1a9d0	~[A]TAMAM
+5ee33847a7218554	~[B]ÇIK
+01f54d2ed21fe74b	~[B]OYUNU SONLANDIR
+669b18c6d2d9c95b	Yok
+b568a67e05a19907	Oyun
+cabf78417c4e5d86	Puan
+c6a802cf14808432	Kazanma süresi
+08cf4d07b571014e	vs
+3f620f86a93f4352	Evet, oyundan çık
+0deaa6d0c7807083	OTURUM AÇ
+66e1044b9a0be65a	Oturum açmak için ~[A]'ya bas
+6904a37971872c72	Oyun başlıyor. Lütfen bekle...
+88c6c497d98fe113	~[black] OYUNDAN ÇIK
+eb1305182a029af9	~[white] OYUN AYARLARI
+64903241596c8a9a	Sunucu oyun ayarlarını değiştirdi.
+ec7a3e92f158f627	~[A]GECİKME    ~[B]İPTAL
+df3a69e8a2648447	~[Y]OYUNCULAR     ~[X]ARKADAŞLAR
+8d1b41826332b7c2	Sunucunun oyunu başlatmasını bekle
+714b87351f247138	~[A]KABUL ET
+ecfda581c3346f36	~[B]OYUNDAN ÇIK
+036d9df7e7fde5db	~[B] DÖN
+c30b1e898f013d20	~[A] SONLANDIR
+0a48bf5cb1d536a2	Bu oyunu sonlandırmak istiyor musun? Diğer tüm oyuncular oyundan çıkarılacak.                                                                                                                                                                                                                                    ~[A] Sonlandır  ~[B] Dön
+3febb08f98ee3e53	Bu oyundan çıkarsan Xbox LIVE oturumun kapanır. Oturumun açık kalıp Live oyunları menüsüne dönmek için sunucunun oyunu sonlandırması gerekir.        ~[A] Çık  ~[B] Geri
+d03d417b225e4264	Bu oyundan çıkmak istediğinden emin misin?  ~[A] Evet  ~[B] Hayır
+229c82b090d9796d	Oyuncu sınırı: %s
+dea2c02a53db400a	vs %s
+333dc56ddffd8ea0	Oyuncu
+b730e0a376b9a296	Beceri
+98fa92d950e7af96	Oturum açmak için A'ya bas.
+286956fafec8fd41	Bir hesap seç ve Xbox LIVE'da oturum açmak için A'ya bas.
+4d7b732bdbaf9187	Devam etmek için A'ya, başka bir hesapla oturum açmak için B'ye bas.
+3f113a5a57f9226c	Bir hesap seç ve Xbox LIVE'da oturum açmak için A'ya bas.
+f36d562c2c3c02e4	oturum açtı.
+768a0e3eddd7faf2	Geçersiz şifre. Devam etmek için ~[A]'ya bas.
+36db1b89a7b5dbe6	YENİ HESAP
+fef68afb650a44f7	Şifreyi gir
+40693cd70aa34f94	Oturumu kapatmak istiyor musun?            ~[A] OTURUMU KAPAT  ~[B] DÖN
+fd20c172a10fbe74	Arkadaşlık isteğini iptal et
+daefa54af2f4044a	Geri bildirim gönder
+bd0c101995fbcbb6	Oyuncu:
+baf91ace0356b521	sesi açık
+d60f4b3f93ff6b70	sesi kapalı
+a214ccb48e1db2c8	OYUNCU SEÇENEKLERİ
+1172433f071d080a	Arkadaşı sil
+a091b6d060968b80	Arkadaşlık isteği gönder
+cecb8115e0965a25	~[Dpad] KAYDIR / AYARLA
+09352207b5c76b6f	TV
+650c3df26231ca61	Kulaklık
+eadeb3a807d7478a	Çevrimiçi
+cde3342a428aaee8	Çevrimdışı
+bbb57e6415458db8	Ses hoparlörü
+ce9b81d499ffce44	Görün
+62d4d5b623c615e5	HIZLI EŞLEŞME
+febfe48a0960e232	OPTIMATCH
+e1c6fc26808fbc7a	ARKADAŞLAR
+8a7fd5f720cddbfc	İÇERİK İNDİR
+1005dfa9b9d1b78a	İSTATİSTİKLER
+132733c2f4002790	OTURUMU KAPAT
+75c51ffd47260c6a	XBOX LIVE
+bdeedc1c60306b35	İletiler
+2aff35083a89ea4c	Hızlıca bir oyuna gir.
+55d6dfad9574f9f8	İstediğin oyunu seç.
+3af6e2a2a0d708d0	Kendi oyununu kur.
+df3e6ee5b763ad88	Yeni içerik indir.
+2729e998ad976403	En yüksek puanları gör.
+2111704c9198ac7a	Xbox Live oturumunu kapat.
+8a7a03f6f3735b83	Oyuna katılınıyor...
+11cdace150ed12da	TEK OYUNCULU
+1be96fdb4d2e98ab	ÇOK OYUNCULU
+8ebc7ba52ba611bf	OYUNDAN ÇIK
+aeb206b0a52768bf	ANA MENÜ
+2a042c05351afc16	Tek oyunculu mod. Nathan olarak son macerasında uç.
+c658ca0ebe3b512c	Arkadaşlarına karşı oyna.
+e9fee20f8996d481	Oyun ayarlarını burada değiştir.
+ceaa1829a9104307	Oyunu kapat ve Windows'a dön.
+e13475e8aae7ce63	Lütfen kumandayı yeniden bağla #
+05ef6b29aef22757	Yeniden bağladıktan sonra devam etmek için Start'a bas
+9d8b8aa2b404c2c8	Ayarlar
+02972bd747a2c383	Bu görev
+51f0a382c736be93	Toplam as
+84ecd28b0b9c4241	Aslar
+41121c9df4121efe	Düşürülen
+71f64f48ae717e63	İstatistikler yükleniyor...
+f861c0b77e1b1ad2	KAÇ-KURTUL ÖZETİ
+15db65153b13c2da	Ölümler
+959d66c668d94247	CHICKEN POX ÖZETİ
+2bdda5d34ce1c051	İT DALAŞI ÖZETİ
+51ef3d8356ee548d	TAKIM KAÇ-KURTUL ÖZETİ
+9ac2c1df178e1fea	BAYRAK SOYGUNU ÖZETİ
+16ed58682ab69d90	TAKIM İT DALAŞI ÖZETİ
+1079ace66c02a094	GUN HEIST ÖZETİ
+1abc787e3e47f562	Toplar
+e0fa440bac430d2c	VAHŞİ TAVUK ÖZETİ
+d58c4f1e3749013d	BÖLÜNMÜŞ EKRAN
+b6e02844cdbbf240	SES AYARLARI
+d6ec2c3ad9d7235b	Aynı Xbox'ta arkadaşlarına karşı oyna.
+bbd8a5f1ac325b63	Sistem bağlantısıyla arkadaşlarına karşı oyna.
+0b6aeb2b42945216	Xbox Live ile çevrimiçi ol!
+897ac9edec246018	Ses, ses efektleri ve müziğin ses düzeyi ayarlarını değiştir.
+8901ec74fbb2ee8e	PİLOT KAYDET
+a5f736f7acdebf0d	Xbox kumandaları algılandı
+08723e7827dd7c8a	Tüm oyuncular katılınca Start'a bas
+b708e009295f4215	~[X]OYUN KUR
+52fce5838153d363	~[Y]YENİLE
+48466f5f3a705fb3	~[A]OYUNA KATIL
+9fcca67d684594e7	OYUN
+545fbd561c107276	EN İYİ EŞLEŞME
+760335037df1f945	AYRINTILAR
+618f4b76916b209f	Seçtiğin seçeneklere uyan oyun yok. Oyun kurmak için ~[X]'i, başka seçenekler seçmek için ~[B]'yi seç.
+d5406df5fdcebb64	OPTIMATCH SONUÇLARI
+7214082d25233435	Kazanmak için düşürme sayısı
+29f2027f942ff3ab	Kazanmak için bayrak sayısı
+85f3e4986d3c49ed	Kazanmak için puan sayısı
+51ecf9257a604de6	Kazanmak için tutma süresi
+b32a82ad4a5a5a88	Harita adı
+dc45331402b4eb7f	Hedef beceri düzeyi
+12a7601760ae845e	İstatistik tutulur
+69f9cceae61b5f58	Can sayısı
+6f8f60ed87c16144	Durdurmak için ~[B].
+4730f4e2d135033c	~[A]ARA
+72bfaa0115b7e29a	Oynanan oyun türü önemli değil.
+fa06b419a050efad	HERHANGİ
+239a59e3684aee76	KAYIP ŞEHİR
+b0bd8b0952961217	BULUTLAR
+8b187b8fc42f84cb	Oynanan harita önemli değil.
+743db4a769035d25	Oyuncu sayısı önemli değil.
+24521229011b58cb	Bu maçın sonuçları bildirilebilir ya da bildirilmeyebilir.
+e7043e0e866f29a9	Oyunun süresi önemli değil.
+831eece21285b373	Oyunu kazanmak için para çuvalını %s dakika elinde tut.
+b11476987a8ddd2b	Para çuvalını tutma süresi önemli değil.
+e20c2c7fe9e4ae4f	Sınırlı sayıda can var.
+b768ed3557a999bc	Her oyuncunun yalnızca 1 uçağı var - düşürülme!
+affdb7d34c7e7140	Her oyuncunun kaç uçağı olduğu önemli değil.
+2062018377c5d9c5	Bu oyunu kazanmak için %s puan gerekiyor.
+8a2316aef04dc6c8	Kazanmak için gereken puan sayısı önemli değil.
+ba8c3feaea8dfd26	Kazanmak için gereken düşman bayrağı sayısı önemli değil.
+b8930085a02afc5d	En fazla kazanma süresi
+05dd62f92edc6823	Kazanmak için en fazla düşürme
+4556ea499a6febf5	En fazla süre sınırı
+f4a35e4648d2745d	Kazanmak için en fazla bayrak
+4d27467830ada09b	Kazanmak için en fazla puan
+b3466eb581bf4a9e	En fazla can
+31f8b51bab0966a5	Sınırlı
+182f975f3f723238	~[bullet]Konvoya eşlik et
+90851b57b933e9d6	~[bullet]Tüm karşı koyanları yok et
+bfe45a60b6e8da5b	~[bullet]Sea Haven'ı keşfet
+b1a84017533b40cc	~[bullet]Zeplini Bandito'lardan koru
+b6474a3029292075	~[bullet]Maden hakkında bilgi bul
+0d2eb5e32874f462	Soloho ve Üç Sınav
+72ca6673c940aae7	~[bullet]Hediyeyi Navajo Ulusu'nun lideri Salawa Soloho'ya teslim et
+6f8e8e336c8820cc	~[bullet]Madene ulaşmak için Navajo topraklarından geçmeye izin al
+7da8b9f417a86b75	Navajo'lara Bir Hediye
+02ffddc78d320edc	~[bullet]Treni koruyan Los Muertos güçlerini yok et
+bad353fceddabc74	~[bullet]Treni yeniden yola çıkar
+b9c86b66c5298c40	~[bullet]Trene kasabaya güvenle dönene kadar eşlik et.
+d2bce7a88c4638c9	~[bullet]Biraz para kazan
+2862398b1762edb4	~[bullet]Birkaç zeplin soy
+16dfef01e1da92d2	~[bullet]Etrafı keşfet
+79ae8bcaf88c2f9a	Çölde Bir Maden
+e544bb9e9907e6c8	~[bullet]Titanyum madenini bul.
+6d752946dc64c345	~[bullet]Yerlilere yardım et. Maden hakkında bilgileri olabilir.
+45c46c0aa76947fe	~[bullet]Burası bilinmeyen bir bölge, keşfet.
+ba4b8d35f170c870	Doc'un Laboratuvarında Buluşma
+2726fd6025e22647	Laboratuvara Dönüş
+cb0a9e57f7f6f47f	~[bullet]Die Spinne saldırısını durdur
+c34b3d3b089767bb	~[bullet]Tesla zeplinlerini yok et
+d8097290b489e9b6	~[bullet]Şehri kurtar
+95ddf69d2aa82694	Örümceğe Bir Sinek
+9131a6e5be11cb0f	~[bullet]Kahn'la kulübünde yüzleş
+49062da342d000ad	~[bullet]Doc'un ölümünden onun sorumlu olup olmadığını öğren
+bfde0e529ddfdd76	Şimdi sandığı ikincil silahınla yok et.
+c19b2c7d3e7a74f4	Tamam, şimdi iki silahı da kullanarak mesadaki diğer sandıkları yok et.
+cad586467e2f253e	Daha fazla atış alıştırması için aşağıdaki kanyonlardaki sandığı bul.
+0772f7c8bdf28821	Carl'a dön. Yol boyunca bulduğun sandıklarda iki silahla da alıştırma yap.
+2d885e995a74e6e4	Yakınlaştırmayı kaldırmak için ~[a]'ya bas.
+65023290c27e1271	Normal görünüme dönmek için ~[a]'ya bas.
+99d00ff6da80a7dd	Uzaklaştırmak için ~[a]'ya bas.
+dabd2a135f0f675d	Yana kaymak için sağ çubuğu ~[thnorm] sola ve sağa oynatmayı dene.
+cba74142533c0d75	Mesanın tepesindeki binanın üstündeki bir noktaya uç.
+fe404760c67d5c71	Mesanın tepesindeki binanın üstündeki işarete uç.
+ff0d14d14b2d52af	Çalıntı mal sandığını bul ve al.
+c929ffff2d969c94	Sandığı Carl'a geri götür.
+34e1bf1398903800	Kalan tüm düşmanları yok et.
+5283ba5c7d49d85b	Almak için işaretli sandığa uç.
+50881bc6f1e33c2a	Sandığı bırakmak için sarı hedef işaretine uç.
+0afaf746f5ff86fe	Los Muertos trenine saldır ve cephane sandığını çal.
+9664169c799646ee	Kalan Los Muertos uçaklarını yok et.
+5d4a3d679303d182	Cephane sandığını al.
+f581cc5bc2e77ae7	Sandığı Carl'a teslim et.
+a66d79910d50c9c4	Los Muertos trenindeki topları indir.
+b8666b18efd9a1c6	Los Muertos uçaklarını sandığı geri çalmadan önce yok et!
+7d3d254313135ffe	Sandık yok edildi!
+bcfd91ab4071f911	Los Muertos uçaklarını Carl'a kadar getirdin!
+0029a2a24cb7829d	Yarışı kazanmak için kapılardan geç!
+1b7aaac895be3c62	Tebrikler! En iyi süren ~[var_g_AXactRace02BestTime].
+de4e1884f28acbbf	Pandora yok edildi!
+0d3af427d3e8db80	Roy'un teslimat zeplini yok edildi!
+0bd135d2052c619a	Yarışmak için yeterli paran yok.
+1a8a59dea48641bb	Teslimat zeplini yok edildi.
+72136f00a1fb2970	Roy için para bul.
+912d9afd48bb0801	Keşfet ve titanyum madenini ara.
+159b15ce0a6989c7	Titanyum madeninin yerini aramayı sürdür.
+4af2f563cdabfa2d	Mesanın tepesindeki şerifle görüş.
+fa6234d5895dac84	Kasabanın altındaki kanyonlarda Roy'un teslimat zepline eşlik et.
+99a690666881174f	Arixo'yu keşfet.
+3cb68d92d1998700	İşe ihtiyacın varsa şerifle ya da Carl'la görüş.
+dffdeba60d3672c9	İş için mesanın tepesindeki şerifle görüş ya da kasabanın altındaki kanyonlarda Carl'ı bul.
+656c0d347bf79d37	İşe ihtiyacın varsa kasabanın altındaki kanyonlarda Carl'ı bul
+0b93b10587e3adb2	Roy'un teslimat zepline eşlik et ya da iş için şerifle görüş.
+44bb26b4b4d5b13a	Roy'a borcunu öde ya da iş için şerifle görüş.
+b1e383a41c10cd26	Roy'a borcunu ödemek için biraz para bul.
+a5b608911d81bb9a	Roy'a ödemek için biraz nakit bul. İhtiyacın varsa şerifin işi var.
+fe8d8b66a75d43c6	Roy'a borcunu öde ya da keşfet.
+58092191b5d3f3cd	İhtiyacın varsa şerifin işi var.
+a7fad81774331f03	Los Muertos zeplinini düşür!
+4acb80713df20b16	O Los Muertos zeplinlerini patlat!
+4f7a4d15379020c3	O Los Muertos trenindeki topları indir.
+7a7c78799417c490	O roket kamyonunu yok et.
+279435b19259dd7c	O roket kamyonlarını indir.
+e0c85d49ba14a555	O roket toplarını indir.
+5d383a757d7b5497	Trenin roket toplarını indir.
+d5a7c704db517b60	Treni indir.
+a41fb2898fb06f12	Los Muertos uçaklarını yok et.
+f7d2f3d60e6a7bee	Los Muertos uçaklarını ve kamyonlarını yok et.
+3850947310dd3443	Los Muertos uçaklarını, kamyonlarını ve zeplinlerini indir.
+f786c3341efdcf8d	Los Muertos uçaklarını, kamyonlarını ve trenlerini indir.
+fd07054a782b87bb	Los Muertos uçaklarını, kamyonlarını, trenlerini ve zeplinlerini indir.
+9855634a9c4cfd54	Trenin lokomotifi yok edildi!
+e5d56a05c93be41b	Treni çevreleyen silahlı kamyonları yok et.
+16c823f3aeee20ae	Barikatı havaya uçur.
+a1f284b120a118b0	Treni ve eseri kasabaya getir. Tüm Los Muertos saldırganlarını püskürt.
+9a262b9087ec1ad1	Kalan tüm Los Muertos uçaklarını ve zeplinlerini yok et.
+20d9567a1f5a4ef7	Şehre saldıran Tesla zeplinlerini yok et.
+38db908a3b0abc84	Zepeater'ı yok et.
+31aedb7c48df1b5b	Machiavelli yok edildi.
+5108a89ab77b52aa	Pandora'ya güvenli yere kadar eşlik et.
+5accfa4171f0df66	Pandora'nın yolunu kesen zeplini yok et.
+4668ee566854bdf1	Pandora'nın yolundaki taretleri yok et.
+fb83fffe9dbcebee	Pandora'ya ulaş.
+52d97ef535afd882	Pandora yok edildi!
+0f57cde19cb4acaa	Maria'yı öldürdün!
+4a16d5ae40a8a472	16 ~[upgrade] jeton ve 4.800 $ karşılığında bu uçağı Pandora'da geliştirebilirsin.
+d0e920ae825f5938	Muhbir Wally'nin izini sür.
+882e5bb9c94688db	Muhbirle konuşmadan önce tüm depo bekçilerini indir.
+e1057584bdfd6d6b	Muhbiri yozlaşmış polislerden koru.
+8d499aefe32064b3	Muhbirin bilgisini dinle.
+c0b2072fd3553ae6	Çatıdaki gözcülerden kaçın, Frank'i bul ve depoya gir.
+80b11827a6e3b180	İki şalter kaldı.
+6f9aa3e259eb1fdd	Kapatılacak bir şalter daha.
+59d43ba0d18d6f1f	İşte fırsatın! Depoya in.
+1662990017dd72a0	Ana depo kapısını açmak için üç şalteri devre dışı bırak.
+86c2bd9946072043	Gizlen, şalterleri uzaktan vur ve o depoya gir.
+13ff092e75451578	Kaçışını koru ve Pandora'ya sağ salim ulaş!
+9c6e65cdee072e23	Kafataslarını yok et!
+45c71b9b8a595f06	Taksileri polislerden koru.
+38b08dc9ee98539f	Uçaksavar topunun başına geç!
+d596464da2614ffc	Kafatası kamyonlarını yok et!
+31c839a22b393fe1	Olabildiğince çok ganimet topla.
+59530e476a42010e	Ganimeti DeCarlo'lara teslim et.
+c21ad9ed8980f262	Süre doldu!
+6cd12f7587aaddd2	Hiç ganimet bulamadın. Yeniden dene.
+a99bc3c87ba36103	Betty'yi bulmuş sayılırsın!
+0094ba97d7d6e780	Kafataslarının treninden üç sandığı da istasyona varmadan önce kap.
+f0f36baf9b097473	Sandıkları DeCarlo'ların deposuna bırak.
+c7a1d9a83d33ceba	Bir sandık daha al!
+23317223838c437a	Son sandığı al!
+8576353f2217ce1d	Pandora devre dışı kaldı!
+f57a6c0ce44a7560	Muhbirin izini sür.
+3778fbf7fcbebb6d	Kahn'ın Betty'yi nerede tuttuğuna dair ipucu ara.
+aeaa1976bac88ee9	Kahn ve adamlarının başına dert aç.
+76e019943f5fd2fe	~[bullet]Öyleyse BEDELİNİ ÖDET!!!!
+d59b630de53db1e0	~[bullet]Muhbiri bul
+30ddff6990d75836	~[bullet]Betty'yi bul
+53857ea550b1114f	~[bullet]Kafataslarını konuştur.
+f1728851dc3d38a4	~[bullet]DeCarlo'lara yardım et. Ne de olsa onlar da sana yardım etti.
+3661309b7cde9de6	~[bullet]Bu arada biraz nakit topla.
+afbf5135d106df2f	Chicago'da Brooklyn'i Bulmak
+ff03878960db0683	~[bullet]DeCarlo çetesinin yardımını al
+ba5eec68b3e58e88	~[bullet]Kızıl Kafatası Lejyonu'na haddini bildir
+66f74c0aee1e2348	~[bullet]Betty'nin nerede tutulduğunu öğren
+9a60582f68b57636	Geniş Omuzlar Şehri
+8e784925c6ebf4b5	~[bullet]Big John'u bul
+ae91af94d9500797	~[bullet]Para kazan
+e10ed1388009c0ec	~[bullet]Uçuyorsa vur.
+731f5d9ba43b196d	~[bullet]Uçmuyorsa roket kullan
+d56a62bb85f10dd1	~[A]DEVAM
+43ec9cbbf7f24c63	GÖREV DEĞERLENDİRMESİ
+780dda05fdd296f6	Açılan öğeler:
+38c4e7b455b4b4a6	Şimdiki jetonlar:
+8786095d7c4433cc	Şimdiki para:
+2c82b36f13bc714b	Hiçbir şey açılmadı
+5c52ee638be444e0	~[bullet]Chicago'yu kurtar
+423b731ddc06838f	~[bullet]Von Essen'i yen
+bb32023fb91591f3	~[bullet]Tüm yer patlamadan önce oradan çık!
+22a14df15b1bb48f	~[bullet]Antik tünellerden geçerek içerideki Die Spinne üssüne ulaş
+deebf6b699c42dea	~[bullet]Dikkatli ol, yer eski ve yeni tuzaklarla dolu.
+205b459e6466ca60	Güneş Çemberi'nin Bilmecesi
+f02166b761d5d492	~[bullet]Turistlere göz at
+eee9305827fa3c72	~[bullet]Güneş Çemberi'nin sırrını öğren
+2625cda904aa8132	~[bullet]Die Spinne üssüne ve Maria'ya giden yolu aç
+a1c87da302809424	~[bullet]Maria'yı bul
+3e99dc8933141280	~[bullet]Bölgeyi güvenceye al
+1ddcb6749de6a5b1	Eğitim görevi
+b4dcf937ddfa35c6	Thibodeaux'yu bul
+54e28eb9fdcf222b	Deniz Mağarasının Sırrı
+37616c876cea9d35	Görev özeti
+11bb02a26c92a2ec	Cajun sığınağını bulmak için tekne kaptanıyla buluş.
+348f1e87a93e9ea9	Uçak takası
+a1d2ee321525e1a9	Güneş Diski'nin Bilmecesi
+1f855e362069d4ae	Soloho'ya ve silahlı kamyon konvoyuna Arixo madeninin kalbine kadar eşlik et. Bu, Doc'un cinayetinin gizemini çözen anahtar olabilir.
+d125bfe1b768d117	Biraz para kazan ve madeni aramayı sürdür.
+7f920e8f1c1032e0	Titanyum madeni hakkında bilgi karşılığında teslimat zepline çöle kadar eşlik et.
+533498dbf52f82f0	Eseri Navajo'lara teslim et ve madene güvenli geçiş sağla.
+dee8656e5e3f7be2	Los Muertos, değerli bir Navajo eseri taşıyan bir treni durdurdu. Treni kurtar ve eseri güvenceye al.
+16e9e93ed737ca51	Arixo titanyum madenini bul.
+c7423063633152f4	Kahn'la güçlerini birleştir ve Von Essen'in kötülüklerine son ver.
+06520628132d6e80	Betty güvende olabilir, ama Kafataslarıyla Die Spinne arasındaki bağ hâlâ bir gizem.
+8414528bfa2440d6	Kahn'ın Betty'yi nerede tuttuğunu öğren.
+65bd4c1043e4cb77	Muhbiri bulmak için Chicago'nun depolar bölgesine in. Betty'nin nerede olduğuna dair bir ipucu var.
+d44931bae0cbb4fc	Kahn'ın Betty'yi nerede tuttuğunu öğren
+41880327fb82ff69	Kahn'la yüzleşme zamanı!
+bdc2f1d2327cfed0	Gangsterlerin desteğiyle Khan'ın depo işine çomak sokma zamanı.
+9b48553fc32cc035	Von Essen'in Chicago'ya saldırısı başladı. Durdurulmalı!
+fb23d22175a28740	Güneş Çemberi'nin Bilmecesi
+352d2580577483aa	Tarihteki tüm deliler gibi Von Essen de arkasındaki köprüleri yakıyor. Ne yazık ki sen o köprülerden birinde mahsur kaldın.
+1d61a693020ccf86	Die Spinne ile savaşmak ve Doc'un planlarını geri almak için Kayıp Şehir'e gir.
+0a04207b10cf2653	Güneş Çemberi güvende olduğuna göre, onu Kayıp Şehir'e girmek için kullan.
+ba08105be2ec66ea	Maria'nın ve Von Essen'in izini sür. Doc'un planlarını geri al.
+32b22edd58e08f4b	Eski bir dostu yeni bir kötülükten koru.
+d32523f433d2c13d	Sea Haven biraz ek para kazanmak için harika bir yer.
+7a3a505f90b2c2c9	Kaptansız Bir Gemi
+f7116ed3e708784e	Sea Haven, hele paran, mürettebatın yoksa ve fena bir akşamdan kalmalık varsa zorlu bir yer olabilir. Big John'u ararken ufak işler al ve olabildiğince çok para kazan.
+161ebb27cb163b72	Hollywood Şövalyeleri'nin operasyon üssünü bul ve yok et.
+e5ec300fd1a1f586	Seni Thibodeaux'ya götürürken Eddie'nin gemisini koru. Betty'nin uçağını geri al.
+e7cac5b8d6063671	UÇAĞINI SEÇ
+0ee636533e19b31c	~[A] BAŞLA
+5f65cf424f846d84	~[Y] GELİŞTİR
+1d68eea03360fff0	UÇAĞINI GELİŞTİR
+d0bba5a8ecf20a93	JETONLAR
+3dcd2d97a8080f34	GEREKEN
+c9765d9c4bd3f352	NAKİT
+033060d2e0c8b0f6	~[A] UÇAĞI GELİŞTİR
+d0cee0862ef3c680	Uçağını geliştirmek için yetersiz
+96fb2219ad3070ba	ŞİMDİKİ
+b7879e6949e0f8c9	GELİŞTİRİLMİŞ
+2557e0c7df07c1a8	~[A] SEÇ
+3380112f490c2337	Kumanda titreşimini aç ya da kapat.
+42d9aee50eb1fa4d	Ters: İleri DALIŞ. Ters değil: İleri TIRMANIŞ.
+4680d1a051440292	Konuşma sesini artırmak ya da azaltmak için kaydırıcıyı oynat.
+1d71ed174cbe0e95	Ses efektlerinin sesini artırmak ya da azaltmak için kaydırıcıyı oynat.
+67ca4089c0f0999f	Müziğin sesini artırmak ya da azaltmak için kaydırıcıyı oynat.
+f73860db0b856d67	Zorluk derecesini seç.
+16099b4c05063652	Sea Haven'a gir ve bölgeyi keşfet.
+99572f126100d149	Bir zeplini gizli bir yere kadar izle
+aec644e9b30681e8	~[bullet]Doc'a yardım et
+ad7276e1fb90853a	~[bullet]Tüm düşmanları yok et
+0ee3637bcb9eaba7	~[bullet]Eddie ile buluş
+8fdfb4c0bc6078a7	~[bullet]Şövalyelerin üssüne girmenin bir yolunu bul
+92d481347ff4b0d6	~[bullet]Üslerini yok et
+1813484e49bf9382	~[bullet]Oradan çık
+eb41929363cf4272	~[bullet]Kargo gemisini Rajin' Cajun'lardan koru
+c5484536855642b3	~[bullet]Betty'nin uçağını geri al
+317571646385a803	~[bullet]Rajin' Cajun'lardan intikamını al
+9683972226b22f89	Betty ile buluş ve Pandora'yı geri ele geçir.
+47e65f4f8332798f	Eğitim
+e14ede3bc78d9599	Birincil
+d3cb6b8b1a427c31	İkincil
+4d878795b8976cd0	Ek silah yok
+ef6b9badc335ca53	Silah kilitli
+ab26199a68d4bb6a	Yetersiz para - Mini roketler - Fiyatı 250 $
+b59227c886e363ec	Mini roketler - Fiyatı 250 $
+f6b67690c4ed7374	Yetersiz para - Tesla topu - Fiyatı 500 $
+1a1c0ec99f54f0e2	Tesla topu - Fiyatı 500 $
+2b8fdee1220f71e5	Yetersiz para - Alev makinesi - Fiyatı 750 $
+59ed3cdfee9b1e3f	Alev makinesi - Fiyatı 750 $
+6349b957ad97dace	Yetersiz para - Uzaktan kumandalı roket - Fiyatı 1500 $
+8066d444e6bec489	Uzaktan kumandalı roket - Fiyatı 1500 $
+685b5f96a0a03ecd	Yetersiz para - Manyetik roket - Fiyatı 7500 $
+668976ba1715562b	Manyetik roket - Fiyatı 7500 $
+42205cab5be62ec6	Yetersiz para - Nitro - Fiyatı 500 $
+a26995e9fd6e7654	Nitro - Fiyatı 500 $
+4073f1576af795be	Özel:
+63c7bdbc7d258f41	Nakitin
+ef157700edb556e4	DEVAM
+173cf34401b670b8	Oyunu sonlandır
+a575c406589bda89	OYUNCULAR
+3206621315ca57b6	ÇIK
+87cc05b46a17cf65	SEÇENEKLER
+61bf60127869c719	DAVETLER:
+81ecf2d4386b8e84	Devam
+45156213b0fb2396	Çık
+1191a517e22b3921	TERS
+0ed0fabc4d063026	TERS DEĞİL
+08a773944f314b2a	SÜRDÜR
+fd3e6f0855a9428c	YENİDEN BAŞLAT
+8bcbd3ea0acc0527	PANDORA'YA DÖN
+80c2f43f7c22212b	OYUN DURAKLATILDI
+e3ae68c23456b051	ŞİMDİKİ HEDEF:
+6c702b9a0fb7992b	GÖREVİ İPTAL ET
+979958d1fd4f50b2	~[X]ARKADAŞLAR
+6b94e7012255fe01	~[Black] OYUNCUYU AT
+5c77ae8c7c579d79	OYUNCU MENÜSÜ
+f581dcedcfb10933	Önceki oyunlar:
+02a13c610df85f1e	Beceri düzeyi:
+7a6e4eaf17bdd0c2	Takım:
+d5aed46dab7c32fd	Uçak:
+4743f762bcb89862	%s ile arkadaş olmak, geri bildirim göndermek ya da sesini kapatmak için ~[A]'ya bas
+f888cb04d00c3bad	%s için gönderilen arkadaşlık davetini geri almak için ~[A]'ya bas
+97439a145a88128f	%s adlı oyuncuyu arkadaşlıktan çıkarmak için ~[A]'ya bas
+c24c619a2cca739e	%s adlı oyuncuyu arkadaşlıktan çıkarmak, geri bildirim göndermek ya da sesini kapatmak için ~[A]'ya bas
+f481affe691f7332	~[A] OYUNA KATIL
+35427cf876a7913c	~[X] En yüksek bahis
+f653670326c609df	~[Y] En düşük bahis
+05737fc46b2cc825	~[A] Yarış
+441639b44a42c07f	~[B] İptal
+33e1edd9a8984f98	Yarışına bahis yap!
+d18adab0e3bfd579	Geçilecek süre: %s:%s
+9997f6edf08ea932	YENİ OYUNCU
+53c1c38a5a1e6723	OYUNCU ADI
+41db8f1ef0bf1f2f	BİR OYUNCU SEÇ
+0329d05435992857	Yeni bir oyuncu profili oluştur ya da kayıtlı oyuna devam et.
+2845580cc445d95e	~[A]OYUNU BAŞLAT
+dba8808119368a9a	Kolay: Aldanma. Kolay ama ucuz değil.
+c38b2e48f9d04a17	Normal: Neyin nesi olduğunu göster, hava korsanı.
+b46d9cfa87ed965b	Zor: Bunu biraz daha ilginç hâle getirelim.
+0cb424117981ee68	Kâbus: Artık tek başınasın, dostum.
+85948d4c72806230	~[A] TAMAM
+d524ffbc6a695c6c	Kaydır / Ayarla
+130469284d292442	Katılmak için ~[A]'ya bas
+397b7f331f02f2b3	Oyunu başlatmak için START'a bas.
+571cf280b6c47500	EN İYİ ASLAR
+a9d52a294cd40860	En iyi aslar
+affb67081e7c1488	İt dalaşı puanları
+8500482566c0033d	Bayrak soygunu puanları
+a4230aa7a549877d	Vahşi tavuk puanları
+7ef4e118bbd2ae95	Kaç-kurtul puanları
+a72ce21f063f6b06	Chicken Pox puanları
+977a704dde3c217f	Gun Heist puanları
+9841212bd35bac27	Sıra
+3eb382e9a4ff4e27	Toplam: %s
+02419a2d8df31265	Gamertag
+054966d49be9edd1	~[A]BENZER
+3e8298b30a7857f6	~[Y]EN İYİ
+e69176a2eff5fbe8	~[White]OYUNCULAR
+1ed5bb575207cece	Haftalık
+046a35bfdd88a596	Aylık
+b1ce5c54fea65aed	Tüm zamanlar
+488ea5c58564dd82	En iyiler
+0683686a16a2c346	Benzer
+4c675180cc54b9ba	Arkadaşlar
+0f854cb39bd9b089	Oyuncular
+0183e03f29cbca3e	Zeplini kaçmadan önce yok et.
+c4fb120e50e5cd3f	Sırada ne var?
+f7805e332124fec3	Jackie'ye yardım et ya da Kahn'ın adamlarının peşini bırakma. Seçim senin.
+05affa1430f87c94	Zeplinlerin bölgeden ayrılmasını önle.
+bce30e8032c952cb	Büyük zeplinlerin bölgeden kaçmasını önle.
+502cb356bea6f425	Zeplinleri bölgeden ayrılmadan önce batır.
+9a3024801b8ad7ae	İstasyondan ayrılan treni durdur.
+dda0b5afebfd148e	Köprüyü çökertmek için üç destek ayağını yok et.
+4b1135b0f2edf282	Bir bomba al ve deponun çatısına götür.
+89537fc87ed69f09	Bombayı çatıya bırak.
+677529fb7402d447	Bir bomba daha al!
+a8cdc0b97ed3acb2	Üçüncü bombayı al!
+46d2cf943d96de30	İki bomba kaldı!
+36646b372a12aa07	Son bombayı al!
+5e72440d5c204ee5	Betty öldürüldü!
+7077600e12f8ab1d	Tren kaçtı!
+50a5f2d24729b68c	Bir kargo zeplini kaçtı!
+8bc0f00a6c1b6e19	Nathan! Savaşı bırakamazsın!
+c95f9d5b2d3b6b50	Kahn'ın deposunu yıkmak için beş TNT sandığının hepsine ihtiyacın var.
+126a7b6b38b27153	Çok yavaştın!
+e1bee4ea94b9a980	Pandora'ya güvenli yere kadar eşlik et
+e961d988cedd5582	grup lideri
+2c09384ef3928653	yapımcı/program yöneticisi
+c8c68945367b9937	tasarım lideri
+52edeb33f16b693e	sanat yönetmeni
+8f3aee372fe3a149	sinematik/hikâye lideri
+ae0ee3f293eea914	geliştirme lideri
+77ea5255018cdf65	ses lideri
+8bb24aa40f128f41	test lideri
+ea669b0beca2e857	SANATÇILAR
+04e6dd7682608135	TASARIMCILAR
+303d8ea1cd7be6c0	ŞİMDİLİK BU KADAR
+9580b967e43c99a8	adını buraya yaz
+8f9535876d12a204	Oynadığın için teşekkürler!
+7c290cd9a681a215	Crimson Skies II ekibinden
+32fbea4149a2f2da	Die Spinne tankını yok et.
+362fd514a2df0562	Chicago'yu kurtar.
+d190caf7a3b7c7b7	Tüm Tesla zeplinlerini yok et.
+8201baddf926f661	Dış jeneratörleri yok et.
+d612ac7cde9d6c3b	İç jeneratörleri yok et.
+142c491ad1775c0f	Fan jeneratörlerini yok et.
+ee0fc43354112ff0	Çekirdeği yok et!
+f85449b8ac5213f3	Columbia Kulesi yok edildi.
+da1220839d13835c	Belediye binası yok edildi.
+e96763b8e52020a6	Hükümet merkezi yok edildi.
+bb4082152ae738f4	Meclis binası yok edildi.
+bac75556fb8a47e5	Banka kulesi yok edildi.
+afc89e9ade9105af	Birinci anahtarı al
+ba54e1401b97654f	Birinci anahtarı teslim et
+3cd36018ff6c82bc	İkinci anahtarı bul
+8d00e56e38ca95a9	İkinci anahtarı teslim et
+74c60e2309108727	Üçüncü anahtarı bul
+29ef25e765c4c2b8	Üçüncü anahtarı teslim et
+f1c0644fae13f2ab	Tüm Die Spinne güçlerini yok et
+08bfe03dda7697d3	Turistlerin ayrıldığını gösteren kısa ara sahne
+f679ea483a6bf115	Onlara haddini bildir Nathan
+c4a83e3eed4f9033	Şalterleri bul ve çevir
+31b5455126b14549	Hazır olunca uyarıyı tetikle
+ffcb543b53f57604	Turistlere göz at ve daha fazla bilgi bekle
+a7da223bdaacbf6d	Tünellerin ortasındaki Die Spinne üssünü bul.
+09718ad12281d3c1	Die Spinne üssüne doğru devam et.
+57eb39f686790e06	Tüm Die Spinne uçaklarını yok et.
+c5d754d5cbd2d3da	14 ~[upgrade] jeton ve 4.200 $ karşılığında bu uçağı Pandora'da geliştirebilirsin.
+f4105515f0b6fba5	Die Spinne tuzağından çık.
+041b058d4c6eec7b	Ölüm Koridoru'ndan sağ salim çık!
+975c1a7bcc5473fb	~[upgrade] Dört geliştirme jetonu aldın.
+db52226d9c45131e	Die Spinne üssünü etkisiz hâle getir.
+00bd008d6f589080	Üç sandığı onarım istasyonuna geri götür.
+fd5db3c7189e748a	Sandığı onarım istasyonuna geri götür.
+f338819800d10fad	Bir sandık daha al.
+cc7c4a981c92ebc6	Kayıp Şehir'in çevresini etkisiz hâle getir.
+795219f0e7aa0a06	~[upgrade] Bir geliştirme jetonu aldın.
+bd4adf8a85e9ec05	~[upgrade] Bir geliştirme jetonu aldın
+7b1363a49ba36896	Pandora'yı koru.
+d7ce799cc6de8b14	Turistleri Die Spinne'ye karşı savun.
+59bf38e6b9f7a9ce	O zeplini koru.
+445659b86ca4e1d2	Tüm dost zeplinler hayatta kalmalı.
+ff343f946bfdac35	Kazanmak için Pandora hareket edebilir kalmalı.
+4d01dfb15f8704cc	Profesör Hancock için Güneş Çemberi'ni güvenceye al.
+a5fdb004d6be4c43	Olabildiğince çok eseri güvenceye al.
+93bb15756f24f815	Eseri Dr. Hancock'a teslim et.
+c21adced8980f77b	Süre doldu.
+dc399689712c6b30	Hiç hazine bulamadın. Yeniden dene.
+c6584107723adc3c	Turistlere göz at.
+6b52230edbccce62	Die Spinne kargo taşıyıcılarını düşür.
+75012e15c4df8dcf	Süre doldu! Nathan kazandı.
+d1f861d7301bafc0	Süre doldu! Turistler kazandı.
+19f6ca0a280abf7d	Süre doldu! BERABERE!!!
+7df0d8aadede5437	Tüm hedefler düşürüldü! Nathan kazandı.
+1f898cc702cbc4f8	Tüm hedefler düşürüldü! Turistler kazandı.
+1598f24c92f9b235	Tüm hedefler düşürüldü! BERABERE!!!
+8e6cea02e2eeb46c	Reginald DÖRT uçak düşürdü.
+1cbefd7eed5f959f	Reginald SEKİZ uçak düşürdü.
+7d40f1054e4c98db	Reginald ON İKİ uçak düşürdü.
+4636df75b90fdd9a	Reginald ON ALTI uçak düşürdü.
+c1fa49df317fe857	Reginald YİRMİ uçak düşürdü.
+519d7f179a8244ae	Reginald YİRMİ DÖRT uçak düşürdü.
+ff5f2d887421d963	DÖRT uçak düşürdün.
+2cec5e372b3e38ca	SEKİZ uçak düşürdün.
+0b917fdc690f3b54	ON İKİ uçak düşürdün.
+a7187dc78974ecbb	ON ALTI uçak düşürdün.
+f12ab08076f2106c	YİRMİ uçak düşürdün.
+79b55ad584243d77	YİRMİ DÖRT uçak düşürdün.
+e944362ca8a28dc4	Üç şalterin bir bileşimini vur.
+a7265ab30ad19567	Ağza uç.
+d67846b33f5254c7	Şalterleri bul ve çevir.
+d91c6687347b1573	Birinci anahtarı al.
+85096b9d92b1a85e	Birinci anahtarı teslim et.
+98663318ed3813d6	İkinci anahtarı bul.
+e20bc3178c25214a	İkinci anahtarı teslim et.
+41b73f680d9f138b	Üçüncü anahtarı bul.
+c35caa7cbd5fc2c7	Üçüncü anahtarı teslim et.
+36a691e6ae31a53f	Tüm Die Spinne güçlerini yok et.
+980b2f9c8d28eab8	~[upgrade] Sana iki geliştirme jetonu verildi.
+3fdcbf35498022a1	Tüm dost birlikler hayatta kalmalı
+2b89d5712c2c40cb	Turistlere göz at ve Dr. Hancock'tan daha fazla bilgi bekle.
+ded5986a03842a32	Ganimeti al!
+09b0009b59a66409	Bir dakika kaldı.
+b6935e516dcc1437	30 saniye kaldı.
+6c1a45e32db3ab6c	15 saniye kaldı.
+4d306e5a344181a8	Süre doldu! Oyun bitti.
+33911361a9f152b6	Süre doldu! Oyun bitti
+2c0f0b43ad7f6fdb	Düşman bayrağını çal ve üssüne geri götür. Puan almak için kendi bayrağının üssünde olması gerekir.
+15bf38473df1b319	Takımın puan aldı!
+2f0b233c0b056d46	Düşman takım puan aldı!
+c02a57c01e6ed5a1	Kazandın!
+1cd12307a2b2dd0c	Kaybettin!
+6dc15d74fec476ba	Takımın bayrağı düşürdü.
+928b4f8e2f605f09	Düşman takım bayrağı düşürdü.
+fd3e7732cec24486	Bayrağın geri getirildi.
+606080d5be8b0458	Düşman takımın bayrağı geri getirildi.
+6062a638e2742b0e	Bayrak hâlâ takımında.
+a9ac281cb9ca5561	Bayrak hâlâ düşman takımda.
+745799ebbaf5d8e1	Bayrak takımında!
+9baf9a1d520dba36	Bayrak düşman takımda!
+bac0e871b1bf5bad	Takımının kazanmak için bir bayrağa daha ihtiyacı var!
+2662177ecca63c96	Düşman takımın kazanmak için bir bayrağa daha ihtiyacı var!
+8d83115edde27e47	Kırmızı takım kazandı!
+c3f0676228ee7a1c	Mavi takım kazandı!
+e38b5bf2fb1f9f86	Berabere!
+23cf417426c8c983	Kırmızı takım - ganimeti kap!
+b181a79d7c3793b8	Mavi takım - ganimeti kap!
+925c56481fc404ce	Ganimet takımında!
+239186a22b49130b	Ganimet düşman takımda!
+64c50cccbf13a5e1	Ganimet hâlâ takımında.
+5f186c645fc5093c	Ganimet hâlâ düşman takımda.
+f834388660f6f2a9	Takımın ganimeti düşürdü.
+8d90a4d1b536e45c	Düşman takım ganimeti düşürdü.
+23be43412192fb6d	Takımının kazanmak için 30 saniyesi var!
+e299c42eff0d4ae8	Düşman takımın kazanmak için 30 saniyesi var!
+6c57657aa4ba9e5c	Takımının kazanmak için 15 saniyesi var!
+0da1e768c5fc774d	Düşman takımın kazanmak için 15 saniyesi var!
+1c20dab91e8192f0	Düşman takımın kazanmak için 30 saniyesi var!
+9961918659ef1001	Takımının üç düşürmeye daha ihtiyacı var!
+4972df96c405c95e	Düşman takımın üç düşürmeye daha ihtiyacı var!
+4fd24c83ec187d6c	Takımının bir düşürmeye daha ihtiyacı var!
+f4ce628be04b3451	Düşman takımın bir düşürmeye daha ihtiyacı var!
+3ae6757913974f4f	En çok topu tutan takım kazanır!
+0faa12135f526883	Kırmızı takım bir topu ele geçirdi!
+9bd8c2139d250690	Mavi takım bir topu ele geçirdi!
+adb4d750dc6db460	Tüm toplar kırmızı takımda!
+3281645eaafb0a91	Tüm toplar mavi takımda!
+c1fdb69017342573	Düşürdüğün her uçak için 1 puan kazan. Tavuğu düşman üssüne sağ salim geri götürürsen 7 puan kazan; en çok puan kazanır.
+6f02a4c5ff2e23c9	Takımın 7 puan aldı!
+b1768ef7261790a8	Düşman takım 7 puan aldı!
+14913a4d368f3879	Takımın tavuğu düşürdü.
+64e82263afe59730	Düşman takım tavuğu düşürdü.
+df016ea7e463d5ca	Tavuk takımında!
+c396711bd1d3d3bb	Tavuk düşman takımda!
+df0161a7e463bfb3	Tavuk takımında.
+c3966e1bd1d3cea2	Tavuk düşman takımda.
+3f4ca16301470952	Karşı koyan tüm güçleri yok et.
+f591ebccd04487d7	Die Spinne tankını yok et.
+1b943b4e1906fa1f	Kimliği belirsiz zeplini yok et.
+cc7c58fcd712a0b5	Pandora öldü.
+b551d3334259da37	Die Spinne tankını yok et.
+fe51819753a4527e	Kargoyu Hollywood Ulusu'na karşı savun.
+a208c4fb618d9e20	Kargo yok edildi.
+3f5f13d218009f79	Big John'la Pandora'da buluş.
+2a70e86964a04dce	Silah değiştirmek için ~[b]'ye bas.
+f16e0436012fce04	Big John yerel bir silah tüccarı için kargo taşırken Pandora'ya eşlik et.
+9135bc39ff26deb5	Tekne kaptanını bul.
+40ba004e8821d31f	Casus tekneyi bul ve batır.
+b44078ba6e9a7ca7	Milis tehdidini ortadan kaldır.
+005dcd2cf69eaf77	Sea Haven'ı keşfet.
+c5036bec0b1b090b	Akıncıları her şeyi yerle bir etmeden önce yok et!
+9ac5471ddadd91a9	Akıncıların tüm teknelerini yok et
+6984743d88671afd	Bu korkunç! Her şeyi yok ediyorlar!
+eeaae1f0951be654	Yakıt tanklarının yarısı gitti!
+671db6fbde3c4e61	Yalnızca bir tank kaldı!
+b159eb386e4e10af	Bir tekne kaldı!
+b86f8a860c6b1916	KAZANDIN!!! 1000 $
+351919454e6abf71	1000 $ bonus! Hasar en azda tutuldu!
+508df11775a00602	Her şey yok edildi!
+dbfa8b08d7d3e595	Doc: Nathan, seni gördüğüme sevindim.
+7a5145cbe1b25354	Doc: Mini gyro'nda değişiklik yaptım.
+301ae8939819743e	Doc: Bir tur atmak ister misin?
+d47d773cbbd46d76	Nathan: Elbette, ihtiyar.
+3db6a729a731d444	X'e bas ve minigyro'ya bin
+72b2795a98f6b16f	Tüm sandıkları yok et
+2307dabf2f5ff255	ileri gitmek için sağ çubuğu yukarı it
+c9e8776904cffe85	geri gitmek için sağ çubuğu aşağı it
+809900f9575e67f7	yana kaymak için sağ çubuğu sola ve sağa it
+18be1563f7a7e3a0	nişan almak için sol çubuğu kullan
+f3e18887fad9c500	yakınlaştırmak için sağ çubuğa bas
+2f52ceffeb3e73c7	Nathan: Bu da ne?!!
+6d3e7c0592a8d596	Doc: Nathan dikkat et!!
+e2f7d9b9993ba9f5	Nathan: Gördüm onu.
+0c1962c5eb54e8ec	Tüm düşman avcı uçaklarını yok et
+fdbba55d0c1327eb	Mini gyro'yu aldın!!
+f0c22cedd9853f72	Kazanmak için tüm kapılardan sırayla ve süre sınırı içinde geç.
+7e16da9167dd9cce	Yarış!!
+3208918c0870e437	Tebrikler! En iyi süren ~[var_g_SHactRace02BestTime] saniye.
+18f9f49cc23c78bc	Doc'u koru.
+9a2398792b193716	Doc'u onarım istasyonuna kadar izle.
+d95743f61807846f	Onarım istasyonuna in.
+4eac0c777b29c26d	~[Repair] simgesi yanıp sönerken inmek için ~[x]'e bas.
+62b7a43c4535c656	Sea Haven'da Big John'u ara.
+5d5e8fb7265c9910	Betty'nin Cajun yakıt işini çökertmesine yardım et.
+d424fc53c482b9f9	Tüm Cajun yakıt tanklarını yok et.
+2195cb9bebc44ff4	Betty öldü!
+bba5c9c54c565e0d	Görevler haritandaki mavi noktalarla gösterilir.
+4002543f058cfdc3	Haritandaki mavi noktalara doğru uç.
+80b83d1bafb47fba	Yanıp sönen bir ~[X]'e yaklaşınca görevi başlatmak için ~[XButton] düğmesine bas.
+7803b39f611d86d0	Yarışmak için yeterli paran yok
+2195c29bebc440a9	Betty öldü.
+a632c3172f28d83f	Uçaklar o yönden geliyor.
+cbd3ce1ea0ac7034	Uçakları düşür.
+076034589244f663	Hızını yön tuşlarıyla (~[dpad]) kontrol et.
+79a919af7e0f77a1	Hollywood Şövalyeleri'nin üssüne gir.
+1e61e984786c23cf	Hollywood Şövalyeleri'nin üssünü yok et.
+3f61d49688dd336f	Mağaradan çık!
+3e9a7074e4f12ec7	Görev başarısız. Betty'yi öldürdün!
+989fac85210d6f98	Thibodeaux'ya varana kadar gemiyi koru.
+2e9e23aac5171fba	Thibodeaux'nun deniz uçağını çal.
+5aacce581bcc5f93	Cajun uçaklarını indir.
+3a2eb90d1703d1ac	Cajun'ların zepline saldır.
+a113eb88ba3cc7bc	Kalan Cajun uçaklarını yok et.
+b4efb324b8e2b4fe	Kargo gemisi yok edildi.
+765c41654c7056dd	Betty'nin uçağı yok edildi.
+de4e1d84f28ad43e	Pandora yok edildi.
+dac31d624beb1679	Pandora devre dışı kaldı.
+95e24f779cce7293	10 ~[upgrade] jeton ve 3.000 $ karşılığında bu uçağı Pandora'da geliştirebilirsin.
+9e669fdbdc31d8c6	Nişangâhındaki yeşil X dost ya da tarafsız bir birimdir.
+88f88fa1ee171642	Düz bir dönüşe girdiğinde savunmasız olursun.
+e36f8d03210a2c04	Kafa kafaya bir çarpışma seni düz bir dönüşe sokup çok savunmasız bırakabilir.
+dc288d9e1c92f102	Onarım birimleri, ikincil cephane ya da para çuvalları toplayabilirsin. Düşmanlar patladıklarında bunları düşürebilir.
+3bb73aa51f6a591a	Betty'yi izle.
+631739a23135e543	Sarı köşeli ayraçlar hedeflerini gösterir.
+077c804ee814319d	Hedefler haritanda sarı daireler olarak da görünür.
+45aa572af14b9fb9	Üç hava balonunun hepsini düşür.
+e1244a0c97fcd5e8	Ateş etmek için sağ tetiği kullan.
+3f3452a713e2a2f0	Düşman hedefleri kırmızıyla gösterilir.
+718072bc7d1e74e4	İkincil silahını ateşlemek için sol tetiği kullan. İkincil silahların cephanesi sınırlıdır.
+ca624fc5d541567a	İkincil silahlarını kullan.
+6f8c01e672d39244	Devastator uçağın kısa bir mesafe boyunca hedefi izleyen manyetik roketler taşır.
+80bdb5ca09060454	İt dalaşlarında yavaşlamak ve uçağını daha çevik yapmak için ~[B]'yi basılı tut.
+bf4da53c5f6af48a	Frenlerini kullanmak için ~[B] düğmesine bas.
+c4146a2f81d80df0	Frenler dar manevralar için harikadır.
+5ab1d0ff53047489	Bir Immelmann yap.
+bf85493945934122	Immelmann hızla geri dönmeni sağlar.
+1b126e54a34c621c	İki çubuğu da geri çekerken sağ çubuğa bas.
+3341eb5ddd43f3bd	İki çubuğu farklı yönlere oynatırken sağ çubuğa bas.
+30349decd7400ec9	Başka özel hareketler yap.
+3c1c4c3becd062f0	Özel hareketler göstergelerinin altındaki Özel göstergesini tüketir. Gösterge düşükse kısa bir süre kontrolden çıkıp dönebilirsin.
+4cf7abdb8b0d8a65	İşin bitince Betty ile buluş.
+fb2356be076376fe	Split S
+8c241cafd683d9f4	Ani dönüş
+8562fb233e0d51a1	Fıçı tonoz çeşidi
+482a9e06db29f04d	Ani tonoz çeşidi
+455e3336ade4a874	Yüksek hızlı yo-yo
+f9a5e2e7171c893e	Bu bir stall'du.
+4e587f43b2f68733	Güçlü tırmanış
+007069e309be9a36	Geri stall taklası
+e3eb54a339a2b6d4	Hızlanmak için ~[Y]'yi basılı tut.
+47d010e36158c7fc	Hızlandırıcılarını kullanmak için ~[Y] düğmesine bas.
+cbb04d56ca086834	Bu da Özel göstergeni tüketir.
+2fcfd5a943b924e7	Pandora'yı geri al.
+37d67a6ce1f0dd60	Düşman birlikleri haritanda kırmızı noktalar olarak görünür.
+555147656e09e3fb	Yeni düşman birlikleri görünüyor mu diye haritana bak.
+2a69567d6ff61211	Gelen düşman uçaklarını yok et.
+8edc8848dd2451c1	Kalan düşman uçaksavar topunu yok et.
+d99d21a9ec315cc2	Düşman uçağını yok et.
+02e4bc5cf73cdcda	Son düşman uçağını yok et.
+9c19872ca7009818	İt dalaşlarında yavaşlayıp çevikliğini artırmak için ~[B] düğmesini kullan.
+ec0b25b980aaac6f	~[upgrade] Bir geliştirme jetonu aldın. Uçak geliştirmeleri satın almak için bunları topla.
+7e6c4da8dd3ed3e8	~[home] simgesi ana üssün Pandora'dır. Haritanda da görünür.
+c1dce51008e93b15	Yaklaşınca ~[home] simgesi yanıp söner. Yanaşmak için yanıp sönen ~[home] simgesinin yanında ~[Xbutton]'a bas.
+c34f522799b62677	Pandora'ya bin.
+183e4c91d91fa2dc	Pandora'ya yanaşmak için ~[home]'un yanında ~[Xbutton]'a bas.
+a009fa688ef24d4d	Kendi takımının üyelerini düşürme!
+1893dbb9b8ea2a68	Betty'nin düşürülmesine izin verme!
+3695998398eb1d44	Sandığı al!
+32f6aebe90b33cef	Sandık alındı!
+357c32cac8cb38c1	Sandığı teslim et!
+cf7ed1ee2b0f10a9	Aferin! Şimdi ikinci sandığı al!
+70aeb604f1aeff47	İkinci sandığı teslim et!
+98f41ae8d17fa3ab	Teslimat tamamlandı!
+bf726458480eb863	Tüm otojiroları yok et
+1fd43770b49f3563	O Gyro'yu izle!
+e60e3c725b6852f0	Büyük Savaş'ın sonu bir ulusa umut vaat etti,
+aa344e654d3d1876	ama içki yasağı ve buhran Birlik'in özünü aşındırdı.
+b9dbecb3dad5518e	Yeni uluslar yeni bir ticaret çağı başlatarak göğe yöneldi...
+4dac7bf9e1ee0066	ve onunla birlikte hava korsanlığı doğdu.
+7c48fe00610539ab	Bu, alevler içindeki bir dünya.
+381e865024b5f269	Bu, Crimson Skies'ın dünyası.
+131750c3d755c789	Göklere hükmet
+327137046e45e438	Onun hemen ölmesini istiyorum.
+0c40726628b3909c	Umarım çoraplarımı çıkarmasam sorun olmaz.
+e8648f3efa01518e	Maria?
+d255f01d42473be3	Sakin Nathan...
+4365371549f4ce37	Sakin ol şimdi...
+b772283fd6129e43	Ani hareket yok.
+5f3847302356e85f	Sakin...
+b4eb45b7a238c214	Yüksek bahisli masanın sorunu şu Nathan...
+e1505f9b68f7e945	Birkaç kötü el ve her şeyini kaybedebilirsin.
+646e90582dbf326b	Zeplinin,
+cb78474eaf26f20c	paran...
+d0b6a34a5686070a	Uçağın.
+014e8226b740163e	Bir adam şampanyasını pokerine asla karıştırmamalı,
+207b47a941f683e9	iyi keyif kötü bahislere götürür.
+af3e62308ac3b4db	Rahatsız ettiğim için kusura bakma cher,
+920494ab73f7fbc7	ama kurnaz bir kumarbaz alacaklarını hep erken toplar.
+1f49ef849988bc9b	Hoşça kal Nathan.
+fdb48eaab0b93ba4	Eh, umarım dün gece bir centilmendim.
+771ff26009ba5b4f	Şimdi müsaadenle, yetişmem gereken bir uçak var.
+6fb780043864f210	Nathan! Sen Coo-yon musun! Bu artık benim uçağım.
+569032949b1d2488	Eh, şey...
+5cf73486f996933c	Bazen kazanırsın...
+40974648a2212a33	...Bazen kaybedersin.
+25491b616e764111	Zeplinin hâlâ bende!
+05e6f0bd69c8b769	Betty, orada mısın?
+24010ca40ea57704	Seni gayet net duyuyorum...
+9233694d45733a47	Nerelerdeydin be Nathan? Joe's'u tek başıma vurmak zorunda kaldım.
+877a1b4334b2cc43	Kusura bakma, biraz oyalandım...
+8ccaf1aeff896336	Ne kadarla kaçtın?
+f00ea58db0e29e90	Birkaç bin.
+28d30149ecfffa3b	Korkarım bundan fazlasına ihtiyacımız olacak.
+4ac13e8d442a1111	Ne demek istiyorsun?
+0f0da98caf855280	Dün gece yüksek bahisli poker salonunda küçük bir sorunum oldu.
+c8f39d58fdac5dac	Ne tür bir sorun?
+a9f441afbc17bb8e	Bir kumar sorunu.
+7874b9ad782e03e7	Thibodeaux hile yapıp Pandora'yı elimden aldı.
+11a146cb288b378e	Zeplinimizi kumarda kaybettin!
+cb42bdd973a7a025	Calico Körfezi'nin üstünde buluşalım...
+389adeccdc47db1e	Sana ayrıntıları anlatırım...
+4e87e82a4d6d39fa	Hatırlar hatırlamaz.
+a9f2cdc8e8e20584	Nathan. Gel içeri.
+c516a51bf75a035f	Çabuk.
+5e468074751ee407	Doc neyin var?
+80d2d4c6f4545828	Bak.
+194aea9b035aca02	Der Einbruch! Laboratuvar altüst edilmiş!
+009d39fea9f76c7b	Neyin peşinde olduklarını biliyor musun?
+64346adf5b885f03	Ah, tam olarak neyin peşinde olduklarını biliyorum...
+d6b7465614c2beff	Ne o?
+012bc86da6311c31	Bir rüzgâr türbini.
+029b5cecf6e19923	Yapımına uygun bir metali ancak yakın zamanda buldum.
+7566baf6983875bc	Hafif.
+420c053d649c8dcb	Titanyum, Arixo'daki bir madenden.
+a557cd348041e827	Laboratuvara girildiğinde ben orada bir sevkiyatı ayarlamaya çalışıyordum.
+93fa1dad7094329b	Ve içeri girenin bu planların peşinde olduğunu düşünüyorsun.
+afacd77d50210b29	Bu türbin tam olarak ne yapıyor?
+e8f28c7d30d9799f	Troposferdeki konveksiyon akımlarını etkin biçimde yöneterek
+12f91516031c5fdc	aşırı hava koşulları oluşturuyor.
+a8760f51760ad397	Fırtına mı yaratıyor?
+2ff4510ddb74b22d	Kuraklıklar ortadan kaldırılabilir...
+d42f5b0de01432ad	kurak topraklar tarıma elverişli hâle getirilebilir...
+3a36c8219dba46a1	Sana şimdi anlatacaklarım bu odadan asla çıkmamalı.
+2479714e76b422d6	Anlaşıldı.
+08c6a264e09508c6	Büyük Savaş sırasında benden STARKER STURM projesinde çalışmam istendi,
+07fc17e50a46a1e1	rüzgâr üreten bir silahtı; fikrin babası da
+37471de144aaebcc	Dr. Nikolaus von Essen adında oldukça vicdansız bir mühendisti.
+48912cefe45df0af	Parlak ama kötü niyetli bir adamdı.
+595f7933f4b36049	Bu teknolojiden doğabilecek iyiliği kabul etmeyi reddetti
+660cbe1dd4e2474f	ve yalnızca yıkıcı gücüne odaklandı.
+7d196cf5db8ab24d	Bir hortumda on milyon ton sıradan patlayıcıdan daha fazla kinetik enerji var!
+792946a7493622f1	Neyse ki savaş, onun hayali gerçekleşmeden bitti...
+5d9dd2c6043e298e	Ardından gelen karmaşada ben araştırmamla ayrıldım, Von Essen de Güney Amerika'ya kaçtı.
+4822f3b72a0468f0	Ondan bir daha haber almayacağımı umuyordum.
+ec07ef0def808240	Sonra bu...
+c98f1113101e9b64	O Nathan.
+96dcb5cf30131a57	Geri döndü...
+325a7cbdd1395c7f	Hissedebiliyorum...
+169d974935d3d369	Burada ne olduğunu öğrenene kadar bunları senin saklamana ihtiyacım var...
+cdc119deb0c8888a	Sana güvenebilir miyim?
+90c44eaa8314843e	Doc, elbette güvenebilirsin.
+1bb17a703df86cf0	Güzel, o zaman şimdi al bunları Nathan.
+715f83589b9fec80	Git. Sana anlattıklarımı kimseye söyleme.
+fe95777d379bdeea	Kimseye güvenme.
+1339e276a0ae27c9	Nathan, Doc'la her şey yolunda mı?
+cee5e2d01ade87a2	O iyi.
+6f96e2993027ab89	Laboratuvara biri girmiş - onu biraz ürkütmüş.
+51ecdaa37bb655a5	Hollywood Milisleri hakkında haberlerim var.
+6cd56c5c9889d957	Harita odasında buluşalım, sana anlatırım.
+036fc2736082025e	Doc?
+036fcc736082135c	Doc!
+5e74ccd982b53188	Hayır...
+34ab18a1718420a7	Yardım edebileceğim bir şey var mı?
+54827bdcb8868054	Biraz yakıt iyi olurdu.
+c7ae77446693ee7b	Bir de elinin altında varsa çeyrek inçlik bir cırcır anahtarı-
+82a8e1fb77ad5641	Ah, pardon. Şey... istasyonun sahibi buralarda mı?
+68210d13773edf45	Karşında duruyor.
+16fbfa720458a740	Adım Maria.
+455fd2c80672785c	Burası senin mi?
+8401a68d3a5844ba	Bilmesem bir çöl serabına baktığımı söylerdim.
+d34a0f91cd5c8656	Bilmesem... benimle flört ettiğini söylerdim.
+117f831d1487cb6e	Bir adın var mı pilot bey?
+8a2dd429f5615e03	Nathan Zachary.
+96e3835b050ebd2d	Şu Nathan Zachary mi... Fortune Hunters'tan?
+446e671362ba5e32	Karşında duruyor.
+cb89e00e57088e90	Peki Nathan Zachary, tanışma faslı bittiğine göre...
+7086fd1d12d7232c	Sana bir sorum var.
+a1e9661a8a79ec6a	Tabii.
+2a86498a44a19c40	Los Dos Muertos'la mı uğraşıyordun?
+287107b2cf6d4dba	korkarım öyle.
+ea7b8f2b70c83e31	Kaç!
+87352ac7d225f751	Adios, muchachos!
+968dfda1eb74b836	Hangarım harika... Şahane oldu!
+4d3f42bafd894e03	Çapkınlığıyla ün yapmış bir adama göre ilk izlenimde berbatsın.
+8bfac2d81f83f69b	Burası Gökteki Göz Haberleri.
+208af2e6891f563b	DeCarlo'lar ile Jonathan Kahn'ın Kızıl Kafatasları arasındaki gerginlik
+d990b02513536860	geçen hafta başında doruğa ulaştı;
+b16008cb2341f32f	karşıt gruplar şehrin sokaklarının çok yukarısında bir 'bölge savaşı'nda çatıştı...
+fbf3747c533b5880	Gökteki Gözünüz, şimdilik hoşça kalın.
+fca4a91e88290bdb	Chicago'da işler kızışmış gibi.
+9c9ae4888a0aefaf	Kahn'a ufak bir ziyaret yapmanın zamanı.
+bd7e27bcf65fabfe	Akşam yemeği için geldiyseniz özür dilerim, rezervasyonsuz müşteri almıyoruz.
+e3c396f664bf353f	Rezervasyon mu gerekiyor?
+1ab6bb4267e6f8c3	Garip... Arixo'nun uğrayacağımıza dair yeterli bir uyarı olduğunu sanıyordum.
+c596d5e5bbc653c6	Ah, ah, dikkat Nathan. Açıklama yapması gerekirken şaka yapan yalnızca aptaldır...
+359a9548eed6ec5f	senin o küçük ateş çılgınlığın bana epey paraya mal oldu.
+5fc6f6eeeef8a351	Belki de kendini fazla zorladın. Titanyum madenciliği her zamanki işin değil.
+1229f8ea2de5cd52	İlgi alanlarımı çeşitlendirmem gerekti...
+0948e9340db51870	İlgi alanların mı? Seni tanıdığımdan beri bir ayyaş, bir kavgacı ve çapkın bir hilebazdan başka bir şey olmadın.
+e5ce1a9434895282	Bu yüzden iyi anlaşırdık. Ama o listeye faşisti de eklemek mi?... eh, faşistlere hiç saygım yoktur.
+f4b69b9ff23ebc0c	Neden bahsettiğin hakkında en ufak bir fikrim yok.
+fedcf5c2feaa8ddf	Belki bu hafızanı tazeler.
+caf43862c3253dd5	Nathan, korkarım kendini 'fazla zorlayan' sensin.
+af29e14a70a4345f	Betty, pencere!
+9fdfe94ebb8877a1	Belki de kendini fazla zorladın. Titanyum madenciliği her zamanki işin değil.
+306ee490801bd971	Nathan, korkarım kendini fazla zorlayan sensin.
+85a06b71f5e357b9	Betty selam söylüyor.
+b51973a8de4d2cfc	Dikkat Nathan. Sana karşı sabrım tükeniyor.
+eb091687905b10d5	Beni öldürtmeye çalıştın!
+babd8d29eb5bb91f	Teselli olacaksa, bu konuda kayıtsızdım.
+0c25df8c08b89a6b	Kimin için çalışıyorsun Kahn? Von Essen mi?
+940d9ea5528f2355	O adı nereden biliyorsun?
+0e2899302d7eff6c	Sen onu öldürtmeden önce Doc bana çok şey anlattı.
+bf1f7b6bcb06d8ae	Öfke muhakemeni bulandırıyor, Nathan. Tıpkı açgözlülüğün benimkini bulandırdığı gibi.
+c0bf3e4730c8db62	Doc'un ölümüyle hiçbir ilgim yoktu...
+d9f317f13d7cf751	Benimle oynama Kahn...
+a77a2bee3e1ea942	İki ay önce Von Essen bana yaklaştı...
+641a673e72d65366	Anlaşma şuydu: ben titanyumu sağlayacaktım, o da De Carlo Karteli'ni dağıtmama yardım edecekti.
+3633232147d6f0b3	Ne kadar da işine geliyor... De Carlo'ları hallet, Chicago senin olsun.
+056762d18071d022	Ben de öyle düşündüm... Ama onlar ortadan kalkınca Von Essen buralarda kaldı...
+e8f7e529af94cd24	sorular sormaya başladı... Sanayi Devletleri hakkında bilgi toplamak için beni kullandı...
+54dbbcc91ed076e9	Burası epey yüksek... Konuşmaya devam etmeni öneririm.
+bf9b8ef3e5e24a02	Kendini kandırma Nathan... Korkudan değil, istediğim için konuşuyorum...
+592ad82965438fd0	Von Essen'le iş birliği yapmak bir hataydı...
+98ed6cc8b0a11391	Artık niyetini açıkça gösterdiğine göre bunu görüyorum...
+7224d6cca725986a	Kasabanın güney ucunda güç topluyor...
+6c23253b77e44914	Bir çeşit elektrikli zeplini var... Tesla'dan çaldığı bir teknoloji...
+36480f7c123bd9ce	Nathan... Chicago'yu ele geçirmeyi planlıyor...
+cd729fd03be0965c	Betty ve tayfanın geri kalanı şimdiye kadar aşağıda, kumarhanede olmalı...
+3d8275e7b84c4b89	Şehri sevmiyorum. Öyle soğuk... öyle kimliksiz...
+55c0751a3d592325	Arixo çölünden çok uzak.
+ae9bd9ba524e958d	Artık her şey bittiğine göre,
+d1a6e661550cafbb	geri dönmeyi düşünüyor musun?
+d780c899a10999e6	Orada artık benim için hiçbir şey yok...
+64ec3e7c5b5f0b40	O eski benzin istasyonu sahip olduğum her şeydi.
+ab4058ca25ae86eb	Doc'un planlarını Von Essen'in elinden uzak tutmayı başardın, ha?
+5a34030c8f23684a	Ve artık onun küçük Chicago fethi hayalini suya düşürdüğümüze göre...
+75c9cdc7d5c2aca9	Ondan bir daha haber alacağımızı sanmam.
+ef9fe1743e0238b2	Bu bir hüsnükuruntu olabilir...
+e8880a054b63723c	Hüsnükuruntuya.
+1d000bc93b27867d	Söyledikleri doğru mu peki...
+58be1a5d2c447b5a	Bilmem, ne söylüyorlar?
+9587639ee3afc404	Kadınlara karşı bir zaafın olduğunu.
+b3ed6110c0811f43	O zaafı kullanmayı mı düşünüyorsun?
+8cb3ad162a0faf4c	Belki.
+0c841a88c3391d4f	Smokinin kırışabilir.
+2ae987156d8b7fe3	Önemli mi?
+133000a0640f96c1	Nathan, bu senin büyük gecen. Düzgün görünmelisin...
+21ad0d5bf3020430	Neden gidip şunu çıkarmıyorsun...
+723cc26af762512b	Hemen dönerim.
+3b9ba23225ae823b	Seni şimdiden özledim.
+a125dd1e04fbd9e6	Umarım çoraplarımı çıkarmasam sorun olmaz...
+c3a29595750a792c	Maria?...
+e864793efa012c2c	Maria!
+6a26da03d843583f	Paramı verme zamanın geldi.
+7f84967c4767e0de	Halledilecek.
+c971b87e3baa9800	Bu kabul edilemez!
+82bccd82a845247e	Chicago'da bana geldiğinde,
+d7b33c4cdde0f720	teslimatta ödeme sözü vermiştin.
+a6cd9838bb2b4289	Planlar sende...
+954f1a34989b7717	son üç gündür onlarla çalışıyorsun!
+d7ae819123b456c4	Patlayıcılar yerleştirildi ve hazır,
+03cbffbbd279e069	B2 ve C6 volkanik bacalarında.
+963417c6961d38be	Yeni talimatlar için beklemede kalın.
+c5b71f328f41c8c6	Beni dinliyor musun bile?!
+dc2463d64815d6e6	Lütfen git.
+88bfddb2692c57a3	Bu ayrıntılara ayıracak vaktim yok.
+6a3fad659e14c7a7	Vakit ayır!
+772ce1233576b774	Ödememi istiyorum!
+e0501c16b87daad8	Ödemeni mi istiyorsun?
+a721ab5578dabc23	Evet!
+88eae2cfb5d32db3	Konuyu kapanmış say.
+87233d3ea566ef38	Ah, Nathan Zachary...
+1e33ad1aaca22e94	tam havai fişeklere yetiştin.
+1c40be90baa27a0f	Nasıl hissettirdi Nathan...
+5e9b8d3277ee34c8	Sevgili dostun Doc Fassenbeinder'ı yerde ölü bulmak?..
+270a6248dbc3d3bd	Onu yüzüstü bıraktın, Nathan...
+6fefc6994fba57d1	tam benim istediğim gibi oynadın.
+23b72831edb0a819	Yalnızca zaman meselesiydi.
+ea405e38b4da1c45	İntikam peşindeki bir adamın her zaman bir zaafı vardır.
+d68b77395a6f9ec8	Seninkinin sıradan bir benzinci kızı olduğunu görünce biraz şaşırdığımı itiraf ederim.
+e54b5097e8576fd0	Onu ikna etmek biraz zaman aldı...
+5b45e5217b1141ae	ama herkesin bir fiyatı vardır.
+3f636380f5be9a08	Oyun bitti Von Essen,
+497dfdd55272e63a	sığınağın açığa çıktı.
+e020553099351764	Neymiş, bu küçük arkeolojik kazı alanı mı?
+add78e6984abb528	Artık benim için bir yararı yok.
+e5e55111b3dcda19	Chicago benim yeni güç merkezim olacak...
+b4a67be8f6368f6e	...Chicago benim denetimimdeyken
+62b34fe25c400b86	Sanayi Devletleri DIE SPINNE'nin gücü altında toplanacak!
+c38a360335f5974c	Ve büyük faşizm dalgasını batıya, Halk Kolektifi'ne taşıyacağım...
+16415e0f79d3c5c5	Sonra doğuya, Empire State'i çiğnemek için...
+678c11ac2422ed2a	Fazla ileri gidiyorsun Von Essen,
+5c4a47ce9633da9c	Chicago'yu asla alamayacaksın...
+417b1b35db2e1e12	Ah, alacağım, Doc bundan emin oldu.
+237143252734d4f6	Yaptığı tasarım değişiklikleri tek kelimeyle muhteşem!
+f48b52249be58df4	Çok geç kaldın...
+067ca2fcbb4c6355	türbin tamamen entegre edildi!
+cb8d733aa6b971e9	STARKER STURM ZEPLİNİ sonunda tamamlandı!
+78396cb519d84add	Ve yirmi saatten kısa sürede Chicago taleplerime boyun eğecek...
+63967a310b31deb2	Yoksa 'Rüzgârlı Şehir' daha önce hiç olmadığı gibi esecek!
+6d7d0a971936b8b6	Ölümünün tadını çıkarmaya çalış Nathan...
+7dd443b3a4f3946e	Üzgünüm Nathan.
+4099f73af43daf6c	üzgünüm.
+16dd380a5ea25c64	J2'ler, North Shore buluşma noktasında toplanın!
+c45da65d0eb3df7d	Altıncı filo, durumu doğrulayın!
+b467be18fdbbc8fb	Buradayım, salak!
+5760af0af7942f96	Uçağa bin!
+70822d0c90d7035a	Bu taş heykel halkım için kutsaldır.
+4fafde131978d89e	Geri getirildiği için minnettarız.
+10b3b7fb283bd3b4	Ben, ıı... bir ricam var.
+bca3293ff13475a9	Navajo topraklarından geçmek için izne ihtiyacım var.
+14be82900daab2b0	Bu o kadar kolay değil.
+e33490b1e6ef0804	Yağmacı haydutlar ortaya çıktığından beri,
+605d8c431286947a	sınırlarımız tüm yabancılara kapalı.
+525dabf6aa146044	Navajo ulusunun dostu olduğunu kanıtlamış olsan da,
+03d3b2cd0b1f5df5	yalnızca 3 beceri ve yiğitlik sınavını başaran kişinin geçmesine izin verilir.
+6594bf499cc9797c	Madendeki savaş bir şeyi açıkça göstermişti:
+79527d0b936a2b79	Kızıl Kafataslarıyla Die Spinne birlikte çalışıyordu.
+71cba0ee34939b57	Ne ölçüde ve hangi amaçla olduğu bilinmiyordu.
+9f3f3fe81b826d3e	Yanıt aramak için Chicago'ya yöneldik,
+1b7cdaf895b1b25b	ve onları verebilecek adama - Jonathan Kahn'a.
+48c43b2e83f93c96	Onu güneye doğru izlerken Maria'nın ihanetinin acı tadı geçmedi.
+52168bd020d20db9	Doc'un planları elindeyken
+a70f6c026e5eb50e	aceleyle yol alıyor ve hep bir adım öndeydi.
+ed481f7e21754add	Ama izi bizi Güney Toprakları'nın derinliklerine götürdükçe
+ded2a4ce0bcc9c9e	bir şey netleşiyordu -
+40bd3e2fbee72a4e	bizi doğrudan Von Essen'e götürüyordu.
+8d26d566367fca62	Pandora'nın motorlarına yeniden güç verdiğimizde
+b26b4eeb8fe6e375	değerli saatler kaybetmiştik.
+a2c7f755900ed922	Doc'un türbini tamamen entegre edilmişti,
+d057bc2974ced680	ve Von Essen'in Starker Sturm'u Chicago'ya yaklaşıyordu.
+96c2e1900b90a797	Yakıt aldık, uçaklarımızı hazırladık ve sessizce yola çıktık...
+fbece93b9af0cb74	tek umudumuz Chicago'ya zamanında varmaktı.
+44e0585e2f04eff6	O gece bir söz verdim.
+e2e8d799847e8ed2	Doc'un katili bulunacak ve adalete teslim edilecekti.
+ec4363460fb4eed9	Ertesi gün Pandora'yı yükledik ve Arixo'ya yöneldik -
+3ecea82a763a4d82	Doc'un ölmeden önce gittiği son yere.
+f34da273be5310d9	Başardık Nathan.
+daf3fd8ac6d5119e	Von Essen, Die Spinne - hepsi bitti.
+67673b385e2dba67	Şehrin yeniden inşa edilecek çok yeri var.
+a48e8bd60964d25b	O zaman yarın başlasın. Bu gece kutlama yapıyoruz.
+aa6e4c80663efd30	Kumarhaneme telsizle haber vereyim - şampanyayı buza koysunlar.
+5dfecd45863b5123	Nathan!?
+cd5724853d3b9c51	Sağ ol Kahn, ama sanırım bir süre kumar masalarından uzak duracağım.
+9c1bd48acf48cc73	Dikkat Nathan, bu konuda içimde kötü bir his var.
+bfd4f00e3b4d7481	Patron, kapılar!
+d4d3f606f4ca09cc	Nathan acele et!
+e1d52dc745c5399c	Vurulduk.
+ed97e82be0c6458d	Onu indirmek zorundayız.
+faf7d96b17112991	Von Essen kaçıyor!
+20f0d0833f393ec6	Onun hemen ölmesini istiyorum
+39d48ef0bb33128c	Dünyaya hükmet
+0392aa124101b32f	Eh, şey... Bazen kazanırsın...
+6709a233dfdf1635	Korkarım öyle.
+8c8f495f77d19a3f	Hangarım; harika... Şahane oldu!
+863cd7baa8e8d351	Ben, ıı... bir ricam var.
+84d44cf03adc60bf	Ah, ah, dikkat Nathan.
+abf4b28f6db5d6e8	Açıklama yapması gerekirken şaka yapan yalnızca aptaldır...
+6d0b604b56350898	Belki de kendini fazla zorladın.
+5cbf9103a67d19b8	Titanyum madenciliği her zamanki işin değil.
+87ec30e696713fc6	İlgi alanların mı?
+bf1536d019477181	Seni tanıdığımdan beri bir ayyaş, bir kavgacı ve çapkın bir hilebazdan başka bir şey olmadın.
+3b58b04c87bae07b	Bu yüzden iyi anlaşırdık.
+9b243cb9b69f2eae	Ama o listeye faşisti de eklemek mi?... eh, faşistlere hiç saygım yoktur.
+3582e4289baa2654	Öfke muhakemeni bulandırıyor, Nathan.
+9ae65376701648b9	Tıpkı açgözlülüğün benimkini bulandırdığı gibi.
+949c84686237c961	Chicago'da bana geldiğinde teslimatta ödeme sözü vermiştin.
+f53ab2ef770d756d	Planlar sende... son üç gündür onlarla çalışıyorsun!
+c95dbefdd4b44d08	Patlayıcılar B2 ve C6 volkanik bacalarına yerleştirildi ve hazır.
+4abb78b6041176ea	Lütfen git. Bu ayrıntılara ayıracak vaktim yok.
+9dbe8147ad321d8e	Vakit ayır! Ödememi istiyorum!
+4c83a5b7de326453	Onu yüzüstü bıraktın, Nathan... tam benim istediğim gibi oynadın.
+b0401af08ff7cc6a	Üzgünüm Nathan...
+5fb62981a007109d	O zaman yarın başlasın. Bu gece kutlama yapıyoruz.
+5b10283ada618055	Görev başarısız!
+aceffe7e9aecc0e9	Kaptansız Bir Gemi
+9ef6b1e83cff0683	Sea Haven'a Dönüş
+3396f28a4c5cb1f5	Denize Adam Düştü
+c680660316066b33	Defolup Gitsinler
+73f090d1d5f7fb1e	Karanlık Bir Gece
+e7a5b5f2031e9f1a	Çölde Bir Maden
+f9f993cd0fb10b5b	Arixo'ya Dönüş
+3413427a494cf834	Bir Çöl Serabı
+1bf576e714505cf5	Navajo'lara Bir Hediye
+83913adebc078062	Soloho ve Üç Sınav
+57573a8aed746a48	Madenin Gizemi
+ee18a1ffb1b6d814	Örümceğe Bir Sinek
+fa6cf514948bc68f	Chicago'da Brooklyn'i Bulmak
+ec27fc2aae33397c	Chicago'ya Dönüş
+df8921f75250d076	Hapisten Kaçış
+db5e37bc0e0e50e6	İntikam
+6ab71e422a0bf9b8	Örümcek Tehdidi
+316546c7483aa881	Kayıp Şehir
+3d10687ad94f5fc0	Güneş Çemberi'nin Bilmecesi
+c9669c85f8344065	İçerideki Karanlık
+c586be5cd0c518e5	Kaçış!
+8fc439f881b4e534	Rüzgârlı Şehir
+2485d4fd4c7af16e	Ertesi Sabah
+f4f4e9776f9f3922	Arenadan ayrılıyorsun...
+bd63e641d0ab5210	Görev alanından ayrılıyorsun...
+ef71e2ffcbe84f2b	Eyvah, uçağını onarmak için paran yok.
+45defb328cae2fcb	Uçağının onarıma ihtiyacı yok.
+2d7a1bb95a9c2954	Hedef başarısız!
+ce137ad992d65d5b	Kontrol noktası...
+4d6183c6efed87a4	Oyundan ayrıldın.
+2f4c4bfe422f2a9c	Kendini yok ettin.
+01aede5d6800b442	Düşman ateşiyle düşürüldün.
+4f62647ae6e6444e	Dost bir uçağı düşürdün.
+96a835643c64f79c	%s adlı oyuncuya ihanet ettin.
+e9caba15b49fa27f	Dost bir birimi yok ettin.
+7a9e3a0c21453d80	Bir düşman avcı uçağını düşürdün.
+b3772986895f9176	Bir düşman birimini yok ettin.
+b6edb837801710ea	%s yok edildi.
+bb19bc92e66fce19	%s düşürüldü.
+aa7cc10aaae6ddfe	%s tarafından düşürüldün.
+e60a12a7915ff10e	%s tarafından öldürüldün.
+0ef6e602a2936353	Devam etmek için ~[A]'ya bas.
+765f572c98cf1921	%s oyundan ayrıldı.
+b407b527e9ef82ed	~[X]ÇIKIŞ
+ccbd27975a34db0b	{P} ganimeti düşürdü.
+183a7435079cdc2a	{P} adlı oyuncunun kazanmak için 30 saniyesi var.
+2b962681a6fb8d2f	{P} adlı oyuncunun kazanmak için 15 saniyesi var.
+98074a6cd7c94dfb	{P} kazandı!
+d1fbf952ffbdd529	Ganimet {P} oyuncusunda.
+2a3e987d635b0abb	{P} kazanmak için üç düşürmeye daha ihtiyaç duyuyor.
+ad4e251f891c7d38	{P} kazanmak için bir düşürmeye daha ihtiyaç duyuyor.

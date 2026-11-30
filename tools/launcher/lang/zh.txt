@@ -1,0 +1,480 @@
+# Crimson Skies launcher: zh (Simplified Chinese). English<TAB>translation; \n is a new line. Machine-made: corrections welcome.
+Getting the AI upscaler from GitHub (once, about 60 MB)...	正在从 GitHub 获取 AI 放大器（仅一次，约 60 MB）...
+Real-ESRGAN's download isn't the published file (its checksum differs)	Real-ESRGAN 的下载文件与发布的不一致（校验值不同）
+Getting ncnn (the AI's graphics-card engine) from GitHub...	正在从 GitHub 获取 ncnn（AI 的显卡引擎）...
+ncnn's download isn't the published file (its checksum differs)	ncnn 的下载文件与发布的不一致（校验值不同）
+The AI upscaler could not be downloaded (	无法下载 AI 放大器（
+). The game will start without it.	）。游戏将在没有它的情况下启动。
+Your settings file is in use by another program (OneDrive or an antivirus?), so it was left as it is. Close that program, or wait a moment, and open the launcher again.	你的设置文件正被另一个程序占用（OneDrive 或杀毒软件？），因此保持原样未改。请关闭该程序或稍等片刻，然后重新打开启动器。
+Add the newest crash file (	添加最新的崩溃文件（
+)?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	）？\n\n它有助于查找崩溃原因，但它是游戏内存的快照：你的 Windows 用户名、电脑名称、网络地址以及游戏内存中的其他内容都在其中，无法像日志那样被去除。只有在你愿意分享这些内容时才选择“是”。
+Report a problem	报告问题
+These couldn't be read (another program had them open): 	以下文件无法读取（另一个程序正在使用）：
+Your report is ready:\n	报告已准备好：\n
+\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing was sent: attach it where you report the problem, and say what happened.	\n\n其中包含最新的日志、你的设置和这台电脑的描述，已去除你的用户名、电脑名称和网络地址。没有发送任何内容：请在报告问题的地方附上它，并说明发生了什么。
+The report couldn't be made: 	无法生成报告：
+There are no saves yet: they appear once the game has saved.	还没有存档：游戏保存后才会出现。
+Crimson Skies saves (the hdd folder), backed up 	Crimson Skies 存档（hdd 文件夹），由启动器备份于 
+ by the launcher. Restore them with Restore saves.	 。可用“恢复存档”还原。
+The game is running: a save it is writing right now could stop the backup. Back up anyway?	游戏正在运行：此刻正在写入的存档可能会使备份出错。仍要备份吗？
+Back up saves	备份存档
+The backup couldn't be made: 	无法完成备份：
+Close the game first.	请先关闭游戏。
+Restore saves	恢复存档
+Save backups (*.zip)|*.zip	存档备份 (*.zip)|*.zip
+Restore saves from a backup	从备份恢复存档
+this zip isn't a save backup made by the launcher	此 zip 不是启动器制作的存档备份
+this zip isn't a save backup	此 zip 不是存档备份
+this zip is far bigger than a save backup	此 zip 比存档备份大得多
+Saves restored from 	存档已恢复，来源：
+.\n\nThe saves you had are kept beside them (hdd-before-restore-...) and in Backups.	。\n\n你原有的存档保留在旁边（hdd-before-restore-...）以及 Backups 中。
+your saves are where they were	你的存档仍在原处
+your saves are in 	你的存档位于 
+ beside the game	 （在游戏旁边）
+The saves couldn't be restored: 	无法恢复存档：
+\n\nNothing was lost: 	\n\n没有丢失任何内容：
+The last update stopped before it finished, so it was undone: this is the version you had.	上次更新未完成就停止了，因此已撤销：这是你原来的版本。
+The last update stopped before it finished and couldn't all be undone yet (	上次更新未完成就停止了，且尚未完全撤销（
+). It will try again next time; the files it replaced are in _old-files.	）。下次会再试；被替换的文件在 _old-files 中。
+the download is empty	下载内容为空
+the download has a file outside the game folder	下载内容中有一个位于游戏文件夹之外的文件
+the download has a file name Windows can't hold: 	下载内容中有一个 Windows 无法使用的文件名：
+the download has the same file twice: 	下载内容中有同一个文件两次：
+7-Zip's unpacker didn't download as published (its checksum differs)	7-Zip 解压程序的下载与发布的不一致（校验值不同）
+7-Zip couldn't unpack it (	7-Zip 无法解压（
+the download has a link in it	下载内容中含有链接
+it stopped part way and couldn't all be put back yet (	它中途停止，尚未完全恢复（
+); the launcher finishes putting it back the next time it starts	）；启动器下次启动时会完成恢复
+Update	更新
+An earlier update isn't finished: start the launcher again and it will be undone first.	之前的更新尚未完成：请重新启动启动器，它会先撤销那次更新。
+Downloading...	正在下载...
+Installing...	正在安装...
+the download isn't the published file (its checksum differs)	下载文件与发布的不一致（校验值不同）
+The update couldn't be installed: 	无法安装更新：
+\n\nNothing changed: this is still the version you had.	\n\n没有任何改动：这仍是你原来的版本。
+Controller	手柄
+Vibration (%)	震动 (%)
+Controller rumble. 0 turns it off.	手柄震动。0 为关闭。
+Stick deadzone (%)	摇杆死区 (%)
+How far a stick must move before it counts. 0 leaves it to the game; raise it if your plane drifts.	摇杆需要移动多远才算数。0 表示交给游戏决定；如果你的飞机会自己偏移，请调高。
+Trigger sensitivity (%)	扳机灵敏度 (%)
+How far a trigger must be pulled to count. 0 leaves it to the game.	扳机需要按下多深才算数。0 表示交给游戏决定。
+Controller works in the background	后台时手柄仍可用
+Controllers still play the game while another window is in front.	当另一个窗口在前面时，手柄仍然可以操作游戏。
+Keyboard and mouse	键盘和鼠标
+Keyboard and mouse on	启用键盘和鼠标
+Play with the keyboard and mouse as well as a controller.	除手柄外也可以用键盘和鼠标游玩。
+Mouse sensitivity (%)	鼠标灵敏度 (%)
+How far a mouse movement steers while the left trigger's key is held (the mouse steers only then). 100 is the default.	按住左扳机对应的按键时，鼠标移动的转向幅度（只有这时鼠标才控制方向）。默认为 100。
+Invert mouse up/down	反转鼠标上下
+For mouse steering: moving the mouse forward points the nose down.	用鼠标操控时：把鼠标往前推会使机头向下。
+Mouse in the menus	菜单中的鼠标
+Wheel moves up and down, left click chooses, right click goes back.	滚轮上下移动，左键选择，右键返回。
+Picture	画面
+Brightness	亮度
+100 is the game's own picture. Higher lifts dark scenes.	100 为游戏原本的画面。数值越高，暗处越亮。
+Colour look	色彩风格
+Original: the game's colours. Film: richer contrast. Vivid: stronger colour. Dark fantasy: cooler and moodier. ] switches while playing.	原版：游戏原本的颜色。电影：对比更强。鲜艳：色彩更浓。黑暗奇幻：更冷、更有氛围。游戏中按 ] 切换。
+Look strength (%)	风格强度 (%)
+How strongly the colour look is applied.	色彩风格的应用程度。
+Sharpening	锐化
+Crisper picture. 0 is off. [ toggles it while playing.	画面更清晰。0 为关闭。游戏中按 [ 开关。
+Smooth menus and HUD	平滑菜单和 HUD
+Menu pictures, icons and text are upscaled smoothly instead of turning blocky.	菜单图片、图标和文字平滑放大，而不是变成方块。
+HDR (HDR screens with Windows HDR on)	HDR（HDR 屏幕且已开启 Windows HDR）
+Fire, sky and lights shine brighter on an HDR screen.	在 HDR 屏幕上，火焰、天空和灯光更加明亮。
+Cutscenes	过场动画
+Movie subtitles (from .srt files)	影片字幕（来自 .srt 文件）
+Subtitles for the film clips from .srt files in the subtitles folder.	使用 subtitles 文件夹中的 .srt 文件为影片片段显示字幕。
+Sharper cutscenes	更清晰的过场动画
+Sharpens the 640x480 movies before they are stretched. 0 is off.	在拉伸前锐化 640x480 的影片。0 为关闭。
+System link	System link
+Play with the US version (Japanese disc)	与美版一起玩（日版光盘）
+System link with players on the US disc. Everyone on the Japanese disc must turn it on. Chicken Pox and Gun Heist are played as Dogfight / Team Dogfight; don't pick the Badlands, Caverns or Lost Plateau maps (the US disc doesn't have them).	与使用美版光盘的玩家进行 System link。所有使用日版光盘的玩家都必须开启。Chicken Pox 和 Gun Heist 会以 Dogfight / Team Dogfight 进行；不要选择 Badlands、Caverns 或 Lost Plateau 地图（美版光盘没有这些地图）。
+Window and system	窗口和系统
+Sharper HUD, menus and text (AI)	更清晰的 HUD、菜单和文字（AI）
+Redraws the HUD, menus and text 4x sharper with Real-ESRGAN on your graphics card while you play. Each picture is done once, a moment after it first appears, and kept for next time.	游戏时用显卡上的 Real-ESRGAN 将 HUD、菜单和文字以 4 倍清晰度重新绘制。每张图片在首次出现后片刻处理一次，并保存供下次使用。
+Skip intro films	跳过开场影片
+Starts at the title screen, without the Microsoft Game Studios and FASA logo films.	直接从标题画面开始，不播放 Microsoft Game Studios 和 FASA 的标志影片。
+Pause when in the background	后台时暂停
+The game stops while another window is in front, and carries on when you come back.	当另一个窗口在前面时游戏暂停，回来后继续。
+Mute when in the background	后台时静音
+No sound while another window is in front.	当另一个窗口在前面时没有声音。
+Fast forward speed (hold F9)	快进速度（按住 F9）
+How many times faster the game runs while F9 is held.	按住 F9 时游戏运行速度的倍数。
+Help and saves	帮助和存档
+Open logs	打开日志
+Makes one zip with the newest logs, your settings and a description of this PC (your Windows user name taken out). Nothing is sent.	把最新的日志、你的设置和这台电脑的描述打包成一个 zip（已去除你的 Windows 用户名）。不会发送任何内容。
+No logs yet: they appear after the game has run once.	还没有日志：游戏运行一次后才会出现。
+Restore saves...	恢复存档...
+Zips your saves into the Backups folder.	把你的存档压缩到 Backups 文件夹中。
+Puts back saves from a backup. The saves you have now are zipped and kept first, so nothing is lost.	从备份中放回存档。你现有的存档会先被压缩保存，因此不会丢失任何内容。
+Check this PC	检查这台电脑
+Checks that the game and your game files are in place.	检查游戏和你的游戏文件是否就位。
+Desktop shortcut	桌面快捷方式
+Puts a Crimson Skies shortcut to this launcher on your desktop.	在桌面上放一个指向此启动器的 Crimson Skies 快捷方式。
+This product uses NVIDIA DLSS and AMD FSR. NVIDIA, NVIDIA RTX and DLSS are trademarks of NVIDIA Corporation. Button pictures by Kenney.	本产品使用 NVIDIA DLSS 和 AMD FSR。NVIDIA、NVIDIA RTX 和 DLSS 是 NVIDIA Corporation 的商标。按键图片由 Kenney 制作。
+Couldn't open a network port on this PC.	无法在这台电脑上打开网络端口。
+No answer from the free test servers: offline, or a VPN or firewall is in the way.	免费测试服务器没有回应：未联网，或被 VPN 或防火墙阻挡。
+Only one test server answered (internet address 	只有一台测试服务器回应（网络地址 
+). Try again in a moment.	）。请稍后再试。
+Your router gives each connection a new port (a strict router). Others can join you only with 'Open ports on my router automatically' working, ports 1000-1003 and 1016-1019 (UDP) opened by hand, or a VPN such as Radmin VPN.	你的路由器为每个连接分配新的端口（严格型路由器）。只有在“自动在路由器上打开端口”生效、手动打开 1000-1003 和 1016-1019 (UDP) 端口，或使用 Radmin VPN 等 VPN 时，其他人才能加入你。
+Good: your router keeps the game's ports. Friends can join with your code; if they can't see your game, swap codes both ways.	良好：你的路由器保持游戏的端口不变。朋友可以用你的代码加入；如果他们看不到你的游戏，请双方互换代码。
+OK: your router changes port numbers but keeps them steady. Swap codes both ways (Host: 'Friend's code'), and it should connect.	可以：你的路由器会改变端口号，但保持稳定。请双方互换代码（主机：“朋友的代码”），应该就能连接。
+ is a Public network in Windows, so its firewall hides your game from players on it. Make it Private: Windows Settings > Network & internet > 	 在 Windows 中是公用网络，因此其防火墙会让该网络上的玩家看不到你的游戏。请将其设为专用网络：Windows 设置 > 网络和 Internet > 
+ > Private network.	 > 专用网络。
+Windows Firewall blocks the game on this network (probably its first question was cancelled). Allow it: Windows Security > Firewall & network protection > Allow an app through firewall > Change settings, tick CrimsonSkies for Private and Public.	Windows 防火墙在此网络上阻止了游戏（可能是第一次询问时被取消了）。请允许它：Windows 安全中心 > 防火墙和网络保护 > 允许应用通过防火墙 > 更改设置，为 CrimsonSkies 勾选专用和公用。
+Windows will ask about the firewall the first time you host: choose Allow, with both Private and Public ticked.	你第一次主持游戏时 Windows 会询问防火墙：请选择允许，并勾选专用和公用。
+Host a game	主持游戏
+Your code: give it to your friend. Then press Host and pick System Link in the game's menu.	你的代码：把它给你的朋友。然后按“主持”，并在游戏菜单中选择 System Link。
+Copy	复制
+Host	主持
+Your internet address (search 'what is my IP' in a browser), to turn into a code.	你的网络地址（在浏览器中搜索“我的 IP”），用来生成代码。
+Your friends need the game's ports reachable: 'Open ports on my router automatically' does that on most routers.	你的朋友需要能访问游戏的端口：“自动在路由器上打开端口”在大多数路由器上可以做到。
+Couldn't find your internet address (offline, or a VPN?). Type it below to make a code:	找不到你的网络地址（未联网，或使用了 VPN？）。在下方输入它来生成代码：
+Automatic address finding is off. Type your internet address below to make a code:	自动查找地址已关闭。在下方输入你的网络地址来生成代码：
+Finding your internet address...	正在查找你的网络地址...
+Couldn't copy (another program has the clipboard): select the code and press Ctrl+C.	无法复制（另一个程序占用了剪贴板）：请选中代码并按 Ctrl+C。
+Friend's code, if they can't find your game	朋友的代码（如果他们找不到你的游戏）
+When a router doesn't open ports by itself, both players type in each other's code: the game then opens the way from both ends.	当路由器不会自行打开端口时，双方各自输入对方的代码：游戏就会从两端打通连接。
+Your friend's code doesn't look right: check each letter.	你朋友的代码看起来不对：请逐个字母检查。
+Join a friend	加入朋友
+Type the code your friend gave you, press Join, then pick System Link in the game's menu and choose their game. Not there? Give them your code (above) to type in too.	输入朋友给你的代码，按“加入”，然后在游戏菜单中选择 System Link 并选择他们的游戏。没有看到？把你的代码（上方）也给他们输入。
+Join	加入
+That code doesn't look right: check each letter with your friend.	这个代码看起来不对：请和朋友逐个字母核对。
+Find my internet address automatically (free public STUN, no account)	自动查找我的网络地址（免费公共 STUN，无需账户）
+Asks a free public server (Google or Cloudflare) what address it sees this PC at. Nothing is signed up for or stored. Off: type your address in yourself.	询问一台免费公共服务器（Google 或 Cloudflare）它看到的这台电脑的地址。不需要注册，也不保存任何内容。关闭时：请自己输入地址。
+Test connection	测试连接
+Asks two free public servers how your router passes the game's traffic, and checks Windows' network and firewall settings for the game (a few seconds; the game must be closed). Nothing is changed.	询问两台免费公共服务器你的路由器如何传递游戏的数据，并检查 Windows 的网络和防火墙设置（几秒钟；游戏必须已关闭）。不会更改任何内容。
+Testing...	正在测试...
+There's already a Crimson Skies shortcut on your desktop.	你的桌面上已经有 Crimson Skies 快捷方式了。
+This PC can't make shortcuts.	这台电脑无法创建快捷方式。
+Done: Crimson Skies is on your desktop.	完成：Crimson Skies 已在你的桌面上。
+The shortcut couldn't be made: 	无法创建快捷方式：
+ is missing. Unzip the whole release into one folder.	 缺失。请把整个发布包解压到同一个文件夹。
+Your game files are the 	你的游戏文件是 
+Japanese	日版
+US	美版
+ disc. Set Game version to match.	 光盘。请把“游戏版本”设为相同。
+This folder can't save settings. Move it somewhere like C:\Games.	这个文件夹无法保存设置。请把它移到例如 C:\Games 的地方。
+Everything's ready.	一切就绪。
+Before you play	开始游戏前
+dev build	开发版本
+Display	显示
+Graphics	图形
+View	视野
+Flight stick	飞行摇杆
+Controls	控制
+More	更多
+Game version	游戏版本
+Which copy of the game to play: the Japanese or the US / European disc. For system link everyone must pick the same one, unless the Japanese-disc players turn on 'Play with the US version' (the More page). The European disc is the same game as the US one.	要玩哪一份游戏：日版或美版／欧版光盘。进行 System link 时所有人必须选择同一个，除非使用日版光盘的玩家开启“与美版一起玩”（更多页面）。欧版光盘与美版是同一个游戏。
+Automatic (as Windows)	自动（跟随 Windows）
+Language	语言
+Aspect ratio	宽高比
+4:3 keeps the original picture with bars at the sides. Widescreen fits your screen's shape (16:9, 21:9 or wider) and shows more of the world at the sides.	4:3 保持原本的画面，两侧有黑边。宽屏适配你屏幕的形状（16:9、21:9 或更宽），两侧能看到更多世界。
+Resolution	分辨率
+The size of the picture. 'Screen's own size' matches your monitor.	画面的大小。“屏幕原生尺寸”与你的显示器一致。
+Display mode	显示模式
+Borderless fills the screen and Alt-Tabs instantly.	无边框会填满屏幕，并能瞬间 Alt-Tab 切换。
+Render scale	渲染比例
+Above 100% draws the game bigger then shrinks it: a much cleaner picture, costs speed.	高于 100% 时以更大尺寸绘制游戏再缩小：画面干净得多，但会降低速度。
+Anti-aliasing (MSAA)	抗锯齿 (MSAA)
+Smooths jagged edges.	使锯齿边缘平滑。
+SMAA edge smoothing	SMAA 边缘平滑
+Cheap extra edge smoothing, works with MSAA.	代价很小的额外边缘平滑，可与 MSAA 同时使用。
+Anisotropic filtering	各向异性过滤
+Keeps the ground, sea and runways sharp at an angle.	让倾斜角度看到的地面、海面和跑道保持清晰。
+Texture detail	纹理细节
+Sharp uses the most detailed texture levels at a distance. Original matches the Xbox.	清晰：远处也使用最精细的纹理层级。原版：与 Xbox 相同。
+Prevents tearing.	防止画面撕裂。
+Graphics API	图形 API
+Steam Deck / Linux / Mac: Direct3D 12 is the one tested there. Vulkan has every option but DLSS, FSR and frame generation.	Steam Deck / Linux / Mac：在那里测试过的是 Direct3D 12。Vulkan 拥有除 DLSS、FSR 和帧生成外的所有选项。
+Direct3D 12 has every option. Vulkan has every option but DLSS, FSR and frame generation.	Direct3D 12 拥有所有选项。Vulkan 拥有除 DLSS、FSR 和帧生成外的所有选项。
+Frame rate	帧率
+Higher is smoother at the same game speed. V-Sync caps it at your screen's refresh rate.	在相同游戏速度下，越高越流畅。V-Sync 会将其限制为你屏幕的刷新率。
+Field of view	视野范围
+How wide the camera sees. Original is the console's view; more shows more around you.	镜头能看到多宽。原版为主机的视角；更大则能看到周围更多。
+Draw distance	绘制距离
+How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.	世界向前绘制多远。越大越早看到远处的物体（更少突然出现），但会消耗一些性能。
+Off	关
+AMD FSR (any card)	AMD FSR（任何显卡）
+NVIDIA DLSS (RTX cards)	NVIDIA DLSS（RTX 显卡）
+NVIDIA DLSS (no RTX card found)	NVIDIA DLSS（未找到 RTX 显卡）
+Upscaler	超分辨率
+Draws the game smaller and rebuilds a sharp picture: faster, and smooths edges. Replaces Render scale and MSAA while on.	以较小尺寸绘制游戏并重建清晰画面：更快，并能平滑边缘。开启时取代渲染比例和 MSAA。
+ DLSS doesn't run on a Mac.	 DLSS 无法在 Mac 上运行。
+ DLSS needs an NVIDIA RTX card.	 DLSS 需要 NVIDIA RTX 显卡。
+Upscaler quality	超分辨率质量
+Native: full size, only smoothing. Quality is the best balance.	原生：完整尺寸，仅做平滑。质量：最佳平衡。
+Cutscene display	过场动画显示
+How the 640x480 movies fill a wide screen.	640x480 的影片如何填满宽屏。
+Frame rate counter	帧率计数器
+Shows FPS in the corner.	在角落显示 FPS。
+Settings that suit most PCs, at 60 frames a second.	适合大多数电脑的设置，每秒 60 帧。
+System link players	System link 玩家
+Other players' addresses for system link past your own network (Radmin VPN, NordVPN Meshnet, ZeroTier), comma separated. Empty: your local network only.	你自己网络以外的 System link 玩家地址（Radmin VPN、NordVPN Meshnet、ZeroTier），用逗号分隔。留空：仅限你的本地网络。
+Network adapter address	网络适配器地址
+This PC's address on the VPN used for system link. Empty picks Radmin VPN or Hamachi if present, else your normal network.	这台电脑在用于 System link 的 VPN 上的地址。留空时，若有 Radmin VPN 或 Hamachi 则自动选择，否则使用你的普通网络。
+Game's own (256 kbit/s)	游戏原本 (256 kbit/s)
+ kbit/s (set by hand)	 kbit/s（手动设置）
+Host upload	主机上传
+The game plans a match's traffic for 2003 home internet (256 kbit/s): with 15 or 16 players it sends to only 13 of them in full. 512 or more sends to them all. Only the host's setting counts; smaller matches don't change.	游戏按 2003 年的家庭网络 (256 kbit/s) 规划对战的数据量：15 或 16 名玩家时只能向其中 13 人完整发送。512 或更高可发送给所有人。只有主机的设置有效；较小的对战不受影响。
+None	无
+Axis 	轴 
+ The game numbers the axes from 1 (a HOTAS's separate throttle carries on the count); its log names each one as you first move it.	 游戏从 1 开始给轴编号（HOTAS 的独立油门会接着往下数）；第一次移动每个轴时，日志会记下它的名字。
+Play with a flight stick or HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) as well as a controller. It is found when you plug it in.	除手柄外也可以使用飞行摇杆或 HOTAS（Thrustmaster、Logitech、Saitek、VKB、Virpil...）。插上即可识别。
+Plays as	操控玩家
+Which player the stick flies for. With a controller on the same player, both work.	摇杆为哪位玩家飞行。若同一玩家也有手柄，两者都可以使用。
+Steer left / right	左右转向
+The stick's side to side axis (usually Axis 1).	摇杆的左右轴（通常为轴 1）。
+Steer up / down	上下转向
+The stick's forward and back axis (usually Axis 2).	摇杆的前后轴（通常为轴 2）。
+Roll	翻滚
+Rolls the plane, as the right stick does: a twist grip or rudder pedals.	像右摇杆一样让飞机翻滚：扭转握把或方向舵踏板。
+Throttle	油门
+The throttle lever: fly with it in the middle; pushed far forward it boosts, pulled far back it brakes.	油门杆：放在中间飞行；推到最前为加速，拉到最后为刹车。
+Invert up / down	反转上下
+Pushing the stick forward pulls the nose up instead of down.	把摇杆往前推会使机头向上而不是向下。
+The button on your controller that does this. As on the Xbox by default (the Xbox's Black and White buttons are the bumpers). The in-game menu changes the same setting.	你手柄上执行此操作的按键。默认与 Xbox 相同（Xbox 的黑键和白键对应肩键）。游戏内菜单会修改同一个设置。
+ONLINE PLAY	在线游戏
+Upscaler on: Render scale and MSAA are not used.	超分辨率已开启：不使用渲染比例和 MSAA。
+PLAY	开始游戏
+Online	在线
+Save	保存
+Exit	退出
+Saves your settings and closes the launcher.	保存你的设置并关闭启动器。
+Settings in use	设置正在使用中
+Settings not saved	设置未保存
+Saved	已保存
+Version 	版本 
+ is out (you have 	 已发布（你的版本是 
+). Your settings and saves stay as they are.	）。你的设置和存档保持不变。
+Settings	设置
+\n\nClose without saving your changes?	\n\n不保存更改就关闭？
+ was not found next to the launcher.	 在启动器旁边找不到。
+Original	原版
+Film	电影
+Vivid	鲜艳
+Dark fantasy	黑暗奇幻
+Japanese disc (v4)	日版光盘 (v4)
+US / European disc (v1)	美版／欧版光盘 (v1)
+4:3 (original)	4:3（原版）
+Widescreen (fills your screen)	宽屏（填满屏幕）
+Screen's own size	屏幕原生尺寸
+Borderless (recommended)	无边框（推荐）
+Fullscreen	全屏
+Windowed	窗口
+100% (native)	100%（原生）
+200% (supersampling)	200%（超采样）
+300% (supersampling)	300%（超采样）
+On	开
+Sharp (PC)	清晰 (PC)
+High	高
+Original (console softness)	原版（主机的柔和感）
+30 (original)	30（原版）
+No limit	不限制
+100% (original)	100%（原版）
+Native (DLAA / FSR AA)	原生 (DLAA / FSR AA)
+Quality	质量
+Balanced	平衡
+Performance	性能
+Ultra performance	超级性能
+Small zoom (recommended)	小幅放大（推荐）
+Fit	适应
+Stretch	拉伸
+Player 1	玩家 1
+Player 2	玩家 2
+Player 3	玩家 3
+Player 4	玩家 4
+Left stick click	按下左摇杆
+Right stick click	按下右摇杆
+Nothing	无
+Yes	是
+No	否
+OK	确定
+This is a fan-made recompilation of Crimson Skies: High Road to Revenge. It is not made, endorsed or supported by Microsoft, FASA or anyone who owns the game.	这是由粉丝制作的 Crimson Skies: High Road to Revenge 重编译版本。它并非由 Microsoft、FASA 或任何拥有该游戏的人制作、认可或支持。
+It comes with no game files: you play it with files from a copy of the game you own.	它不含任何游戏文件：你需要使用自己拥有的游戏副本中的文件来游玩。
+Accept to use the launcher. Decline closes it.	接受后即可使用启动器。拒绝会关闭它。
+Before you start	开始之前
+Don't show this again	不再显示
+Accept	接受
+Decline	拒绝
+ h 	 小时 
+ min	 分钟
+Add a mod (.zip)...	添加 Mod (.zip)...
+As on the Xbox: 4:3, 30 frames a second, the console's textures.	与 Xbox 相同：4:3，每秒 30 帧，主机的纹理。
+Clear shaders	清除着色器
+Down	下移
+For a strong graphics card: drawn at twice the size, no frame limit (V-Sync caps it), the most draw distance.	适合强劲的显卡：以两倍尺寸绘制，不限帧率（由 V-Sync 限制），最远绘制距离。
+If the picture looks wrong after a driver update: sets the saved shaders aside (in _old-files) so the game makes them again.	如果更新驱动后画面看起来不对：把已保存的着色器移到一旁（_old-files 中），让游戏重新生成。
+Mod (*.zip)	Mod (*.zip)
+Mods	Mod
+Open mods folder	打开 Mod 文件夹
+Played	已游玩
+Preset	预设
+Sharper and smoother: 120 frames a second, 4x MSAA, sharp textures, more draw distance.	更清晰、更流畅：每秒 120 帧，4x MSAA，清晰纹理，更远的绘制距离。
+The mod could not be added: 	无法添加 Mod：
+The saved shaders were moved to _old-files. The game makes them again as you play, so the first minutes may stutter a little.	已保存的着色器已移到 _old-files。游戏会在游玩时重新生成，因此开始几分钟可能会有些卡顿。
+The shaders could not be moved: 	无法移动着色器：
+There are no saved shaders to clear.	没有可清除的已保存着色器。
+Ticked mods are used, in this order: one lower in the list wins over one above it. A mod is laid out like the game's files; the game's own files are never changed.	勾选的 Mod 会按此顺序使用：列表中靠下的会覆盖靠上的。Mod 的结构与游戏文件相同；游戏本身的文件永远不会被更改。
+Ultra	极致
+Unpacks a mod's .zip into the mods folder and ticks it. Programs in it are never used.	把 Mod 的 .zip 解压到 mods 文件夹并勾选它。其中的程序永远不会被使用。
+Up	上移
+Gameplay	游戏玩法
+Invincible	无敌
+Your plane takes no damage (the game's own cheat). Single player only.	你的飞机不会受到伤害（游戏自带的作弊）。仅限单人游戏。
+Super guns	超级机枪
+Your guns do far more damage (the game's own cheat). Single player only.	你的机枪伤害大大提高（游戏自带的作弊）。仅限单人游戏。
+All planes	所有飞机
+Every plane can be chosen (the game's own cheat). Single player only.	可以选择所有飞机（游戏自带的作弊）。仅限单人游戏。
+Ultra Hard difficulty	超难难度
+Ultra Hard can be chosen for a new pilot (the game's own cheat).	新飞行员可以选择超难难度（游戏自带的作弊）。
+Damage taken (%)	受到的伤害 (%)
+How much damage your plane takes: 100 is the game's own, lower is easier. Single player only.	你的飞机受到多少伤害：100 为游戏原本的数值，越低越容易。仅限单人游戏。
+Damage to others (%)	对他人的伤害 (%)
+How much damage the other planes take: 100 is the game's own, higher is easier. Single player only.	其他飞机受到多少伤害：100 为游戏原本的数值，越高越容易。仅限单人游戏。
+). The log says more.	）。日志中有更多信息。
+, by 	，作者 
+Chosen for this PC: 	为这台电脑选择：
+Every release's notes, from this project's GitHub page.	每个版本的更新说明，来自本项目的 GitHub 页面。
+For making texture packs: every picture the game uses is saved as a PNG in textures\dump as you play.	用于制作纹理包：游玩时，游戏使用的每张图片都会以 PNG 保存在 textures\dump 中。
+For this PC	适合这台电脑
+Graphics card not found	未找到显卡
+HUD on wide screens	宽屏上的 HUD
+At the edges	在屏幕边缘
+In the middle (4:3)	在中间 (4:3)
+Needs: 	需要：
+Picks one of the others from your graphics card's memory and your screen.	根据你的显卡显存和屏幕选择其他预设之一。
+Save game textures	保存游戏纹理
+The game closed	游戏已关闭
+The game closed unexpectedly (it crashed). A crash report was saved: "Report a problem" on the More page puts it with the logs in one zip to send.	游戏意外关闭（崩溃）。已保存崩溃报告：在“更多”页面点击“报告问题”，会把它和日志一起打包成一个 zip 以便发送。
+The game closed without saying why (it may have been stopped from outside, or crashed without a report).	游戏在没有说明原因的情况下关闭了（可能被外部停止，或崩溃但未生成报告）。
+The game stopped with an error (code 	游戏因错误停止（代码 
+The release notes couldn't be fetched (no internet, or no release yet). They are on the project's GitHub page.	无法获取更新说明（没有网络，或尚无发布版本）。它们在本项目的 GitHub 页面上。
+What's new	新内容
+With widescreen on: the gauge and the radar at the screen's edges, or kept where they are in the original 4:3 picture.	开启宽屏时：仪表和雷达位于屏幕边缘，或保持在原本 4:3 画面中的位置。
+\n\nOpen the log folder?	\n\n打开日志文件夹？
+A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is pulled.	PlayStation 5 手柄的扳机会产生反馈：左扳机持续阻力，右扳机在按下时震动。
+Different mods	Mod 不同
+DualSense adaptive triggers	DualSense 自适应扳机
+Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one (with a recent driver). Direct3D 12 only.	减少操作与画面之间的延迟：NVIDIA 显卡使用 NVIDIA Reflex，AMD 显卡使用 AMD Anti-Lag 2（需要较新的驱动）。仅限 Direct3D 12。
+Low latency	低延迟
+Your friend's game uses different mods from yours (the mods ticked on the More page). Playing together may go wrong: both of you need the same mods.\n\nJoin anyway?	你朋友的游戏使用的 Mod 与你的不同（在“更多”页面勾选的 Mod）。一起游玩可能会出问题：你们双方需要相同的 Mod。\n\n仍要加入？
+40 (Steam Deck)	40 (Steam Deck)
+1280 x 800 (Steam Deck)	1280 x 800 (Steam Deck)
+Unpack it first, then drop the folder or the .iso.	请先解压，然后拖入文件夹或 .iso。
+That isn't Crimson Skies: no default.xbe with its title ID was found.	这不是 Crimson Skies：没有找到带有其标题 ID 的 default.xbe。
+Not enough free space here: the game needs 	这里的可用空间不足：游戏需要 
+There's already a game in 	已经有一个游戏在 
+. Replace it? The old files are moved to _old-files.	。要替换它吗？旧文件会被移到 _old-files。
+Copying your game files...	正在复制你的游戏文件...
+The game files could not be copied: 	无法复制游戏文件：
+The Japanese disc is installed.	已安装日版光盘。
+The US disc is installed.	已安装美版光盘。
+The European disc is installed (it plays as the US version).	已安装欧版光盘（按美版运行）。
+No game files. Drag your disc's folder or .iso onto this window.	没有游戏文件。请把光盘的文件夹或 .iso 拖到此窗口上。
+Xbox impulse triggers	Xbox 脉冲扳机
+An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled. Works where Windows lets games use the trigger motors; on other connections nothing happens.	Xbox One 或 Xbox Series 手柄的右扳机在按下时会震动。仅在 Windows 允许游戏使用扳机马达时有效；其他连接方式下没有反应。
+Cancel	取消
+Copying stopped. Nothing was changed.	复制已停止。没有任何改动。
+Nothing was changed.	没有任何改动。
+That game is already in its folder.	该游戏已经在它的文件夹中了。
+The game could not be started: 	无法启动游戏：
+ncnn's download has no ncnn.dll	ncnn 的下载中没有 ncnn.dll
+Drop the game's own folder or .iso, not a folder that holds the launcher.	请拖入游戏本身的文件夹或 .iso，而不是包含启动器的文件夹。
+The AI upscaler needs Microsoft's Visual C++ runtime, which isn't on this PC. Open Microsoft's download? The game starts without the AI upscaler until it is installed.	AI 放大器需要 Microsoft 的 Visual C++ 运行库，但这台电脑上没有。要打开 Microsoft 的下载页面吗？在安装之前，游戏将在没有 AI 放大器的情况下启动。
+Keyboard player	键盘玩家
+Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in split screen while another uses a controller.	键盘和鼠标操控哪位玩家。设为玩家 2 时，分屏中一人用键盘，另一人用手柄。
+Click, then press the key or mouse button for this (click again for the left mouse button). Click elsewhere to leave it as it was.	点击，然后按下此操作要用的按键或鼠标键（再次点击则为鼠标左键）。点击别处则保持原样。
+(none)	（无）
+Press a key or mouse button...	请按下按键或鼠标键...
+Reset to defaults	恢复默认
+Steer: stick forward	转向：摇杆向前
+Steer: stick back	转向：摇杆向后
+Steer: left	转向：左
+Steer: right	转向：右
+Steer gently (hold)	轻柔转向（按住）
+Use / accept (A)	使用 / 确认 (A)
+Brake (B)	刹车 (B)
+Steal a plane (X)	抢夺飞机 (X)
+Turbo boost (Y)	涡轮加速 (Y)
+Camera lock (Black)	镜头锁定 (Black)
+Broadcast, online (White)	广播，在线 (White)
+Fire secondary weapon (LT)	发射副武器 (LT)
+Fire guns (RT)	机枪射击 (RT)
+Pause menu (Start)	暂停菜单 (Start)
+Back (Back)	返回 (Back)
+Stunts: right stick click	特技：按下右摇杆
+View / menus: up	视角 / 菜单：上
+View / menus: down	视角 / 菜单：下
+View / menus: left	视角 / 菜单：左
+View / menus: right	视角 / 菜单：右
+Right stick up (stunts)	右摇杆向上（特技）
+Right stick down (stunts)	右摇杆向下（特技）
+Roll left	向左翻滚
+Roll right	向右翻滚
+Automatic	自动
+Cross	叉
+Circle	圆
+Square	方
+Triangle	三角
+L stick click	按下 L 摇杆
+R stick click	按下 R 摇杆
+Button pictures	按键图片
+The game's own	游戏原本的
+The buttons shown as on your controller, here and in the game (the in-game menu has the same setting). Automatic: as the controller plugged in, PlayStation's for a Sony one, Nintendo's for a Nintendo one, Xbox's for any other.	按键按你手柄上的样子显示，在这里和游戏中都是（游戏内菜单有相同的设置）。自动：按插入的手柄决定，Sony 手柄显示 PlayStation 的，Nintendo 手柄显示 Nintendo 的，其他显示 Xbox 的。
+ DLSS isn't available under Proton or Wine: choose FSR.	 在 Proton 或 Wine 下无法使用 DLSS：请选择 FSR。
+ is also set for 	 也已设置给 
+. Both actions now use it; change one of them if that isn't wanted.	。现在两个操作都使用它；如果不需要这样，请修改其中一个。
+: rename it back to 	：请把它改回 
+Black	黑键
+For a game started here (Host or Join) only: asks your router (UPnP) to let your friends' games reach yours, and closes it again when the game ends. Single player opens nothing.	仅限从这里启动的游戏（主持或加入）：请求你的路由器 (UPnP) 让朋友的游戏连接到你的游戏，游戏结束时再关闭。单人游戏不会打开任何端口。
+NVIDIA DLSS (not under Proton: FSR is used)	NVIDIA DLSS（Proton 下不可用：使用 FSR）
+Open ports on my router automatically	自动在路由器上打开端口
+The game folder is now named 	游戏文件夹现在的名字是 
+The launcher's language. The game uses it too where it can: its menus, mission text and subtitles.	启动器的语言。游戏在可能的地方也会使用它：菜单、任务文字和字幕。
+White	白键
+ (build 	 （版本 
+An unfinished copy is in the way and couldn't be moved: 	有一个未完成的副本挡在那里，且无法移动：
+The unfinished copy is in _old-files (delete it there to free the space).	未完成的副本在 _old-files 中（在那里删除即可释放空间）。
+Windows 11	Windows 11
+Windows 10	Windows 10
+512 kbit/s	512 kbit/s
+1 Mbit/s	1 Mbit/s
+2 Mbit/s	2 Mbit/s
+Frame generation (experimental)	帧生成（实验性）
+Shows made-up frames between the game's own, for smoother motion: FSR's on any card, DLSS's on an RTX 40 or 50 (3x and 4x on an RTX 50 only). Adds a little control delay. Direct3D 12 only; needs the Upscaler set to FSR or DLSS.	在游戏自己的帧之间显示生成的帧，让动作更流畅：FSR 的适用于任何显卡，DLSS 的需要 RTX 40 或 50（3x 和 4x 仅限 RTX 50）。会给操作增加少许延迟。仅限 Direct3D 12；需将放大器设为 FSR 或 DLSS。
+DLSS model	DLSS 模型
+Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.	由哪个 DLSS 模型绘制画面。默认由 NVIDIA 为每个质量模式选择（可能随驱动更新而改变）。K 综合最好；L 和 M 更锐利、更稳定，但更慢。仅在开启 DLSS 时有效；实验性。
+Default (NVIDIA's choice)	默认（NVIDIA 的选择）
+K: best all-round (transformer)	K：综合最佳（Transformer）
+J: like K, less ghosting, more flicker	J：类似 K，拖影更少，闪烁更多
+M: sharper, close to K's speed	M：更锐利，速度接近 K
+L: sharpest and steadiest, slowest	L：最锐利、最稳定，最慢
+Colour-blind help	色盲辅助
+Shifts the colours your eyes mix up towards ones they tell apart, for red-weak (protanopia), green-weak (deuteranopia) or blue-weak (tritanopia) colour vision.	把你的眼睛容易混淆的颜色移向能分辨的颜色，适用于红色弱（红色盲）、绿色弱（绿色盲）或蓝色弱（蓝色盲）的色觉。
+Red-weak (protanopia)	红色弱（红色盲）
+Green-weak (deuteranopia)	绿色弱（绿色盲）
+Blue-weak (tritanopia)	蓝色弱（蓝色盲）
+Tilt to steer	倾斜操控
+Tilting a controller with motion sensors (DualSense, DualShock 4, Switch Pro, Joy-Con) steers like the left stick. However you hold it when this turns on is the centre; Back + left stick click centres it again. On a Steam Deck, set up its gyro in Steam Input instead. Experimental.	倾斜带体感传感器的手柄（DualSense、DualShock 4、Switch Pro、Joy-Con）可像左摇杆一样操控。开启时的握持方式即为中心；按 Back + 左摇杆按下重新校准中心。在 Steam Deck 上，请改用 Steam 输入设置陀螺仪。实验性。
+Tilt range	倾斜范围
+How far you tilt, in degrees, for a full push of the stick. Smaller is more sensitive.	摇杆推到底需要倾斜多少度。越小越灵敏。
+Sound	声音
+Sound output	声音输出
+Stereo, or 5.1 surround for surround speakers or a receiver: the game's sounds come from all around, as on the Xbox with Dolby Digital. Takes effect at the next start. Experimental.	立体声，或用于环绕音箱或功放的 5.1 环绕声：游戏的声音来自四面八方，如同 Xbox 上的杜比数字。下次启动时生效。实验性。
+Stereo	立体声
+5.1 surround (experimental)	5.1 环绕声（实验性）
+Add to Steam	添加到 Steam
+Adds Crimson Skies to your Steam library, so it starts from Steam (and a Steam Deck's Game Mode). Close Steam first.	把 Crimson Skies 添加到你的 Steam 库，从 Steam（以及 Steam Deck 的游戏模式）启动。请先关闭 Steam。
+Close Steam first: it rewrites its list of games as it closes, which would undo this.	请先关闭 Steam：它在关闭时会重写游戏列表，这会撤销本次添加。
+Steam wasn't found on this PC.	在这台电脑上没有找到 Steam。
+Crimson Skies is in your Steam library already.	Crimson Skies 已经在你的 Steam 库中。
+Added to Steam. Start Steam to find it in your library.	已添加到 Steam。启动 Steam 即可在库中找到它。
+ In its Properties, under Compatibility, choose Proton.	 在其属性的“兼容性”中选择 Proton。
+Steam's list of games couldn't be read, so nothing was changed: 	无法读取 Steam 的游戏列表，因此没有做任何改动：
+Couldn't add to Steam: 	无法添加到 Steam：
+Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam 已关闭了吗？它在关闭时会重写游戏列表，这会撤销本次添加。
+Slow motion	慢动作
+Single player missions run slower (the game's own slow motion). Experimental.	单人游戏任务运行得更慢（游戏自带的慢动作）。实验性。

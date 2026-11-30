@@ -1,0 +1,531 @@
+diff --git a/sdk/runtime/app/achievements.cpp b/sdk/runtime/app/achievements.cpp
+index 918a38c..159ec19 100644
+--- a/sdk/runtime/app/achievements.cpp
++++ b/sdk/runtime/app/achievements.cpp
+@@ -37,6 +37,7 @@ namespace {
+ 
+ std::mutex g_lock;
+ bool g_loaded = false;
++bool g_unreadable = false;  // (review 2026-11-27) the file is there but couldn't be read: never written over this session
+ std::map<std::string, std::string> g_unlocked;  // id -> when
+ std::map<std::string, uint64_t> g_counters;
+ struct Toast {
+@@ -63,6 +64,7 @@ const Def* Find(const std::string& id) {
+ 
+ // lock held
+ void Save() {
++    if (g_unreadable) return;
+     std::error_code ec;
+     std::filesystem::create_directories(File().parent_path(), ec);
+     std::filesystem::path tmp = File();
+@@ -100,6 +102,14 @@ void Load() {
+     if (g_loaded) return;
+     g_loaded = true;
+     std::ifstream in(File());
++    {
++        std::error_code ec;
++        if (!in && std::filesystem::exists(File(), ec)) {
++            // held by a sync tool or an antivirus: read as empty it would be saved back empty, the player's unlocks gone
++            g_unreadable = true;
++            LOGW("achievements: %s could not be read; it is left as it is this session", File().string().c_str());
++        }
++    }
+     std::string line, section;
+     while (std::getline(in, line)) {
+         line = Trim(line);
+diff --git a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+index abd4665..dd8a9f3 100644
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -55,6 +55,7 @@ LONG WINAPI WriteCrashDump(EXCEPTION_POINTERS* e) {
+         logx::Flush();
+         TerminateProcess(GetCurrentProcess(), 0);
+     }
++    input::ReleaseAtCrash();  // (review 2026-11-27) no controller left rumbling
+     // the dump holds no guest memory: the guest registers and return addresses go to the log
+     if (kernel::Thread* t = kernel::Current(); e && t && t->ctx) {
+         auto* r = e->ExceptionRecord;
+@@ -329,6 +330,7 @@ void Fail(int code, const std::wstring& message) {
+     g_exiting_with = code;   // only now (after the box): the renderer's teardown then doesn't wait for a thread the exit ends
+     ach::Flush();
+     input::Release();
++    std::fflush(nullptr);  // (review 2026-11-27, as kernel::Shutdown)
+     // ncnn too, as kernel::Shutdown (review 2026-11-26: an error with the live HUD upscaler on crashed at exit)
+     if (GetModuleHandleW(L"sl.interposer.dll") || GetModuleHandleW(L"ncnn.dll")) TerminateProcess(GetCurrentProcess(), UINT(code));
+     ExitProcess(UINT(code));
+diff --git a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+index ea70731..88904ef 100644
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -711,11 +711,11 @@ int Style(int port) {
+ // trigger motors stopped
+ // (review 2026-11-26: every pad's motors stopped whatever the settings - the game's own rumble runs until told
+ // otherwise, and the process may end without closing the pads; what was sent decides, not today's setting)
+-void Release() {
+-    if (!g_sdl) return;
+-    std::lock_guard lock(g_lock);
+-    if (g_released) return;
+-    g_released = true;
++namespace {
++// lock held
++void StopAll() {
++    if (g_released) return;
++    g_released = true;
+     for (int i = 0; i < 4; i++) {
+         SDL_Gamepad* p = g_pads[i];
+         if (!p) continue;
+@@ -725,5 +725,19 @@ void Release() {
+         g_buzzing[i] = false;
+     }
+ }
++}  // namespace
++
++void Release() {
++    if (!g_sdl) return;
++    std::lock_guard lock(g_lock);
++    StopAll();
++}
++
++// (review 2026-11-27: a crash left the pads rumbling, and DualSense effects on)
++void ReleaseAtCrash() {
++    if (!g_sdl) return;
++    std::unique_lock lock(g_lock, std::try_to_lock);
++    if (lock.owns_lock()) StopAll();
++}
+ 
+ }  // namespace input
+diff --git a/sdk/runtime/core/input.h b/sdk/runtime/core/input.h
+index 09b0bcd..3362d3c 100644
+--- a/sdk/runtime/core/input.h
++++ b/sdk/runtime/core/input.h
+@@ -25,6 +25,7 @@ Pad Raw(int port);
+ bool Connected(int port);
+ void Rumble(int port, uint16_t left, uint16_t right);
+ void Release();  // as the game ends: a DualSense's adaptive triggers turned off
++void ReleaseAtCrash();  // the same from the crash handler: skipped if the input lock is held (the crashed thread may hold it)
+ // the kind of controller on that port, for button pictures: 0 none or Xbox-like, 1 PlayStation, 2 Nintendo
+ int Style(int port);
+ // the button pictures to show now ([input] button_prompts; auto follows player 1's controller): 0 the game's own
+diff --git a/sdk/runtime/core/settings_file.cpp b/sdk/runtime/core/settings_file.cpp
+index 7a3def9..44e7f83 100644
+--- a/sdk/runtime/core/settings_file.cpp
++++ b/sdk/runtime/core/settings_file.cpp
+@@ -1,6 +1,8 @@
+ #include "core/settings_file.h"
+ 
+ #include <algorithm>
++#include <cctype>
++#include <cstdio>
+ #include <cmath>
+ #include <cstdio>
+ #include <cstring>
+@@ -200,19 +202,39 @@ std::string Text(const std::vector<Desc>& list, const std::string& previous) {
+         if (d.old_key) old_keys.insert(d.old_key);
+         if (std::find(sections.begin(), sections.end(), d.section) == sections.end()) sections.push_back(d.section);
+     }
++    // (review 2026-11-27) a key or section name TOML can't take bare ("my key", "a.b", non-ASCII) is written quoted, as
++    // it was read: written bare, the next start couldn't read the file
++    auto key_text = [](const std::string& k) {
++        bool bare = !k.empty();
++        for (unsigned char c : k)
++            if (!(std::isalnum(c) || c == '_' || c == '-')) bare = false;
++        if (bare) return k;
++        std::string q = "\"";
++        for (unsigned char c : k) {
++            if (c == '"' || c == '\\') q += '\\';
++            if (c < 0x20) {
++                char b[8];
++                std::snprintf(b, sizeof(b), "\\u%04X", c);
++                q += b;
++                continue;
++            }
++            q += char(c);
++        }
++        return q + "\"";
++    };
+     std::string out;
+     // top-level keys nobody describes stay at the top; an older file's keys go, their values now live in sections
+     for (auto& [k, v] : old) {
+         std::string key(k.str());
+         if (v.is_table() || old_keys.count(key)) continue;
+-        out += key + " = " + NodeText(v) + "\n";
++        out += key_text(key) + " = " + NodeText(v) + "\n";
+     }
+     if (!out.empty()) out += "\n";
+     auto unknown = [&](const std::string& section) {
+         std::string s;
+         if (auto tbl = old[section].as_table())
+             for (auto& [k, v] : *tbl)
+-                if (!known.count(section + "." + std::string(k.str()))) s += std::string(k.str()) + " = " + NodeText(v) + "\n";
++                if (!known.count(section + "." + std::string(k.str()))) s += key_text(std::string(k.str())) + " = " + NodeText(v) + "\n";
+         return s;
+     };
+     for (size_t i = 0; i < sections.size(); i++) {
+@@ -225,7 +247,7 @@ std::string Text(const std::vector<Desc>& list, const std::string& previous) {
+     for (auto& [k, v] : old) {
+         std::string section(k.str());
+         if (!v.is_table() || std::find(sections.begin(), sections.end(), section) != sections.end()) continue;
+-        out += "\n[" + section + "]\n" + unknown(section);
++        out += "\n[" + key_text(section) + "]\n" + unknown(section);
+     }
+     return out;
+ }
+diff --git a/sdk/runtime/kernel/boot.cpp b/sdk/runtime/kernel/boot.cpp
+index 7225c0a..1df5280 100644
+--- a/sdk/runtime/kernel/boot.cpp
++++ b/sdk/runtime/kernel/boot.cpp
+@@ -166,6 +166,7 @@ std::wstring HandoverEvent(unsigned long process) {
+ void Relaunch(const char* exe) {
+     ach::Flush();
+     input::Release();
++    std::fflush(nullptr);  // (review 2026-11-27, as Shutdown)
+     logx::Flush();
+ #ifdef _WIN32
+     wchar_t self[MAX_PATH];
+@@ -213,6 +214,9 @@ void Shutdown(int code) {
+     TidyHardDisk();
+     ach::Flush();   // the game's own quit comes here, not through the window's close (review 2026-11-26)
+     input::Release();
++    // (review 2026-11-27) what the game wrote but the C library still holds goes to disk: TerminateProcess and _Exit don't flush,
++    // and a save being written at quit was left empty or cut short
++    std::fflush(nullptr);
+     LOGR("Exit (%d)", code);
+     logx::Flush();
+ #ifdef _WIN32
+diff --git a/sdk/runtime/kernel/crypto.cpp b/sdk/runtime/kernel/crypto.cpp
+index 6419fa7..0915d41 100644
+--- a/sdk/runtime/kernel/crypto.cpp
++++ b/sdk/runtime/kernel/crypto.cpp
+@@ -110,6 +110,11 @@ void Hmac(const uint8_t* key, size_t key_len, const uint8_t* a, size_t a_len, co
+ 
+ void Rc4Key(void* ks, const uint8_t* key, size_t len) {
+     auto* s = static_cast<uint8_t*>(ks);
++    static const uint8_t zero = 0;
++    if (!len) {  // (review 2026-11-27) an empty key divided by zero
++        key = &zero;
++        len = 1;
++    }
+     for (int i = 0; i < 256; i++) s[i] = uint8_t(i);
+     uint8_t j = 0;
+     for (int i = 0; i < 256; i++) {
+diff --git a/sdk/runtime/kernel/disc.cpp b/sdk/runtime/kernel/disc.cpp
+index 56d18a8..bcb0896 100644
+--- a/sdk/runtime/kernel/disc.cpp
++++ b/sdk/runtime/kernel/disc.cpp
+@@ -3,6 +3,8 @@
+ #include <algorithm>
+ #include <cctype>
+ #include <condition_variable>
++#include <cstdio>
++#include <filesystem>
+ #include <cstring>
+ #include <deque>
+ #include <mutex>
+@@ -16,6 +18,8 @@
+ #define NOMINMAX
+ #endif
+ #include <windows.h>
++#include <fcntl.h>
++#include <io.h>
+ #else
+ #include <fcntl.h>
+ #include <unistd.h>
+@@ -23,6 +27,30 @@
+ 
+ namespace kernel {
+ 
++// a host file opened as fopen would, but on Windows also letting another handle rename or delete it (review 2026-11-27: XAPI's
++// MoveFile opens the file, then renames it by handle; fopen's handle refused that, so the rename always failed)
++FILE* HostOpen(const std::filesystem::path& path, const char* mode) {
++#ifdef _WIN32
++    const std::string m(mode);
++    const bool write = m.find('+') != std::string::npos || m[0] == 'w';
++    DWORD access = GENERIC_READ | (write ? GENERIC_WRITE : 0);
++    DWORD create = m[0] == 'w' ? CREATE_ALWAYS : OPEN_EXISTING;
++    HANDLE h = CreateFileW(path.c_str(), access, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, create,
++                           FILE_ATTRIBUTE_NORMAL, nullptr);
++    if (h == INVALID_HANDLE_VALUE) return nullptr;
++    int fd = _open_osfhandle(intptr_t(h), (write ? 0 : _O_RDONLY) | _O_BINARY);
++    if (fd < 0) {
++        CloseHandle(h);
++        return nullptr;
++    }
++    FILE* f = _fdopen(fd, mode);
++    if (!f) _close(fd);
++    return f;
++#else
++    return std::fopen(path.c_str(), mode);
++#endif
++}
++
+ namespace {
+ 
+ constexpr uint32_t kSector = 2048;
+@@ -141,7 +169,13 @@ Disc::~Disc() {
+ // each read carries its own position, so threads reading at once do not queue on one handle
+ uint32_t Disc::ReadAt(uint64_t at, void* out, uint32_t len) const {
+ #ifdef _WIN32
+-    thread_local HANDLE event = CreateEventW(nullptr, TRUE, FALSE, nullptr);
++    // one per reading thread, closed as that thread ends (review 2026-11-27: it was never closed)
++    struct Event {
++        HANDLE h = CreateEventW(nullptr, TRUE, FALSE, nullptr);
++        ~Event() { if (h) CloseHandle(h); }
++    };
++    thread_local Event ev;
++    HANDLE event = ev.h;
+     OVERLAPPED o{};
+     o.Offset = DWORD(at);
+     o.OffsetHigh = DWORD(at >> 32);
+diff --git a/sdk/runtime/kernel/files.cpp b/sdk/runtime/kernel/files.cpp
+index 9cdc8e0..39e38a7 100644
+--- a/sdk/runtime/kernel/files.cpp
++++ b/sdk/runtime/kernel/files.cpp
+@@ -15,6 +15,8 @@ namespace fs = std::filesystem;
+ 
+ namespace kernel {
+ 
++FILE* HostOpen(const fs::path& path, const char* mode);  // disc.cpp
++
+ namespace {
+ 
+ std::mutex g_links_lock;
+@@ -41,12 +43,17 @@ std::string Normalize(std::string p) {
+ // host lookup that ignores case on file systems that do not
+ fs::path MatchCase(const fs::path& dir, const std::vector<std::string>& parts) {
+     fs::path cur = dir;
++    size_t depth = 0;  // (review 2026-11-27) a ".." never climbs above dir: the drive's root folder stays its top, as on the console
+     for (auto& part : parts) {
+         if (part.empty() || part == ".") continue;
+         if (part == "..") {
+-            cur = cur.parent_path();
++            if (depth) {
++                cur = cur.parent_path();
++                depth--;
++            }
+             continue;
+         }
++        depth++;
+         fs::path direct = cur / part;
+         std::error_code ec;
+         if (fs::exists(direct, ec)) {
+@@ -477,8 +484,8 @@ KERNEL_EXPORT(190, NtCreateFile, 9) {
+         IoStatus(iosb, kObjectPathNotFound, 0);
+         return kObjectPathNotFound;
+     }
+-    FILE* fp = std::fopen(host.c_str(), mode);
+-    if (!fp && std::string(mode) == "r+b") fp = std::fopen(host.c_str(), "rb");  // read only media
++    FILE* fp = HostOpen(host, mode);
++    if (!fp && std::string(mode) == "r+b") fp = HostOpen(host, "rb");  // read only media
+     if (!fp) {
+         LOGW("NtCreateFile: cannot open %s", host.c_str());
+         IoStatus(iosb, kAccessDenied, 0);
+@@ -521,8 +528,8 @@ KERNEL_EXPORT(202, NtOpenFile, 6) {
+     f->xbox = Normalize(name);
+     f->dir = fs::is_directory(host, ec);
+     if (!f->dir) {
+-        f->fp = std::fopen(host.c_str(), "r+b");
+-        if (!f->fp) f->fp = std::fopen(host.c_str(), "rb");
++        f->fp = HostOpen(host, "r+b");
++        if (!f->fp) f->fp = HostOpen(host, "rb");
+         if (!f->fp) return kAccessDenied;
+     }
+     f->async = !(options & 0x30);
+@@ -694,10 +701,12 @@ KERNEL_EXPORT(226, NtSetInformationFile, 5) {
+             std::string target = ReadAnsiString(in + 8);
+             std::string host = ResolvePath(target, root);
+             if (host.empty()) return kObjectPathNotFound;
++            std::lock_guard<std::mutex> lock(f->io);  // (review 2026-11-27: as every other use of the file)
+             if (f->fp) std::fflush(f->fp);
+             fs::rename(f->host, host, ec);
+             if (ec) return kAccessDenied;
+             f->host = host;
++            f->xbox = Normalize(target);
+             break;
+         }
+         case 4:  // basic, times and attributes are not kept
+diff --git a/sdk/runtime/kernel/threads.cpp b/sdk/runtime/kernel/threads.cpp
+index 069d7a3..d550d9d 100644
+--- a/sdk/runtime/kernel/threads.cpp
++++ b/sdk/runtime/kernel/threads.cpp
+@@ -5,6 +5,7 @@
+ #include <cstdlib>
+ #include <memory>
+ 
++#include "app/app.h"
+ #include "kernel/kernel.h"
+ 
+ #ifdef _WIN32
+@@ -31,6 +32,8 @@ void SetupGuestBlocks(Thread& t, uint32_t stack_size, uint32_t tls_size) {
+     stack_size = std::max<uint32_t>(stack_size, 0x10000);
+     tls_size = (tls_size + 3) & ~3u;
+     t.stack_top = mem::AllocStack(stack_size + tls_size + 0x1000);
++    // (review 2026-11-27) the stack area used up: a clear stop, not a thread started on a garbage stack
++    if (!t.stack_top) app::Fail(1, L"The game ran out of memory for its threads' stacks.");
+     t.stack_size = stack_size;
+     t.kpcr = mem::AllocSystem(kKpcrSize, 64);
+     t.ethread = mem::AllocSystem(kEthreadSize, 64);
+diff --git a/sdk/runtime/kernel/xboxkrnl.cpp b/sdk/runtime/kernel/xboxkrnl.cpp
+index e3560c0..fa1bdee 100644
+--- a/sdk/runtime/kernel/xboxkrnl.cpp
++++ b/sdk/runtime/kernel/xboxkrnl.cpp
+@@ -1198,9 +1198,29 @@ static std::string FormatGuest(X86Context& ctx, uint32_t fmt_va, uint32_t args_v
+             out += fmt[i];
+             continue;
+         }
++        // (review 2026-11-27) flags, width and precision (a * takes the next argument), then the size: I64 and ll read
++        // 8 bytes; before, %I64x took one 4-byte argument (the rest shifted) and %* reached snprintf unfilled
+         std::string spec = "%";
+         i++;
+-        while (i < fmt.size() && std::strchr("-+ #0123456789.lhI", fmt[i])) spec += fmt[i++];
++        while (i < fmt.size() && (std::strchr("-+ #0123456789.", fmt[i]) || fmt[i] == '*')) {
++            if (fmt[i] == '*') {
++                spec += std::to_string(int32_t(R32(ap)));
++                ap += 4;
++            } else {
++                spec += fmt[i];
++            }
++            i++;
++        }
++        bool wide = false;
++        if (fmt.compare(i, 3, "I64") == 0) {
++            wide = true;
++            i += 3;
++        } else if (fmt.compare(i, 2, "ll") == 0) {
++            wide = true;
++            i += 2;
++        } else {
++            while (i < fmt.size() && std::strchr("lhI", fmt[i])) i++;
++        }
+         if (i >= fmt.size()) break;
+         char c = fmt[i];
+         char buf[512];
+@@ -1221,10 +1241,14 @@ static std::string FormatGuest(X86Context& ctx, uint32_t fmt_va, uint32_t args_v
+             out += buf;
+             continue;
+         }
+-        std::string clean;
+-        for (char ch : spec)
+-            if (ch != 'l' && ch != 'h' && ch != 'I') clean += ch;
+-        std::snprintf(buf, sizeof(buf), (clean + (c == 'p' ? 'x' : c)).c_str(), R32(ap));
++        if (wide && std::strchr("diuxXo", c)) {
++            uint64_t v = uint64_t(R32(ap)) | uint64_t(R32(ap + 4)) << 32;
++            ap += 8;
++            std::snprintf(buf, sizeof(buf), (spec + "ll" + c).c_str(), (unsigned long long)v);
++            out += buf;
++            continue;
++        }
++        std::snprintf(buf, sizeof(buf), (spec + (c == 'p' ? 'x' : c)).c_str(), R32(ap));
+         ap += 4;
+         out += buf;
+     }
+diff --git a/sdk/runtime/xdk/dsound.cpp b/sdk/runtime/xdk/dsound.cpp
+index 45764d4..b854fbf 100644
+--- a/sdk/runtime/xdk/dsound.cpp
++++ b/sdk/runtime/xdk/dsound.cpp
+@@ -289,7 +289,9 @@ float Sample(Voice& v, uint32_t data, uint32_t f, int c) {
+             DecodeBlock(static_cast<const uint8_t*>(HostPtr(uint32_t(at))), std::min<int>(v.channels, 8), v.decoded);
+             v.block = at;
+         }
+-        return v.decoded[(f % 64) * v.channels + c] / 32768.0f;
++        // (review 2026-11-27) decoded holds 8 channels at most: more read past it
++        const int kept = std::min<int>(v.channels, 8);
++        return v.decoded[(f % 64) * kept + std::min(c, kept - 1)] / 32768.0f;
+     }
+     if (v.bits == 8) return (p[f * v.align + c] - 128) / 128.0f;
+     int16_t s;
+diff --git a/sdk/runtime/xdk/xnet.cpp b/sdk/runtime/xdk/xnet.cpp
+index a4a8cd3..6d7f5fe 100644
+--- a/sdk/runtime/xdk/xnet.cpp
++++ b/sdk/runtime/xdk/xnet.cpp
+@@ -90,6 +90,7 @@ std::unordered_map<uint32_t, std::array<uint8_t, kXnAddrSize>> g_peers;
+ thread_local uint32_t t_error = 0;
+ 
+ std::atomic<uint32_t> g_remote{0};  // the last public address a packet came from
++std::atomic<uint64_t> g_remote_heard{0};  // when g_remote last sent (ms): a stranger doesn't take its place meanwhile
+ // patch 0031 (one code for everyone): this PC's internet address, from the game (UPnP or STUN; xnet::SetPublicAddress).
+ // It rides in our XNADDR's inaOnline, which system link titles copy around with the rest of the XNADDR (the host's
+ // player list), so every player learns every other player's internet address from the host alone.
+@@ -291,10 +292,34 @@ constexpr int kPunchSize = int(sizeof(kPunch)) + 2;
+ std::unordered_set<uint64_t> g_punched;  // g_nat keys a punch taught (the peer's own port): ordinary traffic keeps off them
+ 
+ // with g_lock held: a public peer's address, and the port its packets come from (a NAT may rewrite it)
++// (review 2026-11-27) the peer a player's private address maps to (XNetXnAddrToInAddr) changes only when the one known
++// has been quiet for 10 s: one stray packet from the internet (a port scan) no longer takes the game's traffic
++void Heard(uint32_t peer, const sockaddr_in& src, const char* how) {
++    uint64_t now = uint64_t(std::chrono::duration_cast<std::chrono::milliseconds>(
++                                std::chrono::steady_clock::now().time_since_epoch()).count());
++    uint32_t cur = g_remote;
++    if (cur == peer) {
++        g_remote_heard = now;
++        return;
++    }
++    if (cur && now - g_remote_heard < 10000) return;
++    g_remote = peer;
++    g_remote_heard = now;
++    LOGI("xnet: peer %s%s", Addr(src).c_str(), how);
++}
++
++// (review 2026-11-27) with g_nat_lock held: the NAT tables kept small, for the peers still in g_public
++void TrimNat() {
++    if (g_nat.size() <= 1024 && g_punched.size() <= 1024) return;
++    auto gone = [](uint64_t key) { return std::find(g_public.begin(), g_public.end(), uint32_t(key >> 16)) == g_public.end(); };
++    std::erase_if(g_nat, [&](const auto& e) { return gone(e.first); });
++    std::erase_if(g_punched, [&](uint64_t k) { return gone(k); });
++}
++
+ void Learn(uint32_t sock, const sockaddr_in& src) {
+     uint32_t peer = src.sin_addr.s_addr;
+     if (peer == g_local || Private(peer)) return;
+-    if (g_remote.exchange(peer) != peer) LOGI("xnet: peer %s", Addr(src).c_str());
++    Heard(peer, src, "");
+     auto it = g_sockets.find(sock);
+     std::lock_guard<std::mutex> lock(g_nat_lock);
+     // assumes the peer sends from the port we receive on; a punch knows better, so its entries stay
+@@ -303,13 +328,14 @@ void Learn(uint32_t sock, const sockaddr_in& src) {
+     std::erase(g_public, peer);
+     g_public.push_back(peer);
+     if (g_public.size() > kMaxPublic) g_public.erase(g_public.begin());
++    TrimNat();
+ }
+ 
+ // with g_lock held: a punch from a public peer
+ void LearnPunch(const sockaddr_in& src, uint16_t their_port) {
+     uint32_t peer = src.sin_addr.s_addr;
+     if (peer == g_local || Private(peer)) return;
+-    if (g_remote.exchange(peer) != peer) LOGI("xnet: peer %s (punch)", Addr(src).c_str());
++    Heard(peer, src, " (punch)");
+     std::lock_guard<std::mutex> lock(g_nat_lock);
+     if (their_port) {
+         g_nat[NatKey(peer, their_port)] = src.sin_port;
+@@ -318,6 +344,7 @@ void LearnPunch(const sockaddr_in& src, uint16_t their_port) {
+     std::erase(g_public, peer);
+     g_public.push_back(peer);
+     if (g_public.size() > kMaxPublic) g_public.erase(g_public.begin());
++    TrimNat();
+ }
+ 
+ void Punch() {
+@@ -621,6 +648,7 @@ void SetPublicAddress(uint32_t ina) {
+ 
+ void CloseSockets() {
+     std::lock_guard<std::mutex> lock(g_lock);
++    for (auto& p : g_pending) Complete(p.ovl, WSA_OPERATION_ABORTED, 0);  // (review 2026-11-27) as Winsock: waiters wake
+     for (auto& [id, socket] : g_sockets) ::closesocket(socket.s);
+     g_sockets.clear();
+     g_pending.clear();
+@@ -771,10 +799,13 @@ HLE_STDCALL(closesocket, 1) {
+     auto it = g_sockets.find(a[0]);
+     if (it == g_sockets.end()) return Fail(WSAENOTSOCK);
+     for (size_t i = 0; i < g_pending.size();) {
+-        if (g_pending[i].sock == a[0])
++        if (g_pending[i].sock == a[0]) {
++            // (review 2026-11-27) finished as aborted, as Winsock does: a thread waiting on its event wakes
++            Complete(g_pending[i].ovl, WSA_OPERATION_ABORTED, 0);
+             g_pending.erase(g_pending.begin() + ptrdiff_t(i));
+-        else
++        } else {
+             i++;
++        }
+     }
+     ::closesocket(it->second.s);
+     g_sockets.erase(it);

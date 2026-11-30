@@ -1,0 +1,178 @@
+﻿diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index 65cda6a..fc5344a 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -75,6 +75,7 @@ struct Settings {
+     bool vsync = true;
+     uint32_t aniso = 0;              // 0 as the game asks
+     std::string join_ip;                   // co-op: a host past the LAN the system link search also asks
++    std::string interface_ip;              // system link: the adapter's address (patch 0020), empty picks one
+     bool widescreen = false;               // 16:9 picture on a wide display; false keeps the console's 4:3 with side bars
+     bool texture_dump = false;             // write each texture as it is first seen to textures/dump (texture packs)
+     bool texture_replace = true;           // draw texture pack files from textures/replace in place of the game's
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index f92d79c..8cababf 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -154,6 +154,10 @@ std::vector<cfg::Desc> SettingsList() {
+         {"network", "join_ip", Type::String, "Co-op host address",
+          "Also looks for a co-op host at this address, past the local network. Empty searches the local network only.",
+          nullptr, nullptr, &s.join_ip, 0, 0, {}, "join_ip"},
++        {"network", "interface_ip", Type::String, "Network adapter address",
++         "The address of the network adapter system link uses. Empty picks a Radmin VPN or Hamachi adapter if there "
++         "is one, else your normal network. For ZeroTier or another VPN, enter this PC's address on it.",
++         nullptr, nullptr, &s.interface_ip, 0, 0, {}, "interface_ip"},
+     };
+     // [controls]: which controller button presses each Xbox button, named by what the game does with it
+     static const char* const kKeys[8] = {"a", "b", "x", "y", "black", "white", "left_trigger", "right_trigger"};
+diff --git a/sdk/runtime/xdk/xnet.cpp b/sdk/runtime/xdk/xnet.cpp
+index 484ada8..f9c43ce 100644
+--- a/sdk/runtime/xdk/xnet.cpp
++++ b/sdk/runtime/xdk/xnet.cpp
+@@ -101,34 +101,86 @@ bool Private(uint32_t a) {
+ 
+ uint64_t NatKey(uint32_t address, uint16_t port) { return uint64_t(address) << 16 | port; }
+ 
+-// the F10 join address, resolved when it changes; 0 for none
+-uint32_t JoinAddress() {
++uint32_t Resolve(const std::string& name) {
++    addrinfo hints{};
++    hints.ai_family = AF_INET;
++    addrinfo* res = nullptr;
++    uint32_t address = 0;
++    if (!name.empty() && getaddrinfo(name.c_str(), nullptr, &hints, &res) == 0) {
++        address = reinterpret_cast<sockaddr_in*>(res->ai_addr)->sin_addr.s_addr;
++        freeaddrinfo(res);
++    }
++    return address;
++}
++
++// the join addresses (patch 0020: a list, comma or space separated), resolved when the text changes; each once
++std::vector<uint32_t> JoinAddresses() {
+     static std::mutex m;
+     static std::string last;
+-    static uint32_t address = 0;
++    static std::vector<uint32_t> list;
+     std::string text;
+     {
+         std::lock_guard<std::recursive_mutex> ui(app::UiLock());
+         text = app::Get().join_ip;
+     }
+-    text.erase(0, text.find_first_not_of(" \t"));
+-    text.erase(text.find_last_not_of(" \t") + 1);
+     std::lock_guard<std::mutex> lock(m);
+-    if (text == last) return address;
++    if (text == last) return list;
+     last = text;
+-    address = 0;
++    list.clear();
++    std::string name;
++    for (size_t i = 0; i <= text.size(); i++) {
++        char c = i < text.size() ? text[i] : ',';
++        if (c != ',' && c != ';' && c != ' ' && c != '\t') { name += c; continue; }
++        if (name.empty()) continue;
++        uint32_t a = Resolve(name);
++        LOGI("xnet: join %s -> %s", name.c_str(), a ? Ip(a).c_str() : "not found");
++        if (a && std::find(list.begin(), list.end(), a) == list.end()) list.push_back(a);
++        name.clear();
++    }
++    return list;
++}
++// the co-op host: the first join address; 0 for none
++uint32_t JoinAddress() {
++    std::vector<uint32_t> l = JoinAddresses();
++    return l.empty() ? 0 : l.front();
++}
++
++bool g_chosen = false;  // an adapter other than the default route's (patch 0020): binds go to it
++
++// patch 0020: the adapter set in [network] interface_ip, else a Radmin VPN (26.x) or Hamachi (25.x) one; 0 for none
++uint32_t ChosenAddress() {
++    std::string want;
++    {
++        std::lock_guard<std::recursive_mutex> ui(app::UiLock());
++        want = app::Get().interface_ip;
++    }
++    want.erase(0, want.find_first_not_of(" \t"));
++    want.erase(want.find_last_not_of(" \t") + 1);
++    if (!want.empty()) {
++        in_addr a{};
++        if (inet_pton(AF_INET, want.c_str(), &a) == 1) return a.s_addr;
++        LOGW("xnet: interface_ip %s is not an IPv4 address, ignored", want.c_str());
++    }
++    char host[256] = {};
++    if (gethostname(host, sizeof(host)) != 0) return 0;
+     addrinfo hints{};
+     hints.ai_family = AF_INET;
+     addrinfo* res = nullptr;
+-    if (!text.empty() && getaddrinfo(text.c_str(), nullptr, &hints, &res) == 0) {
+-        address = reinterpret_cast<sockaddr_in*>(res->ai_addr)->sin_addr.s_addr;
+-        freeaddrinfo(res);
++    if (getaddrinfo(host, nullptr, &hints, &res) != 0) return 0;
++    uint32_t found = 0;
++    for (addrinfo* r = res; r && !found; r = r->ai_next) {
++        uint32_t a = reinterpret_cast<sockaddr_in*>(r->ai_addr)->sin_addr.s_addr;
++        if ((a & 0xFF) == 26 || (a & 0xFF) == 25) found = a;
+     }
+-    if (!text.empty()) LOGI("xnet: join %s -> %s", text.c_str(), address ? Ip(address).c_str() : "not found");
+-    return address;
++    freeaddrinfo(res);
++    return found;
+ }
+ 
+ uint32_t PrimaryAddress() {
++    if (uint32_t chosen = ChosenAddress()) {
++        g_chosen = true;
++        return chosen;
++    }
+     uint32_t addr = htonl(INADDR_LOOPBACK);
+     SOCKET s = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+     sockaddr_in to{};
+@@ -152,7 +204,8 @@ void Init() {
+         WSAStartup(MAKEWORD(2, 2), &wsa);
+         g_instance = app::Instance();
+         g_local = g_instance ? htonl(0x7F000000u | uint32_t(g_instance)) : PrimaryAddress();
+-        LOGI("xnet: %s address %s", g_instance ? "loopback instance" : "LAN", Ip(g_local).c_str());
++        LOGI("xnet: %s address %s", g_instance ? "loopback instance" : g_chosen ? "chosen adapter" : "LAN",
++             Ip(g_local).c_str());
+         std::thread(Pump).detach();
+     });
+ }
+@@ -236,13 +289,17 @@ int SendOnce(SOCKET s, const uint8_t* data, int len, const sockaddr_in* to) {
+     sockaddr_in d = *to;
+     if (d.sin_addr.s_addr == INADDR_BROADCAST) {
+         std::vector<sockaddr_in> also;
+-        if (uint32_t join = JoinAddress()) {
++        for (uint32_t join : JoinAddresses()) {
++            if (join == g_local) continue;
+             also.push_back(d);
+             also.back().sin_addr.s_addr = join;
+         }
+         {
+             std::lock_guard<std::mutex> lock(g_nat_lock);
+             for (uint32_t peer : g_public) {
++                bool listed = false;
++                for (const sockaddr_in& a : also) listed |= a.sin_addr.s_addr == peer;
++                if (listed || peer == g_local) continue;
+                 also.push_back(d);
+                 also.back().sin_addr.s_addr = peer;
+                 if (auto it = g_nat.find(NatKey(peer, d.sin_port)); it != g_nat.end()) also.back().sin_port = it->second;
+@@ -466,6 +523,8 @@ static uint32_t AddSocket(SOCKET s, bool udp) {
+         BOOL off = FALSE;
+         DWORD ret = 0;
+         WSAIoctl(s, kUdpConnReset, &off, sizeof(off), nullptr, 0, &ret, nullptr, nullptr);
++        BOOL bcast = TRUE;  // patch 0020: a system link search is a broadcast
++        ::setsockopt(s, SOL_SOCKET, SO_BROADCAST, reinterpret_cast<const char*>(&bcast), sizeof(bcast));
+     }
+     std::lock_guard<std::mutex> lock(g_lock);
+     uint32_t id = g_next_socket;
+@@ -545,7 +604,8 @@ HLE_STDCALL(bind, 3) {
+     Socket k = Find(a[0]);
+     if (k.s == INVALID_SOCKET) return Fail(WSAENOTSOCK);
+     sockaddr_in at = GuestAddr(a[1]);
+-    if (g_instance && at.sin_addr.s_addr == INADDR_ANY) at.sin_addr.s_addr = g_local;
++    Init();
++    if ((g_instance || g_chosen) && at.sin_addr.s_addr == INADDR_ANY) at.sin_addr.s_addr = g_local;
+     if (::bind(k.s, reinterpret_cast<sockaddr*>(&at), sizeof(at)) != 0) {
+         int e = HostError();
+         LOGW("xnet: bind %X to %s failed (%d)", a[0], Addr(at).c_str(), e);

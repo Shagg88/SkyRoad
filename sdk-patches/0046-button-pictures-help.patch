@@ -1,0 +1,14 @@
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 7cb4c4d..9c43c0d 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -162,7 +162,8 @@ std::vector<cfg::Desc> SettingsList() {
+         {"input", "button_prompts", Type::Choice, "Button pictures",
+          "The buttons the game and this menu show. Automatic: as player 1's controller (PlayStation or Nintendo "
+          "pictures for those, the game's own for an Xbox controller). Xbox: today's Xbox buttons, with LB and RB for "
+-         "the original controller's white and black buttons.",
++         "the original controller's white and black buttons. The game's own menus take a change when the game starts "
++         "again, a mission when it loads; this menu at once.",
+          nullptr, &s.button_prompts, nullptr, 0, 0, {"auto", "original", "xbox", "playstation", "nintendo"}, nullptr,
+          nullptr, {"Automatic", "The game's own", "Xbox", "PlayStation", "Nintendo"}},
+         {"network", "join_ip", Type::String, "Co-op host address",

@@ -1,0 +1,475 @@
+# Crimson Skies launcher: ja. English<TAB>translation; \n is a new line. Corrections welcome.
+Getting the AI upscaler from GitHub (once, about 60 MB)...	AIアップスケーラーをGitHubから取得中（初回のみ、約60 MB）...
+Real-ESRGAN's download isn't the published file (its checksum differs)	Real-ESRGANのダウンロードが公開ファイルと一致しません（チェックサムが違います）
+Getting ncnn (the AI's graphics-card engine) from GitHub...	ncnn（AIのグラフィックカード用エンジン）をGitHubから取得中...
+ncnn's download isn't the published file (its checksum differs)	ncnnのダウンロードが公開ファイルと一致しません（チェックサムが違います）
+The AI upscaler could not be downloaded (	AIアップスケーラーをダウンロードできませんでした（
+). The game will start without it.	）。ゲームはこれなしで起動します。
+Your settings file is in use by another program (OneDrive or an antivirus?), so it was left as it is. Close that program, or wait a moment, and open the launcher again.	設定ファイルが別のプログラム（OneDriveやウイルス対策ソフト？）に使われているため、そのままにしました。そのプログラムを閉じるか、少し待ってからランチャーを開き直してください。
+Add the newest crash file (	最新のクラッシュファイル（
+)?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	）を追加しますか？\n\nクラッシュの原因探しに役立ちますが、ゲームのメモリのコピーです。Windowsのユーザー名、PC名、ネットワークアドレスなど、ゲームがメモリに持っていたものがすべて含まれ、ログのように取り除けません。共有してもよい場合だけ「はい」を選んでください。
+Report a problem	問題を報告
+These couldn't be read (another program had them open): 	読み込めなかったファイル（別のプログラムが開いていました）：
+Your report is ready:\n	レポートができました：\n
+\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing was sent: attach it where you report the problem, and say what happened.	\n\n最新のログ、設定、このPCの説明が入っています。ユーザー名、PC名、インターネットアドレスは取り除いてあります。何も送信していません。問題を報告する場所に添付し、何が起きたかを書いてください。
+The report couldn't be made: 	レポートを作成できませんでした：
+There are no saves yet: they appear once the game has saved.	まだセーブデータがありません。ゲームがセーブすると現れます。
+Crimson Skies saves (the hdd folder), backed up 	Crimson Skiesのセーブデータ（hddフォルダー）、バックアップ日時 
+ by the launcher. Restore them with Restore saves.	、ランチャーによる。「セーブを復元」で戻せます。
+The game is running: a save it is writing right now could stop the backup. Back up anyway?	ゲームが起動中です。今書き込み中のセーブがあるとバックアップが失敗するかもしれません。それでもバックアップしますか？
+Back up saves	セーブをバックアップ
+The backup couldn't be made: 	バックアップを作成できませんでした：
+Close the game first.	先にゲームを閉じてください。
+Restore saves	セーブを復元
+Save backups (*.zip)|*.zip	セーブのバックアップ (*.zip)|*.zip
+Restore saves from a backup	バックアップからセーブを復元
+this zip isn't a save backup made by the launcher	このzipはランチャーが作ったセーブのバックアップではありません
+this zip isn't a save backup	このzipはセーブのバックアップではありません
+this zip is far bigger than a save backup	このzipはセーブのバックアップにしては大きすぎます
+Saves restored from 	セーブを復元しました：
+.\n\nThe saves you had are kept beside them (hdd-before-restore-...) and in Backups.	。\n\n元のセーブは隣（hdd-before-restore-...）とBackupsに残してあります。
+your saves are where they were	セーブは元の場所にあります
+your saves are in 	セーブは 
+ beside the game	 にあります（ゲームの隣）
+The saves couldn't be restored: 	セーブを復元できませんでした：
+\n\nNothing was lost: 	\n\n何も失われていません：
+The last update stopped before it finished, so it was undone: this is the version you had.	前回のアップデートが途中で止まったため、元に戻しました。以前のバージョンのままです。
+The last update stopped before it finished and couldn't all be undone yet (	前回のアップデートが途中で止まり、まだ完全には元に戻せていません（
+). It will try again next time; the files it replaced are in _old-files.	）。次回もう一度試します。置き換えたファイルは_old-filesにあります。
+the download is empty	ダウンロードが空です
+the download has a file outside the game folder	ダウンロードにゲームフォルダー外のファイルがあります
+the download has a file name Windows can't hold: 	ダウンロードにWindowsで使えないファイル名があります：
+the download has the same file twice: 	ダウンロードに同じファイルが2つあります：
+7-Zip's unpacker didn't download as published (its checksum differs)	7-Zipの展開ツールが公開ファイルと一致しません（チェックサムが違います）
+7-Zip couldn't unpack it (	7-Zipで展開できませんでした（
+the download has a link in it	ダウンロードにリンクが含まれています
+it stopped part way and couldn't all be put back yet (	途中で止まり、まだすべて元に戻せていません（
+); the launcher finishes putting it back the next time it starts	）。次回の起動時にランチャーが元に戻します
+Update	アップデート
+An earlier update isn't finished: start the launcher again and it will be undone first.	前回のアップデートが終わっていません。ランチャーを起動し直すと、まず元に戻します。
+Downloading...	ダウンロード中...
+Installing...	インストール中...
+the download isn't the published file (its checksum differs)	ダウンロードが公開ファイルと一致しません（チェックサムが違います）
+The update couldn't be installed: 	アップデートをインストールできませんでした：
+\n\nNothing changed: this is still the version you had.	\n\n何も変わっていません。以前のバージョンのままです。
+Controller	コントローラー
+Vibration (%)	振動 (%)
+Controller rumble. 0 turns it off.	コントローラーの振動。0でオフ。
+Stick deadzone (%)	スティックのデッドゾーン (%)
+How far a stick must move before it counts. 0 leaves it to the game; raise it if your plane drifts.	スティックをどれだけ倒すと反応するか。0はゲームに任せます。機体が勝手に流れる場合は上げてください。
+Trigger sensitivity (%)	トリガーの感度 (%)
+How far a trigger must be pulled to count. 0 leaves it to the game.	トリガーをどれだけ引くと反応するか。0はゲームに任せます。
+Controller works in the background	バックグラウンドでもコントローラー
+Controllers still play the game while another window is in front.	別のウィンドウが前面にあってもコントローラーで操作できます。
+Keyboard and mouse	キーボードとマウス
+Keyboard and mouse on	キーボードとマウスを使う
+Play with the keyboard and mouse as well as a controller.	コントローラーに加えてキーボードとマウスでも遊べます。
+Mouse sensitivity (%)	マウス感度 (%)
+How far a mouse movement steers while the left trigger's key is held (the mouse steers only then). 100 is the default.	左トリガーのキーを押している間のマウス操縦の強さ（その間だけマウスで操縦）。100が標準です。
+Invert mouse up/down	マウスの上下を反転
+For mouse steering: moving the mouse forward points the nose down.	マウス操縦時：マウスを前に動かすと機首が下がります。
+Mouse in the menus	メニューでマウス
+Wheel moves up and down, left click chooses, right click goes back.	ホイールで上下、左クリックで決定、右クリックで戻る。
+Picture	画面
+Brightness	明るさ
+100 is the game's own picture. Higher lifts dark scenes.	100はゲーム本来の画面。上げると暗い場面が明るくなります。
+Colour look	色調
+Original: the game's colours. Film: richer contrast. Vivid: stronger colour. Dark fantasy: cooler and moodier. ] switches while playing.	オリジナル：ゲームの色。フィルム：コントラスト強め。ビビッド：色が濃い。ダークファンタジー：寒色で重い雰囲気。] でプレイ中に切り替え。
+Look strength (%)	色調の強さ (%)
+How strongly the colour look is applied.	色調をどれだけ強くかけるか。
+Sharpening	シャープ
+Crisper picture. 0 is off. [ toggles it while playing.	くっきりした画面。0でオフ。[ でプレイ中にオン/オフ。
+Smooth menus and HUD	メニューとHUDをなめらかに
+Menu pictures, icons and text are upscaled smoothly instead of turning blocky.	メニューの画像、アイコン、文字をドット感なくなめらかに拡大します。
+HDR (HDR screens with Windows HDR on)	HDR（Windows HDRがオンのHDR画面）
+Fire, sky and lights shine brighter on an HDR screen.	HDR画面で炎、空、光がより明るく輝きます。
+Cutscenes	ムービー
+Movie subtitles (from .srt files)	ムービーの字幕（.srtファイル）
+Subtitles for the film clips from .srt files in the subtitles folder.	subtitlesフォルダーの.srtファイルからムービーの字幕を表示します。
+Sharper cutscenes	ムービーをくっきり
+Sharpens the 640x480 movies before they are stretched. 0 is off.	640x480のムービーを拡大前にシャープにします。0でオフ。
+System link	システムリンク
+Play with the US version (Japanese disc)	米国版と遊ぶ（日本版ディスク）
+System link with players on the US disc. Everyone on the Japanese disc must turn it on. Chicken Pox and Gun Heist are played as Dogfight / Team Dogfight; don't pick the Badlands, Caverns or Lost Plateau maps (the US disc doesn't have them).	米国版ディスクのプレイヤーとシステムリンクします。日本版ディスクの全員がオンにする必要があります。Chicken PoxとGun HeistはDogfight / Team Dogfightとして遊びます。Badlands、Caverns、Lost Plateauのマップは選ばないでください（米国版にはありません）。
+Window and system	ウィンドウとシステム
+Sharper HUD, menus and text (AI)	HUD・メニュー・文字をくっきり（AI）
+Redraws the HUD, menus and text 4x sharper with Real-ESRGAN on your graphics card while you play. Each picture is done once, a moment after it first appears, and kept for next time.	プレイ中、グラフィックカード上のReal-ESRGANでHUD、メニュー、文字を4倍くっきり描き直します。各画像は最初に表示された少し後に一度だけ処理され、次回のために保存されます。
+Skip intro films	オープニングムービーを飛ばす
+Starts at the title screen, without the Microsoft Game Studios and FASA logo films.	Microsoft Game StudiosとFASAのロゴムービーなしでタイトル画面から始めます。
+Pause when in the background	バックグラウンドで一時停止
+The game stops while another window is in front, and carries on when you come back.	別のウィンドウが前面にある間ゲームを止め、戻ると再開します。
+Mute when in the background	バックグラウンドで消音
+No sound while another window is in front.	別のウィンドウが前面にある間は音を出しません。
+Fast forward speed (hold F9)	早送りの速さ（F9を押し続ける）
+How many times faster the game runs while F9 is held.	F9を押している間、ゲームを何倍速にするか。
+Help and saves	ヘルプとセーブ
+Open logs	ログを開く
+Makes one zip with the newest logs, your settings and a description of this PC (your Windows user name taken out). Nothing is sent.	最新のログ、設定、このPCの説明を1つのzipにまとめます（Windowsのユーザー名は取り除きます）。何も送信しません。
+No logs yet: they appear after the game has run once.	まだログがありません。ゲームを一度起動すると現れます。
+Restore saves...	セーブを復元...
+Zips your saves into the Backups folder.	セーブをBackupsフォルダーにzipで保存します。
+Puts back saves from a backup. The saves you have now are zipped and kept first, so nothing is lost.	バックアップからセーブを戻します。今あるセーブは先にzipで保存するので、何も失われません。
+Check this PC	このPCをチェック
+Checks that the game and your game files are in place.	ゲームとゲームファイルがそろっているか確認します。
+Desktop shortcut	デスクトップにショートカット
+Puts a Crimson Skies shortcut to this launcher on your desktop.	このランチャーへのCrimson Skiesのショートカットをデスクトップに作ります。
+This product uses NVIDIA DLSS and AMD FSR. NVIDIA, NVIDIA RTX and DLSS are trademarks of NVIDIA Corporation. Button pictures by Kenney.	本製品はNVIDIA DLSSとAMD FSRを使用しています。NVIDIA、NVIDIA RTX、DLSSはNVIDIA Corporationの商標です。ボタン画像：Kenney。
+Couldn't open a network port on this PC.	このPCでネットワークポートを開けませんでした。
+No answer from the free test servers: offline, or a VPN or firewall is in the way.	無料のテストサーバーから応答がありません。オフラインか、VPNやファイアウォールが妨げています。
+Only one test server answered (internet address 	応答したテストサーバーは1つだけでした（インターネットアドレス 
+). Try again in a moment.	）。少し待ってもう一度試してください。
+Your router gives each connection a new port (a strict router). Others can join you only with 'Open ports on my router automatically' working, ports 1000-1003 and 1016-1019 (UDP) opened by hand, or a VPN such as Radmin VPN.	ルーターが接続ごとに新しいポートを割り当てます（厳しいルーター）。他の人が参加できるのは、'Open ports on my router automatically' が機能しているか、ポート1000-1003と1016-1019（UDP）を手動で開けているか、Radmin VPNなどのVPNを使う場合だけです。
+Good: your router keeps the game's ports. Friends can join with your code; if they can't see your game, swap codes both ways.	良好：ルーターがゲームのポートを保ちます。フレンドはあなたのコードで参加できます。ゲームが見えない場合は、お互いにコードを交換してください。
+OK: your router changes port numbers but keeps them steady. Swap codes both ways (Host: 'Friend's code'), and it should connect.	OK：ルーターはポート番号を変えますが、一定に保ちます。お互いにコードを交換すれば（ホスト：「フレンドのコード」）つながるはずです。
+ is a Public network in Windows, so its firewall hides your game from players on it. Make it Private: Windows Settings > Network & internet > 	 はWindowsでパブリックネットワークになっているため、ファイアウォールがそのネットワークのプレイヤーからゲームを隠します。プライベートにしてください：Windowsの設定 > ネットワークとインターネット > 
+ > Private network.	 > プライベートネットワーク。
+Windows Firewall blocks the game on this network (probably its first question was cancelled). Allow it: Windows Security > Firewall & network protection > Allow an app through firewall > Change settings, tick CrimsonSkies for Private and Public.	このネットワークでWindowsファイアウォールがゲームをブロックしています（最初の確認がキャンセルされたようです）。許可してください：Windowsセキュリティ > ファイアウォールとネットワーク保護 > ファイアウォールによるアプリケーションの許可 > 設定の変更で、CrimsonSkiesのプライベートとパブリックにチェック。
+Windows will ask about the firewall the first time you host: choose Allow, with both Private and Public ticked.	初めてホストするとき、Windowsがファイアウォールについて尋ねます。プライベートとパブリックの両方にチェックして「許可」を選んでください。
+Host a game	ゲームをホスト
+Your code: give it to your friend. Then press Host and pick System Link in the game's menu.	あなたのコード：フレンドに伝えてください。次に「ホスト」を押し、ゲームのメニューでSystem Linkを選びます。
+Copy	コピー
+Host	ホスト
+Your internet address (search 'what is my IP' in a browser), to turn into a code.	コードにするためのインターネットアドレス（ブラウザで「IPアドレス 確認」と検索）。
+Your friends need the game's ports reachable: 'Open ports on my router automatically' does that on most routers.	フレンドがゲームのポートに届く必要があります。多くのルーターでは 'Open ports on my router automatically' で対応できます。
+Couldn't find your internet address (offline, or a VPN?). Type it below to make a code:	インターネットアドレスが見つかりません（オフライン、またはVPN？）。下に入力するとコードを作れます：
+Automatic address finding is off. Type your internet address below to make a code:	アドレスの自動取得はオフです。下にインターネットアドレスを入力するとコードを作れます：
+Finding your internet address...	インターネットアドレスを検索中...
+Couldn't copy (another program has the clipboard): select the code and press Ctrl+C.	コピーできません（別のプログラムがクリップボードを使用中）。コードを選択してCtrl+Cを押してください。
+Friend's code, if they can't find your game	フレンドのコード（あなたのゲームが見つからない場合）
+When a router doesn't open ports by itself, both players type in each other's code: the game then opens the way from both ends.	ルーターが自動でポートを開かない場合、両方のプレイヤーが相手のコードを入力すると、ゲームが両側から通り道を開きます。
+Your friend's code doesn't look right: check each letter.	フレンドのコードが正しくないようです。1文字ずつ確認してください。
+Join a friend	フレンドに参加
+Type the code your friend gave you, press Join, then pick System Link in the game's menu and choose their game. Not there? Give them your code (above) to type in too.	フレンドからもらったコードを入力して「参加」を押し、ゲームのメニューでSystem Linkを選んでフレンドのゲームを選びます。見つからない場合は、あなたのコード（上）も入力してもらってください。
+Join	参加
+That code doesn't look right: check each letter with your friend.	コードが正しくないようです。フレンドと1文字ずつ確認してください。
+Find my internet address automatically (free public STUN, no account)	インターネットアドレスを自動で調べる（無料の公開STUN、アカウント不要）
+Asks a free public server (Google or Cloudflare) what address it sees this PC at. Nothing is signed up for or stored. Off: type your address in yourself.	無料の公開サーバー（GoogleまたはCloudflare）に、このPCがどのアドレスに見えるかを尋ねます。登録も保存もしません。オフ：アドレスを自分で入力します。
+Test connection	接続テスト
+Asks two free public servers how your router passes the game's traffic, and checks Windows' network and firewall settings for the game (a few seconds; the game must be closed). Nothing is changed.	2つの無料公開サーバーに、ルーターがゲームの通信をどう通すかを尋ね、ゲーム用のWindowsのネットワークとファイアウォールの設定を確認します（数秒。ゲームは閉じておく必要があります）。何も変更しません。
+Testing...	テスト中...
+There's already a Crimson Skies shortcut on your desktop.	デスクトップにはすでにCrimson Skiesのショートカットがあります。
+This PC can't make shortcuts.	このPCではショートカットを作れません。
+Done: Crimson Skies is on your desktop.	完了：デスクトップにCrimson Skiesができました。
+The shortcut couldn't be made: 	ショートカットを作れませんでした：
+ is missing. Unzip the whole release into one folder.	 がありません。リリース全体を1つのフォルダーに展開してください。
+Your game files are the 	ゲームファイルは
+Japanese	日本版
+US	米国版
+ disc. Set Game version to match.	ディスクのものです。「ゲームのバージョン」を合わせてください。
+This folder can't save settings. Move it somewhere like C:\Games.	このフォルダーには設定を保存できません。C:\Gamesなどに移動してください。
+Everything's ready.	準備完了です。
+Before you play	プレイの前に
+dev build	開発版
+Display	表示
+Graphics	グラフィック
+View	視点
+Flight stick	フライトスティック
+Controls	操作
+More	その他
+Game version	ゲームのバージョン
+Which copy of the game to play: the Japanese or the US / European disc. For system link everyone must pick the same one, unless the Japanese-disc players turn on 'Play with the US version' (the More page). The European disc is the same game as the US one.	遊ぶゲーム：日本版ディスクか米国版／欧州版ディスクか。システムリンクでは全員が同じものを選ぶ必要があります。ただし日本版ディスクのプレイヤーが「米国版と遊ぶ（日本版ディスク）」（その他ページ）をオンにした場合は別です。欧州版ディスクは米国版と同じゲームです。
+Automatic (as Windows)	自動（Windowsに合わせる）
+Language	言語
+Aspect ratio	アスペクト比
+4:3 keeps the original picture with bars at the sides. Widescreen fits your screen's shape (16:9, 21:9 or wider) and shows more of the world at the sides.	4:3は左右に帯がある元の画面のまま。ワイドは画面の形（16:9、21:9以上）に合わせ、左右により広く世界を表示します。
+Resolution	解像度
+The size of the picture. 'Screen's own size' matches your monitor.	画面の大きさ。「画面本来のサイズ」はモニターに合わせます。
+Display mode	表示モード
+Borderless fills the screen and Alt-Tabs instantly.	ボーダーレスは画面いっぱいに表示し、Alt-Tabがすぐに切り替わります。
+Render scale	レンダースケール
+Above 100% draws the game bigger then shrinks it: a much cleaner picture, costs speed.	100%を超えると大きく描いてから縮小します。画質はかなりきれいになりますが重くなります。
+Anti-aliasing (MSAA)	アンチエイリアス（MSAA）
+Smooths jagged edges.	ギザギザの輪郭をなめらかにします。
+SMAA edge smoothing	SMAAエッジスムージング
+Cheap extra edge smoothing, works with MSAA.	軽い追加のエッジスムージング。MSAAと併用できます。
+Anisotropic filtering	異方性フィルタリング
+Keeps the ground, sea and runways sharp at an angle.	斜めから見た地面、海、滑走路をくっきり保ちます。
+Texture detail	テクスチャの細かさ
+Sharp uses the most detailed texture levels at a distance. Original matches the Xbox.	シャープは遠くでも最も細かいテクスチャを使います。オリジナルはXboxと同じです。
+Prevents tearing.	画面のちらつき（ティアリング）を防ぎます。
+Graphics API	グラフィックスAPI
+Steam Deck / Linux / Mac: Direct3D 12 is the one tested there. Vulkan has every option but DLSS, FSR and frame generation.	Steam Deck / Linux / Mac：テスト済みはDirect3D 12です。VulkanはDLSS、FSR、フレーム生成以外のすべての設定が使えます。
+Direct3D 12 has every option. Vulkan has every option but DLSS, FSR and frame generation.	Direct3D 12はすべての設定が使えます。VulkanはDLSS、FSR、フレーム生成以外のすべての設定が使えます。
+Frame rate	フレームレート
+Higher is smoother at the same game speed. V-Sync caps it at your screen's refresh rate.	高いほど同じゲーム速度でなめらかになります。V-Syncは画面のリフレッシュレートが上限になります。
+Field of view	視野角
+How wide the camera sees. Original is the console's view; more shows more around you.	カメラの見える広さ。オリジナルは本体での視野、広げると周りがより見えます。
+Draw distance	描画距離
+How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.	世界をどこまで先まで描くか。増やすと遠くの物が早く見えます（ポップインが減る）が、少し重くなります。
+Off	オフ
+AMD FSR (any card)	AMD FSR（どのカードでも）
+NVIDIA DLSS (RTX cards)	NVIDIA DLSS（RTXカード）
+NVIDIA DLSS (no RTX card found)	NVIDIA DLSS（RTXカードが見つかりません）
+Upscaler	アップスケーラー
+Draws the game smaller and rebuilds a sharp picture: faster, and smooths edges. Replaces Render scale and MSAA while on.	ゲームを小さく描いて、くっきりした画面を作り直します。速く、輪郭もなめらかに。オンの間はレンダースケールとMSAAの代わりになります。
+ DLSS doesn't run on a Mac.	 DLSSはMacでは動きません。
+ DLSS needs an NVIDIA RTX card.	 DLSSにはNVIDIA RTXカードが必要です。
+Upscaler quality	アップスケーラーの品質
+Native: full size, only smoothing. Quality is the best balance.	ネイティブ：等倍でなめらかにするだけ。クオリティが最もバランスの良い設定です。
+Cutscene display	ムービーの表示
+How the 640x480 movies fill a wide screen.	640x480のムービーをワイド画面にどう表示するか。
+Frame rate counter	フレームレート表示
+Shows FPS in the corner.	隅にFPSを表示します。
+Settings that suit most PCs, at 60 frames a second.	多くのPCに合う設定、60フレーム/秒。
+System link players	システムリンクのプレイヤー
+Other players' addresses for system link past your own network (Radmin VPN, NordVPN Meshnet, ZeroTier), comma separated. Empty: your local network only.	自分のネットワークの外にいるプレイヤーのアドレス（Radmin VPN、NordVPN Meshnet、ZeroTier）、カンマ区切り。空欄：ローカルネットワークのみ。
+Network adapter address	ネットワークアダプターのアドレス
+This PC's address on the VPN used for system link. Empty picks Radmin VPN or Hamachi if present, else your normal network.	システムリンクに使うVPN上のこのPCのアドレス。空欄ならRadmin VPNかHamachiがあればそれを、なければ通常のネットワークを使います。
+Game's own (256 kbit/s)	ゲーム標準（256 kbit/s）
+ kbit/s (set by hand)	 kbit/s（手動設定）
+Host upload	ホストの送信量
+The game plans a match's traffic for 2003 home internet (256 kbit/s): with 15 or 16 players it sends to only 13 of them in full. 512 or more sends to them all. Only the host's setting counts; smaller matches don't change.	ゲームは2003年の家庭用回線（256 kbit/s）向けに対戦の通信量を決めています。15人か16人だと、完全に送るのは13人だけです。512以上なら全員に送ります。効くのはホストの設定だけで、少人数の対戦は変わりません。
+None	なし
+Axis 	軸 
+ The game numbers the axes from 1 (a HOTAS's separate throttle carries on the count); its log names each one as you first move it.	 ゲームは軸を1から数えます（HOTASの別体スロットルは続きの番号）。初めて動かしたときにログに各軸の名前が出ます。
+Play with a flight stick or HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) as well as a controller. It is found when you plug it in.	コントローラーに加えてフライトスティックやHOTAS（Thrustmaster、Logitech、Saitek、VKB、Virpil...）で遊べます。つなぐと認識されます。
+Plays as	担当プレイヤー
+Which player the stick flies for. With a controller on the same player, both work.	スティックで操縦するプレイヤー。同じプレイヤーのコントローラーも両方使えます。
+Steer left / right	左右の操縦
+The stick's side to side axis (usually Axis 1).	スティックの左右の軸（通常は軸 1）。
+Steer up / down	上下の操縦
+The stick's forward and back axis (usually Axis 2).	スティックの前後の軸（通常は軸 2）。
+Roll	ロール
+Rolls the plane, as the right stick does: a twist grip or rudder pedals.	右スティックと同じく機体を回転させます。ツイストグリップやラダーペダル。
+Throttle	スロットル
+The throttle lever: fly with it in the middle; pushed far forward it boosts, pulled far back it brakes.	スロットルレバー：真ん中で飛行、いっぱいに押すとブースト、いっぱいに引くとブレーキ。
+Invert up / down	上下を反転
+Pushing the stick forward pulls the nose up instead of down.	スティックを前に倒すと機首が下がらずに上がります。
+The button on your controller that does this. As on the Xbox by default (the Xbox's Black and White buttons are the bumpers). The in-game menu changes the same setting.	この操作をするコントローラーのボタン。初期設定はXboxと同じです（Xboxのブラックとホワイトはバンパーに対応）。ゲーム内メニューも同じ設定を変更します。
+ONLINE PLAY	オンラインプレイ
+Upscaler on: Render scale and MSAA are not used.	アップスケーラーがオン：レンダースケールとMSAAは使われません。
+PLAY	プレイ
+Online	オンライン
+Save	保存
+Exit	終了
+Saves your settings and closes the launcher.	設定を保存してランチャーを閉じます。
+Settings in use	設定は使用中です
+Settings not saved	設定を保存できませんでした
+Saved	保存しました
+Version 	バージョン 
+ is out (you have 	 が出ました（現在 
+). Your settings and saves stay as they are.	）。設定とセーブはそのままです。
+Settings	設定
+\n\nClose without saving your changes?	\n\n変更を保存せずに閉じますか？
+ was not found next to the launcher.	 がランチャーの隣に見つかりません。
+Original	オリジナル
+Film	フィルム
+Vivid	ビビッド
+Dark fantasy	ダークファンタジー
+Japanese disc (v4)	日本版ディスク (v4)
+US / European disc (v1)	米国版／欧州版ディスク (v1)
+4:3 (original)	4:3（オリジナル）
+Widescreen (fills your screen)	ワイド（画面いっぱい）
+Screen's own size	画面本来のサイズ
+Borderless (recommended)	ボーダーレス（おすすめ）
+Fullscreen	フルスクリーン
+Windowed	ウィンドウ
+100% (native)	100%（ネイティブ）
+200% (supersampling)	200%（スーパーサンプリング）
+300% (supersampling)	300%（スーパーサンプリング）
+On	オン
+Sharp (PC)	シャープ（PC）
+High	高
+Original (console softness)	オリジナル（本体のやわらかさ）
+30 (original)	30（オリジナル）
+No limit	制限なし
+100% (original)	100%（オリジナル）
+Native (DLAA / FSR AA)	ネイティブ（DLAA / FSR AA）
+Quality	クオリティ
+Balanced	バランス
+Performance	パフォーマンス
+Ultra performance	ウルトラパフォーマンス
+Small zoom (recommended)	少しズーム（おすすめ）
+Fit	フィット
+Stretch	引き伸ばし
+Player 1	プレイヤー 1
+Player 2	プレイヤー 2
+Player 3	プレイヤー 3
+Player 4	プレイヤー 4
+Left stick click	左スティック押し込み
+Right stick click	右スティック押し込み
+Nothing	なし
+Yes	はい
+No	いいえ
+OK	OK
+This is a fan-made recompilation of Crimson Skies: High Road to Revenge. It is not made, endorsed or supported by Microsoft, FASA or anyone who owns the game.	これはファンが作ったCrimson Skies: High Road to Revengeの再コンパイル版です。Microsoft、FASA、およびゲームの権利者が作成・承認・サポートしているものではありません。
+It comes with no game files: you play it with files from a copy of the game you own.	ゲームファイルは含まれていません。お持ちのゲームのファイルを使って遊びます。
+Accept to use the launcher. Decline closes it.	「同意する」でランチャーを使えます。「同意しない」で閉じます。
+Before you start	はじめる前に
+Don't show this again	今後表示しない
+Accept	同意する
+Decline	同意しない
+ h 	 時間 
+ min	 分
+Add a mod (.zip)...	MODを追加（.zip）...
+As on the Xbox: 4:3, 30 frames a second, the console's textures.	Xboxと同じ：4:3、毎秒30フレーム、本体のテクスチャ。
+Clear shaders	シェーダーを消去
+Down	下へ
+For a strong graphics card: drawn at twice the size, no frame limit (V-Sync caps it), the most draw distance.	高性能なGPU向け：2倍のサイズで描画、フレーム制限なし（V-Syncで上限）、描画距離最大。
+If the picture looks wrong after a driver update: sets the saved shaders aside (in _old-files) so the game makes them again.	ドライバー更新後に画面がおかしい場合：保存されたシェーダーを（_old-filesに）移し、ゲームに作り直させます。
+Mod (*.zip)	MOD（*.zip）
+Mods	MOD
+Open mods folder	MODフォルダーを開く
+Played	プレイ時間
+Preset	プリセット
+Sharper and smoother: 120 frames a second, 4x MSAA, sharp textures, more draw distance.	よりくっきり滑らかに：毎秒120フレーム、4x MSAA、シャープなテクスチャ、描画距離拡大。
+The mod could not be added: 	MODを追加できませんでした：
+The saved shaders were moved to _old-files. The game makes them again as you play, so the first minutes may stutter a little.	保存されたシェーダーを_old-filesに移しました。プレイ中に作り直すため、最初の数分は少しカクつくことがあります。
+The shaders could not be moved: 	シェーダーを移動できませんでした：
+There are no saved shaders to clear.	消去する保存済みシェーダーはありません。
+Ticked mods are used, in this order: one lower in the list wins over one above it. A mod is laid out like the game's files; the game's own files are never changed.	チェックしたMODをこの順で使用：下にあるものが上より優先。MODはゲームのファイルと同じ構成で、ゲーム本来のファイルは変更しません。
+Ultra	ウルトラ
+Unpacks a mod's .zip into the mods folder and ticks it. Programs in it are never used.	MODの.zipをMODフォルダーに展開してチェックします。中のプログラムは使用しません。
+Up	上へ
+Gameplay	ゲームプレイ
+Invincible	無敵
+Your plane takes no damage (the game's own cheat). Single player only.	自機がダメージを受けません（ゲーム本来のチート）。シングルプレイのみ。
+Super guns	スーパーガン
+Your guns do far more damage (the game's own cheat). Single player only.	武器のダメージが大幅に増えます（ゲーム本来のチート）。シングルプレイのみ。
+All planes	全機体
+Every plane can be chosen (the game's own cheat). Single player only.	どの機体も選べます（ゲーム本来のチート）。シングルプレイのみ。
+Ultra Hard difficulty	ウルトラハード難易度
+Ultra Hard can be chosen for a new pilot (the game's own cheat).	新しいパイロットでウルトラハードを選べます（ゲーム本来のチート）。
+Damage taken (%)	被ダメージ（%）
+How much damage your plane takes: 100 is the game's own, lower is easier. Single player only.	自機が受けるダメージ：100がゲーム標準、低いほど簡単。シングルプレイのみ。
+Damage to others (%)	他へのダメージ（%）
+How much damage the other planes take: 100 is the game's own, higher is easier. Single player only.	他の機体が受けるダメージ：100がゲーム標準、高いほど簡単。シングルプレイのみ。
+). The log says more.	）。詳しくはログにあります。
+, by 	、作者：
+Chosen for this PC: 	このPC向けの選択：
+Every release's notes, from this project's GitHub page.	各リリースのノート（プロジェクトのGitHubページから）。
+For making texture packs: every picture the game uses is saved as a PNG in textures\dump as you play.	テクスチャパック作成用：ゲームが使う画像をプレイ中にtextures\dumpへPNGで保存します。
+For this PC	このPC向け
+Graphics card not found	グラフィックカードが見つかりません
+HUD on wide screens	ワイド画面のHUD
+At the edges	端に配置
+In the middle (4:3)	中央（4:3）
+Needs: 	必要：
+Picks one of the others from your graphics card's memory and your screen.	GPUのメモリと画面から他のプリセットを1つ選びます。
+Save game textures	ゲームのテクスチャを保存
+The game closed	ゲームが終了しました
+The game closed unexpectedly (it crashed). A crash report was saved: "Report a problem" on the More page puts it with the logs in one zip to send.	ゲームが予期せず終了しました（クラッシュ）。クラッシュレポートを保存しました：「その他」ページの「問題を報告」でログと一緒に1つのzipにまとめて送れます。
+The game closed without saying why (it may have been stopped from outside, or crashed without a report).	ゲームが理由なく終了しました（外部から停止されたか、レポートなしでクラッシュした可能性があります）。
+The game stopped with an error (code 	ゲームがエラーで停止しました（コード 
+The release notes couldn't be fetched (no internet, or no release yet). They are on the project's GitHub page.	リリースノートを取得できませんでした（インターネットなし、またはまだリリースなし）。プロジェクトのGitHubページにあります。
+What's new	新着情報
+With widescreen on: the gauge and the radar at the screen's edges, or kept where they are in the original 4:3 picture.	ワイド画面時：計器とレーダーを画面の端に、または元の4:3画面の位置に。
+\n\nOpen the log folder?	\n\nログフォルダーを開きますか？
+A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is pulled.	PS5コントローラーのトリガーが押し返します：左は一定に、右は引くと振動します。
+Different mods	MODが異なります
+DualSense adaptive triggers	DualSenseアダプティブトリガー
+Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one (with a recent driver). Direct3D 12 only.	操作から画面までの遅延を減らします：NVIDIAカードではNVIDIA Reflex、AMDカードではAMD Anti-Lag 2（新しいドライバーが必要）。Direct3D 12のみ。
+Low latency	低遅延
+Your friend's game uses different mods from yours (the mods ticked on the More page). Playing together may go wrong: both of you need the same mods.\n\nJoin anyway?	フレンドのゲームはあなたと異なるMOD（「その他」ページでチェックしたもの）を使っています。一緒に遊ぶと問題が起きることがあります：同じMODが必要です。\n\nそれでも参加しますか？
+40 (Steam Deck)	40（Steam Deck）
+1280 x 800 (Steam Deck)	1280 x 800 (Steam Deck)
+Unpack it first, then drop the folder or the .iso.	先に展開してから、フォルダーまたは .iso をドロップしてください。
+That isn't Crimson Skies: no default.xbe with its title ID was found.	これは Crimson Skies ではありません:タイトル ID の一致する default.xbe が見つかりません。
+Not enough free space here: the game needs 	空き容量が足りません。ゲームに必要な容量: 
+There's already a game in 	すでにゲームがあります: 
+. Replace it? The old files are moved to _old-files.	。置き換えますか?古いファイルは _old-files に移動されます。
+Copying your game files...	ゲームファイルをコピーしています...
+The game files could not be copied: 	ゲームファイルをコピーできませんでした: 
+The Japanese disc is installed.	日本版ディスクをインストールしました。
+The US disc is installed.	US 版ディスクをインストールしました。
+The European disc is installed (it plays as the US version).	ヨーロッパ版ディスクをインストールしました(US 版としてプレイします)。
+No game files. Drag your disc's folder or .iso onto this window.	ゲームファイルがありません。ディスクのフォルダーまたは .iso をこのウィンドウにドラッグしてください。
+Xbox impulse triggers	Xbox インパルストリガー
+An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled. Works where Windows lets games use the trigger motors; on other connections nothing happens.	Xbox One / Xbox Series コントローラーの右トリガーが、引いている間振動します。Windows がゲームにトリガーのモーターを使わせる接続でのみ動作します。ほかの接続では何も起きません。
+Cancel	キャンセル
+Copying stopped. Nothing was changed.	コピーを中止しました。何も変更されていません。
+Nothing was changed.	何も変更されていません。
+That game is already in its folder.	このゲームはすでに所定のフォルダーにあります。
+The game could not be started: 	ゲームを起動できませんでした: 
+ncnn's download has no ncnn.dll	ncnn のダウンロードに ncnn.dll が含まれていません
+Drop the game's own folder or .iso, not a folder that holds the launcher.	ゲーム本体のフォルダーまたは .iso をドロップしてください。ランチャーを含むフォルダーは使えません。
+The AI upscaler needs Microsoft's Visual C++ runtime, which isn't on this PC. Open Microsoft's download? The game starts without the AI upscaler until it is installed.	AI アップスケーラーには Microsoft Visual C++ ランタイムが必要ですが、この PC にはありません。Microsoft のダウンロードを開きますか?インストールされるまで、ゲームは AI アップスケーラーなしで起動します。
+Keyboard player	キーボードのプレイヤー
+Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in split screen while another uses a controller.	キーボードとマウスで操作するプレイヤー。プレイヤー 2 にすると、画面分割で 1 人がキーボード、もう 1 人がコントローラーを使えます。
+Click, then press the key or mouse button for this (click again for the left mouse button). Click elsewhere to leave it as it was.	クリックしてから、割り当てるキーかマウスボタンを押します(左ボタンはもう一度クリック)。ほかの場所をクリックすると元のままです。
+(none)	(なし)
+Press a key or mouse button...	キーかマウスボタンを押してください...
+Reset to defaults	初期設定に戻す
+Steer: stick forward	操縦:スティック前
+Steer: stick back	操縦:スティック後ろ
+Steer: left	操縦:左
+Steer: right	操縦:右
+Steer gently (hold)	ゆっくり操縦(押し続け)
+Use / accept (A)	使う / 決定 (A)
+Brake (B)	ブレーキ (B)
+Steal a plane (X)	機体を奪う (X)
+Turbo boost (Y)	ターボ (Y)
+Camera lock (Black)	カメラ固定 (Black)
+Broadcast, online (White)	通信、オンライン (White)
+Fire secondary weapon (LT)	サブウェポン発射 (LT)
+Fire guns (RT)	機銃発射 (RT)
+Pause menu (Start)	ポーズメニュー (Start)
+Back (Back)	戻る (Back)
+Stunts: right stick click	スタント:右スティック押し込み
+View / menus: up	視点 / メニュー:上
+View / menus: down	視点 / メニュー:下
+View / menus: left	視点 / メニュー:左
+View / menus: right	視点 / メニュー:右
+Right stick up (stunts)	右スティック上(スタント)
+Right stick down (stunts)	右スティック下(スタント)
+Roll left	左ロール
+Roll right	右ロール
+Automatic	自動
+Cross	バツ
+Circle	マル
+Square	シカク
+Triangle	サンカク
+L stick click	Lスティック押し込み
+R stick click	Rスティック押し込み
+Button pictures	ボタン画像
+The game's own	ゲーム本来のもの
+The buttons shown as on your controller, here and in the game (the in-game menu has the same setting). Automatic: as the controller plugged in, PlayStation's for a Sony one, Nintendo's for a Nintendo one, Xbox's for any other.	ボタンをお使いのコントローラーの表示で示します(ここでもゲーム内でも。ゲーム内メニューにも同じ設定があります)。自動:接続中のコントローラーに合わせ、ソニー製ならPlayStation、任天堂製ならNintendo、それ以外はXboxの画像です。
+ DLSS isn't available under Proton or Wine: choose FSR.	 DLSSはProtonやWineでは使えません。FSRを選んでください。
+ is also set for 	 は次にも割り当てられています: 
+. Both actions now use it; change one of them if that isn't wanted.	。両方の操作で使われます。意図しない場合はどちらかを変更してください。
+: rename it back to 	。元の名前に戻してください: 
+Black	ブラック
+For a game started here (Host or Join) only: asks your router (UPnP) to let your friends' games reach yours, and closes it again when the game ends. Single player opens nothing.	ここから始めたゲーム(ホストまたは参加)のみ: ルーター(UPnP)に友達のゲームが届くよう頼み、ゲーム終了時に閉じます。シングルプレイでは何も開きません。
+NVIDIA DLSS (not under Proton: FSR is used)	NVIDIA DLSS(Protonでは不可: FSRを使用)
+Open ports on my router automatically	ルーターのポートを自動で開く
+The game folder is now named 	ゲームのフォルダー名は現在 
+The launcher's language. The game uses it too where it can: its menus, mission text and subtitles.	ランチャーの言語です。ゲームも可能な所で使います: メニュー、ミッション文、字幕。
+White	ホワイト
+ (build 	 (ビルド 
+An unfinished copy is in the way and couldn't be moved: 	未完成のコピーが邪魔で移動できませんでした: 
+The unfinished copy is in _old-files (delete it there to free the space).	未完成のコピーは _old-files にあります(空き容量が必要ならそこで削除してください)。
+Frame generation (experimental)	フレーム生成（実験的）
+Shows made-up frames between the game's own, for smoother motion: FSR's on any card, DLSS's on an RTX 40 or 50 (3x and 4x on an RTX 50 only). Adds a little control delay. Direct3D 12 only; needs the Upscaler set to FSR or DLSS.	ゲームのフレームの間に生成したフレームを表示し、動きを滑らかにします：FSRはどのカードでも、DLSSはRTX 40または50で（3xと4xはRTX 50のみ）。操作に少し遅延が加わります。Direct3D 12のみ。アップスケーラーをFSRかDLSSにする必要があります。
+DLSS model	DLSSモデル
+Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.	画面を描くDLSSのモデル。既定では画質モードごとにNVIDIAが選びます（ドライバー更新で変わることがあります）。Kが総合的に最良、LとMはよりシャープで安定しますが遅くなります。DLSSがオンのときのみ。実験的。
+Default (NVIDIA's choice)	既定（NVIDIAの選択）
+K: best all-round (transformer)	K：総合的に最良（Transformer）
+J: like K, less ghosting, more flicker	J：Kに近く、残像が少なくちらつきが多い
+M: sharper, close to K's speed	M：よりシャープ、Kに近い速さ
+L: sharpest and steadiest, slowest	L：最もシャープで安定、最も遅い
+Colour-blind help	色覚補助
+Shifts the colours your eyes mix up towards ones they tell apart, for red-weak (protanopia), green-weak (deuteranopia) or blue-weak (tritanopia) colour vision.	見分けにくい色を見分けやすい色へずらします。赤（1型色覚）、緑（2型色覚）、青（3型色覚）が弱い方向けです。
+Red-weak (protanopia)	赤が弱い（1型）
+Green-weak (deuteranopia)	緑が弱い（2型）
+Blue-weak (tritanopia)	青が弱い（3型）
+Tilt to steer	傾けて操縦
+Tilting a controller with motion sensors (DualSense, DualShock 4, Switch Pro, Joy-Con) steers like the left stick. However you hold it when this turns on is the centre; Back + left stick click centres it again. On a Steam Deck, set up its gyro in Steam Input instead. Experimental.	モーションセンサー付きコントローラー（DualSense、DualShock 4、Switch Pro、Joy-Con）を傾けると左スティックのように操縦できます。オンにしたときの持ち方が中央で、Back＋左スティック押し込みで中央を取り直します。Steam DeckではSteam Inputでジャイロを設定してください。実験的。
+Tilt range	傾きの幅
+How far you tilt, in degrees, for a full push of the stick. Smaller is more sensitive.	スティックを最大まで倒すのに傾ける角度。小さいほど敏感です。
+Sound	サウンド
+Sound output	音声出力
+Stereo, or 5.1 surround for surround speakers or a receiver: the game's sounds come from all around, as on the Xbox with Dolby Digital. Takes effect at the next start. Experimental.	ステレオ、またはサラウンドスピーカーやAVアンプ向けの5.1サラウンド：XboxのDolby Digitalのように音が周囲から聞こえます。次の起動から有効。実験的。
+Stereo	ステレオ
+5.1 surround (experimental)	5.1サラウンド（実験的）
+Add to Steam	Steamに追加
+Adds Crimson Skies to your Steam library, so it starts from Steam (and a Steam Deck's Game Mode). Close Steam first.	Crimson SkiesをSteamライブラリに追加し、Steam（とSteam Deckのゲームモード）から起動できるようにします。先にSteamを終了してください。
+Close Steam first: it rewrites its list of games as it closes, which would undo this.	先にSteamを終了してください。終了時にゲーム一覧を書き直すため、この追加が消えてしまいます。
+Steam wasn't found on this PC.	このPCにSteamが見つかりません。
+Crimson Skies is in your Steam library already.	Crimson SkiesはすでにSteamライブラリにあります。
+Added to Steam. Start Steam to find it in your library.	Steamに追加しました。Steamを起動するとライブラリにあります。
+ In its Properties, under Compatibility, choose Proton.	 プロパティの互換性でProtonを選んでください。
+Steam's list of games couldn't be read, so nothing was changed: 	Steamのゲーム一覧を読めなかったため、何も変更していません：
+Couldn't add to Steam: 	Steamに追加できませんでした：
+Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steamは終了していますか？終了時にゲーム一覧を書き直すため、この追加が消えてしまいます。
+Slow motion	スローモーション
+Single player missions run slower (the game's own slow motion). Experimental.	シングルプレイのミッションがゆっくり進みます（ゲーム本来のスローモーション）。実験的。

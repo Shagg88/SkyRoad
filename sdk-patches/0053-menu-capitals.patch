@@ -1,0 +1,87 @@
+diff --git a/sdk/runtime/app/menu_look.cpp b/sdk/runtime/app/menu_look.cpp
+index 2ff7177..2299609 100644
+--- a/sdk/runtime/app/menu_look.cpp
++++ b/sdk/runtime/app/menu_look.cpp
+@@ -94,6 +94,32 @@ ImVec2 TextAt(ImDrawList* dl, ImFont* f, float size, ImVec2 p, ImU32 col, const
+ }
+ 
+ // letters spread apart (the hint bar's SELECT / BACK); its width
++// capitals of UTF-8 text: ASCII, the Latin-1 and Extended-A letters (French, German, Polish...) and Cyrillic; others
++// as they are (Japanese has none)
++std::string Upper(const std::string& t) {
++    std::string o;
++    o.reserve(t.size());
++    for (size_t i = 0; i < t.size();) {
++        const unsigned char b = static_cast<unsigned char>(t[i]);
++        uint32_t c = b;
++        size_t n = 1;
++        if (b >= 0xC0 && b < 0xE0 && i + 1 < t.size()) { c = ((b & 0x1Fu) << 6) | (static_cast<unsigned char>(t[i + 1]) & 0x3Fu); n = 2; }
++        if (n == 1) {
++            o += char(b >= 'a' && b <= 'z' ? b - 32 : b);
++            i++;
++            continue;
++        }
++        if ((c >= 0xE0 && c <= 0xFE && c != 0xF7) || (c >= 0x430 && c <= 0x44F)) c -= 0x20;
++        else if (c >= 0x450 && c <= 0x45F) c -= 0x50;
++        else if (((c >= 0x100 && c <= 0x137) || (c >= 0x14A && c <= 0x177)) && (c & 1)) c -= 1;
++        else if (((c >= 0x139 && c <= 0x148) || (c >= 0x179 && c <= 0x17E)) && !(c & 1)) c -= 1;
++        o += char(0xC0 | (c >> 6));
++        o += char(0x80 | (c & 0x3F));
++        i += 2;
++    }
++    return o;
++}
++
+ float Spaced(ImDrawList* dl, ImFont* f, float size, ImVec2 p, ImU32 col, const char* text, float gap, bool draw = true) {
+     float x = p.x;
+     char one[5] = {};
+@@ -389,8 +415,7 @@ float Header(ImDrawList* dl, const Look& L, const char* game, const char* right)
+     if (game && *game && !logo) {
+         const float rs = 22 * u;
+         std::string g = game;
+-        for (char& ch : g)
+-            if (ch >= 'a' && ch <= 'z') ch = char(ch - 32);
++        g = Upper(g);
+         const float w = Spaced(dl, L.fonts.hint, rs, V(0, 0), 0, g.c_str(), 2 * u, false);
+         Spaced(dl, L.fonts.hint, rs, V(x1 - w, band - rs * 1.7f), Dim(0.9f), g.c_str(), 2 * u);
+     }
+@@ -409,8 +434,7 @@ void Panel(ImDrawList* dl, ImVec2 a, ImVec2 b, const Look& L) {
+ float Heading(ImDrawList* dl, const Look& L, ImVec2 p, const char* text, float size, float max_w) {
+     float s = L.px(size * 1.25f);
+     std::string up = text;
+-    for (char& ch : up)
+-        if (ch >= 'a' && ch <= 'z') ch = char(ch - 32);
++    up = Upper(up);
+     if (max_w > 0) {  // a long name in a narrow box (4:3): smaller, to stay inside it
+         float w = L.fonts.head->CalcTextSizeA(s, FLT_MAX, 0, up.c_str()).x;
+         if (w > max_w) s = std::max(s * 0.6f, s * max_w / w);
+@@ -438,8 +462,7 @@ int Tabs(const Look& L, ImVec2 a, ImVec2 b, const std::vector<std::string>& name
+     std::vector<std::string> up(names);
+     float total = 0;
+     for (auto& s : up) {
+-        for (char& ch : s)
+-            if (ch >= 'a' && ch <= 'z') ch = char(ch - 32);
++        s = Upper(s);
+         total += arrow + L.fonts.head->CalcTextSizeA(fs, FLT_MAX, 0, s.c_str()).x + gap;
+     }
+     total -= gap;
+@@ -479,8 +502,7 @@ bool Button(const Look& L, const char* label, ImVec2 size, bool primary) {
+     const float u = L.u, fs = std::min(36 * u, size.y * 0.56f), arrow = 28 * u;
+     const char* end = ImGui::FindRenderedTextEnd(label);
+     std::string text(label, end);
+-    for (char& ch : text)
+-        if (ch >= 'a' && ch <= 'z') ch = char(ch - 32);
++    text = Upper(text);
+     ImVec2 ts = L.fonts.head->CalcTextSizeA(fs, FLT_MAX, 0, text.c_str());
+     const float my = a.y + size.y * 0.5f;
+     const bool lit = hov || held;
+@@ -529,8 +551,7 @@ void Hints(ImDrawList* dl, const Look& L, const std::vector<Hint>& hints) {
+     float total = 0;
+     for (const Hint& h : hints) {
+         std::string s = h.label;
+-        for (char& ch : s)
+-            if (ch >= 'a' && ch <= 'z') ch = char(ch - 32);
++        s = Upper(s);
+         up.push_back(s);
+         total += Glyph(dl, L, V(0, 0), gh, h.glyph, false) + 10 * u + Spaced(dl, L.fonts.hint, fs, V(0, 0), 0, s.c_str(), sp, false) + gap;
+     }

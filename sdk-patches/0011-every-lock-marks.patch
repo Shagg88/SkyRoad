@@ -1,0 +1,12 @@
+﻿diff --git a/sdk/runtime/xdk/d3d8.cpp b/sdk/runtime/xdk/d3d8.cpp
+index 3c5e366..20471b1 100644
+--- a/sdk/runtime/xdk/d3d8.cpp
++++ b/sdk/runtime/xdk/d3d8.cpp
+@@ -556,6 +556,7 @@ HLE_STDCALL(D3D_BlockOnResource, 1) {
+ // title may read what the GPU drew
+ HLE_WRAP(Lock2DSurface, 6) {
+     uint32_t res = a[0];
++    gpu::MarkDirty(res);  // every lock: the CPU may write it (a NOOVERWRITE lock skips BlockOnResource, which marks too)
+     if ((a[5] & 0x20) && res && g_backend) {  // D3DLOCK_NOOVERWRITE
+         DeviceLock lock;
+         g_backend->SyncLate(mem::VirtualFromPhysical(R32(res + 4)));

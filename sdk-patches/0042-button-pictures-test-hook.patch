@@ -1,0 +1,27 @@
+diff --git a/sdk/harness/pad_script.cpp b/sdk/harness/pad_script.cpp
+index c362292..46b56e5 100644
+--- a/sdk/harness/pad_script.cpp
++++ b/sdk/harness/pad_script.cpp
+@@ -105,6 +105,9 @@ Pad Raw(int port) { return Poll(port); }
+ 
+ // PAD_STYLE=1 (PlayStation) or 2 (Nintendo): the kind of controller the test plays with
+ int Style(int) { return int(harness::Env("PAD_STYLE")); }
++// as input.cpp's, from PAD_STYLE alone (the test's controller); it doesn't change during a test
++int PromptStyle() { return Style(0); }
++uint32_t PromptEpoch() { return 0; }
+ 
+ void Rumble(int port, uint16_t left, uint16_t right) {
+     if (app::kGame.rumble) app::kGame.rumble(port, left, right);
+diff --git a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+index faf72f4..8d64a6b 100644
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -716,6 +716,8 @@ void DrawOverlay(double) {
+     bool pad = false;
+     for (int port = 0; port < 4; port++)
+         if (input::Raw(port).connected) pad = true;
++    static const bool scripted = std::getenv("XBE_PAD_SCRIPT") != nullptr;  // a test run's controller script (xapi.cpp)
++    if (scripted) pad = true;
+     look::SetPadStyle(input::PromptStyle());  // the buttons shown: as the game's (PlayStation, Nintendo, Xbox)
+     const look::Look L = look::MakeLook(vp->Size, g_look, pad);
+     const float u = L.u;

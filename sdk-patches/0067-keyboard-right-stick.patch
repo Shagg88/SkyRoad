@@ -1,0 +1,720 @@
+--- a/sdk/runtime/core/keys.h
++++ b/sdk/runtime/core/keys.h
+@@ -1,104 +1,109 @@
+-#pragma once
+-// Keyboard and mouse play: what each key does, named as the settings file and a launcher write them. No platform
+-// code, so the lists can be checked anywhere; app/keyboard.cpp reads the keys on Windows.
+-#include <atomic>
+-#include <cstdint>
+-#include <string>
+-
+-namespace keys {
+-
+-// the things a key can do: move the left stick (and walk, half way), or press a button of the console controller
+-enum Action : uint32_t {
+-    kMoveUp, kMoveDown, kMoveLeft, kMoveRight, kWalk,
+-    kA, kB, kX, kY, kBlack, kWhite, kLeftTrigger, kRightTrigger,
+-    kStart, kBack, kLeftStick, kRightStick,
+-    kDpadUp, kDpadDown, kDpadLeft, kDpadRight,
+-    kCount
+-};
+-
+-// [keyboard] keys, in Action's order
+-constexpr const char* kSettingKeys[kCount] = {
+-    "move_up", "move_down", "move_left", "move_right", "walk",
+-    "a", "b", "x", "y", "black", "white", "left_trigger", "right_trigger",
+-    "start", "back", "left_stick", "right_stick",
+-    "dpad_up", "dpad_down", "dpad_left", "dpad_right"};
+-
+-// a launcher's labels when the game does not name the button's job (GameInfo::button_actions names A to RT)
+-constexpr const char* kLabels[kCount] = {
+-    "Move forward", "Move back", "Move left", "Move right", "Walk (hold)",
+-    "Xbox A", "Xbox B", "Xbox X", "Xbox Y", "Xbox Black", "Xbox White", "Xbox left trigger", "Xbox right trigger",
+-    "Start (pause)", "Back", "Left stick click", "Right stick click",
+-    "D-pad up", "D-pad down", "D-pad left", "D-pad right"};
+-
+-// as ROTK on PC sets its keyboard (WASD, mouse buttons, Space, Q, E, Ctrl, Shift, Tab, Esc); one key or several,
+-// comma separated. GameInfo::key_defaults changes some for a game.
+-constexpr const char* kDefaults[kCount] = {
+-    "W", "S", "A", "D", "LAlt",
+-    "Mouse1, Enter", "LCtrl, Backspace", "Q", "Mouse2", "E", "Tab", "LShift", "Space, Mouse3",
+-    "Esc", "Grave", "F5", "",
+-    "Up", "Down", "Left", "Right"};
+-
+-// the key names the settings take, and the Windows virtual-key code of each. The ports' own hotkeys ([ ] \ F9 F10)
+-// are left out.
+-struct Key {
+-    const char* name;
+-    uint8_t vk;
+-};
+-constexpr Key kKeys[] = {
+-    {"A", 'A'}, {"B", 'B'}, {"C", 'C'}, {"D", 'D'}, {"E", 'E'}, {"F", 'F'}, {"G", 'G'}, {"H", 'H'}, {"I", 'I'},
+-    {"J", 'J'}, {"K", 'K'}, {"L", 'L'}, {"M", 'M'}, {"N", 'N'}, {"O", 'O'}, {"P", 'P'}, {"Q", 'Q'}, {"R", 'R'},
+-    {"S", 'S'}, {"T", 'T'}, {"U", 'U'}, {"V", 'V'}, {"W", 'W'}, {"X", 'X'}, {"Y", 'Y'}, {"Z", 'Z'},
+-    {"0", '0'}, {"1", '1'}, {"2", '2'}, {"3", '3'}, {"4", '4'}, {"5", '5'}, {"6", '6'}, {"7", '7'}, {"8", '8'}, {"9", '9'},
+-    {"F1", 0x70}, {"F2", 0x71}, {"F4", 0x73}, {"F5", 0x74}, {"F6", 0x75}, {"F7", 0x76}, {"F8", 0x77},
+-    {"F11", 0x7A}, {"F12", 0x7B},
+-    {"Space", 0x20}, {"Enter", 0x0D}, {"Esc", 0x1B}, {"Tab", 0x09}, {"Backspace", 0x08}, {"CapsLock", 0x14},
+-    {"LShift", 0xA0}, {"RShift", 0xA1}, {"LCtrl", 0xA2}, {"RCtrl", 0xA3}, {"LAlt", 0xA4}, {"RAlt", 0xA5},
+-    {"Up", 0x26}, {"Down", 0x28}, {"Left", 0x25}, {"Right", 0x27},
+-    {"Insert", 0x2D}, {"Delete", 0x2E}, {"Home", 0x24}, {"End", 0x23}, {"PageUp", 0x21}, {"PageDown", 0x22},
+-    {"Numpad0", 0x60}, {"Numpad1", 0x61}, {"Numpad2", 0x62}, {"Numpad3", 0x63}, {"Numpad4", 0x64},
+-    {"Numpad5", 0x65}, {"Numpad6", 0x66}, {"Numpad7", 0x67}, {"Numpad8", 0x68}, {"Numpad9", 0x69},
+-    {"NumpadStar", 0x6A}, {"NumpadPlus", 0x6B}, {"NumpadMinus", 0x6D}, {"NumpadDot", 0x6E}, {"NumpadSlash", 0x6F},
+-    {"Minus", 0xBD}, {"Equals", 0xBB}, {"Comma", 0xBC}, {"Period", 0xBE}, {"Slash", 0xBF}, {"Semicolon", 0xBA},
+-    {"Apostrophe", 0xDE}, {"Grave", 0xC0},
+-    {"Mouse1", 0x01}, {"Mouse2", 0x02}, {"Mouse3", 0x04}, {"Mouse4", 0x05}, {"Mouse5", 0x06},
+-};
+-
+-// a short name for a key in the game's button prompts and the overlay ("LMB", "Ctrl")
+-inline const char* ShortName(const char* name) {
+-    struct S {
+-        const char *from, *to;
+-    };
+-    static const S k[] = {{"Mouse1", "LMB"},     {"Mouse2", "RMB"},     {"Mouse3", "MMB"},    {"Mouse4", "M4"},
+-                          {"Mouse5", "M5"},      {"LCtrl", "Ctrl"},     {"RCtrl", "Ctrl"},    {"LShift", "Shift"},
+-                          {"RShift", "Shift"},   {"LAlt", "Alt"},       {"RAlt", "Alt"},      {"Backspace", "Bksp"},
+-                          {"CapsLock", "Caps"},  {"Grave", "`"},        {"Minus", "-"},       {"Equals", "="},
+-                          {"Comma", ","},        {"Period", "."},       {"Slash", "/"},       {"Semicolon", ";"},
+-                          {"Apostrophe", "'"},   {"PageUp", "PgUp"},    {"PageDown", "PgDn"}, {"Insert", "Ins"},
+-                          {"Delete", "Del"},     {"Numpad0", "Num0"},   {"Numpad1", "Num1"},  {"Numpad2", "Num2"},
+-                          {"Numpad3", "Num3"},   {"Numpad4", "Num4"},   {"Numpad5", "Num5"},  {"Numpad6", "Num6"},
+-                          {"Numpad7", "Num7"},   {"Numpad8", "Num8"},   {"Numpad9", "Num9"},  {"NumpadStar", "Num*"},
+-                          {"NumpadPlus", "Num+"}, {"NumpadMinus", "Num-"}, {"NumpadDot", "Num."}, {"NumpadSlash", "Num/"}};
+-    for (const S& s : k) {
+-        const char *a = s.from, *b = name;
+-        while (*a && (*a | 0x20) == (*b | 0x20)) a++, b++;
+-        if (!*a && !*b) return s.to;
+-    }
+-    return name;
+-}
+-
+-}  // namespace keys
+-
+-namespace input {
+-struct Pad;
+-}
+-
+-// app/keyboard.cpp (Windows)
+-namespace keys {
+-void Merge(int port, input::Pad& pad);  // input::Poll: the keys onto the keyboard player's pad
+-void Mouse(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp);  // window thread: raw mouse movement, the wheel
+-void Latch(uint32_t vk);                 // window thread: a key or mouse button went down (WM_KEYDOWN...)
+-bool Claims(int port);                   // the keyboard plays on this port
+-bool Over();                             // the game window has the focus and the pointer is over its picture
+-std::string FirstKey(Action a);          // the first key bound to it ("Mouse1"), empty for none
+-extern std::atomic<bool> g_used;         // a key has pressed something since the start
+-}  // namespace keys
++#pragma once
++// Keyboard and mouse play: what each key does, named as the settings file and a launcher write them. No platform
++// code, so the lists can be checked anywhere; app/keyboard.cpp reads the keys on Windows.
++#include <atomic>
++#include <cstdint>
++#include <string>
++
++namespace keys {
++
++// the things a key can do: move the left stick (and walk, half way), press a button of the console controller, or
++// push the right stick (added last, so older settings files keep their meaning)
++enum Action : uint32_t {
++    kMoveUp, kMoveDown, kMoveLeft, kMoveRight, kWalk,
++    kA, kB, kX, kY, kBlack, kWhite, kLeftTrigger, kRightTrigger,
++    kStart, kBack, kLeftStick, kRightStick,
++    kDpadUp, kDpadDown, kDpadLeft, kDpadRight,
++    kRightUp, kRightDown, kRightLeft, kRightRight,
++    kCount
++};
++
++// [keyboard] keys, in Action's order
++constexpr const char* kSettingKeys[kCount] = {
++    "move_up", "move_down", "move_left", "move_right", "walk",
++    "a", "b", "x", "y", "black", "white", "left_trigger", "right_trigger",
++    "start", "back", "left_stick", "right_stick",
++    "dpad_up", "dpad_down", "dpad_left", "dpad_right",
++    "right_up", "right_down", "right_left", "right_right"};
++
++// a launcher's labels when the game does not name the button's job (GameInfo::button_actions names A to RT)
++constexpr const char* kLabels[kCount] = {
++    "Move forward", "Move back", "Move left", "Move right", "Walk (hold)",
++    "Xbox A", "Xbox B", "Xbox X", "Xbox Y", "Xbox Black", "Xbox White", "Xbox left trigger", "Xbox right trigger",
++    "Start (pause)", "Back", "Left stick click", "Right stick click",
++    "D-pad up", "D-pad down", "D-pad left", "D-pad right",
++    "Right stick up", "Right stick down", "Right stick left", "Right stick right"};
++
++// as ROTK on PC sets its keyboard (WASD, mouse buttons, Space, Q, E, Ctrl, Shift, Tab, Esc); one key or several,
++// comma separated. GameInfo::key_defaults changes some for a game.
++constexpr const char* kDefaults[kCount] = {
++    "W", "S", "A", "D", "LAlt",
++    "Mouse1, Enter", "LCtrl, Backspace", "Q", "Mouse2", "E", "Tab", "LShift", "Space, Mouse3",
++    "Esc", "Grave", "F5", "",
++    "Up", "Down", "Left", "Right",
++    "R", "F", "Z", "C"};
++
++// the key names the settings take, and the Windows virtual-key code of each. The ports' own hotkeys ([ ] \ F9 F10)
++// are left out.
++struct Key {
++    const char* name;
++    uint8_t vk;
++};
++constexpr Key kKeys[] = {
++    {"A", 'A'}, {"B", 'B'}, {"C", 'C'}, {"D", 'D'}, {"E", 'E'}, {"F", 'F'}, {"G", 'G'}, {"H", 'H'}, {"I", 'I'},
++    {"J", 'J'}, {"K", 'K'}, {"L", 'L'}, {"M", 'M'}, {"N", 'N'}, {"O", 'O'}, {"P", 'P'}, {"Q", 'Q'}, {"R", 'R'},
++    {"S", 'S'}, {"T", 'T'}, {"U", 'U'}, {"V", 'V'}, {"W", 'W'}, {"X", 'X'}, {"Y", 'Y'}, {"Z", 'Z'},
++    {"0", '0'}, {"1", '1'}, {"2", '2'}, {"3", '3'}, {"4", '4'}, {"5", '5'}, {"6", '6'}, {"7", '7'}, {"8", '8'}, {"9", '9'},
++    {"F1", 0x70}, {"F2", 0x71}, {"F4", 0x73}, {"F5", 0x74}, {"F6", 0x75}, {"F7", 0x76}, {"F8", 0x77},
++    {"F11", 0x7A}, {"F12", 0x7B},
++    {"Space", 0x20}, {"Enter", 0x0D}, {"Esc", 0x1B}, {"Tab", 0x09}, {"Backspace", 0x08}, {"CapsLock", 0x14},
++    {"LShift", 0xA0}, {"RShift", 0xA1}, {"LCtrl", 0xA2}, {"RCtrl", 0xA3}, {"LAlt", 0xA4}, {"RAlt", 0xA5},
++    {"Up", 0x26}, {"Down", 0x28}, {"Left", 0x25}, {"Right", 0x27},
++    {"Insert", 0x2D}, {"Delete", 0x2E}, {"Home", 0x24}, {"End", 0x23}, {"PageUp", 0x21}, {"PageDown", 0x22},
++    {"Numpad0", 0x60}, {"Numpad1", 0x61}, {"Numpad2", 0x62}, {"Numpad3", 0x63}, {"Numpad4", 0x64},
++    {"Numpad5", 0x65}, {"Numpad6", 0x66}, {"Numpad7", 0x67}, {"Numpad8", 0x68}, {"Numpad9", 0x69},
++    {"NumpadStar", 0x6A}, {"NumpadPlus", 0x6B}, {"NumpadMinus", 0x6D}, {"NumpadDot", 0x6E}, {"NumpadSlash", 0x6F},
++    {"Minus", 0xBD}, {"Equals", 0xBB}, {"Comma", 0xBC}, {"Period", 0xBE}, {"Slash", 0xBF}, {"Semicolon", 0xBA},
++    {"Apostrophe", 0xDE}, {"Grave", 0xC0},
++    {"Mouse1", 0x01}, {"Mouse2", 0x02}, {"Mouse3", 0x04}, {"Mouse4", 0x05}, {"Mouse5", 0x06},
++};
++
++// a short name for a key in the game's button prompts and the overlay ("LMB", "Ctrl")
++inline const char* ShortName(const char* name) {
++    struct S {
++        const char *from, *to;
++    };
++    static const S k[] = {{"Mouse1", "LMB"},     {"Mouse2", "RMB"},     {"Mouse3", "MMB"},    {"Mouse4", "M4"},
++                          {"Mouse5", "M5"},      {"LCtrl", "Ctrl"},     {"RCtrl", "Ctrl"},    {"LShift", "Shift"},
++                          {"RShift", "Shift"},   {"LAlt", "Alt"},       {"RAlt", "Alt"},      {"Backspace", "Bksp"},
++                          {"CapsLock", "Caps"},  {"Grave", "`"},        {"Minus", "-"},       {"Equals", "="},
++                          {"Comma", ","},        {"Period", "."},       {"Slash", "/"},       {"Semicolon", ";"},
++                          {"Apostrophe", "'"},   {"PageUp", "PgUp"},    {"PageDown", "PgDn"}, {"Insert", "Ins"},
++                          {"Delete", "Del"},     {"Numpad0", "Num0"},   {"Numpad1", "Num1"},  {"Numpad2", "Num2"},
++                          {"Numpad3", "Num3"},   {"Numpad4", "Num4"},   {"Numpad5", "Num5"},  {"Numpad6", "Num6"},
++                          {"Numpad7", "Num7"},   {"Numpad8", "Num8"},   {"Numpad9", "Num9"},  {"NumpadStar", "Num*"},
++                          {"NumpadPlus", "Num+"}, {"NumpadMinus", "Num-"}, {"NumpadDot", "Num."}, {"NumpadSlash", "Num/"}};
++    for (const S& s : k) {
++        const char *a = s.from, *b = name;
++        while (*a && (*a | 0x20) == (*b | 0x20)) a++, b++;
++        if (!*a && !*b) return s.to;
++    }
++    return name;
++}
++
++}  // namespace keys
++
++namespace input {
++struct Pad;
++}
++
++// app/keyboard.cpp (Windows)
++namespace keys {
++void Merge(int port, input::Pad& pad);  // input::Poll: the keys onto the keyboard player's pad
++void Mouse(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp);  // window thread: raw mouse movement, the wheel
++void Latch(uint32_t vk);                 // window thread: a key or mouse button went down (WM_KEYDOWN...)
++bool Claims(int port);                   // the keyboard plays on this port
++bool Over();                             // the game window has the focus and the pointer is over its picture
++std::string FirstKey(Action a);          // the first key bound to it ("Mouse1"), empty for none
++extern std::atomic<bool> g_used;         // a key has pressed something since the start
++}  // namespace keys
+--- a/sdk/runtime/app/keyboard.cpp
++++ b/sdk/runtime/app/keyboard.cpp
+@@ -1,247 +1,254 @@
+-// Keyboard and mouse play ([keyboard] in the settings file): keys press the console controller's buttons and move
+-// its left stick, on player 1's port (or player 2's), together with any controller there. The keys are read only
+-// while the game window has the focus, and the mouse buttons only with the pointer over the picture.
+-#ifndef WIN32_LEAN_AND_MEAN
+-#define WIN32_LEAN_AND_MEAN
+-#endif
+-#ifndef NOMINMAX
+-#define NOMINMAX
+-#endif
+-#include <windows.h>
+-
+-#include <algorithm>
+-#include <atomic>
+-#include <cmath>
+-#include <cstring>
+-#include <memory>
+-#include <mutex>
+-#include <string>
+-#include <vector>
+-
+-#include "app/app.h"
+-#include "core/input.h"
+-#include "core/keys.h"
+-#include "core/log.h"
+-
+-namespace keys {
+-
+-std::atomic<bool> g_used{false};  // a key or mouse button has pressed something since the start
+-
+-namespace {
+-
+-// each action's keys, as virtual-key codes, from the settings at the first read
+-struct Bindings {
+-    std::vector<uint8_t> vk[kCount];
+-};
+-
+-std::string Trim(const std::string& s) {
+-    size_t a = s.find_first_not_of(" \t"), b = s.find_last_not_of(" \t");
+-    return a == std::string::npos ? std::string() : s.substr(a, b - a + 1);
+-}
+-
+-// parsed again when a key setting changes (settings reloaded or edited while the game runs); the parsed list is
+-// swapped in whole, so a reader on another thread never sees one half built
+-const Bindings& Get() {
+-    static std::mutex m;
+-    static std::string src[kCount];
+-    static std::shared_ptr<const Bindings> cur;
+-    static thread_local std::shared_ptr<const Bindings> held;   // keeps the list a caller got alive until its next read
+-    std::lock_guard lock(m);
+-    const app::Settings& s = app::Get();
+-    bool same = cur != nullptr;
+-    for (uint32_t a = 0; same && a < kCount; a++) same = src[a] == s.keys[a];
+-    if (!same) {
+-        auto nbp = std::make_shared<Bindings>();
+-        Bindings& nb = *nbp;
+-        for (uint32_t a = 0; a < kCount; a++) {
+-            const std::string& text = s.keys[a];
+-            size_t start = 0;
+-            while (start <= text.size()) {
+-                size_t comma = text.find(',', start);
+-                std::string name = Trim(text.substr(start, comma == std::string::npos ? std::string::npos : comma - start));
+-                start = comma == std::string::npos ? text.size() + 1 : comma + 1;
+-                if (name.empty()) continue;
+-                bool found = false;
+-                for (const Key& k : kKeys)
+-                    if (_stricmp(k.name, name.c_str()) == 0) {
+-                        nb.vk[a].push_back(k.vk);
+-                        found = true;
+-                    }
+-                if (!found) LOGW("keyboard: unknown key \"%s\" for %s", name.c_str(), kSettingKeys[a]);
+-            }
+-        }
+-        LOGR("keyboard: %s, player %u", s.keyboard ? "on" : "off", s.keyboard_player);
+-        for (uint32_t a = 0; a < kCount; a++) src[a] = s.keys[a];
+-        cur = std::move(nbp);
+-    }
+-    held = cur;
+-    return *held;
+-}
+-
+-// keys held as the in-game menu opened or closed: not read again until let go (Esc closing it would pause the game)
+-std::atomic<uint64_t> g_swallowed[4];
+-
+-// keys pressed since the keyboard player's pad was last read (window thread: Latch): a tap shorter than the game's
+-// frame still counts
+-std::atomic<uint64_t> g_latched[4];
+-
+-// the mouse since the pad was last read (window thread: Mouse): raw movement in counts, wheel notches
+-std::atomic<int32_t> g_mouse_dx{0}, g_mouse_dy{0}, g_wheel{0};
+-float g_aim_x = 0, g_aim_y = 0;  // the aim the mouse holds the stick at, easing back when it stops
+-
+-bool Down(uint8_t vk, bool mouse_ok) {
+-    bool mouse = vk <= 0x06 && vk != 0x03;
+-    if (mouse && !mouse_ok) return false;
+-    bool down = (GetAsyncKeyState(vk) & 0x8000) != 0 || (g_latched[vk >> 6].load() & (1ull << (vk & 63)));
+-    uint64_t bit = 1ull << (vk & 63);
+-    std::atomic<uint64_t>& w = g_swallowed[vk >> 6];
+-    if (w.load() & bit) {
+-        if (down) return false;
+-        w &= ~bit;
+-    }
+-    return down;
+-}
+-
+-}  // namespace
+-
+-void Latch(uint32_t vk) {
+-    auto one = [](uint32_t v) { g_latched[(v >> 6) & 3] |= 1ull << (v & 63); };
+-    // the window's messages name Shift, Ctrl and Alt without a side: both sides count
+-    if (vk == VK_SHIFT) one(VK_LSHIFT), one(VK_RSHIFT);
+-    else if (vk == VK_CONTROL) one(VK_LCONTROL), one(VK_RCONTROL);
+-    else if (vk == VK_MENU) one(VK_LMENU), one(VK_RMENU);
+-    else if (vk < 256) one(vk);
+-}
+-
+-void Mouse(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
+-    static bool registered = false;
+-    if (!registered && hwnd) {
+-        RAWINPUTDEVICE d{0x01, 0x02, 0, static_cast<HWND>(hwnd)};  // generic desktop, mouse; no RIDEV_NOLEGACY
+-        registered = RegisterRawInputDevices(&d, 1, sizeof d) != FALSE;
+-    }
+-    if (msg == WM_INPUT) {
+-        RAWINPUT r;
+-        UINT size = sizeof r;
+-        if (GetRawInputData(reinterpret_cast<HRAWINPUT>(lp), RID_INPUT, &r, &size, sizeof(RAWINPUTHEADER)) != UINT(-1) &&
+-            r.header.dwType == RIM_TYPEMOUSE && !(r.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE)) {
+-            g_mouse_dx += r.data.mouse.lLastX;
+-            g_mouse_dy += r.data.mouse.lLastY;
+-        }
+-    } else if (msg == WM_MOUSEWHEEL) {
+-        g_wheel += GET_WHEEL_DELTA_WPARAM(wp) / WHEEL_DELTA;
+-    }
+-    (void)wp;
+-}
+-
+-void Swallow() {
+-    for (auto& w : g_latched) w = 0;
+-    for (const Key& k : kKeys)
+-        if (GetAsyncKeyState(k.vk) & 0x8000) g_swallowed[k.vk >> 6] |= 1ull << (k.vk & 63);
+-}
+-
+-bool Claims(int port) {
+-    const app::Settings& s = app::Get();
+-    return s.keyboard && uint32_t(port) + 1 == s.keyboard_player;
+-}
+-
+-bool Over() {
+-    HWND w = static_cast<HWND>(app::Window());
+-    if (!w || GetForegroundWindow() != w) return false;
+-    POINT p;
+-    RECT r;
+-    if (!GetCursorPos(&p) || !ScreenToClient(w, &p) || !GetClientRect(w, &r)) return false;
+-    return p.x >= r.left && p.x < r.right && p.y >= r.top && p.y < r.bottom;
+-}
+-
+-// input::Poll, after the game's own changes to the pad (kGame.pad): the keys go on top, so a layout made for the
+-// controller does not move them
+-void Merge(int port, input::Pad& p) {
+-    const app::Settings& s = app::Get();
+-    if (!s.keyboard || uint32_t(port) + 1 != s.keyboard_player) return;
+-    const Bindings& b = Get();
+-    p.connected = true;  // the game sees a controller on the port, so the keys work without one plugged in
+-    HWND w = static_cast<HWND>(app::Window());
+-    if (!w || GetForegroundWindow() != w || app::OverlayOpen()) return;
+-    bool mouse_ok = Over();
+-    bool menus = app::kGame.in_menus && app::kGame.in_menus();
+-    bool held[kCount] = {};
+-    bool any = false;
+-    bool right_click = false;  // the right button held, in the menus going back instead of its action
+-    for (uint32_t a = 0; a < kCount; a++)
+-        for (uint8_t vk : b.vk[a]) {
+-            if (menus && s.mouse_menus && vk == VK_RBUTTON) {
+-                right_click = right_click || Down(vk, mouse_ok);
+-                continue;
+-            }
+-            if (Down(vk, mouse_ok)) {
+-                held[a] = true;
+-                any = true;
+-            }
+-        }
+-    for (auto& l : g_latched) l = 0;  // read once
+-    int32_t dx = g_mouse_dx.exchange(0), dy = g_mouse_dy.exchange(0), wheel = g_wheel.exchange(0);
+-    if (!mouse_ok) dx = dy = wheel = 0;
+-    if (menus && s.mouse_menus) {
+-        if (right_click) held[kB] = any = true;
+-        if (wheel > 0) held[kDpadUp] = any = true;
+-        if (wheel < 0) held[kDpadDown] = any = true;
+-    }
+-    // mouse aiming: while the ranged attack's keys are held, the mouse's movement holds the left stick over, as far as
+-    // it moved (about 40 counts for full tilt at 100%), easing back over a few frames when it stops
+-    float ax = 0, ay = 0;
+-    if (s.mouse_aim && !menus && held[kLeftTrigger]) {
+-        float k = float(s.mouse_sensitivity) / 100.0f / 40.0f;
+-        auto toward = [](float cur, float want) {
+-            float v = want != 0 ? want : cur * 0.6f;
+-            return std::fabs(v) < 0.02f ? 0.0f : std::max(-1.0f, std::min(1.0f, v));
+-        };
+-        g_aim_x = toward(g_aim_x, float(dx) * k);
+-        g_aim_y = toward(g_aim_y, float(s.mouse_invert_y ? dy : -dy) * k);
+-        ax = g_aim_x;
+-        ay = g_aim_y;
+-        if (ax != 0 || ay != 0) any = true;
+-    } else {
+-        g_aim_x = g_aim_y = 0;
+-    }
+-    if (!any) return;
+-    if (!g_used.exchange(true)) LOGR("keyboard: first key press");
+-    // in the game's menus Esc (Start's keys) goes back, and Enter (A's) goes on the way those menus take it
+-    if (menus) {
+-        bool start = held[kStart];
+-        if (app::kGame.menu_accept_start) {
+-            held[kStart] = held[kA];
+-            held[kA] = false;
+-        } else {
+-            held[kStart] = app::kGame.menu_start_with_a && held[kA] &&
+-                           (!app::kGame.start_with_a_now || app::kGame.start_with_a_now());
+-        }
+-        held[kB] = held[kB] || start;
+-    }
+-    // the left stick: the keys' direction at full tilt (a diagonal no further than a straight push), half with walk
+-    int mx = int(held[kMoveRight]) - int(held[kMoveLeft]), my = int(held[kMoveUp]) - int(held[kMoveDown]);
+-    if (mx || my) {
+-        float len = held[kWalk] ? 0.5f : 1.0f;
+-        if (mx && my) len *= 0.70710678f;
+-        p.lx = int16_t(std::lround(mx * len * 32767));
+-        p.ly = int16_t(std::lround(my * len * 32767));
+-    } else if (ax != 0 || ay != 0) {
+-        p.lx = int16_t(std::lround(ax * 32767));
+-        p.ly = int16_t(std::lround(ay * 32767));
+-    }
+-    // the analog buttons, A B X Y black white left trigger right trigger, as input::Pad::analog
+-    for (uint32_t i = 0; i < 8; i++)
+-        if (held[kA + i]) p.analog[i] = 255;
+-    // dpad up/down/left/right, start, back, left thumb, right thumb, as input::Pad::buttons
+-    const Action bits[8] = {kDpadUp, kDpadDown, kDpadLeft, kDpadRight, kStart, kBack, kLeftStick, kRightStick};
+-    for (int i = 0; i < 8; i++)
+-        if (held[bits[i]]) p.buttons |= uint16_t(1u << i);
+-}
+-
+-// the first key bound to an action, for the game's button prompts and the overlay; empty when none
+-std::string FirstKey(Action a) {
+-    const std::string& text = app::Get().keys[a];
+-    size_t comma = text.find(',');
+-    return Trim(comma == std::string::npos ? text : text.substr(0, comma));
+-}
+-
+-}  // namespace keys
++// Keyboard and mouse play ([keyboard] in the settings file): keys press the console controller's buttons and move
++// its sticks, on player 1's port (or player 2's), together with any controller there. The keys are read only
++// while the game window has the focus, and the mouse buttons only with the pointer over the picture.
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++
++#include <algorithm>
++#include <atomic>
++#include <cmath>
++#include <cstring>
++#include <memory>
++#include <mutex>
++#include <string>
++#include <vector>
++
++#include "app/app.h"
++#include "core/input.h"
++#include "core/keys.h"
++#include "core/log.h"
++
++namespace keys {
++
++std::atomic<bool> g_used{false};  // a key or mouse button has pressed something since the start
++
++namespace {
++
++// each action's keys, as virtual-key codes, from the settings at the first read
++struct Bindings {
++    std::vector<uint8_t> vk[kCount];
++};
++
++std::string Trim(const std::string& s) {
++    size_t a = s.find_first_not_of(" \t"), b = s.find_last_not_of(" \t");
++    return a == std::string::npos ? std::string() : s.substr(a, b - a + 1);
++}
++
++// parsed again when a key setting changes (settings reloaded or edited while the game runs); the parsed list is
++// swapped in whole, so a reader on another thread never sees one half built
++const Bindings& Get() {
++    static std::mutex m;
++    static std::string src[kCount];
++    static std::shared_ptr<const Bindings> cur;
++    static thread_local std::shared_ptr<const Bindings> held;   // keeps the list a caller got alive until its next read
++    std::lock_guard lock(m);
++    const app::Settings& s = app::Get();
++    bool same = cur != nullptr;
++    for (uint32_t a = 0; same && a < kCount; a++) same = src[a] == s.keys[a];
++    if (!same) {
++        auto nbp = std::make_shared<Bindings>();
++        Bindings& nb = *nbp;
++        for (uint32_t a = 0; a < kCount; a++) {
++            const std::string& text = s.keys[a];
++            size_t start = 0;
++            while (start <= text.size()) {
++                size_t comma = text.find(',', start);
++                std::string name = Trim(text.substr(start, comma == std::string::npos ? std::string::npos : comma - start));
++                start = comma == std::string::npos ? text.size() + 1 : comma + 1;
++                if (name.empty()) continue;
++                bool found = false;
++                for (const Key& k : kKeys)
++                    if (_stricmp(k.name, name.c_str()) == 0) {
++                        nb.vk[a].push_back(k.vk);
++                        found = true;
++                    }
++                if (!found) LOGW("keyboard: unknown key \"%s\" for %s", name.c_str(), kSettingKeys[a]);
++            }
++        }
++        LOGR("keyboard: %s, player %u", s.keyboard ? "on" : "off", s.keyboard_player);
++        for (uint32_t a = 0; a < kCount; a++) src[a] = s.keys[a];
++        cur = std::move(nbp);
++    }
++    held = cur;
++    return *held;
++}
++
++// keys held as the in-game menu opened or closed: not read again until let go (Esc closing it would pause the game)
++std::atomic<uint64_t> g_swallowed[4];
++
++// keys pressed since the keyboard player's pad was last read (window thread: Latch): a tap shorter than the game's
++// frame still counts
++std::atomic<uint64_t> g_latched[4];
++
++// the mouse since the pad was last read (window thread: Mouse): raw movement in counts, wheel notches
++std::atomic<int32_t> g_mouse_dx{0}, g_mouse_dy{0}, g_wheel{0};
++float g_aim_x = 0, g_aim_y = 0;  // the aim the mouse holds the stick at, easing back when it stops
++
++bool Down(uint8_t vk, bool mouse_ok) {
++    bool mouse = vk <= 0x06 && vk != 0x03;
++    if (mouse && !mouse_ok) return false;
++    bool down = (GetAsyncKeyState(vk) & 0x8000) != 0 || (g_latched[vk >> 6].load() & (1ull << (vk & 63)));
++    uint64_t bit = 1ull << (vk & 63);
++    std::atomic<uint64_t>& w = g_swallowed[vk >> 6];
++    if (w.load() & bit) {
++        if (down) return false;
++        w &= ~bit;
++    }
++    return down;
++}
++
++}  // namespace
++
++void Latch(uint32_t vk) {
++    auto one = [](uint32_t v) { g_latched[(v >> 6) & 3] |= 1ull << (v & 63); };
++    // the window's messages name Shift, Ctrl and Alt without a side: both sides count
++    if (vk == VK_SHIFT) one(VK_LSHIFT), one(VK_RSHIFT);
++    else if (vk == VK_CONTROL) one(VK_LCONTROL), one(VK_RCONTROL);
++    else if (vk == VK_MENU) one(VK_LMENU), one(VK_RMENU);
++    else if (vk < 256) one(vk);
++}
++
++void Mouse(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
++    static bool registered = false;
++    if (!registered && hwnd) {
++        RAWINPUTDEVICE d{0x01, 0x02, 0, static_cast<HWND>(hwnd)};  // generic desktop, mouse; no RIDEV_NOLEGACY
++        registered = RegisterRawInputDevices(&d, 1, sizeof d) != FALSE;
++    }
++    if (msg == WM_INPUT) {
++        RAWINPUT r;
++        UINT size = sizeof r;
++        if (GetRawInputData(reinterpret_cast<HRAWINPUT>(lp), RID_INPUT, &r, &size, sizeof(RAWINPUTHEADER)) != UINT(-1) &&
++            r.header.dwType == RIM_TYPEMOUSE && !(r.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE)) {
++            g_mouse_dx += r.data.mouse.lLastX;
++            g_mouse_dy += r.data.mouse.lLastY;
++        }
++    } else if (msg == WM_MOUSEWHEEL) {
++        g_wheel += GET_WHEEL_DELTA_WPARAM(wp) / WHEEL_DELTA;
++    }
++    (void)wp;
++}
++
++void Swallow() {
++    for (auto& w : g_latched) w = 0;
++    for (const Key& k : kKeys)
++        if (GetAsyncKeyState(k.vk) & 0x8000) g_swallowed[k.vk >> 6] |= 1ull << (k.vk & 63);
++}
++
++bool Claims(int port) {
++    const app::Settings& s = app::Get();
++    return s.keyboard && uint32_t(port) + 1 == s.keyboard_player;
++}
++
++bool Over() {
++    HWND w = static_cast<HWND>(app::Window());
++    if (!w || GetForegroundWindow() != w) return false;
++    POINT p;
++    RECT r;
++    if (!GetCursorPos(&p) || !ScreenToClient(w, &p) || !GetClientRect(w, &r)) return false;
++    return p.x >= r.left && p.x < r.right && p.y >= r.top && p.y < r.bottom;
++}
++
++// input::Poll, after the game's own changes to the pad (kGame.pad): the keys go on top, so a layout made for the
++// controller does not move them
++void Merge(int port, input::Pad& p) {
++    const app::Settings& s = app::Get();
++    if (!s.keyboard || uint32_t(port) + 1 != s.keyboard_player) return;
++    const Bindings& b = Get();
++    p.connected = true;  // the game sees a controller on the port, so the keys work without one plugged in
++    HWND w = static_cast<HWND>(app::Window());
++    if (!w || GetForegroundWindow() != w || app::OverlayOpen()) return;
++    bool mouse_ok = Over();
++    bool menus = app::kGame.in_menus && app::kGame.in_menus();
++    bool held[kCount] = {};
++    bool any = false;
++    bool right_click = false;  // the right button held, in the menus going back instead of its action
++    for (uint32_t a = 0; a < kCount; a++)
++        for (uint8_t vk : b.vk[a]) {
++            if (menus && s.mouse_menus && vk == VK_RBUTTON) {
++                right_click = right_click || Down(vk, mouse_ok);
++                continue;
++            }
++            if (Down(vk, mouse_ok)) {
++                held[a] = true;
++                any = true;
++            }
++        }
++    for (auto& l : g_latched) l = 0;  // read once
++    int32_t dx = g_mouse_dx.exchange(0), dy = g_mouse_dy.exchange(0), wheel = g_wheel.exchange(0);
++    if (!mouse_ok) dx = dy = wheel = 0;
++    if (menus && s.mouse_menus) {
++        if (right_click) held[kB] = any = true;
++        if (wheel > 0) held[kDpadUp] = any = true;
++        if (wheel < 0) held[kDpadDown] = any = true;
++    }
++    // mouse aiming: while the ranged attack's keys are held, the mouse's movement holds the left stick over, as far as
++    // it moved (about 40 counts for full tilt at 100%), easing back over a few frames when it stops
++    float ax = 0, ay = 0;
++    if (s.mouse_aim && !menus && held[kLeftTrigger]) {
++        float k = float(s.mouse_sensitivity) / 100.0f / 40.0f;
++        auto toward = [](float cur, float want) {
++            float v = want != 0 ? want : cur * 0.6f;
++            return std::fabs(v) < 0.02f ? 0.0f : std::max(-1.0f, std::min(1.0f, v));
++        };
++        g_aim_x = toward(g_aim_x, float(dx) * k);
++        g_aim_y = toward(g_aim_y, float(s.mouse_invert_y ? dy : -dy) * k);
++        ax = g_aim_x;
++        ay = g_aim_y;
++        if (ax != 0 || ay != 0) any = true;
++    } else {
++        g_aim_x = g_aim_y = 0;
++    }
++    if (!any) return;
++    if (!g_used.exchange(true)) LOGR("keyboard: first key press");
++    // in the game's menus Esc (Start's keys) goes back, and Enter (A's) goes on the way those menus take it
++    if (menus) {
++        bool start = held[kStart];
++        if (app::kGame.menu_accept_start) {
++            held[kStart] = held[kA];
++            held[kA] = false;
++        } else {
++            held[kStart] = app::kGame.menu_start_with_a && held[kA] &&
++                           (!app::kGame.start_with_a_now || app::kGame.start_with_a_now());
++        }
++        held[kB] = held[kB] || start;
++    }
++    // the left stick: the keys' direction at full tilt (a diagonal no further than a straight push), half with walk
++    int mx = int(held[kMoveRight]) - int(held[kMoveLeft]), my = int(held[kMoveUp]) - int(held[kMoveDown]);
++    if (mx || my) {
++        float len = held[kWalk] ? 0.5f : 1.0f;
++        if (mx && my) len *= 0.70710678f;
++        p.lx = int16_t(std::lround(mx * len * 32767));
++        p.ly = int16_t(std::lround(my * len * 32767));
++    } else if (ax != 0 || ay != 0) {
++        p.lx = int16_t(std::lround(ax * 32767));
++        p.ly = int16_t(std::lround(ay * 32767));
++    }
++    // the right stick: full tilt the keys' way (Crimson Skies rolls with it, and does stunts with its click)
++    int rx = int(held[kRightRight]) - int(held[kRightLeft]), ry = int(held[kRightUp]) - int(held[kRightDown]);
++    if (rx || ry) {
++        float len = rx && ry ? 0.70710678f : 1.0f;
++        p.rx = int16_t(std::lround(rx * len * 32767));
++        p.ry = int16_t(std::lround(ry * len * 32767));
++    }
++    // the analog buttons, A B X Y black white left trigger right trigger, as input::Pad::analog
++    for (uint32_t i = 0; i < 8; i++)
++        if (held[kA + i]) p.analog[i] = 255;
++    // dpad up/down/left/right, start, back, left thumb, right thumb, as input::Pad::buttons
++    const Action bits[8] = {kDpadUp, kDpadDown, kDpadLeft, kDpadRight, kStart, kBack, kLeftStick, kRightStick};
++    for (int i = 0; i < 8; i++)
++        if (held[bits[i]]) p.buttons |= uint16_t(1u << i);
++}
++
++// the first key bound to an action, for the game's button prompts and the overlay; empty when none
++std::string FirstKey(Action a) {
++    const std::string& text = app::Get().keys[a];
++    size_t comma = text.find(',');
++    return Trim(comma == std::string::npos ? text : text.substr(0, comma));
++}
++
++}  // namespace keys

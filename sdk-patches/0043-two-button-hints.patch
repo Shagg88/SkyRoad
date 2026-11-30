@@ -1,0 +1,21 @@
+diff --git a/sdk/runtime/app/menu_look.cpp b/sdk/runtime/app/menu_look.cpp
+index b6baf59..8dcd69b 100644
+--- a/sdk/runtime/app/menu_look.cpp
++++ b/sdk/runtime/app/menu_look.cpp
+@@ -150,9 +150,14 @@ float Glyph(ImDrawList* dl, const Look& L, ImVec2 left_mid, float h, const std::
+     ImFont* f = L.fonts.head;
+     // two buttons together ("Back+Start"): each drawn, a little room between
+     if (const size_t plus = name.find('+'); plus != std::string::npos && plus > 0 && plus + 1 < name.size()) {
+-        const float w1 = Glyph(dl, L, left_mid, h, name.substr(0, plus), draw);
++        auto trim = [](std::string t) {   // "Back + Start": the names without the spaces
++            while (!t.empty() && t.front() == ' ') t.erase(t.begin());
++            while (!t.empty() && t.back() == ' ') t.pop_back();
++            return t;
++        };
++        const float w1 = Glyph(dl, L, left_mid, h, trim(name.substr(0, plus)), draw);
+         const float gap = h * 0.25f;
+-        return w1 + gap + Glyph(dl, L, V(left_mid.x + w1 + gap, left_mid.y), h, name.substr(plus + 1), draw);
++        return w1 + gap + Glyph(dl, L, V(left_mid.x + w1 + gap, left_mid.y), h, trim(name.substr(plus + 1)), draw);
+     }
+     // the controller's own picture (PlayStation, Nintendo; today's Xbox for what the game has no picture of: LB, Start)
+     const Picture* own = GlyphPict(g_pad_style, name);

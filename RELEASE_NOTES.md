@@ -1,0 +1,91 @@
+# SkyRoad 0.5.0: Crimson Skies: High Road to Revenge for PC (first release)
+
+[![Get it on RecompLauncher](https://recomplauncher.com/assets/press/launcher/badge-dark.svg)](https://recomplauncher.com)
+
+The first public release of a native PC port of the original Xbox game, made by statically recompiling the game's own
+code. No emulator. You need your own copy of the game: the Japanese, US or European Xbox disc.
+
+## Getting started
+
+1. Unpack `SkyRoad-v0.5.0-Windows-x64.7z` anywhere.
+2. Start `CrimsonSkiesLauncher.exe` and drag your disc's folder or disc image (.iso) onto its window.
+3. Pick your settings and press **PLAY**.
+
+`README.txt` in the download explains everything else.
+
+## In this release
+
+**Picture**
+- Any resolution; widescreen and ultrawide up to 32:9, with the HUD at the screen's edges or in the middle 4:3.
+- Frame rates above 30, V-Sync on or off, field of view, draw distance.
+- Direct3D 12 (the default) or Vulkan.
+- DLSS (NVIDIA RTX, with a choice of DLSS model) or FSR upscaling (Direct3D 12; frame generation too, experimental, on the launcher's Graphics page), MSAA, SMAA, anisotropic filtering up to
+  16x, sharpening, colour looks, HDR.
+- An optional AI upscaler for the menus, HUD and text (Real-ESRGAN, downloaded only if you turn it on).
+- Low latency: NVIDIA Reflex or AMD Anti-Lag 2.
+- Presets: Original (the console's picture: 4:3, 30 frames a second), Balanced, High, Ultra, or "For this PC".
+
+**Controls**
+- Xbox, PlayStation 4 and 5 and Switch Pro controllers, in the game and the launcher, with each controller's own
+  button pictures (Kenney's Input Prompts).
+- The eight action buttons (A, B, X, Y, the bumpers and the triggers) can be changed; DualSense adaptive triggers and Xbox impulse triggers (off by default).
+- Keyboard and mouse with every key changeable, including roll; the keyboard can be player 2 for split screen.
+- Flight sticks and HOTAS.
+- Tilt steering on a DualSense, DualShock 4, Switch Pro or Joy-Con (experimental).
+
+**Sound and more**
+- 5.1 surround (experimental), or stereo.
+- Colour-blind help for red-, green- or blue-weak colour vision.
+- Alt+Enter switches between a window and the screen while you play.
+- "Add to Steam" puts the game in your Steam library.
+
+**Playing together**
+- System link over the internet with no server and no account: Host gives a join code, friends Join with it.
+- The router's ports are opened (UPnP) only for a game started that way, and closed when it ends normally.
+- Japanese and US copies can play together.
+
+**Languages**
+- The launcher and the in-game menu in English, Japanese, French, German, Spanish (Spain and Latin America),
+  Italian, Brazilian Portuguese, Polish, Russian, Simplified and Traditional Chinese, Korean and Turkish.
+- The game's own English, French, German, Korean and Traditional Chinese text (both discs), Japanese (Japanese disc),
+  and its French and German voices.
+- The game's text translated into Spanish, Latin American Spanish, Italian, Brazilian Portuguese, Polish, Russian
+  and Turkish for this project (by machine; please report mistakes).
+
+**More**
+- Mods and texture packs, put together in memory: your game files are never changed.
+- Fixed: a freeze as a mission starts.
+- Gameplay switches for single player: the game's own cheats and how much damage planes take; slow
+  motion, and (in the in-game menu) money and upgrade tokens.
+- The in-game menu (F10, or Back + Start) for most settings while you play.
+- Updates from the launcher, checked against their published checksums; your settings, saves and game files kept.
+- "Report a problem" makes one zip with the logs, with your names and addresses taken out.
+
+## Known issues and untested
+
+- The Steam Deck and Linux (Proton) setup is prepared but not yet tested on a real Deck. Under Proton, DLSS, Reflex
+  and Anti-Lag 2 aren't available: choose FSR.
+- Split screen (several controllers, or the keyboard as player 2) is not yet tested.
+- On the keyboard, the right stick click (for stunts) has no key at first: set one on the Controls page
+  ("Stunts: right stick click").
+- The Switch Pro controller's buttons in the launcher follow published reports, not yet a test on a real pad.
+- Vulkan has no upscalers or frame generation (Direct3D 12 only).
+- The Spanish, Latin American Spanish, Italian, Brazilian Portuguese, Polish, Russian and Turkish game text was
+  made by machine and not yet checked by native speakers.
+- The game's own Korean and Chinese text, and its French and German on the US disc, are not yet tested in play.
+- The in-game menu takes its Japanese, Chinese and Korean letters from Windows' fonts; under Proton these may be
+  missing (shown as boxes).
+- On a Mac, CrossOver should run it, but it is not tested.
+
+## Checksum
+
+The `.sha256` file beside the download holds the archive's SHA-256; the launcher's updater checks it the same way.
+
+## Thanks
+
+Built on the XboxXBE-Recomp SDK by TGP482. Thanks to sp00nznet for the public Crimson Skies analysis, and to the
+xemu, Cxbx-Reloaded and XbSymbolDatabase projects. This product uses NVIDIA DLSS and AMD FSR. Button pictures by
+Kenney.
+
+Crimson Skies is a trademark of Microsoft. This is an unaffiliated fan preservation project: no game files are
+included.

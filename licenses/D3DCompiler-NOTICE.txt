@@ -1,0 +1,7 @@
+d3dcompiler_47.dll (Microsoft D3DCompiler, the HLSL shader compiler)
+
+Shipped beside the game so that it can compile its shaders under Proton / Wine, whose own stand-in can't compile
+every shader the renderer makes. It is taken unchanged from the Windows SDK's Redist\D3D\x64 folder and is
+distributed under the redistribution terms of the Microsoft Windows SDK licence (the SDK's own licence files, in
+the Windows Kits folder of a PC with the Windows SDK installed, have the full text). Copyright (c) Microsoft
+Corporation. Nothing in this project's MIT licence applies to it.

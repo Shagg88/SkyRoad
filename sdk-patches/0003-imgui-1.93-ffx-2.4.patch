@@ -1,0 +1,94 @@
+﻿diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index 595aa6e..192141f 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -945,6 +945,9 @@ private:
+     uint64_t fps_n_ = 0;
+ };
+ 
++// the menu (ImGui 1.92+) gets its texture descriptors from ui_heap_ through an allocator
++constexpr int kUiDescriptors = 64;
++
+ bool D3D12Backend::Init(uint32_t width, uint32_t height) {
+     guest_w_ = width;
+     guest_h_ = height;
+@@ -957,8 +960,33 @@ bool D3D12Backend::Init(uint32_t width, uint32_t height) {
+     StartWarmUp();
+     CreateFrames();
+     CreateGammaLut();
+-    ImGui_ImplDX12_Init(dev_.Get(), kFrames, bb_fmt_, ui_heap_.Get(),
+-                        ui_heap_->GetCPUDescriptorHandleForHeapStart(), ui_heap_->GetGPUDescriptorHandleForHeapStart());
++    static D3D12_CPU_DESCRIPTOR_HANDLE s_cpu0;
++    static D3D12_GPU_DESCRIPTOR_HANDLE s_gpu0;
++    static UINT s_inc;
++    static std::vector<int> s_free;
++    s_cpu0 = ui_heap_->GetCPUDescriptorHandleForHeapStart();
++    s_gpu0 = ui_heap_->GetGPUDescriptorHandleForHeapStart();
++    s_inc = dev_->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
++    s_free.clear();
++    for (int i = kUiDescriptors - 1; i >= 0; --i) s_free.push_back(i);
++    ImGui_ImplDX12_InitInfo ui;
++    ui.Device = dev_.Get();
++    ui.CommandQueue = queue_.Get();
++    ui.NumFramesInFlight = kFrames;
++    ui.RTVFormat = bb_fmt_;
++    ui.DSVFormat = DXGI_FORMAT_UNKNOWN;
++    ui.SrvDescriptorHeap = ui_heap_.Get();
++    ui.SrvDescriptorAllocFn = [](ImGui_ImplDX12_InitInfo*, D3D12_CPU_DESCRIPTOR_HANDLE* c, D3D12_GPU_DESCRIPTOR_HANDLE* g) {
++        if (s_free.empty()) { c->ptr = 0; g->ptr = 0; return; }
++        int i = s_free.back();
++        s_free.pop_back();
++        c->ptr = s_cpu0.ptr + SIZE_T(i) * s_inc;
++        g->ptr = s_gpu0.ptr + UINT64(i) * s_inc;
++    };
++    ui.SrvDescriptorFreeFn = [](ImGui_ImplDX12_InitInfo*, D3D12_CPU_DESCRIPTOR_HANDLE c, D3D12_GPU_DESCRIPTOR_HANDLE) {
++        s_free.push_back(int((c.ptr - s_cpu0.ptr) / s_inc));
++    };
++    ImGui_ImplDX12_Init(&ui);
+     LoadSettings();
+     Begin();
+     LOGI("d3d12: %ux%u guest, %ux%u window, render scale %.3f (%.2f across)", width, height, bb_w_, bb_h_, scale_,
+@@ -1154,7 +1182,7 @@ void D3D12Backend::CreateHeaps() {
+     smp_inc_ = CreateHeap(D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER, kSamplerCount, true, smp_heap_);
+     rtv_inc_ = CreateHeap(D3D12_DESCRIPTOR_HEAP_TYPE_RTV, kRtvCount + kFrames + 2 * kMotionSlots, false, rtv_heap_);
+     dsv_inc_ = CreateHeap(D3D12_DESCRIPTOR_HEAP_TYPE_DSV, kDsvCount, false, dsv_heap_);
+-    CreateHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 1, true, ui_heap_);
++    CreateHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, kUiDescriptors, true, ui_heap_);
+     for (uint32_t i = kRtvCount; i-- > 0;) free_rtv_.push_back(i);
+     for (uint32_t i = kDsvCount; i-- > 0;) free_dsv_.push_back(i);
+ }
+diff --git a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+index 22ca253..b3ee9f9 100644
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -2509,7 +2509,7 @@ bool VkBackend::InitUi() {
+     pi.pPoolSizes = &size;
+     VkResult r = vkCreateDescriptorPool(device_, &pi, nullptr, &ui_pool_);
+     if (r != VK_SUCCESS) return Fail("vkCreateDescriptorPool (menu)", r);
+-    if (!ImGui_ImplVulkan_LoadFunctions([](const char* name, void* inst) { return Lookup(name, inst); }, instance_))
++    if (!ImGui_ImplVulkan_LoadFunctions(VK_API_VERSION_1_2, [](const char* name, void* inst) { return Lookup(name, inst); }, instance_))
+         return Fail("the menu's Vulkan functions could not be loaded");
+     ImGui_ImplVulkan_InitInfo ii{};
+     ii.Instance = instance_;
+@@ -2517,15 +2517,16 @@ bool VkBackend::InitUi() {
+     ii.Device = device_;
+     ii.QueueFamily = family_;
+     ii.Queue = queue_;
+-    ii.DescriptorPool = ui_pool_;
++    ii.ApiVersion = VK_API_VERSION_1_2;
++    ii.DescriptorPoolSize = 32;  // ImGui 1.92+ makes its own pool (sampled images + samplers)
+     ii.MinImageCount = 2;
+     ii.ImageCount = std::max<uint32_t>(uint32_t(images_.size()), 2);
+-    ii.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
++    ii.PipelineInfoMain.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
+     ii.PipelineCache = VK_NULL_HANDLE;
+     ii.UseDynamicRendering = true;
+-    ii.PipelineRenderingCreateInfo = {VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO_KHR};
+-    ii.PipelineRenderingCreateInfo.colorAttachmentCount = 1;
+-    ii.PipelineRenderingCreateInfo.pColorAttachmentFormats = &swap_fmt_;
++    ii.PipelineInfoMain.PipelineRenderingCreateInfo = {VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO_KHR};
++    ii.PipelineInfoMain.PipelineRenderingCreateInfo.colorAttachmentCount = 1;
++    ii.PipelineInfoMain.PipelineRenderingCreateInfo.pColorAttachmentFormats = &swap_fmt_;
+     if (!ImGui_ImplVulkan_Init(&ii)) return Fail("the menu's Vulkan backend did not start");
+     ui_ = true;
+     return true;

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "SkyRoad (Crimson Skies: High Road to Revenge)",
+  "start": {
+    "program": ["CrimsonSkiesLauncher.exe"]
+  },
+  "saves": ["{install}/hdd/E/UDATA", "{install}/saves/E/UDATA", "{install}/settings.toml"],
+  "folders": {
+    "logs": [{ "path": "{install}/logs" }],
+    "saves": [{ "path": "{install}/hdd/E/UDATA" }]
+  },
+  "exit_codes": { "0": "ok" }
+}

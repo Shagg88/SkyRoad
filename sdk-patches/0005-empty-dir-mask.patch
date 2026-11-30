@@ -1,0 +1,12 @@
+﻿diff --git a/sdk/runtime/kernel/files.cpp b/sdk/runtime/kernel/files.cpp
+index 44e2c54..ba49b57 100644
+--- a/sdk/runtime/kernel/files.cpp
++++ b/sdk/runtime/kernel/files.cpp
+@@ -737,6 +737,7 @@ KERNEL_EXPORT(207, NtQueryDirectoryFile, 10) {
+         return kInvalidParameter;
+     }
+     std::string pat = mask ? ReadAnsiString(mask) : "*";
++    if (pat.empty()) pat = "*";  // an empty mask lists everything (XAPI FindFirstFile of "x:\*.*")
+     if (!f->listed || (restart & 0xFF)) {
+         f->entries.clear();
+         f->disc_entries.clear();

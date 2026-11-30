@@ -1,0 +1,604 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index 426310c..c6407e0 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -100,6 +100,8 @@ struct Settings {
+     uint32_t colour_look = 0;              // 0 original, 1 film, 2 vivid, 3 dark fantasy
+     uint32_t look_strength = 100;          // 0 to 100, how much of the look
+     // [input], as ROTK Fix's controller options; 0 deadzone and threshold leave it to the game, as on the console
++    bool low_latency = false;              // NVIDIA Reflex (Streamline) or AMD Anti-Lag 2, by the graphics card; Direct3D 12
++    bool adaptive_triggers = false;        // a DualSense's triggers push back (L2 steady, R2 a kick when pulled)
+     uint32_t vibration = 100;              // 0 to 100, rumble strength
+     uint32_t stick_deadzone = 0;           // 0 to 50, % of a stick's travel read as centred
+     uint32_t trigger_threshold = 0;        // 0 to 90, % of a trigger's pull read as released
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index c31ce1b..0f353ec 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -73,6 +73,10 @@ std::vector<cfg::Desc> SettingsList() {
+          "with DLSS); Quality is the best balance; Performance and Ultra performance are fastest but softer.",
+          nullptr, &s.upscaler_quality, nullptr, 0, 0, {"0", "1", "2", "3", "4"}, nullptr, nullptr,
+          {"Native", "Quality", "Balanced", "Performance", "Ultra performance"}},
++        {"graphics", "low_latency", Type::Bool, "Low latency (Reflex / Anti-Lag 2)",
++         "Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one "
++         "(with a recent driver). Direct3D 12 only; read at start. Off by default.",
++         &s.low_latency},
+         {"graphics", "frame_generation", Type::Choice, "Frame generation (experimental)",
+          "Shows made-up frames between the ones the game draws, so 3D scenes move more smoothly. Uses the upscaler's "
+          "own: FSR's (any card) or DLSS's (NVIDIA RTX 40 and 50). Adds a little delay to the "
+@@ -149,6 +153,10 @@ std::vector<cfg::Desc> SettingsList() {
+          "For making texture packs: every picture the game uses is saved as a PNG in textures\\dump as you play. Levels "
+          "load a little slower the first time. Turn it off when you have what you need.",
+          &s.texture_dump, nullptr, nullptr, 0, 0, {}, "texture_dump"},
++        {"input", "adaptive_triggers", Type::Bool, "DualSense adaptive triggers",
++         "A PlayStation 5 controller's triggers push back: the left one steadily, the right one with a kick as it is "
++         "pulled. Off by default.",
++         &s.adaptive_triggers},
+         {"input", "vibration", Type::Int, "Vibration",
+          "Controller rumble from the original Xbox version. 0 turns it off.", nullptr, &s.vibration, nullptr, 0, 100},
+         {"input", "stick_deadzone", Type::Int, "Stick deadzone",
+diff --git a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+index 5afc1d9..d7724cd 100644
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -161,6 +161,8 @@ bool AnySubstitute() {
+     return false;
+ }
+ 
++void SetTriggers(SDL_Gamepad* pad, bool on);
++
+ void AddPad(SDL_JoystickID id) {
+     for (SDL_Gamepad* pad : g_pads)
+         if (pad && SDL_GetGamepadID(pad) == id) return;
+@@ -216,12 +218,37 @@ void AddPad(SDL_JoystickID id) {
+     // in the release log: which driver took the pad decides how its triggers read
+     const char* path = *slot ? SDL_GetGamepadPath(*slot) : nullptr;
+     SDL_Joystick* js = *slot ? SDL_GetGamepadJoystick(*slot) : nullptr;
++    if (*slot && app::Get().adaptive_triggers && SDL_GetGamepadType(*slot) == SDL_GAMEPAD_TYPE_PS5) {
++        SetTriggers(*slot, true);
++        LOGR("input: controller %d: DualSense adaptive triggers on", int(slot - g_pads) + 1);
++    }
+     LOGR("input: controller %d %s: %s (vendor %04X product %04X, %s, %s)", int(slot - g_pads) + 1,
+          *slot ? "plugged in" : "failed to open", name ? name : "", *slot ? SDL_GetGamepadVendor(*slot) : 0,
+          *slot ? SDL_GetGamepadProduct(*slot) : 0, path ? path : "no path",
+          js && SDL_IsJoystickVirtual(id) ? "virtual" : *slot && SDL_GamepadHasAxis(*slot, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) ? "has triggers" : "no trigger axes");
+ }
+ 
++// DualSense adaptive triggers (Shagg 2026-11-26, [input] adaptive_triggers): SDL's DualSense output report, as
++// SDL's own test program lays it out (47 bytes: enable bits, rumble, audio, then the right and left triggers' 11 bytes
++// each). Mode 0x01 is a steady push back from a start point; 0x06 a kick that grows as the trigger is pulled; 0x05 off.
++void SetTriggers(SDL_Gamepad* pad, bool on) {
++    if (!pad || SDL_GetGamepadType(pad) != SDL_GAMEPAD_TYPE_PS5) return;
++    uint8_t r[47] = {};
++    r[0] = 0x04 | 0x08;   // the right and left trigger effects are given
++    uint8_t* right = r + 10;
++    uint8_t* left = r + 21;
++    if (on) {
++        const uint8_t kick[11] = {0x06, 15, 63, 128};   // R2, the guns: a kick as it is pulled
++        const uint8_t steady[11] = {0x01, 0x00, 110};   // L2: a steady push back
++        std::memcpy(right, kick, 11);
++        std::memcpy(left, steady, 11);
++    } else {
++        right[0] = 0x05;
++        left[0] = 0x05;
++    }
++    if (!SDL_SendGamepadEffect(pad, r, sizeof r)) LOGR("input: the DualSense's triggers could not be set: %s", SDL_GetError());
++}
++
+ void RemovePad(SDL_JoystickID id) {
+     bool was_substitute = false;
+     for (int i = 0; i < 4; i++) {
+@@ -644,4 +671,11 @@ int Style(int port) {
+     }
+ }
+ 
++// the DualSense's triggers back to normal as the game ends (they keep an effect until told otherwise)
++void Release() {
++    if (!g_sdl || !app::Get().adaptive_triggers) return;
++    std::lock_guard lock(g_lock);
++    for (SDL_Gamepad* p : g_pads) SetTriggers(p, false);
++}
++
+ }  // namespace input
+diff --git a/sdk/runtime/core/input.h b/sdk/runtime/core/input.h
+index 3e26d26..583164d 100644
+--- a/sdk/runtime/core/input.h
++++ b/sdk/runtime/core/input.h
+@@ -24,6 +24,7 @@ Pad Raw(int port);
+ // a controller is on the port, or the keyboard plays there (XAPI's device list)
+ bool Connected(int port);
+ void Rumble(int port, uint16_t left, uint16_t right);
++void Release();  // as the game ends: a DualSense's adaptive triggers turned off
+ // the kind of controller on that port, for button pictures: 0 none or Xbox-like, 1 PlayStation, 2 Nintendo
+ int Style(int port);
+ // the button pictures to show now ([input] button_prompts; auto follows player 1's controller): 0 the game's own
+diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index aa40fd4..eeac323 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -1113,6 +1113,8 @@ bool D3D12Backend::CreateDevice() {
+         }
+         else LOGR("upscaler: DLSS is not available: %s", why.c_str());
+     }
++    // low latency: Reflex (Streamline started here if DLSS didn't) or Anti-Lag 2, before the swap chain is made
++    up::LowLatencyStart(dev_.Get(), adapter_.Get());
+     D3D12_COMMAND_QUEUE_DESC qd{};
+     qd.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
+     if (FAILED(dev_->CreateCommandQueue(&qd, IID_PPV_ARGS(&queue_)))) {
+@@ -2772,6 +2774,7 @@ D3D12Backend::~D3D12Backend() {
+     }
+     // the upscaler's resources, then Streamline itself, before the device goes (NVIDIA's order)
+     up_.reset();
++    up::LowLatencyStop();
+     up::ShutdownStreamline();
+     if (pso_list_) std::fclose(pso_list_);
+ }
+diff --git a/sdk/runtime/gpu/upscale.cpp b/sdk/runtime/gpu/upscale.cpp
+index 98a4b6d..fe0e9eb 100644
+--- a/sdk/runtime/gpu/upscale.cpp
++++ b/sdk/runtime/gpu/upscale.cpp
+@@ -33,6 +33,7 @@
+ #include "../../third_party/streamline/sl_dlss_g.h"
+ #include "../../third_party/streamline/sl_reflex.h"
+ #include "../../third_party/streamline/sl_pcl.h"
++#include "../../third_party/antilag2/ffx_antilag2_dx12.h"
+ // NVIDIA's signature check needs the Windows 8 WinTrust structures, which MinGW's headers (the Linux test builds)
+ // lack; the release builds (Visual Studio's Windows SDK) check
+ #if defined(__MINGW32__)
+@@ -98,7 +99,8 @@ std::filesystem::path Beside(const wchar_t* name) { return Folder(name) / name;
+ 
+ // which frame generation made the swap chain (FgCreateSwapChain)
+ enum FgKind { kFgNone, kFgFsr, kFgXess, kFgDlss };
+-std::atomic<FgKind> g_fg_kind{kFgNone};   // read by the game thread too (FgGameFrame)
++std::atomic<FgKind> g_fg_kind{kFgNone};
++bool g_reflex_alone = false;               // Reflex on without DLSS frame generation: its sleep and markers kept here (LowLatencyStart)   // read by the game thread too (FgGameFrame)
+ // held shared by the game thread while it uses XeLL / Streamline (FgGameFrame), exclusively while they are torn down
+ std::shared_mutex g_fg_game_mx;
+ std::atomic<int> g_fg_closing{0};   // teardown waiting: the game thread stops sleeping in XeLL / Reflex first
+@@ -347,7 +349,7 @@ public:
+     bool Evaluate(const Frame& f) override {
+         sl::FrameToken* token = nullptr;
+         // with DLSS-G the frame's token is the one its Reflex and PCL markers carry (FgMark's frame number)
+-        uint32_t index = g_fg_kind == kFgDlss ? g_frame_id.load() : g_dlss_frame++;   // never restarts at 0 for a new Dlss
++        uint32_t index = g_fg_kind == kFgDlss || g_reflex_alone ? g_frame_id.load() : g_dlss_frame++;   // never restarts at 0 for a new Dlss
+         if (slGetNewFrameToken(token, &index) != sl::Result::eOk || !token) return false;
+         sl::Constants c = SlIdentityConstants(f.jitter_x, f.jitter_y, float(f.out_w) / float(std::max(f.out_h, 1u)), f.reset);
+         if (slSetConstants(c, *token, view_) != sl::Result::eOk) {
+@@ -552,8 +554,14 @@ bool InitStreamline(IDXGIAdapter* adapter, std::string& why) {
+         return false;
+     }
+     auto dll = Beside(L"sl.interposer.dll");
+-    if (!Exists(dll) || !Exists(Beside(L"sl.common.dll")) || !Exists(Beside(L"sl.dlss.dll")) || !Exists(Beside(L"nvngx_dlss.dll"))) {
+-        why = g_sl_why = "the DLSS files (sl.interposer.dll, sl.common.dll, sl.dlss.dll, nvngx_dlss.dll) are not beside the game";
++    // DLSS when it is the upscaler asked for; Reflex alone when only low latency is (Shagg 2026-11-26): Streamline
++    // then starts with Reflex and its latency markers and nothing else
++    const bool want_dlss = app::Get().upscaler == kDlss;
++    const bool have_dlss = Exists(Beside(L"sl.dlss.dll")) && Exists(Beside(L"nvngx_dlss.dll"));
++    const bool have_reflex = Exists(Beside(L"sl.reflex.dll")) && Exists(Beside(L"sl.pcl.dll"));
++    if (!Exists(dll) || !Exists(Beside(L"sl.common.dll")) || (want_dlss && !have_dlss) || (!want_dlss && !have_reflex)) {
++        why = g_sl_why = want_dlss ? "the DLSS files (sl.interposer.dll, sl.common.dll, sl.dlss.dll, nvngx_dlss.dll) are not beside the game"
++                                   : "the Reflex files (sl.interposer.dll, sl.common.dll, sl.reflex.dll, sl.pcl.dll) are not beside the game";
+         return false;
+     }
+     if (!IsNvidia(adapter)) {
+@@ -572,10 +580,17 @@ bool InitStreamline(IDXGIAdapter* adapter, std::string& why) {
+     }
+     // DLSS frame generation as well when it is asked for and its files are there: DLSS-G, with Reflex and PC latency
+     // markers, which it needs (loaded only then, as Streamline hooks the swap chain more deeply for it)
+-    static const sl::Feature features[] = {sl::kFeatureDLSS, sl::kFeatureReflex, sl::kFeaturePCL, sl::kFeatureDLSS_G};
++    static sl::Feature features[4] = {sl::kFeatureDLSS, sl::kFeatureReflex, sl::kFeaturePCL, sl::kFeatureDLSS_G};
+     uint32_t count = 1;
+     g_sl_fg = false;
+-    if (app::Get().frame_generation) {
++    if (!want_dlss) {
++        features[0] = sl::kFeatureReflex;
++        features[1] = sl::kFeaturePCL;
++        count = 2;
++    } else if (app::Get().low_latency && have_reflex) {
++        count = 3;   // DLSS, Reflex, PCL
++    }
++    if (want_dlss && app::Get().frame_generation) {
+         if (Exists(Beside(L"sl.dlss_g.dll")) && Exists(Beside(L"nvngx_dlssg.dll")) && Exists(Beside(L"sl.reflex.dll")) &&
+             Exists(Beside(L"sl.pcl.dll"))) {
+             count = 4;
+@@ -621,11 +636,57 @@ namespace {
+ bool g_sl_device = false;
+ }
+ 
++// ------------------------------------------------------------------------------- low latency (Reflex / Anti-Lag 2)
++AMD::AntiLag2DX12::Context g_al2 = {};
++bool g_al2_on = false;
++
++void LowLatencyStart(ID3D12Device* dev, IDXGIAdapter* adapter) {
++    if (!app::Get().low_latency || !dev) return;
++#if defined(_M_ARM64) || defined(__aarch64__)
++    LOGR("low latency: not made for Windows on ARM");
++    return;
++#endif
++    DXGI_ADAPTER_DESC d{};
++    if (!adapter || FAILED(adapter->GetDesc(&d))) return;
++    if (d.VendorId == 0x10DE) {
++        std::string why;
++        if (!g_sl_ready && !InitStreamline(adapter, why)) { LOGR("low latency: NVIDIA Reflex is not available: %s", why.c_str()); return; }
++        if (!SetStreamlineDevice(dev)) { LOGR("low latency: Reflex could not use the graphics device"); return; }
++        bool loaded = false;
++        if (slIsFeatureLoaded(sl::kFeatureReflex, loaded) != sl::Result::eOk || !loaded) { LOGR("low latency: Streamline did not load Reflex"); return; }
++        if (g_sl_fg) return;   // DLSS frame generation turns Reflex on itself, with its own markers
++        sl::ReflexOptions ro{};
++        ro.mode = sl::ReflexMode::eLowLatency;
++        ro.useMarkersToOptimize = true;
++        if (slReflexSetOptions(ro) != sl::Result::eOk) { LOGR("low latency: Reflex did not start"); return; }
++        g_reflex_alone = true;
++        LOGR("low latency: NVIDIA Reflex on");
++    } else if (d.VendorId == 0x1002) {
++        // (Proton / Wine: AMD's driver extension isn't there; not tried)
++        if (HMODULE nt = GetModuleHandleW(L"ntdll.dll"); nt && GetProcAddress(nt, "wine_get_version")) {
++            LOGR("low latency: AMD Anti-Lag 2 is not used under Wine or Proton");
++            return;
++        }
++        HRESULT hr = AMD::AntiLag2DX12::Initialize(&g_al2, dev);
++        g_al2_on = SUCCEEDED(hr);
++        LOGR(g_al2_on ? "low latency: AMD Anti-Lag 2 on" : "low latency: AMD Anti-Lag 2 is not in this driver (%08X)", unsigned(hr));
++    } else {
++        LOGR("low latency: no Reflex or Anti-Lag 2 for this graphics card");
++    }
++}
++
++void LowLatencyStop() {
++    if (g_al2_on) AMD::AntiLag2DX12::DeInitialize(&g_al2);
++    g_al2_on = false;
++    g_reflex_alone = false;
++}
++
+ void ShutdownStreamline() {
+     if (!g_sl_ready) return;
+     g_fg_closing++;
+     std::unique_lock<std::shared_mutex> lk(g_fg_game_mx);   // the game thread out of slReflexSleep first
+     g_fg_closing--;
++    g_reflex_alone = false;
+     sl::Result r = slShutdown();
+     if (r != sl::Result::eOk) LOGW("Streamline: shutdown returned %d", int(r));
+     g_sl_ready = false;
+@@ -1418,7 +1479,7 @@ void FgMark(Mark m) {
+         g_fg_prepared = g_fg_paused = g_fg_resets = 0;
+         if (g_fg_kind == kFgDlss && !g_dlssg_failed) DlssgCheckState(true);
+     }
+-    if (g_fg_kind != kFgXess && g_fg_kind != kFgDlss) {
++    if (g_fg_kind != kFgXess && g_fg_kind != kFgDlss && !g_reflex_alone) {
+         if (m == kPresentEnd) g_frame_id++;
+         return;
+     }
+@@ -1453,8 +1514,12 @@ void FgPresentQueued(bool swap) {
+ 
+ void FgGameFrame() {
+     // never waits for the render thread: while it tears XeLL / Streamline down, this frame's markers are skipped
++    // Anti-Lag 2: just before the game reads the controls (AMD's guide)
++    if (g_al2_on) AMD::AntiLag2DX12::Update(&g_al2, true, 0);
+     std::shared_lock<std::shared_mutex> lk(g_fg_game_mx, std::try_to_lock);
+-    const FgKind kind = g_fg_kind;
++    // Reflex alone: the same sleep and markers as with DLSS frame generation
++    const FgKind fk = g_fg_kind.load();
++    const FgKind kind = fk == kFgNone && g_reflex_alone ? kFgDlss : fk;
+     if (!lk.owns_lock() || g_fg_closing || (kind != kFgXess && kind != kFgDlss) || (kind == kFgXess && !g_xell)) return;
+     const uint32_t done = g_swap_id, next = g_queued + 1;
+     if (kind == kFgXess) XellMarkAt(done, XELL_SIMULATION_END);
+diff --git a/sdk/runtime/gpu/upscale.h b/sdk/runtime/gpu/upscale.h
+index 926d505..72dd8b3 100644
+--- a/sdk/runtime/gpu/upscale.h
++++ b/sdk/runtime/gpu/upscale.h
+@@ -58,6 +58,10 @@ public:
+ // Streamline wants slInit before the swap chain is made: called at device creation, when the DLSS files are there
+ // and the card is NVIDIA's. Safe to call when they are missing (returns false and says why).
+ bool InitStreamline(IDXGIAdapter* adapter, std::string& why);
++// low latency ([graphics] low_latency): NVIDIA Reflex through Streamline, or AMD Anti-Lag 2, by the card; after the
++// device is made (and Streamline started, for DLSS). Stop before the device goes.
++void LowLatencyStart(ID3D12Device* dev, IDXGIAdapter* adapter);
++void LowLatencyStop();
+ // after the swap chain is made: Streamline's bookkeeping runs on its Present (manual hooking)
+ void UpgradeSwapChain(IDXGISwapChain** swap);
+ // right after the device is made, once Streamline has started: the device it works with
+diff --git a/sdk/runtime/kernel/boot.cpp b/sdk/runtime/kernel/boot.cpp
+index b18515d..8461210 100644
+--- a/sdk/runtime/kernel/boot.cpp
++++ b/sdk/runtime/kernel/boot.cpp
+@@ -4,6 +4,7 @@
+ #include <fstream>
+ 
+ #include "app/app.h"
++#include "core/input.h"
+ #include "kernel/kernel.h"
+ 
+ #ifdef _WIN32
+@@ -207,6 +208,7 @@ void Relaunch(const char* exe) {
+ 
+ void Shutdown(int code) {
+     TidyHardDisk();
++    input::Release();
+     LOGR("Exit (%d)", code);
+     logx::Flush();
+ #ifdef _WIN32
+diff --git a/sdk/third_party/antilag2/LICENSE.txt b/sdk/third_party/antilag2/LICENSE.txt
+new file mode 100644
+index 0000000..2559e2a
+--- /dev/null
++++ b/sdk/third_party/antilag2/LICENSE.txt
+@@ -0,0 +1,23 @@
++This file is part of the Anti-Lag 2 SDK.
++
++Copyright (C) 2024 Advanced Micro Devices, Inc.
++
++SPDX License Identifier: MIT
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and /or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in
++all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++THE SOFTWARE.
+diff --git a/sdk/third_party/antilag2/ffx_antilag2_dx12.h b/sdk/third_party/antilag2/ffx_antilag2_dx12.h
+new file mode 100644
+index 0000000..446b5fc
+--- /dev/null
++++ b/sdk/third_party/antilag2/ffx_antilag2_dx12.h
+@@ -0,0 +1,249 @@
++// This file is part of the Anti-Lag 2.0 SDK.
++//
++// Copyright (c) 2024 Advanced Micro Devices, Inc. All rights reserved.
++//
++// Permission is hereby granted, free of charge, to any person obtaining a copy
++// of this software and associated documentation files (the "Software"), to deal
++// in the Software without restriction, including without limitation the rights
++// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++// copies of the Software, and to permit persons to whom the Software is
++// furnished to do so, subject to the following conditions:
++// The above copyright notice and this permission notice shall be included in
++// all copies or substantial portions of the Software.
++//
++// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++// THE SOFTWARE.
++
++#pragma once
++
++namespace AMD {
++namespace AntiLag2DX12 {
++
++    struct Context;
++
++    // Initialize function - call this once before the Update function.
++    // context - Declare a persistent Context variable in your game code. Ensure the contents are zero'ed, and pass the address in to initialize it.
++    //           Be sure to use the *same* context object everywhere when calling the Anti-Lag 2.0 SDK functions.
++    // device - The game's D3D12 device.
++    // A return value of S_OK indicates that Anti-Lag 2.0 is available on the system.
++    HRESULT Initialize( Context* context, ID3D12Device* device );
++
++    // DeInitialize function - call this before destroying the device.
++    // context - address of the game's context object.
++    // The return value is the reference count of the internal API. It should be 0.
++    ULONG DeInitialize( Context* context );
++
++    // Update function - call this just before the input to the game is polled.
++    // context - address of the game's context object.
++    // enable - enables or disables Anti-Lag 2.0.
++    // maxFPS - sets a framerate limit. Zero will disable the limiter.
++    HRESULT Update( Context* context, bool enable, unsigned int maxFPS );
++
++    // Call this on the game render thread once the game's main rendering workload has been submitted in an ExecuteCommandLists call.
++    // Call before the FSR 3 Present call is made.
++    // This is only required if frame generation is enabled, but calling it anyway is harmless.
++    // context - address of the game's context object.
++    HRESULT MarkEndOfFrameRendering( Context* context );
++
++    // Call this on the presentation thread just before the Present call.
++    // This is only required if frame generation is enabled, but calling it anyway is harmless.
++    // context - address of the game's context object.
++    // bInterpolatedFrame - whether the frame about to be presented is interpolated.
++    HRESULT SetFrameGenFrameType( Context* context, bool bInterpolatedFrame );
++
++    //
++    // End of public API section.
++    // Private implementation details below.
++    //
++
++    // Forward declaration of the Anti-Lag interface into the DX12 driver
++    MIDL_INTERFACE("44085fbe-e839-40c5-bf38-0ebc5ab4d0a6")
++    IAmdExtAntiLagApi: public IUnknown
++    {
++    public:
++        virtual HRESULT UpdateAntiLagState(VOID* pData) = 0;
++    };
++
++    // Context structure for the SDK. Declare a persistent object of this type *once* in your game code.
++    // Ensure the contents are initialized to zero before calling Initialize() but do not modify these members directly after that.
++    struct Context
++    {
++        IAmdExtAntiLagApi*  m_pAntiLagAPI = nullptr;
++        bool                m_enabled = false;
++        unsigned int        m_maxFPS = 0;
++    };
++
++    // Structure version 1 for Anti-Lag 2.0:
++    struct APIData_v1
++    {
++        unsigned int    uiSize;
++        unsigned int    uiVersion;
++        unsigned int    eMode;
++        const char*     sControlStr;
++        unsigned int    uiControlStrLength;
++        unsigned int    maxFPS;
++    };
++    static_assert(sizeof(APIData_v1) == 32, "Check structure packing compiler settings.");
++
++    // Structure version 2 for Anti-Lag 2.0:
++    struct APIData_v2
++    {
++        unsigned int    uiSize;
++        unsigned int    uiVersion;
++        struct Flags
++        {
++            unsigned int unused0               : 1;
++            unsigned int unused1               : 1;
++
++            unsigned int signalFgFrameType     : 1;
++            unsigned int isInterpolatedFrame   : 1;
++
++            unsigned int signalGetUserInputIdx : 1;
++            unsigned int signalEndOfFrameIdx   : 1;
++
++            unsigned int reserved              :26;
++        }               flags;
++        unsigned __int64    iiFrameIdx;
++        unsigned __int64    uiiReserved[19];
++    };
++    static_assert(sizeof(APIData_v2) == 176, "Check structure packing compiler settings.");
++
++    inline HRESULT Initialize( Context* context, ID3D12Device* device )
++    {
++        HRESULT hr = E_INVALIDARG;
++        if ( context && device && context->m_pAntiLagAPI == nullptr )
++        {
++            HMODULE hModule = GetModuleHandleA("amdxc64.dll");
++            if ( hModule )
++            {
++                typedef HRESULT(__cdecl* PFNAmdExtD3DCreateInterface)( IUnknown* pOuter, REFIID riid, void** ppvObject );
++                PFNAmdExtD3DCreateInterface AmdExtD3DCreateInterface = static_cast<PFNAmdExtD3DCreateInterface>( (VOID*)GetProcAddress(hModule, "AmdExtD3DCreateInterface") );
++                if ( AmdExtD3DCreateInterface )
++                {
++                    hr = AmdExtD3DCreateInterface( device, __uuidof(IAmdExtAntiLagApi), (void**)&context->m_pAntiLagAPI );
++                    if ( hr == S_OK && context->m_pAntiLagAPI )
++                    {
++                        APIData_v1 data = {};
++                        data.uiSize = sizeof(data);
++                        data.uiVersion = 1;
++                        data.eMode = 2; // Anti-Lag 2.0 is disabled during initialization
++                        data.sControlStr = nullptr;
++                        data.uiControlStrLength = 0;
++                        data.maxFPS = 0;
++
++                        hr = context->m_pAntiLagAPI->UpdateAntiLagState( &data );
++                    }
++
++                    if ( hr != S_OK )
++                    {
++                        DeInitialize( context );
++                    }
++                }
++            }
++            else
++            {
++                hr = E_HANDLE;
++            }
++        }
++        return hr;
++    }
++
++    inline ULONG DeInitialize( Context* context )
++    {
++        ULONG refCount = 0;
++        if ( context )
++        {
++            if ( context->m_pAntiLagAPI )
++            {
++                refCount = context->m_pAntiLagAPI->Release();
++                context->m_pAntiLagAPI = nullptr;
++            }
++            context->m_enabled = false;
++        }
++
++        return refCount;
++    }
++
++    inline HRESULT Update( Context* context, bool enabled, unsigned int maxFPS )
++    {
++        // This function needs to be called once per frame, before the user input
++        // is sampled - or optionally also when the UI settings are modified.
++        if ( context && context->m_pAntiLagAPI )
++        {
++            // Update the Anti-Lag 2.0 internal state only when necessary:
++            if ( context->m_enabled != enabled || context->m_maxFPS != maxFPS )
++            {
++                context->m_enabled = enabled;
++                context->m_maxFPS = maxFPS;
++
++                APIData_v1 data = {};
++                data.uiSize = sizeof(data);
++                data.uiVersion = 1;
++                data.eMode = enabled ? 1 : 2;
++                data.sControlStr = nullptr;
++                data.uiControlStrLength = 0;
++                data.maxFPS = maxFPS;
++
++                // Only call the function with non-null arguments when setting state.
++                // Make sure not to set the state every frame.
++                context->m_pAntiLagAPI->UpdateAntiLagState( &data );
++            }
++
++            // Call the function with a nullptr to insert the latency-reducing delay.
++            // (if the state has not been set to 'enabled' this call will have no effect)
++            HRESULT hr = context->m_pAntiLagAPI->UpdateAntiLagState( nullptr );
++            if ( hr == S_OK || hr == S_FALSE )
++            {
++                return S_OK;
++            }
++            else
++            {
++                return hr;
++            }
++        }
++        else
++        {
++            return E_NOINTERFACE;
++        }
++    }
++
++    // Internal helper function
++    inline HRESULT SetFrameGenParamsInternal( Context* context, APIData_v2::Flags flags )
++    {
++        if ( context && context->m_pAntiLagAPI )
++        {
++            APIData_v2 data = {};
++            data.uiSize = sizeof(data);
++            data.uiVersion = 2;
++            data.flags = flags;
++            data.iiFrameIdx = 0;
++
++            return context->m_pAntiLagAPI->UpdateAntiLagState( &data );
++        }
++        else
++        {
++            return E_NOINTERFACE;
++        }
++    }
++
++    inline HRESULT MarkEndOfFrameRendering( Context* context )
++    {
++        APIData_v2::Flags flags   = {};
++        flags.signalEndOfFrameIdx = 1;
++        return SetFrameGenParamsInternal( context, flags );
++    }
++
++    inline HRESULT SetFrameGenFrameType( Context* context, bool bInterpolatedFrame )
++    {
++        APIData_v2::Flags flags   = {};
++        flags.signalFgFrameType   = 1;
++        flags.isInterpolatedFrame = bInterpolatedFrame ? 1 : 0;
++        return SetFrameGenParamsInternal( context, flags );
++    }
++} // namespace AntiLag2DX12
++} // namespace AMD
+\ No newline at end of file

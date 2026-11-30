@@ -1,0 +1,46 @@
+diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index 2cfcb6c..88a8df9 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -2957,7 +2957,8 @@ void D3D12Backend::TexturePack(Tex& tx, const TextureDesc& d, const uint8_t* p,
+     // a picture the game changes while it runs (g_builtin_salt): kept under its hash and the game's number for it
+     auto [it, fresh] = pack_cache_.try_emplace(h ^ salt);
+     if (fresh && file && !LoadPackTexture(*file, it->second)) LOGW("texture pack: %s is not a PNG or DDS file the renderer takes", file->string().c_str());
+-    if (fresh && !file && d.linear && tx.own && tx.own_hash == h) {
++    // (made again when the button pictures change: a game's picture may be one of them)
++    if (fresh && !file && d.linear && tx.own && tx.own_hash == (h ^ uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull)) {
+         pack_cache_.erase(it);  // the same contents as last time: the picture made then
+         tx.repl = tx.own;
+         tx.repl_fmt = tx.own_fmt;
+@@ -2997,7 +2998,7 @@ void D3D12Backend::TexturePack(Tex& tx, const TextureDesc& d, const uint8_t* p,
+             tx.own = it->second.res;
+             tx.own_fmt = it->second.fmt;
+             tx.own_levels = it->second.levels;
+-            tx.own_hash = h;
++            tx.own_hash = (h ^ uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull);
+             tx.repl = tx.own;
+             tx.repl_fmt = tx.own_fmt;
+             tx.repl_levels = tx.own_levels;
+diff --git a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+index 2697e7a..f245ef5 100644
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -2071,7 +2071,8 @@ void VkBackend::TexturePack(Tex& tx, const uint8_t* p, const uint32_t* colours,
+         if (pack::ToRgba(pf, d.width, d.height, packed, rgba)) pack::LiveSubmit(h, d.width, d.height, std::move(rgba));
+     }
+     if (!file && !pack::g_builtin && !pack::g_builtin_contents && !pack::g_upscale && !pack::g_live) return;
+-    if (!file && d.linear && tx.own.image && tx.own_hash == h) {
++    // (made again when the button pictures change: a game's picture may be one of them)
++    if (!file && d.linear && tx.own.image && tx.own_hash == (h ^ uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull)) {
+         // the same contents as last time: the picture made then
+         tx.repl = tx.own.view;
+         tx.repl_w = tx.own_w;
+@@ -2116,7 +2117,7 @@ void VkBackend::TexturePack(Tex& tx, const uint8_t* p, const uint32_t* colours,
+             if (!CreatePackTexture(img, pack::PngName(d.width, d.height, h), tx.own)) return;
+             tx.own_w = img.width;
+             tx.own_h = img.height;
+-            tx.own_hash = h;
++            tx.own_hash = (h ^ uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull);
+             tx.repl = tx.own.view;
+             tx.repl_w = tx.own_w;
+             tx.repl_h = tx.own_h;

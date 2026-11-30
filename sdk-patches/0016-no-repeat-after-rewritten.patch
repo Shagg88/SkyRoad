@@ -1,0 +1,46 @@
+﻿diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index 3fa5c34..c0cde83 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -512,6 +512,7 @@ private:
+         std::array<VertexElement, 16> elements{};
+         uint32_t strides[16]{};
+     } rep_;
++    bool draw_rewritten_ = false;  // this draw bound a texture rewritten within frames (patch 0016): no repeat after it
+     bool SameLayout(const Assembled& a, bool quad) const {
+         if (a.regs != rep_.regs || a.decode != rep_.decode || a.pretransformed != rep_.pretransformed ||
+             a.strip != rep_.strip || a.topology != rep_.topology || a.buffer_count != rep_.buffer_count ||
+@@ -3052,6 +3053,15 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+                           d.data, d.width, d.height, d.format);
+         }
+     }
++    if (tx.rewritten) {  // diagnostic (job 061): what each draw of a rewritten texture saw
++        static const bool diag_bind = std::getenv("XBE_DIAG") != nullptr;
++        if (diag_bind)
++            LOG_FIRST(240, "tex: bind %08X frame %llu draw %u stage %d bytes %016llx sig %016llx repl %d",
++                      d.data, (unsigned long long)presents_, 0u, stage,
++                      (unsigned long long)Hash(static_cast<const uint8_t*>(kernel::HostPtr(d.data)), total, 0),
++                      (unsigned long long)tx.sig, tx.repl ? 1 : 0);
++    }
++    if (tx.rewritten) draw_rewritten_ = true;  // patch 0016
+     FillTextureView(tx, d, stages.sv[stage]);
+     if (fi.depth) info.shadow = ShadowDepthKind(d.format);
+     if (ext_) ext_->Sampled(d, nullptr, tx.flags, info);
+@@ -3229,6 +3239,7 @@ bool D3D12Backend::BindStageTexturesAndTargets(const State& s, DrawTextures& sta
+     auto perf_t = DrawClock::now();
+     draw_rt_ = bound_rt_;
+     draw_ds_ = bound_ds_;
++    draw_rewritten_ = false;
+     for (int i = 0; i < 4; i++) stages.res[i] = BindTexture(s, i, stages);
+     // HUD sharpening, as ROTK Fix: with [graphics] sharpening on, the pictures of 2D draws are sharpened at their own
+     // texel size, more the larger they are drawn (40% per 480 lines past the first 480, up to 90%)
+@@ -4028,7 +4039,8 @@ void D3D12Backend::Draw(const State& s, uint32_t prim, uint32_t start, uint32_t
+     // geometry: starts a run the next draws in the same state may join
+     BatchGeometry(a);
+     g_perf.d_geo += std::chrono::duration<double, std::milli>(DrawClock::now() - t4).count();
+-    rep_.ok = true;
++    // patch 0016: after a draw that read a texture the game rewrites between draws, the next one binds it again
++    rep_.ok = !draw_rewritten_;
+     rep_.frame = frame_;
+     rep_.dyn_gen = dyn_.gen;
+     rep_.res_gen = res_gen_;

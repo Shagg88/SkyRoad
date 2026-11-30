@@ -1,0 +1,20 @@
+diff --git a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+index bb859ca..7eb30c1 100644
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -46,6 +46,15 @@ std::filesystem::path LogDir() { return LogFolder(); }
+ 
+ // crash dump in CrashDumps beside the exe, or beside the log when --log puts it elsewhere
+ LONG WINAPI WriteCrashDump(EXCEPTION_POINTERS* e) {
++    // patch 0030 (Crimson Skies, job 207/211): while the old copy waits in kernel::Relaunch for the new one, its game
++    // threads still run (on a console they would have stopped), and one of them can read memory the game already let
++    // go (exception C0000005 on guest thread 14, the same place every time). The new copy is already running, so the
++    // old one ends here quietly: no crash dump, no error for the player.
++    if (kernel::g_relaunching) {
++        LOGR("relaunch: the old copy stopped while handing over to the new one (a game thread ran on); nothing lost");
++        logx::Flush();
++        TerminateProcess(GetCurrentProcess(), 0);
++    }
+     // the dump holds no guest memory: the guest registers and return addresses go to the log
+     if (kernel::Thread* t = kernel::Current(); e && t && t->ctx) {
+         auto* r = e->ExceptionRecord;

@@ -1,0 +1,59 @@
+﻿diff --git a/sdk/runtime/gpu/backend.h b/sdk/runtime/gpu/backend.h
+index 4c31c06..7deb058 100644
+--- a/sdk/runtime/gpu/backend.h
++++ b/sdk/runtime/gpu/backend.h
+@@ -57,6 +57,8 @@ public:
+     virtual void WaitFence(uint32_t) {}
+     virtual bool Busy(uint32_t /*resource*/) { return false; }
+     virtual void WaitResource(uint32_t /*resource*/) {}
++    // the draws already recorded that read this memory (a texture by its data address): done before it returns
++    virtual void WaitData(uint32_t /*data*/) {}
+ 
+ private:
+     uint32_t fence_ = 0;
+diff --git a/sdk/runtime/gpu/render_thread.cpp b/sdk/runtime/gpu/render_thread.cpp
+index ebfd410..a681eed 100644
+--- a/sdk/runtime/gpu/render_thread.cpp
++++ b/sdk/runtime/gpu/render_thread.cpp
+@@ -161,6 +161,8 @@ public:
+         }
+         cur_->cmds.push_back(c);
+         for (uint32_t tex : s.textures) Use(tex);
++        for (uint32_t tex : s.textures)  // by memory too: a lock may name the texture's surface level instead
++            if (tex) last_use_data_[mem::VirtualFromPhysical(kernel::R32(tex + 4))] = cur_->id;
+         for (uint32_t pal : s.palettes) Use(pal);
+         for (const auto& st : s.streams) Use(st.vb);
+         Use(s.rt.header);
+@@ -263,6 +265,10 @@ public:
+         auto it = last_use_.find(resource);
+         if (it != last_use_.end()) Wait(it->second, WaitFor::Resource, "resource");
+     }
++    void WaitData(uint32_t data) override {
++        auto it = last_use_data_.find(data);
++        if (it != last_use_data_.end()) Wait(it->second, WaitFor::Resource, "texture memory");
++    }
+ 
+ private:
+     void Query(uint32_t index, uint32_t begin) {
+@@ -610,6 +616,7 @@ private:
+     Batch* cur_ = nullptr;
+     State sent_;  // the state as the render thread will have it
+     std::unordered_map<uint32_t, uint64_t> last_use_;
++    std::unordered_map<uint32_t, uint64_t> last_use_data_;  // the last batch drawing with each texture, by data address
+     std::unordered_set<uint32_t> written_;  // surfaces drawn since their last read-back, by data address
+     std::unordered_set<uint64_t> logged_;   // perf diagnostic: read-backs named once, by address and kind
+     uint64_t next_id_ = 0, last_present_ = 0;
+diff --git a/sdk/runtime/xdk/d3d8.cpp b/sdk/runtime/xdk/d3d8.cpp
+index a119aab..3c5e366 100644
+--- a/sdk/runtime/xdk/d3d8.cpp
++++ b/sdk/runtime/xdk/d3d8.cpp
+@@ -541,6 +541,9 @@ HLE_STDCALL(D3D_BlockOnResource, 1) {
+                 }
+                 LOGI("d3d: BlockOnResource on surface %08X, stack %08X %08X %08X %08X", data, code[0], code[1], code[2], code[3]);
+             }
++            // the pending GPU reads first (the console blocks until it is done with the resource), then what it drew
++            g_backend->WaitResource(res);
++            g_backend->WaitData(data);
+             g_backend->Sync(data, 0);
+         } else {
+             g_backend->WaitResource(res);

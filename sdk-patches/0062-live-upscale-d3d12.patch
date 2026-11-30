@@ -1,0 +1,69 @@
+diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index eeac323..59bfc38 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -1040,6 +1040,10 @@ bool D3D12Backend::Init(uint32_t width, uint32_t height) {
+     // packs anywhere under textures/replace (older ones straight in textures/), dumps in textures/dump
+     if (app::Get().texture_replace) pack_lib_.Scan(app::TextureDir(), "dump");
+     if (pack_lib_.Size()) LOGR("texture pack: %zu replacement files under %s", pack_lib_.Size(), app::TextureDir().string().c_str());
++    // live AI upscaling (pack::g_live), as the Vulkan renderer: the upscaler beside the exe (or the one built into the
++    // game), its results kept under textures/live (Shagg 2026-11-26 "Fix the AI HUD": it was only wired into Vulkan, so
++    // with Direct3D 12, the default, it never ran)
++    pack::LiveConfigure(app::ExeDir() / "realesrgan" / "realesrgan-ncnn-vulkan.exe", app::TextureDir() / "live");
+     if (app::Get().texture_dump) LOGR("texture pack: dumping textures to %s", (app::TextureDir() / "dump").string().c_str());
+     return true;
+ }
+@@ -2906,7 +2910,7 @@ void D3D12Backend::UploadTexture(Tex& tx, const TextureDesc& d, const FormatInfo
+     }
+     bool packable = !d.cube && d.depth == 1 && pack::Supported(pf) &&
+                     (pack_lib_.Size() || app::Get().texture_dump || pack::g_builtin || pack::g_builtin_contents ||
+-                     pack::g_upscale);
++                     pack::g_upscale || pack::g_live);
+     std::vector<std::vector<uint8_t>> levels;
+     for (uint32_t f = 0; f < faces; f++) {
+         for (uint32_t l = 0; l < tx.levels; l++) {
+@@ -2963,7 +2967,19 @@ void D3D12Backend::TexturePack(Tex& tx, const TextureDesc& d, const uint8_t* p,
+     // before a texture pack file, so an upscaled copy of the game's own is not drawn in its place
+     const uint64_t salt = pack::g_builtin_salt ? pack::g_builtin_salt(h) : 0;
+     const std::filesystem::path* file = salt ? nullptr : pack_lib_.Find(h);
+-    if (!file && !pack::g_builtin && !pack::g_builtin_contents && !pack::g_upscale) return;
++    if (!file && !salt && pack::g_live && !pack_cache_.count(h) && pack::g_live(h, d.width, d.height, d.format, d.linear)) {
++        // live AI upscaling: level 0 to the upscaler's thread; drawn as it is until the result comes back (Present)
++        std::vector<uint8_t> px, rgba;
++        uint32_t pitch = 0;
++        DecodeLevel(d, 0, 0, p, colours, px, pitch);
++        const pack::Format lf = pack::Format(tx.fmt);
++        uint32_t rb = pack::RowBytes(lf, d.width), rows = pack::Rows(lf, d.height);
++        std::vector<uint8_t> packed(size_t(rb) * rows);
++        for (uint32_t y = 0; y < rows && size_t(y + 1) * pitch <= px.size(); y++)
++            std::memcpy(&packed[size_t(y) * rb], &px[size_t(y) * pitch], std::min(rb, pitch));
++        if (pack::ToRgba(lf, d.width, d.height, packed, rgba)) pack::LiveSubmit(h, d.width, d.height, std::move(rgba));
++    }
++    if (!file && !pack::g_builtin && !pack::g_builtin_contents && !pack::g_upscale && !pack::g_live) return;
+     // a picture the game changes while it runs (g_builtin_salt): kept under its hash and the game's number for it
+     auto [it, fresh] = pack_cache_.try_emplace(h ^ salt);
+     if (fresh && file && !LoadPackTexture(*file, it->second)) LOGW("texture pack: %s is not a PNG or DDS file the renderer takes", file->string().c_str());
+@@ -5222,6 +5238,23 @@ static bool AutoCaptureDue() {
+ 
+ void D3D12Backend::Present(const Surface& front) {
+     FlushBatch();
++    {
++        // live AI upscaling: the pictures finished since the last frame, drawn from the next one by every texture
++        // showing those contents (a texture pack file from now on, kept under textures/live), as the Vulkan renderer
++        uint64_t lh = 0;
++        pack::Image limg;
++        while (pack::LiveTake(lh, limg)) {
++            PackTex& pt = pack_cache_[lh];
++            if (pt.res) continue;
++            if (!CreatePackTexture(limg, pack::Name(lh), pt)) continue;
++            for (auto& [key, t2] : textures_)
++                if (t2.pack_hash == lh && !t2.repl) {
++                    t2.repl = pt.res;
++                    t2.repl_fmt = pt.fmt;
++                    t2.repl_levels = pt.levels;
++                }
++        }
++    }
+     input::PromptStyle();  // the button pictures to show: a change draws the game's own again (PromptEpoch)
+     PerfScope perf_present{g_perf.present};
+     if (cap_) {

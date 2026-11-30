@@ -1,0 +1,12 @@
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -3411,7 +3411,8 @@
+         ci.extent = {kw, kh, 1};
+         ci.mipLevels = ci.arrayLayers = 1;
+         ci.samples = VK_SAMPLE_COUNT_1_BIT;
+-        ci.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
++        // sampled too: the screen pass reads the kept frame
++        ci.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT;
+         if (!MakeImage(im, ci, VK_IMAGE_VIEW_TYPE_2D, VK_IMAGE_ASPECT_COLOR_BIT)) {
+             LOG_FIRST(2, "vulkan: a movie frame's %ux%u image could not be made", kw, kh);
+             return front;

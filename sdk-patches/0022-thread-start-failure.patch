@@ -1,0 +1,107 @@
+﻿diff --git a/sdk/runtime/kernel/threads.cpp b/sdk/runtime/kernel/threads.cpp
+index e6a2b16..85cb4b1 100644
+--- a/sdk/runtime/kernel/threads.cpp
++++ b/sdk/runtime/kernel/threads.cpp
+@@ -112,8 +112,8 @@ void ApplyAffinity() {
+ #endif
+ }
+ 
+-// recompiled code nests host frames as deep as the guest's calls, give it room
+-void Spawn(std::function<void()> fn) {
++// recompiled code nests host frames as deep as the guest's calls, give it room. False: no thread (patch 0022)
++bool Spawn(std::function<void()> fn) {
+     auto* f = new std::function<void()>(std::move(fn));
+ #ifdef _WIN32
+     auto entry = [](void* p) -> DWORD {
+@@ -123,20 +123,32 @@ void Spawn(std::function<void()> fn) {
+         return 0;
+     };
+     HANDLE h = ::CreateThread(nullptr, 64u << 20, entry, f, STACK_SIZE_PARAM_IS_A_RESERVATION, nullptr);
+-    if (h) ::CloseHandle(h);
++    if (!h) {
++        LOGE("threads: host thread not created (error %lu)", GetLastError());
++        delete f;
++        return false;
++    }
++    ::CloseHandle(h);
++    return true;
+ #else
+     pthread_attr_t attr;
+     pthread_attr_init(&attr);
+     pthread_attr_setstacksize(&attr, 64u << 20);
+     pthread_t th;
+-    pthread_create(&th, &attr, [](void* p) -> void* {
++    int err = pthread_create(&th, &attr, [](void* p) -> void* {
+         ApplyAffinity();
+         std::unique_ptr<std::function<void()>> g(static_cast<std::function<void()>*>(p));
+         (*g)();
+         return nullptr;
+     }, f);
+-    pthread_detach(th);
+     pthread_attr_destroy(&attr);
++    if (err) {
++        LOGE("threads: host thread not created (error %d)", err);
++        delete f;
++        return false;
++    }
++    pthread_detach(th);
++    return true;
+ #endif
+ }
+ 
+@@ -172,7 +184,7 @@ ThreadRef CreateThread(uint32_t stack_size, uint32_t tls_size, uint32_t system_r
+ 
+ void StartThread(ThreadRef t) {
+     Register(t);
+-    Spawn([t] {
++    bool started = Spawn([t] {
+         t_current = t;
+         char name[32];
+         std::snprintf(name, sizeof(name), "guest %X", t->id);
+@@ -201,6 +213,22 @@ void StartThread(ThreadRef t) {
+         Unregister(t.get());
+         t_current.reset();
+     });
++    if (!started) {
++        // patch 0022: no host thread: the guest thread ends now, so nothing waits on it forever
++        StartInfo si{};
++        {
++            std::lock_guard<std::mutex> lock(g_start_lock);
++            auto it = g_start.find(t.get());
++            if (it != g_start.end()) {
++                si = it->second;
++                g_start.erase(it);
++            }
++        }
++        LOGE("thread %X (start %08X) could not run: no host thread; it ends at once", t->id,
++             si.system_routine ? si.system_routine : si.start_routine);
++        MarkExited(*t, 0xC0000017);  // STATUS_NO_MEMORY
++        Unregister(t.get());
++    }
+ }
+ 
+ void StartHostThread(const char* name, std::function<void(X86Context&)> fn) {
+@@ -209,14 +237,15 @@ void StartHostThread(const char* name, std::function<void(X86Context&)> fn) {
+     SetupGuestBlocks(*t, 0x20000, 0x100);
+     Bind(t, t->ethread);
+     std::string n = name;
+-    Spawn([t, fn, n] {
+-        t_current = t;
+-        NameHostThread(n.c_str());
+-        X86Context ctx;
+-        InitContext(*t, ctx);
+-        fn(ctx);
+-        t_current.reset();
+-    });
++    if (!Spawn([t, fn, n] {
++            t_current = t;
++            NameHostThread(n.c_str());
++            X86Context ctx;
++            InitContext(*t, ctx);
++            fn(ctx);
++            t_current.reset();
++        }))
++        LOGE("threads: %s could not start: no host thread", n.c_str());  // patch 0022
+ }
+ 
+ void ExitThread(uint32_t code) {

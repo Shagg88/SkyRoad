@@ -1,0 +1,43 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index 2e3a251..4b6ffed 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -175,6 +175,7 @@ enum ExitCode : int {
+     kExitNoD3D12 = 4,       // the graphics card or driver cannot run the renderer
+     kExitBadSettings = 5,   // the settings file is not readable
+     kExitGpuLost = 6,       // the graphics driver stopped or reset while playing (Windows' GPU timeout, a driver crash)
++    kExitNoLauncher = 7,    // started without its launcher (GameInfo::launcher)
+ };
+ // logs the reason, shows it unless --no-dialogs, and ends the process with code
+ [[noreturn]] void Fail(int code, const std::wstring& message);
+@@ -257,6 +258,8 @@ struct GameInfo {
+     const char* version;         // --version: one line, "<program> <version>"
+     const wchar_t* splash;       // .bmp or .png beside the exe
+     const wchar_t* missing;      // message when neither the game files nor a disc image are found
++    // the launcher that must start the game (it sets XBE_LAUNCHED=1, which a relaunch inherits); null: none needed
++    const wchar_t* launcher;
+     uint32_t title_id;           // the xbe's title id: another one is another game (kExitNoGame), not another release
+     std::vector<std::pair<const char*, const char*>> images;  // xbe file name, executable name
+     std::vector<Option> options;
+diff --git a/sdk/runtime/app/main.cpp b/sdk/runtime/app/main.cpp
+index dd85b2f..3ab0cbd 100644
+--- a/sdk/runtime/app/main.cpp
++++ b/sdk/runtime/app/main.cpp
+@@ -501,6 +501,17 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
+         Print(cfg::Describe(app::SettingsList(), app::kGame.presets));
+         return app::kExitOk;
+     }
++    // only through its launcher (Shagg 2026-11-27: "it needs the launcher to start"): the launcher sets XBE_LAUNCHED,
++    // and the game's own restart into another image inherits it
++    if (app::kGame.launcher) {
++        wchar_t v[8] = {};
++        if (GetEnvironmentVariableW(L"XBE_LAUNCHED", v, 8) == 0 || std::wcscmp(v, L"1") != 0) {
++            if (!app::Args().no_dialogs)
++                MessageBoxW(nullptr, (std::wstring(L"Please start ") + app::kGame.launcher + L" to play.").c_str(),
++                            app::kGame.short_title, MB_ICONINFORMATION);
++            return app::kExitNoLauncher;
++        }
++    }
+     SetUnhandledExceptionFilter(app::WriteCrashDump);
+     std::signal(SIGABRT, [](int) { app::WriteCrashDump(nullptr); });
+     timeBeginPeriod(1);

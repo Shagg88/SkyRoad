@@ -1,0 +1,87 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index c4af79a..811fcc7 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -139,6 +139,7 @@ struct Settings {
+     std::string discord_app_id;            // [discord] app_id: another Discord application than the game's own
+     bool one_core = false;                 // [system] one_core: the game's threads take turns on one core, as on the Xbox
+     uint32_t fast_forward_speed = 3;       // [system] fast_forward_speed: 2 to 8, how fast the game runs while F9 is held
++    uint32_t language = 0;                 // [system] language: the console language the game is told (0 English .. 8 Portuguese, XC_LANGUAGE - 1)
+     bool fast_forward_toggle = false;      // [system] fast_forward_toggle: F9 turns fast forward on and off instead of being held
+ };
+ 
+@@ -193,6 +194,9 @@ Mode Output();
+ float RenderScale(uint32_t guest_height);
+ // the output is 3:2 or wider: the console reports a widescreen TV and the frame is shown 16:9, else 4:3 as on a 4:3 TV
+ bool Widescreen();
++// the console language the game is told ([system] language): XC_LANGUAGE's number, 1 English, 2 Japanese, 3 German,
++// 4 French, 5 Spanish, 6 Italian, 7 Korean, 8 Chinese, 9 Portuguese. Read at start
++uint32_t XboxLanguage();
+ // the shape the frame is shown at: 4:3 without widescreen, else the output's shape, at least 16:9 and at most
+ // g_max_frame_aspect (16:9 unless the game handles wider screens: its 3D, 2D and movies then follow FrameAspect)
+ float FrameAspect();
+diff --git a/sdk/runtime/app/settings.cpp b/sdk/runtime/app/settings.cpp
+index f698418..8e85d5e 100644
+--- a/sdk/runtime/app/settings.cpp
++++ b/sdk/runtime/app/settings.cpp
+@@ -181,6 +181,11 @@ Mode Output() {
+     return Desktop();
+ }
+ 
++uint32_t XboxLanguage() {
++    static const uint32_t lang = std::min<uint32_t>(Get().language, 8) + 1;
++    return lang;
++}
++
+ bool Widescreen() {
+     // asked per frame and per HUD quad: the desktop mode lookup only runs when the resolution setting changes
+     static std::atomic<uint64_t> key{~0ull};
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 93289ef..c31ce1b 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -204,6 +204,13 @@ std::vector<cfg::Desc> SettingsList() {
+                  "running side by side. A little slower. Try it if the game crashes at random on a Windows on ARM "
+                  "PC; read at start.",
+                  &s.one_core});
++    l.push_back({"system", "language", Type::Choice, "Game language",
++                 "The language the game is told the console uses, as an Xbox's own setting. A game uses it for the "
++                 "text and voices it has in that language, else English. Read at start.",
++                 nullptr, &s.language, nullptr, 0, 0,
++                 {"english", "japanese", "german", "french", "spanish", "italian", "korean", "chinese", "portuguese"},
++                 nullptr, nullptr,
++                 {"English", "Japanese", "German", "French", "Spanish", "Italian", "Korean", "Chinese", "Portuguese"}});
+     l.push_back({"system", "fast_forward_speed", Type::Int, "Fast forward speed",
+                  "How many times faster the game runs while you hold F9 (in the game window). The sound is off while "
+                  "it's held. Nothing changes unless you press it.",
+diff --git a/sdk/runtime/kernel/xboxkrnl.cpp b/sdk/runtime/kernel/xboxkrnl.cpp
+index 0526044..9f65286 100644
+--- a/sdk/runtime/kernel/xboxkrnl.cpp
++++ b/sdk/runtime/kernel/xboxkrnl.cpp
+@@ -1342,7 +1342,7 @@ KERNEL_EXPORT(24, ExQueryNonVolatileSetting, 5) {
+         // XC_MAX_OS: the user settings (EEPROM 0x60..0x15F), read by XAPI's GetTimeZoneInformation for local times
+         uint8_t user[0x100] = {};
+         HostTimeZone(user);
+-        uint32_t settings[3] = {1, VideoFlags(), 0x00010001};  // language, video, audio flags at +0x30
++        uint32_t settings[3] = {app::XboxLanguage(), VideoFlags(), 0x00010001};  // language, video, audio flags at +0x30
+         std::memcpy(user + 0x30, settings, sizeof(settings));
+         if (type_out) W32(type_out, 3);  // REG_BINARY
+         if (value && len) std::memcpy(HostPtr(value), user, std::min<uint32_t>(len, sizeof(user)));
+@@ -1354,7 +1354,7 @@ KERNEL_EXPORT(24, ExQueryNonVolatileSetting, 5) {
+         return len >= sizeof(user) ? kSuccess : 0xC0000023;  // STATUS_BUFFER_TOO_SMALL
+     }
+     switch (index) {
+-        case 7: v = 1; break;                      // XC_LANGUAGE english
++        case 7: v = app::XboxLanguage(); break;    // XC_LANGUAGE ([system] language; English by default)
+         case 8: v = VideoFlags(); break;          // XC_VIDEO_FLAGS
+         case 9: v = 0x00010001; break;             // XC_AUDIO_FLAGS stereo
+         case 0x103: v = 0x00400100; break;         // XC_FACTORY_AV_REGION NTSC-M
+@@ -1367,7 +1367,7 @@ KERNEL_EXPORT(24, ExQueryNonVolatileSetting, 5) {
+         // the whole EEPROM image: user settings live at 0xC0 onwards
+         if (type_out) W32(type_out, 3);  // REG_BINARY
+         if (value && len >= 0x100) {
+-            W32(value + 0xE8, 1);                     // language
++            W32(value + 0xE8, app::XboxLanguage());   // language
+             W32(value + 0xEC, VideoFlags());          // video flags
+             W32(value + 0xF0, 0x00010001);            // audio flags
+             W32(value + 0x58, 0x00400100);            // factory video standard

@@ -1,0 +1,87 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index f8409c3..2e3a251 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -102,6 +102,7 @@ struct Settings {
+     // [input], as ROTK Fix's controller options; 0 deadzone and threshold leave it to the game, as on the console
+     bool low_latency = false;              // NVIDIA Reflex (Streamline) or AMD Anti-Lag 2, by the graphics card; Direct3D 12
+     bool adaptive_triggers = false;        // a DualSense's triggers push back (L2 steady, R2 vibrates when pulled)
++    bool impulse_triggers = false;         // an Xbox One / Series pad's right trigger motor buzzes while it is pulled
+     uint32_t vibration = 100;              // 0 to 100, rumble strength
+     uint32_t stick_deadzone = 0;           // 0 to 50, % of a stick's travel read as centred
+     uint32_t trigger_threshold = 0;        // 0 to 90, % of a trigger's pull read as released
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index 0a7f72e..a1c33f3 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -157,6 +157,10 @@ std::vector<cfg::Desc> SettingsList() {
+          "A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is "
+          "pulled. Off by default.",
+          &s.adaptive_triggers},
++        {"input", "impulse_triggers", Type::Bool, "Xbox impulse triggers",
++         "An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled (the guns). Works where "
++         "Windows lets games use the trigger motors; on other connections nothing happens. Off by default.",
++         &s.impulse_triggers},
+         {"input", "vibration", Type::Int, "Vibration",
+          "Controller rumble from the original Xbox version. 0 turns it off.", nullptr, &s.vibration, nullptr, 0, 100},
+         {"input", "stick_deadzone", Type::Int, "Stick deadzone",
+diff --git a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+index cc57ffb..514130e 100644
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -222,6 +222,10 @@ void AddPad(SDL_JoystickID id) {
+         SetTriggers(*slot, true);
+         LOGR("input: controller %d: DualSense adaptive triggers on", int(slot - g_pads) + 1);
+     }
++    if (*slot && app::Get().impulse_triggers && SDL_GetGamepadType(*slot) != SDL_GAMEPAD_TYPE_PS5)
++        LOGR("input: controller %d: Xbox impulse triggers %s", int(slot - g_pads) + 1,
++             SDL_GetBooleanProperty(SDL_GetGamepadProperties(*slot), SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN, false)
++                 ? "on" : "asked for, but this connection has no trigger motors");
+     LOGR("input: controller %d %s: %s (vendor %04X product %04X, %s, %s)", int(slot - g_pads) + 1,
+          *slot ? "plugged in" : "failed to open", name ? name : "", *slot ? SDL_GetGamepadVendor(*slot) : 0,
+          *slot ? SDL_GetGamepadProduct(*slot) : 0, path ? path : "no path",
+@@ -572,6 +576,25 @@ Pad Read(int port, bool remap) {
+                     seen[port][k] = true;
+                     LOGR("input: controller %d first %s press (triggers read %d and %d of 32767)", port + 1, kWhat[k], lt, rt);
+                 }
++            // Xbox impulse triggers (Shagg 2026-11-26, [input] impulse_triggers): the right trigger's own motor buzzes
++            // while it is pulled, as the DualSense's R2 does; scaled by [input] vibration. Each call runs 250 ms and is
++            // renewed every 150 ms while held, so a dropped call never leaves it buzzing
++            if (st.impulse_triggers && SDL_GetGamepadType(pad) != SDL_GAMEPAD_TYPE_PS5) {
++                static bool buzzing[4] = {};
++                static uint64_t renewed[4] = {};
++                const uint32_t pct = std::min(st.vibration, 100u);
++                const uint64_t t = SDL_GetTicks();
++                if (rt > 4000 && pct) {
++                    if (!buzzing[port] || t - renewed[port] >= 150) {
++                        SDL_RumbleGamepadTriggers(pad, 0, uint16_t(0x6000u * pct / 100), 250);
++                        buzzing[port] = true;
++                        renewed[port] = t;
++                    }
++                } else if (buzzing[port]) {
++                    SDL_RumbleGamepadTriggers(pad, 0, 0, 0);
++                    buzzing[port] = false;
++                }
++            }
+             // SDL's sticks have y down
+             // not plain negation: -32768 has no positive
+             int lx = axis(SDL_GAMEPAD_AXIS_LEFTX), ly = axis(SDL_GAMEPAD_AXIS_LEFTY);
+@@ -671,11 +694,15 @@ int Style(int port) {
+     }
+ }
+ 
+-// the DualSense's triggers back to normal as the game ends (they keep an effect until told otherwise)
++// the DualSense's triggers back to normal as the game ends (they keep an effect until told otherwise); an Xbox pad's
++// trigger motors stopped
+ void Release() {
+-    if (!g_sdl || !app::Get().adaptive_triggers) return;
++    if (!g_sdl || !(app::Get().adaptive_triggers || app::Get().impulse_triggers)) return;
+     std::lock_guard lock(g_lock);
+-    for (SDL_Gamepad* p : g_pads) SetTriggers(p, false);
++    for (SDL_Gamepad* p : g_pads) {
++        if (app::Get().adaptive_triggers) SetTriggers(p, false);
++        if (p && app::Get().impulse_triggers && SDL_GetGamepadType(p) != SDL_GAMEPAD_TYPE_PS5) SDL_RumbleGamepadTriggers(p, 0, 0, 0);
++    }
+ }
+ 
+ }  // namespace input

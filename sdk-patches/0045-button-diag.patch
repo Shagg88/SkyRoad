@@ -1,0 +1,18 @@
+diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index 88a8df9..6a0b927 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -2949,6 +2949,13 @@ void D3D12Backend::TexturePack(Tex& tx, const TextureDesc& d, const uint8_t* p,
+         }
+     }
+     tx.pack_hash = h;
++    static const bool diag = std::getenv("XBE_BUTTON_DIAG") != nullptr;   // test runs: is this reached, with what
++    if (diag) {
++        static std::atomic<int> told{0};
++        if (told++ < 40)
++            LOGR("texture pack: %ux%u%s %016llx asked (hooks %d %d %d)", d.width, d.height, d.linear ? " linear" : "",
++                 (unsigned long long)h, pack::g_builtin != nullptr, pack::g_builtin_contents != nullptr, pack::g_builtin_salt != nullptr);
++    }
+     // a picture the game changes while it runs (g_builtin_salt: the button pictures, as the controller in use) comes
+     // before a texture pack file, so an upscaled copy of the game's own is not drawn in its place
+     const uint64_t salt = pack::g_builtin_salt ? pack::g_builtin_salt(h) : 0;

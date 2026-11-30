@@ -1,0 +1,13 @@
+﻿diff --git a/sdk/runtime/kernel/boot.cpp b/sdk/runtime/kernel/boot.cpp
+index 0f3e52d..7d12006 100644
+--- a/sdk/runtime/kernel/boot.cpp
++++ b/sdk/runtime/kernel/boot.cpp
+@@ -189,6 +189,8 @@ void Relaunch(const char* exe) {
+     } else {
+         LOGE("relaunch: cannot start %s.exe (%lu)", exe, GetLastError());
+     }
++    // as Shutdown: with Streamline (DLSS) loaded its clean-up at exit crashes, so no DLL clean-up (patch 0017)
++    if (GetModuleHandleW(L"sl.interposer.dll")) TerminateProcess(GetCurrentProcess(), 0);
+     std::_Exit(0);
+ #else
+     char self[4096] = {};

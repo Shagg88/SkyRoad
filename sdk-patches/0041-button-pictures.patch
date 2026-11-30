@@ -1,0 +1,382 @@
+diff --git a/sdk/runtime/app/app.h b/sdk/runtime/app/app.h
+index 2d41944..2de9dd6 100644
+--- a/sdk/runtime/app/app.h
++++ b/sdk/runtime/app/app.h
+@@ -103,6 +103,7 @@ struct Settings {
+     uint32_t vibration = 100;              // 0 to 100, rumble strength
+     uint32_t stick_deadzone = 0;           // 0 to 50, % of a stick's travel read as centred
+     uint32_t trigger_threshold = 0;        // 0 to 90, % of a trigger's pull read as released
++    uint32_t button_prompts = 0;           // 0 auto (player 1's controller), 1 the game's own, 2 Xbox, 3 PlayStation, 4 Nintendo
+     // [controls]: for each Xbox button the game reads (A B X Y black white left trigger right trigger), the
+     // controller button that presses it, as input::kSources; as on the Xbox by default
+     uint32_t buttons[8] = {0, 1, 2, 3, 5, 4, 6, 7};
+diff --git a/sdk/runtime/app/menu_look.cpp b/sdk/runtime/app/menu_look.cpp
+index 4c6ba91..b6baf59 100644
+--- a/sdk/runtime/app/menu_look.cpp
++++ b/sdk/runtime/app/menu_look.cpp
+@@ -16,6 +16,7 @@
+ #include <imgui_internal.h>
+ 
+ #include <algorithm>
++#include <cctype>
+ #include <cmath>
+ #include <cstring>
+ #include <filesystem>
+@@ -53,6 +54,19 @@ const Picture* Pict(Pic p) {
+     return q.w > 0 ? &q : nullptr;
+ }
+ 
++// the controllers' own button pictures (SetGlyph), by style and name; the style drawn now (SetPadStyle)
++std::vector<std::pair<std::string, Picture>> g_glyphs[4];
++int g_pad_style = 0;
++const Picture* GlyphPict(int style, const std::string& name) {
++    if (style < 0 || style > 3) return nullptr;
++    for (const auto& [n, p] : g_glyphs[style])
++        if (n.size() == name.size() && std::equal(n.begin(), n.end(), name.begin(), [](char a, char b) {
++                return std::tolower(static_cast<unsigned char>(a)) == std::tolower(static_cast<unsigned char>(b));
++            }))
++            return &p;
++    return nullptr;
++}
++
+ // a font file beside the exe (fonts\<name>), kept for the atlas; empty when missing
+ const std::vector<char>& FontFile(const char* name) {
+     static std::vector<std::vector<char>> kept;
+@@ -134,7 +148,23 @@ void Canvas(ImDrawList* dl, ImVec2 a, ImVec2 b, float u) {
+ // a controller button (round, its Xbox colour) or a key (a small dark plate); its width (draw false: only measured)
+ float Glyph(ImDrawList* dl, const Look& L, ImVec2 left_mid, float h, const std::string& name, bool draw = true) {
+     ImFont* f = L.fonts.head;
+-    const bool face = name.size() == 1 && std::strchr("ABXY", name[0]);
++    // two buttons together ("Back+Start"): each drawn, a little room between
++    if (const size_t plus = name.find('+'); plus != std::string::npos && plus > 0 && plus + 1 < name.size()) {
++        const float w1 = Glyph(dl, L, left_mid, h, name.substr(0, plus), draw);
++        const float gap = h * 0.25f;
++        return w1 + gap + Glyph(dl, L, V(left_mid.x + w1 + gap, left_mid.y), h, name.substr(plus + 1), draw);
++    }
++    // the controller's own picture (PlayStation, Nintendo; today's Xbox for what the game has no picture of: LB, Start)
++    const Picture* own = GlyphPict(g_pad_style, name);
++    const bool game_face = name.size() == 1 && std::strchr("ABXY", name[0]);
++    if (!own && g_pad_style == 0 && !game_face) own = GlyphPict(3, name);
++    if (own) {
++        if (!draw) return h;
++        const float s = h * 1.12f;
++        dl->AddImage(own->tex, V(left_mid.x + (h - s) * 0.5f, left_mid.y - s * 0.5f), V(left_mid.x + (h + s) * 0.5f, left_mid.y + s * 0.5f));
++        return h;
++    }
++    const bool face = game_face;
+     if (face) {
+         if (!draw) return h;
+         const Pic which = name[0] == 'A' ? Pic::ButtonA : name[0] == 'B' ? Pic::ButtonB : name[0] == 'X' ? Pic::ButtonX : Pic::ButtonY;
+@@ -189,6 +219,20 @@ const char* PictureFile(Pic p) {
+         default: return "";
+     }
+ }
++void SetGlyph(int style, const std::string& name, ImTextureRef tex, int width, int height) {
++    if (style < 0 || style > 3) return;
++    g_glyphs[style].push_back({name, {tex, float(width), float(height)}});
++}
++void SetPadStyle(int style) { g_pad_style = style; }
++const char* ButtonName(const std::string& name) {
++    static const struct { const char* xbox; const char* ps; const char* ns; } kNames[] = {
++        {"A", "Cross", "B"}, {"B", "Circle", "A"}, {"X", "Square", "Y"}, {"Y", "Triangle", "X"},
++        {"LB", "L1", "L"}, {"RB", "R1", "R"}, {"LT", "L2", "ZL"}, {"RT", "R2", "ZR"},
++        {"Back", "Share", "-"}, {"Start", "Options", "+"}, {"LS", "L3", "L stick"}, {"RS", "R3", "R stick"}};
++    for (const auto& k : kNames)
++        if (name == k.xbox) return g_pad_style == 1 ? k.ps : g_pad_style == 2 ? k.ns : k.xbox;
++    return name.c_str();
++}
+ void SetPicture(Pic p, ImTextureRef tex, int width, int height) {
+     if (int(p) < 0 || p >= Pic::Count) return;
+     g_pics[int(p)] = {tex, float(width), float(height)};
+diff --git a/sdk/runtime/app/menu_look.h b/sdk/runtime/app/menu_look.h
+index 202132c..098846d 100644
+--- a/sdk/runtime/app/menu_look.h
++++ b/sdk/runtime/app/menu_look.h
+@@ -41,6 +41,13 @@ enum class Pic : int { Backdrop, Logo, ButtonA, ButtonB, ButtonX, ButtonY, Count
+ const char* PictureFile(Pic p);  // "backdrop.png"...
+ void SetPicture(Pic p, ImTextureRef tex, int width, int height);
+ bool HasPicture(Pic p);
++// a controller's own button pictures (glyphs\<kind>\ beside the exe: Kenney's Input Prompts, CC0): style as
++// input::PromptStyle (1 PlayStation, 2 Nintendo, 3 today's Xbox), name as Hint::glyph ("A", "LB", "Start"...)
++void SetGlyph(int style, const std::string& name, ImTextureRef tex, int width, int height);
++// the button pictures drawn now (input::PromptStyle): 0 the game's own; the hints' and tabs' buttons follow it
++void SetPadStyle(int style);
++// a button's name as that controller calls it ("A" is "Cross" on a PlayStation pad), for text
++const char* ButtonName(const std::string& name);
+ 
+ // the colours (the launcher's, app.h)
+ ImU32 Gold(float a = 1);
+diff --git a/sdk/runtime/app/overlay.cpp b/sdk/runtime/app/overlay.cpp
+index e60d2eb..faf72f4 100644
+--- a/sdk/runtime/app/overlay.cpp
++++ b/sdk/runtime/app/overlay.cpp
+@@ -15,6 +15,7 @@
+ #include <dxgi1_4.h>
+ 
+ #include <algorithm>
++#include <cctype>
+ #include <atomic>
+ #include <chrono>
+ #include <cmath>
+@@ -72,6 +73,13 @@ struct ArtPicture {
+     std::vector<uint8_t> rgba;
+ };
+ ArtPicture g_art_read[int(look::Pic::Count)];  // filled by the art thread before g_art_state is 2
++// the controllers' button pictures beside the exe (glyphs\playstation, switch, xbox: Kenney's Input Prompts, CC0)
++struct GlyphFile {
++    int style;
++    std::string name;
++    ArtPicture pic;
++};
++std::vector<GlyphFile> g_glyph_read;  // filled by the art thread before g_art_state is 2
+ // the textures: kept for the whole run and never freed, so nothing is torn down under the renderer at exit (review)
+ ImTextureData* ArtTextures() {
+     static ImTextureData* t = new ImTextureData[int(look::Pic::Count)];
+@@ -107,6 +115,18 @@ void ArtBegin() {
+                 continue;
+             g_art_read[i] = {img.width, img.height, std::move(img.levels[0])};
+         }
++        static const struct { const char* dir; int style; } kKinds[] = {{"playstation", 1}, {"switch", 2}, {"xbox", 3}};
++        static const char* kButtons[] = {"A", "B", "X", "Y", "LB", "RB", "LT", "RT", "Start", "Back", "LS", "RS"};
++        for (const auto& k : kKinds)
++            for (const char* b : kButtons) {
++                std::string file(b);
++                for (char& c : file) c = char(std::tolower(static_cast<unsigned char>(c)));
++                gpu::pack::Image img;
++                if (!gpu::pack::ReadPng(app::ExeDir() / "glyphs" / k.dir / (file + ".png"), img) || img.levels.empty() ||
++                    !img.width || img.width > 512 || img.height > 512 || img.levels[0].size() < size_t(img.width) * img.height * 4)
++                    continue;
++                g_glyph_read.push_back({k.style, b, {img.width, img.height, std::move(img.levels[0])}});
++            }
+         g_art_state = 2;
+     }).detach();
+ }
+@@ -129,6 +149,19 @@ void ArtTake() {
+         got++;
+     }
+     LOGR("menu: %d of the game's pictures shown (%s)", got, got ? "from its files" : "none written: drawn stand-ins");
++    // the controllers' button pictures: kept for the whole run, as the game's
++    static std::vector<ImTextureData*> glyph_tex;
++    for (GlyphFile& g : g_glyph_read) {
++        auto* t = new ImTextureData();
++        t->Create(ImTextureFormat_RGBA32, int(g.pic.width), int(g.pic.height));
++        std::memcpy(t->Pixels, g.pic.rgba.data(), size_t(t->GetSizeInBytes()));
++        t->UsedRect = {0, 0, (unsigned short)g.pic.width, (unsigned short)g.pic.height};
++        ImGui::RegisterUserTexture(t);
++        look::SetGlyph(g.style, g.name, t->GetTexRef(), int(g.pic.width), int(g.pic.height));
++        glyph_tex.push_back(t);
++    }
++    if (!g_glyph_read.empty()) LOGR("menu: %zu controller button pictures (glyphs folder)", g_glyph_read.size());
++    std::vector<GlyphFile>().swap(g_glyph_read);
+ }
+ 
+ void MaskHeld() {
+@@ -683,6 +716,7 @@ void DrawOverlay(double) {
+     bool pad = false;
+     for (int port = 0; port < 4; port++)
+         if (input::Raw(port).connected) pad = true;
++    look::SetPadStyle(input::PromptStyle());  // the buttons shown: as the game's (PlayStation, Nintendo, Xbox)
+     const look::Look L = look::MakeLook(vp->Size, g_look, pad);
+     const float u = L.u;
+     ImGui::SetNextWindowPos(vp->Pos, ImGuiCond_Always);
+diff --git a/sdk/runtime/app/settings_list.cpp b/sdk/runtime/app/settings_list.cpp
+index dfe234d..7cb4c4d 100644
+--- a/sdk/runtime/app/settings_list.cpp
++++ b/sdk/runtime/app/settings_list.cpp
+@@ -159,6 +159,12 @@ std::vector<cfg::Desc> SettingsList() {
+          "How far the triggers must be pulled to count as pressed, in % of their travel. 0 leaves it to the game, as "
+          "on the Xbox.",
+          nullptr, &s.trigger_threshold, nullptr, 0, 90},
++        {"input", "button_prompts", Type::Choice, "Button pictures",
++         "The buttons the game and this menu show. Automatic: as player 1's controller (PlayStation or Nintendo "
++         "pictures for those, the game's own for an Xbox controller). Xbox: today's Xbox buttons, with LB and RB for "
++         "the original controller's white and black buttons.",
++         nullptr, &s.button_prompts, nullptr, 0, 0, {"auto", "original", "xbox", "playstation", "nintendo"}, nullptr,
++         nullptr, {"Automatic", "The game's own", "Xbox", "PlayStation", "Nintendo"}},
+         {"network", "join_ip", Type::String, "Co-op host address",
+          "Also looks for a co-op host at this address, past the local network. Empty searches the local network only.",
+          nullptr, nullptr, &s.join_ip, 0, 0, {}, "join_ip"},
+diff --git a/sdk/runtime/core/input.cpp b/sdk/runtime/core/input.cpp
+index 8801733..5afc1d9 100644
+--- a/sdk/runtime/core/input.cpp
++++ b/sdk/runtime/core/input.cpp
+@@ -2,6 +2,7 @@
+ #include "core/input.h"
+ 
+ #include <algorithm>
++#include <atomic>
+ #include <cctype>
+ #include <cmath>
+ #include <string>
+@@ -606,6 +607,28 @@ void Rumble(int port, uint16_t left, uint16_t right) {
+     if (port >= 0 && port < 4 && g_pads[port]) SDL_RumbleGamepad(g_pads[port], left, right, 0);
+ }
+ 
++std::atomic<int> g_prompt_style{0};
++std::atomic<uint32_t> g_prompt_epoch{0};
++
++int PromptStyle() {
++    int s = 0;
++    switch (app::Get().button_prompts) {
++        case 1: s = 0; break;   // the game's own
++        case 2: s = 3; break;   // today's Xbox
++        case 3: s = 1; break;   // PlayStation
++        case 4: s = 2; break;   // Nintendo
++        default: s = Style(0);  // auto: player 1's controller (none, Xbox-like: the game's own)
++    }
++    if (g_prompt_style.exchange(s) != s) {
++        g_prompt_epoch++;
++        static const char* kNames[] = {"the game's own (Xbox)", "PlayStation", "Nintendo", "Xbox"};
++        LOGR("input: button pictures: %s", kNames[s]);
++    }
++    return s;
++}
++
++uint32_t PromptEpoch() { return g_prompt_epoch.load(); }
++
+ int Style(int port) {
+     std::lock_guard lock(g_lock);
+     if (port < 0 || port >= 4 || !g_pads[port]) return 0;
+diff --git a/sdk/runtime/core/input.h b/sdk/runtime/core/input.h
+index 3ba35f5..3e26d26 100644
+--- a/sdk/runtime/core/input.h
++++ b/sdk/runtime/core/input.h
+@@ -26,5 +26,10 @@ bool Connected(int port);
+ void Rumble(int port, uint16_t left, uint16_t right);
+ // the kind of controller on that port, for button pictures: 0 none or Xbox-like, 1 PlayStation, 2 Nintendo
+ int Style(int port);
++// the button pictures to show now ([input] button_prompts; auto follows player 1's controller): 0 the game's own
++// (Xbox), 1 PlayStation, 2 Nintendo, 3 today's Xbox. Asked again by each call (the renderers call it once a frame)
++int PromptStyle();
++// a number that changes each time PromptStyle's answer does (the renderers then draw the game's button pictures again)
++uint32_t PromptEpoch();
+ 
+ }  // namespace input
+diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index 178b908..2cfcb6c 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -33,6 +33,7 @@
+ 
+ #include "app/app.h"
+ #include "core/diag.h"
++#include "core/input.h"
+ #include "core/log.h"
+ #include "gpu/backend.h"
+ #include "gpu/common.h"
+@@ -2948,9 +2949,13 @@ void D3D12Backend::TexturePack(Tex& tx, const TextureDesc& d, const uint8_t* p,
+         }
+     }
+     tx.pack_hash = h;
+-    const std::filesystem::path* file = pack_lib_.Find(h);
++    // a picture the game changes while it runs (g_builtin_salt: the button pictures, as the controller in use) comes
++    // before a texture pack file, so an upscaled copy of the game's own is not drawn in its place
++    const uint64_t salt = pack::g_builtin_salt ? pack::g_builtin_salt(h) : 0;
++    const std::filesystem::path* file = salt ? nullptr : pack_lib_.Find(h);
+     if (!file && !pack::g_builtin && !pack::g_builtin_contents && !pack::g_upscale) return;
+-    auto [it, fresh] = pack_cache_.try_emplace(h);
++    // a picture the game changes while it runs (g_builtin_salt): kept under its hash and the game's number for it
++    auto [it, fresh] = pack_cache_.try_emplace(h ^ salt);
+     if (fresh && file && !LoadPackTexture(*file, it->second)) LOGW("texture pack: %s is not a PNG or DDS file the renderer takes", file->string().c_str());
+     if (fresh && !file && d.linear && tx.own && tx.own_hash == h) {
+         pack_cache_.erase(it);  // the same contents as last time: the picture made then
+@@ -3113,7 +3118,8 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const
+         // draws letters into with the CPU, a few bytes at a time, which the sampled signature missed (The Third Age's
+         // menus: every word on a 512 x 512 LIN_A8 page, written after its first upload, so no text showed)
+         bool font_cache = (d.format == 0x19 || d.format == 0x1F) && total <= (1u << 20);
+-        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ palette.hash;
++        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ palette.hash ^
++                       uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull;  // other button pictures: uploaded again
+         g_perf.sig += PerfMs(perf_t);
+         static const bool diag_same = std::getenv("XBE_DIAG") != nullptr;
+         if (diag_same && again && sig == tx.sig)
+@@ -5205,6 +5211,7 @@ static bool AutoCaptureDue() {
+ 
+ void D3D12Backend::Present(const Surface& front) {
+     FlushBatch();
++    input::PromptStyle();  // the button pictures to show: a change draws the game's own again (PromptEpoch)
+     PerfScope perf_present{g_perf.present};
+     if (cap_) {
+         FinishCapture(front);
+diff --git a/sdk/runtime/gpu/texture_pack.cpp b/sdk/runtime/gpu/texture_pack.cpp
+index 71a29aa..2c9f498 100644
+--- a/sdk/runtime/gpu/texture_pack.cpp
++++ b/sdk/runtime/gpu/texture_pack.cpp
+@@ -216,6 +216,7 @@ bool ReadPng(const std::filesystem::path& file, Image& img) {
+ 
+ BuiltinTexture g_builtin = nullptr;
+ BuiltinContents g_builtin_contents = nullptr;
++BuiltinSalt g_builtin_salt = nullptr;
+ UpscaleTexture g_upscale = nullptr;
+ 
+ void Upscale(const std::vector<uint8_t>& rgba, uint32_t w, uint32_t h, uint32_t k, std::vector<uint8_t>& out) {
+diff --git a/sdk/runtime/gpu/texture_pack.h b/sdk/runtime/gpu/texture_pack.h
+index d076c4b..bc56257 100644
+--- a/sdk/runtime/gpu/texture_pack.h
++++ b/sdk/runtime/gpu/texture_pack.h
+@@ -49,6 +49,11 @@ struct Contents {
+ };
+ using BuiltinContents = bool (*)(const Contents& tex, Image& out);
+ extern BuiltinContents g_builtin_contents;
++// a game's replacements that change while it runs (the button pictures, as the controller in use): a number for the
++// picture wanted now, by the pack hash (0 for one that never changes). The renderers keep each such picture under its
++// hash and this number, so another answer asks g_builtin again; set by game code, null for none
++using BuiltinSalt = uint64_t (*)(uint64_t hash);
++extern BuiltinSalt g_builtin_salt;
+ // a game's pictures to redraw larger on the player's PC, by the pack hash (a title logo drawn far larger than the
+ // console made it): true for one to redraw, at g_upscale_factor times its size, cubic with its edges sharpened
+ using UpscaleTexture = bool (*)(uint64_t hash);
+diff --git a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+index b357301..2697e7a 100644
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -29,6 +29,7 @@
+ #include <backends/imgui_impl_win32.h>
+ 
+ #include "app/app.h"
++#include "core/input.h"
+ #include "core/log.h"
+ #include "gpu/backend.h"
+ #include "gpu/common.h"
+@@ -1934,7 +1935,8 @@ VkImageView VkBackend::GuestTexture(const State& s, int stage, const TextureDesc
+         uint32_t total = TotalSize(d);
+         const uint8_t* p = static_cast<const uint8_t*>(kernel::HostPtr(d.data));
+         bool font_cache = (d.format == 0x19 || d.format == 0x1F) && total <= (1u << 20);
+-        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ pal_hash;
++        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ pal_hash ^
++                       uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull;  // other button pictures: uploaded again
+         if (sig != tx.sig || !same) {
+             tx.sig = UploadTexture(tx, p, pal_va ? colours : nullptr) ? sig : 0;  // a failed one is tried again
+             if (again && !tx.rewritten) {
+@@ -2053,8 +2055,11 @@ void VkBackend::TexturePack(Tex& tx, const uint8_t* p, const uint32_t* colours,
+         }
+     }
+     tx.pack_hash = h;
+-    const std::filesystem::path* file = pack_lib_.Find(h);
+-    if (!file && pack::g_live && !pack_cache_.count(h) && pack::g_live(h, d.width, d.height, d.format, d.linear)) {
++    // a picture the game changes while it runs (g_builtin_salt: the button pictures, as the controller in use) comes
++    // before a texture pack file, so an upscaled copy of the game's own is not drawn in its place
++    const uint64_t salt = pack::g_builtin_salt ? pack::g_builtin_salt(h) : 0;
++    const std::filesystem::path* file = salt ? nullptr : pack_lib_.Find(h);
++    if (!file && !salt && pack::g_live && !pack_cache_.count(h) && pack::g_live(h, d.width, d.height, d.format, d.linear)) {
+         // live AI upscaling: level 0 to the upscaler's thread; drawn as it is until the result comes back
+         std::vector<uint8_t> px, rgba;
+         uint32_t pitch = 0;
+@@ -2073,7 +2078,8 @@ void VkBackend::TexturePack(Tex& tx, const uint8_t* p, const uint32_t* colours,
+         tx.repl_h = tx.own_h;
+         return;
+     }
+-    auto [it, fresh] = pack_cache_.try_emplace(h);
++    // a picture the game changes while it runs (g_builtin_salt): kept under its hash and the game's number for it
++    auto [it, fresh] = pack_cache_.try_emplace(h ^ salt);
+     if (fresh && file && !LoadPackTexture(*file, it->second))
+         LOGW("texture pack: %s is not a PNG or DDS file the renderer takes", file->string().c_str());
+     if (fresh && !file) {
+@@ -3611,6 +3617,7 @@ void VkBackend::BlitToScreen(VkCommandBuffer cb, Target* front, uint32_t index)
+ 
+ void VkBackend::Present(const Surface& front) {
+     if (lost_ || !device_) return;
++    input::PromptStyle();  // the button pictures to show: a change draws the game's own again (PromptEpoch)
+     {
+         // the frame rate every 5 seconds in the log, as the Direct3D 12 renderer writes it (side-by-side tests)
+         static auto fps_t = std::chrono::steady_clock::now();

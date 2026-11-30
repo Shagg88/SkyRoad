@@ -1,0 +1,46 @@
+﻿diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index c0cde83..d84faad 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -295,6 +295,7 @@ struct Tex {
+     uint64_t palette = 0;  // hash of the colours a P8 texture was decoded with
+     uint64_t epoch = 0;    // dirty epoch (locks) at the last change check: a lock re-checks within the frame
+     bool rewritten = false;  // rewritten within a frame before (patch 0015): hashed whole on every draw
++    uint8_t dumps = 0;  // contents dumped for this texture (patch 0018): a linear one that keeps changing stops at 3
+     uint8_t flags = 0;  // Extension::Decoded's
+     // a texture pack's file drawn in its place (TexturePack), shared by every texture with the same contents
+     ComPtr<ID3D12Resource> repl;
+@@ -2818,8 +2819,14 @@ void D3D12Backend::UploadTexture(Tex& tx, const TextureDesc& d, const FormatInfo
+     std::vector<uint8_t> px;
+     // a plain 2D texture in a format a DDS file holds can be dumped and replaced
+     pack::Format pf = pack::Format(tx.fmt);
+-    // linear textures only for a game's own replacements (g_builtin_contents), never dumped
+-    bool packable = !d.cube && d.depth == 1 && (!d.linear || pack::g_builtin_contents) && pack::Supported(pf) &&
++    // linear textures too (patch 0018): full-screen pictures (menus, backgrounds, logos) are linear
++    if (app::Get().texture_dump && (d.cube || d.depth != 1 || !pack::Supported(pf))) {
++        static std::unordered_set<uint64_t> told;
++        if (told.insert(uint64_t(d.format) | uint64_t(d.width) << 8 | uint64_t(d.height) << 24 | uint64_t(d.cube) << 40).second)
++            LOGR("texture pack: not dumped: %ux%u xbox format %u%s%s (no PNG for it)", d.width, d.height, d.format,
++                 d.cube ? " cube" : "", d.depth != 1 ? " volume" : "");
++    }
++    bool packable = !d.cube && d.depth == 1 && pack::Supported(pf) &&
+                     (pack_lib_.Size() || app::Get().texture_dump || pack::g_builtin || pack::g_builtin_contents ||
+                      pack::g_upscale);
+     std::vector<std::vector<uint8_t>> levels;
+@@ -2827,7 +2834,7 @@ void D3D12Backend::UploadTexture(Tex& tx, const TextureDesc& d, const FormatInfo
+         for (uint32_t l = 0; l < tx.levels; l++) {
+             uint32_t pitch;
+             DecodeLevel(d, l, f, p, colours, px, pitch);
+-            if (packable && !d.linear && app::Get().texture_dump && f == 0 && l == 0) {
++            if (packable && (!d.linear || tx.dumps < 3) && app::Get().texture_dump && f == 0 && l == 0) {
+                 // the level as decoded, before an extension changes it, rows tightly packed
+                 uint32_t lw = std::max(d.width >> l, 1u), lh = std::max(d.height >> l, 1u);
+                 uint32_t rb = pack::RowBytes(pf, lw), rows = pack::Rows(pf, lh);
+@@ -2854,6 +2861,7 @@ void D3D12Backend::TexturePack(Tex& tx, const TextureDesc& d, const uint8_t* p,
+     uint64_t h = Hash(p, TotalSize(d), seed);
+     if (colours) h = Hash(colours, 256 * sizeof(uint32_t), h);
+     if (!levels.empty() && dumped_.insert(h).second) {
++        if (d.linear) tx.dumps++;
+         // level 0 as a PNG, written on the pack thread
+         std::vector<uint8_t> rgba;
+         std::filesystem::path file = app::TextureDir() / "dump" / pack::PngName(d.width, d.height, h);

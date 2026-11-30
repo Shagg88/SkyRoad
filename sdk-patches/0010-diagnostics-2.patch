@@ -1,0 +1,31 @@
+﻿diff --git a/sdk/runtime/cpu/dispatch.cpp b/sdk/runtime/cpu/dispatch.cpp
+index 5c4388e..673acf1 100644
+--- a/sdk/runtime/cpu/dispatch.cpp
++++ b/sdk/runtime/cpu/dispatch.cpp
+@@ -182,8 +182,9 @@ uint32_t x86_trace(X86Context& ctx, uint32_t va, uint32_t ret) {
+         ret = R32(ctx.esp);
+         std::string text;
+         for (int i = 1; i <= 4; i++) text += TraceText(R32(ctx.esp + 4 * i));
+-        LOGI("trace %08X from %08X (%08X, %08X, %08X, %08X) ecx %08X%s", va, ret, R32(ctx.esp + 4), R32(ctx.esp + 8),
+-             R32(ctx.esp + 12), R32(ctx.esp + 16), ctx.ecx, text.c_str());
++        LOGI("trace %08X from %08X (%08X, %08X, %08X, %08X, %08X, %08X) ecx %08X%s", va, ret, R32(ctx.esp + 4),
++             R32(ctx.esp + 8), R32(ctx.esp + 12), R32(ctx.esp + 16), R32(ctx.esp + 20), R32(ctx.esp + 24), ctx.ecx,
++             text.c_str());
+     } else {
+         LOGI("trace %08X returned %08X to %08X", va, ctx.eax, ret);
+     }
+diff --git a/sdk/runtime/gpu/d3d12.cpp b/sdk/runtime/gpu/d3d12.cpp
+index ba2160b..aa70e47 100644
+--- a/sdk/runtime/gpu/d3d12.cpp
++++ b/sdk/runtime/gpu/d3d12.cpp
+@@ -3527,8 +3527,8 @@ void D3D12Backend::CaptureTextures(const State& s, const DrawTextures& stages) {
+         TextureDesc d;
+         if (!s.textures[size_t(i)] || !Describe(s.textures[size_t(i)], d)) continue;
+         bool tg = targets_.count(SizedTargetKey(d.data, Format(d.format).depth, d.width, d.height));
+-        fprintf(cap_, " | t%d %08X fmt %X %ux%u%s%s", i, d.data, d.format, d.width, d.height, tg ? " target" : "",
+-                res ? "" : " unbound");
++        fprintf(cap_, " | t%d %08X fmt %X %ux%u%s%s h%08X", i, d.data, d.format, d.width, d.height, tg ? " target" : "",
++                res ? "" : " unbound", uint32_t(Hash(kernel::HostPtr(d.data), TotalSize(d), 0)));
+         if (res && !tg && stages.info[i].kind == kTex2D && cap_seen_.insert(d.data).second) {
+             cap_tex_.push_back({res, stages.sv[i].Format, d.data, d.width, d.height});
+         }

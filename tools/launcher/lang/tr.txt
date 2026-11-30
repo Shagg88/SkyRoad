@@ -1,0 +1,480 @@
+# Crimson Skies launcher: tr. English<TAB>translation; \n is a new line. Machine-made: corrections welcome.
+Getting the AI upscaler from GitHub (once, about 60 MB)...	Yapay zekâ büyütücü GitHub'dan alınıyor (bir kez, yaklaşık 60 MB)...
+Real-ESRGAN's download isn't the published file (its checksum differs)	Real-ESRGAN indirmesi yayımlanan dosya değil (sağlama toplamı farklı)
+Getting ncnn (the AI's graphics-card engine) from GitHub...	ncnn (yapay zekânın ekran kartı motoru) GitHub'dan alınıyor...
+ncnn's download isn't the published file (its checksum differs)	ncnn indirmesi yayımlanan dosya değil (sağlama toplamı farklı)
+The AI upscaler could not be downloaded (	Yapay zekâ büyütücü indirilemedi (
+). The game will start without it.	). Oyun onsuz başlayacak.
+Your settings file is in use by another program (OneDrive or an antivirus?), so it was left as it is. Close that program, or wait a moment, and open the launcher again.	Ayar dosyan başka bir program tarafından kullanılıyor (OneDrive veya bir antivirüs?), bu yüzden olduğu gibi bırakıldı. O programı kapat ya da biraz bekle ve başlatıcıyı yeniden aç.
+Add the newest crash file (	En yeni çökme dosyası eklensin mi (
+)?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	)?\n\nÇökmeyi bulmaya yardım eder, ama oyunun belleğinin bir anlık görüntüsüdür: Windows kullanıcı adın, bilgisayar adın, ağ adreslerin ve oyunun belleğindeki her şey içindedir ve günlüklerdeki gibi çıkarılamaz. Yalnızca bunu paylaşmaya razıysan evet de.
+Report a problem	Sorun bildir
+These couldn't be read (another program had them open): 	Bunlar okunamadı (başka bir program açık tutuyordu): 
+Your report is ready:\n	Raporun hazır:\n
+\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing was sent: attach it where you report the problem, and say what happened.	\n\nEn yeni günlükleri, ayarlarını ve bu bilgisayarın bir tanımını içerir; kullanıcı adın, bilgisayar adın ve internet adreslerin çıkarıldı. Hiçbir şey gönderilmedi: sorunu bildirdiğin yere ekle ve ne olduğunu anlat.
+The report couldn't be made: 	Rapor oluşturulamadı: 
+There are no saves yet: they appear once the game has saved.	Henüz kayıt yok: oyun kaydettikten sonra görünürler.
+Crimson Skies saves (the hdd folder), backed up 	Crimson Skies kayıtları (hdd klasörü), yedeklenme zamanı 
+ by the launcher. Restore them with Restore saves.	 , başlatıcı tarafından. Kayıtları geri yükle ile geri getir.
+The game is running: a save it is writing right now could stop the backup. Back up anyway?	Oyun çalışıyor: şu anda yazdığı bir kayıt yedeği bozabilir. Yine de yedeklensin mi?
+Back up saves	Kayıtları yedekle
+The backup couldn't be made: 	Yedek oluşturulamadı: 
+Close the game first.	Önce oyunu kapat.
+Restore saves	Kayıtları geri yükle
+Save backups (*.zip)|*.zip	Kayıt yedekleri (*.zip)|*.zip
+Restore saves from a backup	Kayıtları bir yedekten geri yükle
+this zip isn't a save backup made by the launcher	bu zip başlatıcının yaptığı bir kayıt yedeği değil
+this zip isn't a save backup	bu zip bir kayıt yedeği değil
+this zip is far bigger than a save backup	bu zip bir kayıt yedeğinden çok daha büyük
+Saves restored from 	Kayıtlar geri yüklendi: 
+.\n\nThe saves you had are kept beside them (hdd-before-restore-...) and in Backups.	.\n\nEski kayıtların yanında (hdd-before-restore-...) ve Backups içinde saklanıyor.
+your saves are where they were	kayıtların oldukları yerde
+your saves are in 	kayıtların şurada: 
+ beside the game	 (oyunun yanında)
+The saves couldn't be restored: 	Kayıtlar geri yüklenemedi: 
+\n\nNothing was lost: 	\n\nHiçbir şey kaybolmadı: 
+The last update stopped before it finished, so it was undone: this is the version you had.	Son güncelleme bitmeden durdu, bu yüzden geri alındı: bu senin eski sürümün.
+The last update stopped before it finished and couldn't all be undone yet (	Son güncelleme bitmeden durdu ve henüz tamamen geri alınamadı (
+). It will try again next time; the files it replaced are in _old-files.	). Bir dahaki sefere yeniden denenecek; değiştirdiği dosyalar _old-files içinde.
+the download is empty	indirme boş
+the download has a file outside the game folder	indirmede oyun klasörünün dışında bir dosya var
+the download has a file name Windows can't hold: 	indirmede Windows'un tutamayacağı bir dosya adı var: 
+the download has the same file twice: 	indirmede aynı dosya iki kez var: 
+7-Zip's unpacker didn't download as published (its checksum differs)	7-Zip'in açıcısı yayımlandığı gibi inmedi (sağlama toplamı farklı)
+7-Zip couldn't unpack it (	7-Zip açamadı (
+the download has a link in it	indirmede bir bağlantı (link) var
+it stopped part way and couldn't all be put back yet (	yarıda durdu ve henüz tamamen geri konamadı (
+); the launcher finishes putting it back the next time it starts	); başlatıcı bir sonraki açılışta geri koymayı bitirir
+Update	Güncelle
+An earlier update isn't finished: start the launcher again and it will be undone first.	Önceki bir güncelleme bitmedi: başlatıcıyı yeniden aç, önce o geri alınacak.
+Downloading...	İndiriliyor...
+Installing...	Kuruluyor...
+the download isn't the published file (its checksum differs)	indirme yayımlanan dosya değil (sağlama toplamı farklı)
+The update couldn't be installed: 	Güncelleme kurulamadı: 
+\n\nNothing changed: this is still the version you had.	\n\nHiçbir şey değişmedi: hâlâ eski sürümün.
+Controller	Oyun kumandası
+Vibration (%)	Titreşim (%)
+Controller rumble. 0 turns it off.	Kumanda titreşimi. 0 kapatır.
+Stick deadzone (%)	Çubuk ölü bölgesi (%)
+How far a stick must move before it counts. 0 leaves it to the game; raise it if your plane drifts.	Bir çubuğun sayılması için ne kadar oynaması gerektiği. 0 oyuna bırakır; uçağın kendi kendine kayıyorsa artır.
+Trigger sensitivity (%)	Tetik hassasiyeti (%)
+How far a trigger must be pulled to count. 0 leaves it to the game.	Bir tetiğin sayılması için ne kadar çekilmesi gerektiği. 0 oyuna bırakır.
+Controller works in the background	Kumanda arka planda çalışsın
+Controllers still play the game while another window is in front.	Önde başka bir pencere varken de kumandalar oyunu oynatır.
+Keyboard and mouse	Klavye ve fare
+Keyboard and mouse on	Klavye ve fare açık
+Play with the keyboard and mouse as well as a controller.	Kumandanın yanında klavye ve fareyle de oyna.
+Mouse sensitivity (%)	Fare hassasiyeti (%)
+How far a mouse movement steers while the left trigger's key is held (the mouse steers only then). 100 is the default.	Sol tetiğin tuşu basılıyken bir fare hareketinin ne kadar yönlendirdiği (fare yalnızca o zaman yönlendirir). Varsayılan 100.
+Invert mouse up/down	Fareyi yukarı/aşağı ters çevir
+For mouse steering: moving the mouse forward points the nose down.	Fareyle yönlendirmede: fareyi ileri itmek burnu aşağı indirir.
+Mouse in the menus	Menülerde fare
+Wheel moves up and down, left click chooses, right click goes back.	Tekerlek yukarı aşağı gider, sol tık seçer, sağ tık geri gider.
+Picture	Görüntü
+Brightness	Parlaklık
+100 is the game's own picture. Higher lifts dark scenes.	100 oyunun kendi görüntüsüdür. Daha yüksek değer karanlık sahneleri aydınlatır.
+Colour look	Renk görünümü
+Original: the game's colours. Film: richer contrast. Vivid: stronger colour. Dark fantasy: cooler and moodier. ] switches while playing.	Orijinal: oyunun renkleri. Film: daha güçlü kontrast. Canlı: daha güçlü renk. Karanlık fantezi: daha soğuk ve kasvetli. Oynarken ] değiştirir.
+Look strength (%)	Görünüm gücü (%)
+How strongly the colour look is applied.	Renk görünümünün ne kadar güçlü uygulanacağı.
+Sharpening	Keskinleştirme
+Crisper picture. 0 is off. [ toggles it while playing.	Daha net görüntü. 0 kapalıdır. Oynarken [ açar ve kapatır.
+Smooth menus and HUD	Yumuşak menüler ve HUD
+Menu pictures, icons and text are upscaled smoothly instead of turning blocky.	Menü resimleri, simgeler ve yazılar köşeli olmak yerine yumuşak büyütülür.
+HDR (HDR screens with Windows HDR on)	HDR (HDR ekranlar, Windows HDR açık)
+Fire, sky and lights shine brighter on an HDR screen.	HDR ekranda ateş, gökyüzü ve ışıklar daha parlak parlar.
+Cutscenes	Ara sahneler
+Movie subtitles (from .srt files)	Film altyazıları (.srt dosyalarından)
+Subtitles for the film clips from .srt files in the subtitles folder.	subtitles klasöründeki .srt dosyalarıyla film bölümlerine altyazı.
+Sharper cutscenes	Daha net ara sahneler
+Sharpens the 640x480 movies before they are stretched. 0 is off.	640x480 filmleri büyütmeden önce keskinleştirir. 0 kapalıdır.
+System link	System link
+Play with the US version (Japanese disc)	ABD sürümüyle oyna (Japon diski)
+System link with players on the US disc. Everyone on the Japanese disc must turn it on. Chicken Pox and Gun Heist are played as Dogfight / Team Dogfight; don't pick the Badlands, Caverns or Lost Plateau maps (the US disc doesn't have them).	ABD diskindeki oyuncularla System link. Japon diskindeki herkesin bunu açması gerekir. Chicken Pox ve Gun Heist, Dogfight / Team Dogfight olarak oynanır; Badlands, Caverns veya Lost Plateau haritalarını seçme (ABD diskinde yoklar).
+Window and system	Pencere ve sistem
+Sharper HUD, menus and text (AI)	Daha net HUD, menüler ve yazı (YZ)
+Redraws the HUD, menus and text 4x sharper with Real-ESRGAN on your graphics card while you play. Each picture is done once, a moment after it first appears, and kept for next time.	Oynarken ekran kartındaki Real-ESRGAN ile HUD'u, menüleri ve yazıları 4 kat daha net yeniden çizer. Her resim ilk göründükten kısa süre sonra bir kez yapılır ve bir dahaki sefere saklanır.
+Skip intro films	Giriş filmlerini atla
+Starts at the title screen, without the Microsoft Game Studios and FASA logo films.	Microsoft Game Studios ve FASA logo filmleri olmadan başlık ekranında başlar.
+Pause when in the background	Arka plandayken duraklat
+The game stops while another window is in front, and carries on when you come back.	Önde başka bir pencere varken oyun durur, döndüğünde devam eder.
+Mute when in the background	Arka plandayken sesi kapat
+No sound while another window is in front.	Önde başka bir pencere varken ses yok.
+Fast forward speed (hold F9)	Hızlı ileri sarma hızı (F9 basılı)
+How many times faster the game runs while F9 is held.	F9 basılıyken oyunun kaç kat hızlı çalıştığı.
+Help and saves	Yardım ve kayıtlar
+Open logs	Günlükleri aç
+Makes one zip with the newest logs, your settings and a description of this PC (your Windows user name taken out). Nothing is sent.	En yeni günlükleri, ayarlarını ve bu bilgisayarın bir tanımını tek bir zip yapar (Windows kullanıcı adın çıkarılır). Hiçbir şey gönderilmez.
+No logs yet: they appear after the game has run once.	Henüz günlük yok: oyun bir kez çalıştıktan sonra görünürler.
+Restore saves...	Kayıtları geri yükle...
+Zips your saves into the Backups folder.	Kayıtlarını Backups klasörüne zip olarak koyar.
+Puts back saves from a backup. The saves you have now are zipped and kept first, so nothing is lost.	Bir yedekten kayıtları geri koyar. Şu anki kayıtların önce zip olarak saklanır, böylece hiçbir şey kaybolmaz.
+Check this PC	Bu bilgisayarı denetle
+Checks that the game and your game files are in place.	Oyunun ve oyun dosyalarının yerinde olduğunu denetler.
+Desktop shortcut	Masaüstü kısayolu
+Puts a Crimson Skies shortcut to this launcher on your desktop.	Masaüstüne bu başlatıcıya giden bir Crimson Skies kısayolu koyar.
+This product uses NVIDIA DLSS and AMD FSR. NVIDIA, NVIDIA RTX and DLSS are trademarks of NVIDIA Corporation. Button pictures by Kenney.	Bu ürün NVIDIA DLSS ve AMD FSR kullanır. NVIDIA, NVIDIA RTX ve DLSS, NVIDIA Corporation'ın ticari markalarıdır. Düğme resimleri Kenney'e aittir.
+Couldn't open a network port on this PC.	Bu bilgisayarda bir ağ bağlantı noktası açılamadı.
+No answer from the free test servers: offline, or a VPN or firewall is in the way.	Ücretsiz test sunucularından yanıt yok: çevrim dışı, ya da bir VPN veya güvenlik duvarı engelliyor.
+Only one test server answered (internet address 	Yalnızca bir test sunucusu yanıt verdi (internet adresi 
+). Try again in a moment.	). Biraz sonra yeniden dene.
+Your router gives each connection a new port (a strict router). Others can join you only with 'Open ports on my router automatically' working, ports 1000-1003 and 1016-1019 (UDP) opened by hand, or a VPN such as Radmin VPN.	Yönlendiricin her bağlantıya yeni bir bağlantı noktası veriyor (katı bir yönlendirici). Başkaları sana ancak 'Yönlendiricimde bağlantı noktalarını otomatik aç' çalışırsa, 1000-1003 ve 1016-1019 (UDP) elle açılırsa ya da Radmin VPN gibi bir VPN ile katılabilir.
+Good: your router keeps the game's ports. Friends can join with your code; if they can't see your game, swap codes both ways.	İyi: yönlendiricin oyunun bağlantı noktalarını koruyor. Arkadaşların kodunla katılabilir; oyununu göremiyorlarsa kodları karşılıklı değiştir.
+OK: your router changes port numbers but keeps them steady. Swap codes both ways (Host: 'Friend's code'), and it should connect.	Olur: yönlendiricin bağlantı noktası numaralarını değiştiriyor ama sabit tutuyor. Kodları karşılıklı değiştir (Kur: 'Arkadaşın kodu'), bağlanması gerekir.
+ is a Public network in Windows, so its firewall hides your game from players on it. Make it Private: Windows Settings > Network & internet > 	 Windows'ta Ortak bir ağ, bu yüzden güvenlik duvarı oyununu bu ağdaki oyunculardan gizliyor. Özel yap: Windows Ayarları > Ağ ve internet > 
+ > Private network.	 > Özel ağ.
+Windows Firewall blocks the game on this network (probably its first question was cancelled). Allow it: Windows Security > Firewall & network protection > Allow an app through firewall > Change settings, tick CrimsonSkies for Private and Public.	Windows Güvenlik Duvarı bu ağda oyunu engelliyor (büyük olasılıkla ilk sorusu iptal edildi). İzin ver: Windows Güvenliği > Güvenlik duvarı ve ağ koruması > Bir uygulamaya güvenlik duvarı üzerinden izin ver > Ayarları değiştir, CrimsonSkies için Özel ve Ortak'ı işaretle.
+Windows will ask about the firewall the first time you host: choose Allow, with both Private and Public ticked.	İlk kez oyun kurduğunda Windows güvenlik duvarını soracak: Özel ve Ortak ikisi de işaretliyken İzin ver'i seç.
+Host a game	Oyun kur
+Your code: give it to your friend. Then press Host and pick System Link in the game's menu.	Kodun: arkadaşına ver. Sonra Kur'a bas ve oyunun menüsünde System Link'i seç.
+Copy	Kopyala
+Host	Kur
+Your internet address (search 'what is my IP' in a browser), to turn into a code.	Koda çevrilecek internet adresin (tarayıcıda 'IP adresim nedir' diye ara).
+Your friends need the game's ports reachable: 'Open ports on my router automatically' does that on most routers.	Arkadaşlarının oyunun bağlantı noktalarına ulaşabilmesi gerekir: çoğu yönlendiricide 'Yönlendiricimde bağlantı noktalarını otomatik aç' bunu yapar.
+Couldn't find your internet address (offline, or a VPN?). Type it below to make a code:	İnternet adresin bulunamadı (çevrim dışı mı, VPN mi?). Kod yapmak için aşağıya yaz:
+Automatic address finding is off. Type your internet address below to make a code:	Otomatik adres bulma kapalı. Kod yapmak için internet adresini aşağıya yaz:
+Finding your internet address...	İnternet adresin bulunuyor...
+Couldn't copy (another program has the clipboard): select the code and press Ctrl+C.	Kopyalanamadı (pano başka bir programda): kodu seçip Ctrl+C'ye bas.
+Friend's code, if they can't find your game	Arkadaşın kodu, oyununu bulamıyorlarsa
+When a router doesn't open ports by itself, both players type in each other's code: the game then opens the way from both ends.	Bir yönlendirici bağlantı noktalarını kendisi açmıyorsa iki oyuncu da birbirinin kodunu yazar: oyun da yolu iki uçtan açar.
+Your friend's code doesn't look right: check each letter.	Arkadaşının kodu doğru görünmüyor: her harfi kontrol et.
+Join a friend	Bir arkadaşa katıl
+Type the code your friend gave you, press Join, then pick System Link in the game's menu and choose their game. Not there? Give them your code (above) to type in too.	Arkadaşının verdiği kodu yaz, Katıl'a bas, sonra oyunun menüsünde System Link'i seçip onun oyununu seç. Yok mu? Senin kodunu (yukarıda) da ona yazdır.
+Join	Katıl
+That code doesn't look right: check each letter with your friend.	Bu kod doğru görünmüyor: her harfi arkadaşınla kontrol et.
+Find my internet address automatically (free public STUN, no account)	İnternet adresimi otomatik bul (ücretsiz genel STUN, hesap gerekmez)
+Asks a free public server (Google or Cloudflare) what address it sees this PC at. Nothing is signed up for or stored. Off: type your address in yourself.	Ücretsiz genel bir sunucuya (Google veya Cloudflare) bu bilgisayarı hangi adreste gördüğünü sorar. Hiçbir şeye üye olunmaz, hiçbir şey saklanmaz. Kapalıyken: adresini kendin yaz.
+Test connection	Bağlantıyı test et
+Asks two free public servers how your router passes the game's traffic, and checks Windows' network and firewall settings for the game (a few seconds; the game must be closed). Nothing is changed.	İki ücretsiz genel sunucuya yönlendiricinin oyunun trafiğini nasıl ilettiğini sorar ve Windows'un oyun için ağ ve güvenlik duvarı ayarlarını denetler (birkaç saniye; oyun kapalı olmalı). Hiçbir şey değiştirilmez.
+Testing...	Test ediliyor...
+There's already a Crimson Skies shortcut on your desktop.	Masaüstünde zaten bir Crimson Skies kısayolu var.
+This PC can't make shortcuts.	Bu bilgisayar kısayol oluşturamıyor.
+Done: Crimson Skies is on your desktop.	Tamam: Crimson Skies masaüstünde.
+The shortcut couldn't be made: 	Kısayol oluşturulamadı: 
+ is missing. Unzip the whole release into one folder.	 eksik. Sürümün tamamını tek bir klasöre çıkar.
+Your game files are the 	Oyun dosyaların 
+Japanese	Japon
+US	ABD
+ disc. Set Game version to match.	 diskine ait. Oyun sürümünü buna göre ayarla.
+This folder can't save settings. Move it somewhere like C:\Games.	Bu klasör ayarları kaydedemiyor. C:\Games gibi bir yere taşı.
+Everything's ready.	Her şey hazır.
+Before you play	Oynamadan önce
+dev build	geliştirme sürümü
+Display	Ekran
+Graphics	Grafik
+View	Görüş
+Flight stick	Uçuş çubuğu
+Controls	Kontroller
+More	Daha fazla
+Game version	Oyun sürümü
+Which copy of the game to play: the Japanese or the US / European disc. For system link everyone must pick the same one, unless the Japanese-disc players turn on 'Play with the US version' (the More page). The European disc is the same game as the US one.	Oyunun hangi kopyası oynanacak: Japon ya da ABD / Avrupa diski. System link için herkes aynısını seçmeli; ancak Japon diskindeki oyuncular 'ABD sürümüyle oyna'yı (Daha fazla sayfası) açarsa olmaz. Avrupa diski, ABD diskiyle aynı oyundur.
+Automatic (as Windows)	Otomatik (Windows gibi)
+Language	Dil
+Aspect ratio	En boy oranı
+4:3 keeps the original picture with bars at the sides. Widescreen fits your screen's shape (16:9, 21:9 or wider) and shows more of the world at the sides.	4:3 orijinal görüntüyü yanlarda şeritlerle korur. Geniş ekran, ekranının şekline (16:9, 21:9 veya daha geniş) uyar ve yanlarda dünyadan daha fazlasını gösterir.
+Resolution	Çözünürlük
+The size of the picture. 'Screen's own size' matches your monitor.	Görüntünün boyutu. 'Ekranın kendi boyutu' monitörüne uyar.
+Display mode	Ekran modu
+Borderless fills the screen and Alt-Tabs instantly.	Kenarlıksız ekranı doldurur ve Alt-Tab anında geçer.
+Render scale	İşleme ölçeği
+Above 100% draws the game bigger then shrinks it: a much cleaner picture, costs speed.	%100'ün üstünde oyun daha büyük çizilip küçültülür: çok daha temiz görüntü, hıza mal olur.
+Anti-aliasing (MSAA)	Kenar yumuşatma (MSAA)
+Smooths jagged edges.	Tırtıklı kenarları yumuşatır.
+SMAA edge smoothing	SMAA kenar yumuşatma
+Cheap extra edge smoothing, works with MSAA.	Ucuz ek kenar yumuşatma, MSAA ile birlikte çalışır.
+Anisotropic filtering	Anizotropik filtreleme
+Keeps the ground, sea and runways sharp at an angle.	Eğik açıdan görülen yeri, denizi ve pistleri net tutar.
+Texture detail	Doku ayrıntısı
+Sharp uses the most detailed texture levels at a distance. Original matches the Xbox.	Keskin, uzakta en ayrıntılı doku seviyelerini kullanır. Orijinal Xbox ile aynıdır.
+Prevents tearing.	Görüntü yırtılmasını önler.
+Graphics API	Grafik API'si
+Steam Deck / Linux / Mac: Direct3D 12 is the one tested there. Vulkan has every option but DLSS, FSR and frame generation.	Steam Deck / Linux / Mac: orada test edilen Direct3D 12'dir. Vulkan'da DLSS, FSR ve kare oluşturma dışında her seçenek var.
+Direct3D 12 has every option. Vulkan has every option but DLSS, FSR and frame generation.	Direct3D 12'de her seçenek var. Vulkan'da DLSS, FSR ve kare oluşturma dışında her seçenek var.
+Frame rate	Kare hızı
+Higher is smoother at the same game speed. V-Sync caps it at your screen's refresh rate.	Aynı oyun hızında daha yüksek değer daha akıcıdır. V-Sync bunu ekranının yenileme hızıyla sınırlar.
+Field of view	Görüş alanı
+How wide the camera sees. Original is the console's view; more shows more around you.	Kameranın ne kadar geniş gördüğü. Orijinal konsolun görüşüdür; daha fazlası çevrenden daha çok gösterir.
+Draw distance	Çizim mesafesi
+How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.	Dünyanın ne kadar ileriye kadar çizildiği. Daha fazlası uzaktaki şeyleri daha erken gösterir (daha az aniden belirme), biraz hız pahasına.
+Off	Kapalı
+AMD FSR (any card)	AMD FSR (her kart)
+NVIDIA DLSS (RTX cards)	NVIDIA DLSS (RTX kartlar)
+NVIDIA DLSS (no RTX card found)	NVIDIA DLSS (RTX kart bulunamadı)
+Upscaler	Büyütücü
+Draws the game smaller and rebuilds a sharp picture: faster, and smooths edges. Replaces Render scale and MSAA while on.	Oyunu daha küçük çizer ve net bir görüntüyü yeniden kurar: daha hızlıdır ve kenarları yumuşatır. Açıkken İşleme ölçeği ile MSAA'nın yerini alır.
+ DLSS doesn't run on a Mac.	 DLSS Mac'te çalışmaz.
+ DLSS needs an NVIDIA RTX card.	 DLSS bir NVIDIA RTX kartı gerektirir.
+Upscaler quality	Büyütücü kalitesi
+Native: full size, only smoothing. Quality is the best balance.	Yerel: tam boyut, yalnızca yumuşatma. Kalite en iyi dengedir.
+Cutscene display	Ara sahne gösterimi
+How the 640x480 movies fill a wide screen.	640x480 filmlerin geniş bir ekranı nasıl doldurduğu.
+Frame rate counter	Kare hızı sayacı
+Shows FPS in the corner.	Köşede FPS gösterir.
+Settings that suit most PCs, at 60 frames a second.	Çoğu bilgisayara uyan ayarlar, saniyede 60 kare.
+System link players	System link oyuncuları
+Other players' addresses for system link past your own network (Radmin VPN, NordVPN Meshnet, ZeroTier), comma separated. Empty: your local network only.	Kendi ağının ötesindeki System link oyuncularının adresleri (Radmin VPN, NordVPN Meshnet, ZeroTier), virgülle ayrılmış. Boş: yalnızca yerel ağın.
+Network adapter address	Ağ bağdaştırıcısı adresi
+This PC's address on the VPN used for system link. Empty picks Radmin VPN or Hamachi if present, else your normal network.	Bu bilgisayarın System link için kullanılan VPN'deki adresi. Boşsa varsa Radmin VPN'i veya Hamachi'yi, yoksa normal ağını seçer.
+Game's own (256 kbit/s)	Oyunun kendisi (256 kbit/s)
+ kbit/s (set by hand)	 kbit/s (elle ayarlandı)
+Host upload	Kurucu yüklemesi
+The game plans a match's traffic for 2003 home internet (256 kbit/s): with 15 or 16 players it sends to only 13 of them in full. 512 or more sends to them all. Only the host's setting counts; smaller matches don't change.	Oyun bir maçın trafiğini 2003'ün ev internetine (256 kbit/s) göre planlar: 15 ya da 16 oyuncuyla yalnızca 13'üne tam gönderir. 512 veya daha fazlası hepsine gönderir. Yalnızca kurucunun ayarı geçerlidir; daha küçük maçlar değişmez.
+None	Yok
+Axis 	Eksen 
+ The game numbers the axes from 1 (a HOTAS's separate throttle carries on the count); its log names each one as you first move it.	 Oyun eksenleri 1'den numaralar (bir HOTAS'ın ayrı gaz kolu sayıyı sürdürür); günlüğü her eksenin adını onu ilk oynattığında yazar.
+Play with a flight stick or HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) as well as a controller. It is found when you plug it in.	Kumandanın yanında bir uçuş çubuğu veya HOTAS (Thrustmaster, Logitech, Saitek, VKB, Virpil...) ile oyna. Takınca bulunur.
+Plays as	Oyuncu
+Which player the stick flies for. With a controller on the same player, both work.	Çubuğun hangi oyuncu için uçtuğu. Aynı oyuncuda bir kumanda da varsa ikisi de çalışır.
+Steer left / right	Sola / sağa yönlendir
+The stick's side to side axis (usually Axis 1).	Çubuğun yan yana ekseni (genelde Eksen 1).
+Steer up / down	Yukarı / aşağı yönlendir
+The stick's forward and back axis (usually Axis 2).	Çubuğun ileri geri ekseni (genelde Eksen 2).
+Roll	Yuvarlanma
+Rolls the plane, as the right stick does: a twist grip or rudder pedals.	Uçağı sağ çubuk gibi yuvarlar: döner sap veya dümen pedalları.
+Throttle	Gaz
+The throttle lever: fly with it in the middle; pushed far forward it boosts, pulled far back it brakes.	Gaz kolu: ortadayken uç; en ileri itince hızlanır, en geri çekince fren yapar.
+Invert up / down	Yukarı / aşağı ters çevir
+Pushing the stick forward pulls the nose up instead of down.	Çubuğu ileri itmek burnu aşağı değil yukarı kaldırır.
+The button on your controller that does this. As on the Xbox by default (the Xbox's Black and White buttons are the bumpers). The in-game menu changes the same setting.	Bunu yapan kumanda düğmesi. Varsayılan olarak Xbox'taki gibidir (Xbox'un Siyah ve Beyaz düğmeleri omuz tuşlarıdır). Oyun içi menü aynı ayarı değiştirir.
+ONLINE PLAY	ÇEVRİMİÇİ OYUN
+Upscaler on: Render scale and MSAA are not used.	Büyütücü açık: İşleme ölçeği ve MSAA kullanılmıyor.
+PLAY	OYNA
+Online	Çevrimiçi
+Save	Kaydet
+Exit	Çıkış
+Saves your settings and closes the launcher.	Ayarlarını kaydeder ve başlatıcıyı kapatır.
+Settings in use	Ayarlar kullanımda
+Settings not saved	Ayarlar kaydedilmedi
+Saved	Kaydedildi
+Version 	Sürüm 
+ is out (you have 	 çıktı (sendeki 
+). Your settings and saves stay as they are.	). Ayarların ve kayıtların olduğu gibi kalır.
+Settings	Ayarlar
+\n\nClose without saving your changes?	\n\nDeğişikliklerin kaydedilmeden kapatılsın mı?
+ was not found next to the launcher.	 başlatıcının yanında bulunamadı.
+Original	Orijinal
+Film	Film
+Vivid	Canlı
+Dark fantasy	Karanlık fantezi
+Japanese disc (v4)	Japon diski (v4)
+US / European disc (v1)	ABD / Avrupa diski (v1)
+4:3 (original)	4:3 (orijinal)
+Widescreen (fills your screen)	Geniş ekran (ekranı doldurur)
+Screen's own size	Ekranın kendi boyutu
+Borderless (recommended)	Kenarlıksız (önerilen)
+Fullscreen	Tam ekran
+Windowed	Pencere
+100% (native)	%100 (yerel)
+200% (supersampling)	%200 (süper örnekleme)
+300% (supersampling)	%300 (süper örnekleme)
+On	Açık
+Sharp (PC)	Keskin (PC)
+High	Yüksek
+Original (console softness)	Orijinal (konsolun yumuşaklığı)
+30 (original)	30 (orijinal)
+No limit	Sınırsız
+100% (original)	%100 (orijinal)
+Native (DLAA / FSR AA)	Yerel (DLAA / FSR AA)
+Quality	Kalite
+Balanced	Dengeli
+Performance	Performans
+Ultra performance	Ultra performans
+Small zoom (recommended)	Küçük yakınlaştırma (önerilen)
+Fit	Sığdır
+Stretch	Uzat
+Player 1	Oyuncu 1
+Player 2	Oyuncu 2
+Player 3	Oyuncu 3
+Player 4	Oyuncu 4
+Left stick click	Sol çubuğa basma
+Right stick click	Sağ çubuğa basma
+Nothing	Hiçbiri
+Yes	Evet
+No	Hayır
+OK	Tamam
+This is a fan-made recompilation of Crimson Skies: High Road to Revenge. It is not made, endorsed or supported by Microsoft, FASA or anyone who owns the game.	Bu, Crimson Skies: High Road to Revenge'in hayranlarca yapılmış bir yeniden derlemesidir. Microsoft, FASA ya da oyunun sahibi olan hiç kimse tarafından yapılmamış, onaylanmamış veya desteklenmemiştir.
+It comes with no game files: you play it with files from a copy of the game you own.	Hiçbir oyun dosyası içermez: sahip olduğun bir oyun kopyasının dosyalarıyla oynarsın.
+Accept to use the launcher. Decline closes it.	Başlatıcıyı kullanmak için Kabul et. Reddet onu kapatır.
+Before you start	Başlamadan önce
+Don't show this again	Bunu bir daha gösterme
+Accept	Kabul et
+Decline	Reddet
+ h 	 sa 
+ min	 dk
+Add a mod (.zip)...	Mod ekle (.zip)...
+As on the Xbox: 4:3, 30 frames a second, the console's textures.	Xbox'taki gibi: 4:3, saniyede 30 kare, konsolun dokuları.
+Clear shaders	Gölgelendiricileri temizle
+Down	Aşağı
+For a strong graphics card: drawn at twice the size, no frame limit (V-Sync caps it), the most draw distance.	Güçlü bir ekran kartı için: iki kat boyutta çizim, kare sınırı yok (V-Sync sınırlar), en fazla çizim mesafesi.
+If the picture looks wrong after a driver update: sets the saved shaders aside (in _old-files) so the game makes them again.	Bir sürücü güncellemesinden sonra görüntü yanlış görünürse: kaydedilmiş gölgelendiricileri kenara koyar (_old-files içine), oyun onları yeniden yapar.
+Mod (*.zip)	Mod (*.zip)
+Mods	Modlar
+Open mods folder	Mod klasörünü aç
+Played	Oynanan
+Preset	Ön ayar
+Sharper and smoother: 120 frames a second, 4x MSAA, sharp textures, more draw distance.	Daha net ve akıcı: saniyede 120 kare, 4x MSAA, keskin dokular, daha fazla çizim mesafesi.
+The mod could not be added: 	Mod eklenemedi: 
+The saved shaders were moved to _old-files. The game makes them again as you play, so the first minutes may stutter a little.	Kaydedilmiş gölgelendiriciler _old-files'a taşındı. Oyun onları sen oynarken yeniden yapar, bu yüzden ilk dakikalarda biraz takılma olabilir.
+The shaders could not be moved: 	Gölgelendiriciler taşınamadı: 
+There are no saved shaders to clear.	Temizlenecek kaydedilmiş gölgelendirici yok.
+Ticked mods are used, in this order: one lower in the list wins over one above it. A mod is laid out like the game's files; the game's own files are never changed.	İşaretli modlar bu sırayla kullanılır: listede aşağıdaki, üstündekine üstün gelir. Bir mod oyunun dosyaları gibi düzenlenir; oyunun kendi dosyaları asla değiştirilmez.
+Ultra	Ultra
+Unpacks a mod's .zip into the mods folder and ticks it. Programs in it are never used.	Bir modun .zip'ini mods klasörüne çıkarır ve işaretler. İçindeki programlar asla kullanılmaz.
+Up	Yukarı
+Gameplay	Oynanış
+Invincible	Yenilmez
+Your plane takes no damage (the game's own cheat). Single player only.	Uçağın hasar almaz (oyunun kendi hilesi). Yalnızca tek oyunculu.
+Super guns	Süper silahlar
+Your guns do far more damage (the game's own cheat). Single player only.	Silahların çok daha fazla hasar verir (oyunun kendi hilesi). Yalnızca tek oyunculu.
+All planes	Tüm uçaklar
+Every plane can be chosen (the game's own cheat). Single player only.	Her uçak seçilebilir (oyunun kendi hilesi). Yalnızca tek oyunculu.
+Ultra Hard difficulty	Ultra Zor zorluk
+Ultra Hard can be chosen for a new pilot (the game's own cheat).	Yeni bir pilot için Ultra Zor seçilebilir (oyunun kendi hilesi).
+Damage taken (%)	Alınan hasar (%)
+How much damage your plane takes: 100 is the game's own, lower is easier. Single player only.	Uçağının ne kadar hasar aldığı: 100 oyunun kendisidir, düşük olan daha kolaydır. Yalnızca tek oyunculu.
+Damage to others (%)	Diğerlerine hasar (%)
+How much damage the other planes take: 100 is the game's own, higher is easier. Single player only.	Diğer uçakların ne kadar hasar aldığı: 100 oyunun kendisidir, yüksek olan daha kolaydır. Yalnızca tek oyunculu.
+). The log says more.	). Günlükte daha fazlası var.
+, by 	, yapan 
+Chosen for this PC: 	Bu bilgisayar için seçilen: 
+Every release's notes, from this project's GitHub page.	Bu projenin GitHub sayfasından her sürümün notları.
+For making texture packs: every picture the game uses is saved as a PNG in textures\dump as you play.	Doku paketi yapmak için: oynarken oyunun kullandığı her resim textures\dump içine PNG olarak kaydedilir.
+For this PC	Bu bilgisayar için
+Graphics card not found	Ekran kartı bulunamadı
+HUD on wide screens	Geniş ekranlarda HUD
+At the edges	Kenarlarda
+In the middle (4:3)	Ortada (4:3)
+Needs: 	Gerekenler: 
+Picks one of the others from your graphics card's memory and your screen.	Ekran kartının belleğine ve ekranına göre diğerlerinden birini seçer.
+Save game textures	Oyun dokularını kaydet
+The game closed	Oyun kapandı
+The game closed unexpectedly (it crashed). A crash report was saved: "Report a problem" on the More page puts it with the logs in one zip to send.	Oyun beklenmedik şekilde kapandı (çöktü). Bir çökme raporu kaydedildi: Daha fazla sayfasındaki "Sorun bildir" onu günlüklerle birlikte gönderilecek tek bir zip'e koyar.
+The game closed without saying why (it may have been stopped from outside, or crashed without a report).	Oyun nedenini söylemeden kapandı (dışarıdan durdurulmuş ya da rapor olmadan çökmüş olabilir).
+The game stopped with an error (code 	Oyun bir hatayla durdu (kod 
+The release notes couldn't be fetched (no internet, or no release yet). They are on the project's GitHub page.	Sürüm notları alınamadı (internet yok ya da henüz sürüm yok). Projenin GitHub sayfasındalar.
+What's new	Yenilikler
+With widescreen on: the gauge and the radar at the screen's edges, or kept where they are in the original 4:3 picture.	Geniş ekran açıkken: gösterge ve radar ekranın kenarlarında ya da orijinal 4:3 görüntüdeki yerlerinde.
+\n\nOpen the log folder?	\n\nGünlük klasörü açılsın mı?
+A PlayStation 5 controller's triggers push back: the left one steadily, the right one vibrates as it is pulled.	Bir PlayStation 5 kumandasının tetikleri karşı koyar: sol tetik sürekli, sağ tetik çekilirken titrer.
+Different mods	Farklı modlar
+DualSense adaptive triggers	DualSense uyarlanabilir tetikler
+Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one (with a recent driver). Direct3D 12 only.	Kontrollerinle ekran arasında daha az gecikme: NVIDIA kartta NVIDIA Reflex, AMD kartta AMD Anti-Lag 2 (yeni bir sürücüyle). Yalnızca Direct3D 12.
+Low latency	Düşük gecikme
+Your friend's game uses different mods from yours (the mods ticked on the More page). Playing together may go wrong: both of you need the same mods.\n\nJoin anyway?	Arkadaşının oyunu seninkinden farklı modlar kullanıyor (Daha fazla sayfasında işaretli modlar). Birlikte oynamak sorun çıkarabilir: ikinizin de aynı modlara ihtiyacı var.\n\nYine de katılınsın mı?
+40 (Steam Deck)	40 (Steam Deck)
+1280 x 800 (Steam Deck)	1280 x 800 (Steam Deck)
+Unpack it first, then drop the folder or the .iso.	Önce çıkar, sonra klasörü ya da .iso'yu bırak.
+That isn't Crimson Skies: no default.xbe with its title ID was found.	Bu Crimson Skies değil: başlık kimliğiyle bir default.xbe bulunamadı.
+Not enough free space here: the game needs 	Burada yeterli boş alan yok: oyunun ihtiyacı 
+There's already a game in 	Zaten bir oyun var: 
+. Replace it? The old files are moved to _old-files.	. Değiştirilsin mi? Eski dosyalar _old-files'a taşınır.
+Copying your game files...	Oyun dosyaların kopyalanıyor...
+The game files could not be copied: 	Oyun dosyaları kopyalanamadı: 
+The Japanese disc is installed.	Japon diski kuruldu.
+The US disc is installed.	ABD diski kuruldu.
+The European disc is installed (it plays as the US version).	Avrupa diski kuruldu (ABD sürümü olarak oynanır).
+No game files. Drag your disc's folder or .iso onto this window.	Oyun dosyası yok. Diskinin klasörünü veya .iso'sunu bu pencereye sürükle.
+Xbox impulse triggers	Xbox titreşimli tetikler
+An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled. Works where Windows lets games use the trigger motors; on other connections nothing happens.	Bir Xbox One veya Xbox Series kumandasının sağ tetiği çekilirken titrer. Windows'un oyunların tetik motorlarını kullanmasına izin verdiği yerde çalışır; diğer bağlantılarda bir şey olmaz.
+Cancel	İptal
+Copying stopped. Nothing was changed.	Kopyalama durdu. Hiçbir şey değiştirilmedi.
+Nothing was changed.	Hiçbir şey değiştirilmedi.
+That game is already in its folder.	Bu oyun zaten kendi klasöründe.
+The game could not be started: 	Oyun başlatılamadı: 
+ncnn's download has no ncnn.dll	ncnn indirmesinde ncnn.dll yok
+Drop the game's own folder or .iso, not a folder that holds the launcher.	Başlatıcıyı içeren bir klasörü değil, oyunun kendi klasörünü ya da .iso'sunu bırak.
+The AI upscaler needs Microsoft's Visual C++ runtime, which isn't on this PC. Open Microsoft's download? The game starts without the AI upscaler until it is installed.	Yapay zekâ büyütücü, bu bilgisayarda olmayan Microsoft Visual C++ çalışma zamanını gerektiriyor. Microsoft'un indirme sayfası açılsın mı? Kurulana kadar oyun yapay zekâ büyütücü olmadan başlar.
+Keyboard player	Klavye oyuncusu
+Which player the keyboard and mouse play as. Player 2 lets one person use the keyboard in split screen while another uses a controller.	Klavye ve farenin hangi oyuncu olarak oynadığı. Oyuncu 2, bölünmüş ekranda biri klavyeyi kullanırken diğerinin kumanda kullanmasını sağlar.
+Click, then press the key or mouse button for this (click again for the left mouse button). Click elsewhere to leave it as it was.	Tıkla, sonra bunun için tuşa veya fare düğmesine bas (sol fare düğmesi için yeniden tıkla). Olduğu gibi bırakmak için başka yere tıkla.
+(none)	(yok)
+Press a key or mouse button...	Bir tuşa veya fare düğmesine bas...
+Reset to defaults	Varsayılanlara dön
+Steer: stick forward	Yönlendir: çubuk ileri
+Steer: stick back	Yönlendir: çubuk geri
+Steer: left	Yönlendir: sol
+Steer: right	Yönlendir: sağ
+Steer gently (hold)	Yavaşça yönlendir (basılı tut)
+Use / accept (A)	Kullan / kabul (A)
+Brake (B)	Fren (B)
+Steal a plane (X)	Uçak çal (X)
+Turbo boost (Y)	Turbo (Y)
+Camera lock (Black)	Kamera kilidi (Black)
+Broadcast, online (White)	Yayın, çevrimiçi (White)
+Fire secondary weapon (LT)	İkincil silahı ateşle (LT)
+Fire guns (RT)	Silahları ateşle (RT)
+Pause menu (Start)	Duraklatma menüsü (Start)
+Back (Back)	Geri (Back)
+Stunts: right stick click	Akrobasi: sağ çubuğa basma
+View / menus: up	Görüş / menüler: yukarı
+View / menus: down	Görüş / menüler: aşağı
+View / menus: left	Görüş / menüler: sol
+View / menus: right	Görüş / menüler: sağ
+Right stick up (stunts)	Sağ çubuk yukarı (akrobasi)
+Right stick down (stunts)	Sağ çubuk aşağı (akrobasi)
+Roll left	Sola yuvarlan
+Roll right	Sağa yuvarlan
+Automatic	Otomatik
+Cross	Çarpı
+Circle	Daire
+Square	Kare
+Triangle	Üçgen
+L stick click	L çubuğa basma
+R stick click	R çubuğa basma
+Button pictures	Düğme resimleri
+The game's own	Oyunun kendi resimleri
+The buttons shown as on your controller, here and in the game (the in-game menu has the same setting). Automatic: as the controller plugged in, PlayStation's for a Sony one, Nintendo's for a Nintendo one, Xbox's for any other.	Düğmeler kumandandaki gibi gösterilir, burada ve oyunda (oyun içi menüde aynı ayar var). Otomatik: takılı kumandaya göre, Sony için PlayStation'ınki, Nintendo için Nintendo'nunki, diğerleri için Xbox'ınki.
+ DLSS isn't available under Proton or Wine: choose FSR.	 Proton veya Wine altında DLSS kullanılamaz: FSR'yi seç.
+ is also set for 	 şunun için de ayarlı: 
+. Both actions now use it; change one of them if that isn't wanted.	. Artık iki eylem de bunu kullanıyor; istemiyorsan birini değiştir.
+: rename it back to 	: adını yeniden şu yap: 
+Black	Siyah
+For a game started here (Host or Join) only: asks your router (UPnP) to let your friends' games reach yours, and closes it again when the game ends. Single player opens nothing.	Yalnızca burada başlatılan bir oyun için (Kur veya Katıl): yönlendiricinden (UPnP) arkadaşlarının oyunlarının seninkine ulaşmasına izin vermesini ister ve oyun bitince yeniden kapatır. Tek oyunculu hiçbir şey açmaz.
+NVIDIA DLSS (not under Proton: FSR is used)	NVIDIA DLSS (Proton altında değil: FSR kullanılır)
+Open ports on my router automatically	Yönlendiricimde bağlantı noktalarını otomatik aç
+The game folder is now named 	Oyun klasörünün şimdiki adı: 
+The launcher's language. The game uses it too where it can: its menus, mission text and subtitles.	Başlatıcının dili. Oyun da yapabildiği yerde kullanır: menüleri, görev yazıları ve altyazılar.
+White	Beyaz
+ (build 	 (yapı 
+An unfinished copy is in the way and couldn't be moved: 	Yarım kalmış bir kopya yolda duruyor ve taşınamadı: 
+The unfinished copy is in _old-files (delete it there to free the space).	Yarım kalmış kopya _old-files içinde (yer açmak için oradan sil).
+Windows 11	Windows 11
+Windows 10	Windows 10
+512 kbit/s	512 kbit/s
+1 Mbit/s	1 Mbit/s
+2 Mbit/s	2 Mbit/s
+Frame generation (experimental)	Kare oluşturma (deneysel)
+Shows made-up frames between the game's own, for smoother motion: FSR's on any card, DLSS's on an RTX 40 or 50 (3x and 4x on an RTX 50 only). Adds a little control delay. Direct3D 12 only; needs the Upscaler set to FSR or DLSS.	Daha akıcı hareket için oyunun karelerinin arasına üretilmiş kareler koyar: FSR'ninki her kartta, DLSS'ninki RTX 40 ya da 50'de (3x ve 4x yalnızca RTX 50'de). Kontrollere biraz gecikme ekler. Yalnızca Direct3D 12; büyütücünün FSR ya da DLSS olması gerekir.
+DLSS model	DLSS modeli
+Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.	Görüntüyü hangi DLSS modelinin çizdiği. Varsayılan, her kalite modu için seçimi NVIDIA'ya bırakır (sürücü güncellemeleriyle değişebilir). K genel olarak en iyisidir; L ve M daha keskin ve daha kararlıdır ama daha yavaştır. Yalnızca DLSS açıkken; deneysel.
+Default (NVIDIA's choice)	Varsayılan (NVIDIA'nın seçimi)
+K: best all-round (transformer)	K: genel olarak en iyi (transformer)
+J: like K, less ghosting, more flicker	J: K gibi, daha az iz, daha çok titreme
+M: sharper, close to K's speed	M: daha keskin, K'ye yakın hız
+L: sharpest and steadiest, slowest	L: en keskin ve kararlı, en yavaş
+Colour-blind help	Renk körlüğü yardımı
+Shifts the colours your eyes mix up towards ones they tell apart, for red-weak (protanopia), green-weak (deuteranopia) or blue-weak (tritanopia) colour vision.	Gözlerinin karıştırdığı renkleri ayırt edebildiği renklere kaydırır: kırmızıyı zayıf (protanopi), yeşili zayıf (döteranopi) ya da maviyi zayıf (tritanopi) gören renk görüşü için.
+Red-weak (protanopia)	Kırmızı zayıf (protanopi)
+Green-weak (deuteranopia)	Yeşil zayıf (döteranopi)
+Blue-weak (tritanopia)	Mavi zayıf (tritanopi)
+Tilt to steer	Eğerek yönlendir
+Tilting a controller with motion sensors (DualSense, DualShock 4, Switch Pro, Joy-Con) steers like the left stick. However you hold it when this turns on is the centre; Back + left stick click centres it again. On a Steam Deck, set up its gyro in Steam Input instead. Experimental.	Hareket algılayıcılı bir kumandayı (DualSense, DualShock 4, Switch Pro, Joy-Con) eğmek sol çubuk gibi yönlendirir. Açıldığında onu nasıl tutuyorsan orası merkezdir; Back + sol çubuğa basma merkezi yeniden alır. Steam Deck'te bunun yerine jiroskopu Steam Input'ta ayarla. Deneysel.
+Tilt range	Eğme aralığı
+How far you tilt, in degrees, for a full push of the stick. Smaller is more sensitive.	Çubuğu sonuna kadar itmek için kaç derece eğdiğin. Küçük olan daha hassastır.
+Sound	Ses
+Sound output	Ses çıkışı
+Stereo, or 5.1 surround for surround speakers or a receiver: the game's sounds come from all around, as on the Xbox with Dolby Digital. Takes effect at the next start. Experimental.	Stereo ya da surround hoparlörler veya bir alıcı için 5.1 surround: oyunun sesleri, Xbox'ta Dolby Digital ile olduğu gibi her yandan gelir. Bir sonraki başlatmada etkili olur. Deneysel.
+Stereo	Stereo
+5.1 surround (experimental)	5.1 surround (deneysel)
+Add to Steam	Steam'e ekle
+Adds Crimson Skies to your Steam library, so it starts from Steam (and a Steam Deck's Game Mode). Close Steam first.	Crimson Skies'ı Steam kütüphanene ekler, böylece Steam'den (ve Steam Deck'in Oyun Modu'ndan) başlar. Önce Steam'i kapat.
+Close Steam first: it rewrites its list of games as it closes, which would undo this.	Önce Steam'i kapat: kapanırken oyun listesini yeniden yazar ve bu eklemeyi geri alır.
+Steam wasn't found on this PC.	Bu bilgisayarda Steam bulunamadı.
+Crimson Skies is in your Steam library already.	Crimson Skies zaten Steam kütüphanende.
+Added to Steam. Start Steam to find it in your library.	Steam'e eklendi. Kütüphanende bulmak için Steam'i başlat.
+ In its Properties, under Compatibility, choose Proton.	 Özelliklerinde, Uyumluluk altında Proton'u seç.
+Steam's list of games couldn't be read, so nothing was changed: 	Steam'in oyun listesi okunamadı, bu yüzden hiçbir şey değiştirilmedi: 
+Couldn't add to Steam: 	Steam'e eklenemedi: 
+Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam kapalı mı? Kapanırken oyun listesini yeniden yazar ve bu eklemeyi geri alır.
+Slow motion	Ağır çekim
+Single player missions run slower (the game's own slow motion). Experimental.	Tek oyunculu görevler daha yavaş akar (oyunun kendi ağır çekimi). Deneysel.

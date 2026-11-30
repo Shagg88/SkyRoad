@@ -1,0 +1,31 @@
+diff --git a/sdk/runtime/app/menu_look.cpp b/sdk/runtime/app/menu_look.cpp
+index d05cda8..2ff7177 100644
+--- a/sdk/runtime/app/menu_look.cpp
++++ b/sdk/runtime/app/menu_look.cpp
+@@ -96,9 +96,14 @@ ImVec2 TextAt(ImDrawList* dl, ImFont* f, float size, ImVec2 p, ImU32 col, const
+ // letters spread apart (the hint bar's SELECT / BACK); its width
+ float Spaced(ImDrawList* dl, ImFont* f, float size, ImVec2 p, ImU32 col, const char* text, float gap, bool draw = true) {
+     float x = p.x;
+-    char one[2] = {0, 0};
+-    for (const char* c = text; *c; ++c) {
+-        one[0] = *c;
++    char one[5] = {};
++    for (const char* c = text; *c;) {   // a letter at a time: one to four bytes of UTF-8 (Russian, Japanese)
++        const unsigned char b = static_cast<unsigned char>(*c);
++        int n = b < 0x80 ? 1 : b < 0xE0 ? 2 : b < 0xF0 ? 3 : 4;
++        int k = 0;
++        for (; k < n && c[k]; k++) one[k] = c[k];
++        one[k] = 0;
++        c += k;
+         if (draw) dl->AddText(f, size, V(std::round(x), std::round(p.y)), col, one);
+         x += f->CalcTextSizeA(size, FLT_MAX, 0, one).x + gap;
+     }
+@@ -380,7 +385,7 @@ float Header(ImDrawList* dl, const Look& L, const char* game, const char* right)
+         dl->AddImage(logo->tex, V(x, top), V(x + lw, top + lh));
+         tx = x + lw + 36 * u;
+     }
+-    GoldTitle(dl, L.fonts.title, ts, V(tx, band - ts * 1.14f), "GAME PAUSED");
++    GoldTitle(dl, L.fonts.title, ts, V(tx, band - ts * 1.14f), app::Tr("GAME PAUSED"));
+     if (game && *game && !logo) {
+         const float rs = 22 * u;
+         std::string g = game;

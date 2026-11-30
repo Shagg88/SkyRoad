@@ -1,0 +1,126 @@
+diff --git a/sdk/runtime/gpu/vk.cpp b/sdk/runtime/gpu/vk.cpp
+index 23d3e82..492f5e6 100644
+--- a/sdk/runtime/gpu/vk.cpp
++++ b/sdk/runtime/gpu/vk.cpp
+@@ -1061,21 +1061,67 @@ float4 vs(uint id : SV_VertexID) : SV_Position {
+ float4 ps() : SV_Target { return col; }
+ )";
+ 
+-// the gamma ramp (patch 0014): the front buffer through the 256-entry lookup, texel for texel
++// the screen pass (patch 0014, 0037): the front buffer, texel for texel, through sharpening, the gamma ramp and
++// brightness (the 256-entry lookup) and the colour look, as Direct3D 12's kBlitHlsl does them (same numbers)
+ constexpr const char* kGammaHlsl = R"(
+ [[vk::binding(0)]] Texture2D<float4> src;
+ [[vk::binding(1)]] Texture2D<float4> lut;
++struct P { float4 opts; float4 look; float4 look2; float4 shade; float4 light; };
++[[vk::push_constant]] P pc;
+ float4 vs(uint id : SV_VertexID) : SV_Position {
+     float2 p = float2((id << 1) & 2, id & 2);
+     return float4(p * 2 - 1, 0, 1);
+ }
++float3 At(int2 p, int2 size) { return src.Load(int3(clamp(p, int2(0, 0), size - 1), 0)).rgb; }
+ float4 ps(float4 pos : SV_Position) : SV_Target {
+-    float4 c = src.Load(int3(int2(pos.xy), 0));
+-    int3 i = int3(saturate(c.rgb) * 255.0 + 0.5);
+-    return float4(lut.Load(int3(i.r, 0, 0)).r, lut.Load(int3(i.g, 0, 0)).g, lut.Load(int3(i.b, 0, 0)).b, c.a);
++    int2 p = int2(pos.xy);
++    uint w, h;
++    src.GetDimensions(w, h);
++    int2 size = int2(w, h);
++    float4 c = src.Load(int3(p, 0));
++    // sharpening (opts.y 0..1), contrast adaptive as AMD's CAS, from the four neighbours
++    if (pc.opts.y > 0) {
++        float3 a = At(p + int2(0, -1), size), b = At(p + int2(-1, 0), size);
++        float3 d = At(p + int2(1, 0), size), e = At(p + int2(0, 1), size);
++        float3 mn = min(min(min(a, b), min(d, e)), c.rgb), mx = max(max(max(a, b), max(d, e)), c.rgb);
++        float3 amp = sqrt(saturate(min(mn, 2.0 - mx) / max(mx, 1e-4)));
++        float3 wt = amp * (-1.0 / lerp(8.0, 5.0, pc.opts.y));
++        c.rgb = saturate((c.rgb + (a + b + d + e) * wt) / (1.0 + 4.0 * wt));
++    }
++    // the gamma ramp and brightness (opts.x)
++    if (pc.opts.x > 0) {
++        int3 i = int3(saturate(c.rgb) * 255.0 + 0.5);
++        c.rgb = float3(lut.Load(int3(i.r, 0, 0)).r, lut.Load(int3(i.g, 0, 0)).g, lut.Load(int3(i.b, 0, 0)).b);
++    }
++    // the colour look (opts.z, its strength)
++    if (pc.opts.z > 0) {
++        float3 in0 = saturate(c.rgb);
++        float3 x = pc.look.y + (pow(in0, pc.look2.x) - pc.look.y) * pc.look.x;
++        x = max(x, 0);
++        x = lerp(x, 0.9 + 0.1 * (1 - 2 / (exp(min((x - 0.9) / 0.05, 60)) + 1)), step(0.9, x));
++        float l = dot(x, float3(0.2126, 0.7152, 0.0722));
++        float hi = max(x.r, max(x.g, x.b)), lo = min(x.r, min(x.g, x.b));
++        float sat = pc.look.z * (1 + pc.look.w * (1 - (hi - lo) / (hi + 1e-4)));
++        float ws = (1 - l) * min(l * 6, 1);
++        float3 v = l + (x - l) * sat + ws * pc.shade.rgb + l * pc.light.rgb;
++        c.rgb = lerp(in0, saturate(v), pc.opts.z);
++    }
++    return c;
+ }
+ )";
+ 
++// the colour looks, the numbers Direct3D 12 uses (d3d12.cpp kLooks): contrast, pivot, saturation, vibrance, gamma,
++// shadow tint, light tint
++struct VkColourLook {
++    float contrast, pivot, sat, vibrance, gamma, shadow[3], light[3];
++};
++constexpr VkColourLook kVkLooks[] = {
++    {1.00f, 0.30f, 1.00f, 0.00f, 1.00f, {0.000f, 0.000f, 0.000f}, {0.000f, 0.000f, 0.000f}},
++    {1.12f, 0.30f, 1.06f, 0.15f, 0.97f, {-0.012f, 0.006f, 0.028f}, {0.045f, 0.018f, -0.030f}},
++    {1.08f, 0.30f, 1.30f, 0.35f, 0.93f, {0.000f, 0.000f, 0.000f}, {0.010f, 0.005f, 0.000f}},
++    {1.15f, 0.30f, 0.72f, 0.00f, 1.05f, {-0.020f, 0.000f, 0.025f}, {0.012f, 0.006f, -0.006f}},
++};
++
+ void VkBackend::MaskedClear(const State& s, Target& t, uint32_t count, const uint8_t* rects, uint32_t color,
+                             uint32_t mask) {
+     mask &= 0xF;
+@@ -2772,7 +2818,12 @@ VkBackend::Target* VkBackend::GammaPass(Target* front) {
+         }
+         ramp_dirty_ = false;
+     }
+-    if (!gamma_) return front;
++    // sharpening (the movie's own while one plays) and the colour look, as Direct3D 12 (d3d12.cpp)
++    const app::Settings& stg = app::Get();
++    float sharpen = g_sharpen_off ? 0.0f : std::min(g_movie ? stg.movie_sharpening : stg.sharpening, 100u) / 100.0f;
++    uint32_t li = std::min<uint32_t>(stg.colour_look, std::size(kVkLooks) - 1);
++    float strength = li ? std::min(stg.look_strength, 100u) / 100.0f : 0.0f;
++    if (!gamma_ && sharpen <= 0.0f && strength <= 0.0f) return front;
+     // the output, at the front buffer's size
+     if (!gamma_t_.image || gamma_t_.w != front->w || gamma_t_.h != front->h) {
+         Image old;
+@@ -2814,12 +2865,15 @@ VkBackend::Target* VkBackend::GammaPass(Target* front) {
+         sli.pBindings = bd;
+         if (!gamma_set_layout_ && vkCreateDescriptorSetLayout(device_, &sli, nullptr, &gamma_set_layout_) != VK_SUCCESS)
+             return front;
+-        VkPipelineLayoutCreateInfo li{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+-        li.setLayoutCount = 1;
+-        li.pSetLayouts = &gamma_set_layout_;
+-        if (!gamma_layout_ && vkCreatePipelineLayout(device_, &li, nullptr, &gamma_layout_) != VK_SUCCESS) return front;
+-        VkShaderModule vs = ShaderModule(0x6A44A000ull, kGammaHlsl, spirv::Stage::Vertex, "vs");
+-        VkShaderModule ps = ShaderModule(0x6A44A001ull, kGammaHlsl, spirv::Stage::Pixel, "ps");
++        VkPushConstantRange pr{VK_SHADER_STAGE_FRAGMENT_BIT, 0, 80};
++        VkPipelineLayoutCreateInfo pli{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
++        pli.setLayoutCount = 1;
++        pli.pSetLayouts = &gamma_set_layout_;
++        pli.pushConstantRangeCount = 1;
++        pli.pPushConstantRanges = &pr;
++        if (!gamma_layout_ && vkCreatePipelineLayout(device_, &pli, nullptr, &gamma_layout_) != VK_SUCCESS) return front;
++        VkShaderModule vs = ShaderModule(0x6A44A010ull, kGammaHlsl, spirv::Stage::Vertex, "vs");
++        VkShaderModule ps = ShaderModule(0x6A44A011ull, kGammaHlsl, spirv::Stage::Pixel, "ps");
+         if (!vs || !ps) {
+             LOG_FIRST(2, "vulkan: the gamma pass's shaders did not compile");
+             return front;
+@@ -2893,6 +2947,13 @@ VkBackend::Target* VkBackend::GammaPass(Target* front) {
+     VkCommandBuffer cb = Cmd();
+     vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, gamma_pipe_);
+     vkCmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, gamma_layout_, 0, 1, &set, 0, nullptr);
++    const VkColourLook& L = kVkLooks[li];
++    float pcv[20] = {gamma_ ? 1.0f : 0.0f, sharpen, strength, 0,
++                     L.contrast, L.pivot, L.sat, L.vibrance,
++                     L.gamma, 0, 0, 0,
++                     L.shadow[0], L.shadow[1], L.shadow[2], 0,
++                     L.light[0], L.light[1], L.light[2], 0};
++    vkCmdPushConstants(cb, gamma_layout_, VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(pcv), pcv);
+     VkViewport v{0, 0, float(gamma_t_.w), float(gamma_t_.h), 0.0f, 1.0f};
+     VkRect2D r{{0, 0}, {gamma_t_.w, gamma_t_.h}};
+     vkCmdSetViewport(cb, 0, 1, &v);
