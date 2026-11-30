@@ -1561,6 +1561,23 @@ void InstallDropped(const fs::path& p0) {
     else go();
 }
 
+// RecompLauncher's Easy Setup (Shagg 2026-11-30): the copy the player picked there, given as --game on every start.
+// The game folder already holding that disc: it is only picked, nothing copied again. Not there yet: installed as if
+// dropped on the window (that also says so when it isn't Crimson Skies). The launcher's window opens either way.
+void UseGivenCopy(const fs::path& p0) {
+    std::error_code ec;
+    fs::path path = NoTrail(fs::absolute(p0, ec).wstring());
+    if (fs::is_regular_file(path, ec) && IEq(PathText(path.filename()), "default.xbe")) path = NoTrail(path.parent_path().wstring());
+    std::string head;
+    try { head = XbeHead(path); } catch (...) {}
+    const std::string disc = DiscOf(head);
+    if (!disc.empty() && HasGameIn(Root() / (disc == "jp" ? "game-jp" : "game-us"))) {
+        SetGameVersion(disc == "jp" ? "jp" : "us");
+        return;
+    }
+    InstallDropped(p0);
+}
+
 // ===============================================================================================================
 // the game's own pictures from its menu.bin (until the game writes larger ones into textures\menu_art): an 8-byte
 // header, then entries of u32 type, u32 name length (with its 0), the name, u32 size, the data; a texture (type 2):

@@ -1859,7 +1859,12 @@ static void Shot(App& a, const std::string& file) {
     back->Release();
 }
 
-int main(int, char**) {
+// --game <path>: the copy RecompLauncher's Easy Setup was given (recomplauncher.json); without it nothing changes
+static std::string g_givenGame;
+
+int main(int argc, char** argv) {
+    for (int i = 1; i + 1 < argc; i++)
+        if (std::string(argv[i]) == "--game") g_givenGame = argv[i + 1];
     const std::string shot = Env("XBE_LAUNCHER_SHOT");
     g_shotMode = !shot.empty();
     Trace("start");
@@ -1968,6 +1973,7 @@ int main(int, char**) {
     ShowNotice(a);
     CheckForUpdate(false);
 
+    if (!g_givenGame.empty() && !g_shotMode) UseGivenCopy(fs::path(W(g_givenGame)));
     for (int frame = 0; !a.quit; frame++) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {

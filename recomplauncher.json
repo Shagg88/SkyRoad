@@ -2,13 +2,55 @@
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
   "name": "SkyRoad (Crimson Skies: High Road to Revenge)",
+  "repo": "Shagg88/SkyRoad",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Crimson Skies: High Road to Revenge disc (original Xbox; Japanese, US or European): its folder with default.xbe, or an .iso image.",
+      "formats": [
+        {
+          "type": "folder"
+        },
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        }
+      ],
+      "check": {
+        "file": "default.xbe",
+        "xdvdfs": "default.xbe"
+      }
+    }
+  ],
   "start": {
-    "program": ["CrimsonSkiesLauncher.exe"]
+    "program": [
+      "CrimsonSkiesLauncher.exe"
+    ],
+    "args": [
+      "--game",
+      "{input:game}"
+    ]
   },
-  "saves": ["{install}/hdd/E/UDATA", "{install}/saves/E/UDATA", "{install}/settings.toml"],
+  "saves": [
+    "{install}/hdd/E/UDATA",
+    "{install}/saves/E/UDATA",
+    "{install}/settings.toml"
+  ],
   "folders": {
-    "logs": [{ "path": "{install}/logs" }],
-    "saves": [{ "path": "{install}/hdd/E/UDATA" }]
+    "logs": [
+      {
+        "path": "{install}/logs"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{install}/hdd/E/UDATA"
+      }
+    ]
   },
-  "exit_codes": { "0": "ok" }
+  "exit_codes": {
+    "0": "ok"
+  }
 }
