@@ -1478,7 +1478,10 @@ void CopyGame(const fs::path& src, const fs::path& dest, const std::string& disc
                 out.write(buf.data(), n);
                 if (!out) { *failed = Ts("the disk is full, or the file can't be written"); return; }
                 done += uint64_t(n);
-                job.Say(Ts("Copying your game files..."), total ? int(done * 100 / total) : 100);
+                // as COGBox's install box: how much of how much, and the file being copied
+                auto gb = [](uint64_t b) { char t[32]; snprintf(t, sizeof t, "%.2f GB", double(b) / (1024.0 * 1024 * 1024)); return std::string(t); };
+                job.Say(Ts("Copying your game files...") + "\n" + gb(done) + Ts(" of ") + gb(total) + "   " + PathText(f.filename()),
+                        total ? int(done * 100 / total) : 100);
             }
         }
     }, [=] {

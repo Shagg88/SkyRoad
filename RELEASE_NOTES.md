@@ -1,16 +1,20 @@
-# SkyRoad 0.5.2: Crimson Skies: High Road to Revenge for PC
+# SkyRoad 0.5.3: Crimson Skies: High Road to Revenge for PC
 
 [![Get it on RecompLauncher](https://recomplauncher.com/assets/press/launcher/badge-dark.svg)](https://recomplauncher.com)
 
 A native PC port of the original Xbox game, made by statically recompiling the game's own
 code. No emulator. You need your own copy of the game: the Japanese, US or European Xbox disc.
 
+## New in 0.5.3
+
+- Installing shows a big progress bar, how much is copied of how much, and the file being copied.
+- The launcher's prompts no longer darken the window behind them.
+
 ## New in 0.5.2
 
 - **An install screen first**: with no game installed yet, the launcher opens on "Drop your game here to install it"
   (drag your disc's folder or .iso onto the window, or choose one) before any settings.
 - **No extra folder**: the download's files are at the top of the .7z, so they unpack straight into your folder.
-- Prompts in the launcher no longer darken the whole window.
 
 ## New in 0.5.1
 
@@ -19,7 +23,7 @@ code. No emulator. You need your own copy of the game: the Japanese, US or Europ
 
 ## Getting started
 
-1. Unpack `SkyRoad-v0.5.2-Windows-x64.7z` anywhere.
+1. Unpack `SkyRoad-v0.5.3-Windows-x64.7z` anywhere.
 2. Start `CrimsonSkiesLauncher.exe` and drag your disc's folder or disc image (.iso) onto its install screen.
 3. Pick your settings and press **PLAY**.
 

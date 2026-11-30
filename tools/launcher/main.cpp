@@ -1441,8 +1441,8 @@ static void DrawModal(const look::Look& L) {
     const ImVec2 d = L.display;
     const bool job = g_job != nullptr, modal = !g_modals.empty();
     if (!job && !modal) return;
-    // the dim over the window
-    ImGui::GetForegroundDrawList()->AddRectFilled(V(0, 0), d, IM_COL32(0, 0, 0, 140));
+    // (Shagg 2026-11-30 "still dark"): no dim over the window. It was drawn on the foreground list, over the prompt
+    // itself too
     const float w = std::min(d.x - 80 * u, 980 * u);
     ImGui::SetNextWindowPos(V(d.x * 0.5f, d.y * 0.5f), ImGuiCond_Always, V(0.5f, 0.5f));
     ImGui::SetNextWindowSize(V(w, 0));
@@ -1470,8 +1470,28 @@ static void DrawModal(const look::Look& L) {
         ImGui::PushTextWrapPos(pad + inner);
         ImGui::TextUnformatted(status.empty() ? T("Working...") : status.c_str());
         ImGui::PopTextWrapPos();
+        // (Shagg 2026-11-30 "you couldn't have added a fucking installation progress bar?"): a gold bar with the
+        // percentage, big enough to see; a moving band while the total isn't known yet
         ImGui::SetCursorPosX(pad);
-        ImGui::ProgressBar(pct >= 0 ? pct / 100.f : -float(ImGui::GetTime()), V(inner, 0), pct >= 0 ? (std::to_string(pct) + "%").c_str() : "");
+        {
+            const ImVec2 b0 = ImGui::GetCursorScreenPos(), b1(b0.x + inner, b0.y + 34 * u);
+            dl->AddRectFilled(b0, b1, IM_COL32(0, 0, 0, 160), 6 * u);
+            if (pct >= 0) {
+                dl->AddRectFilled(b0, V(b0.x + inner * std::min(100, pct) / 100.f, b1.y), look::Gold(0.95f), 6 * u);
+            } else {
+                const float t = float(std::fmod(ImGui::GetTime() * 0.6, 1.0)), bw = inner * 0.25f, x = b0.x + (inner + bw) * t - bw;
+                dl->AddRectFilled(V(std::max(b0.x, x), b0.y), V(std::min(b1.x, x + bw), b1.y), look::Gold(0.95f), 6 * u);
+            }
+            dl->AddRect(b0, b1, look::Gold(0.95f), 6 * u, 0, std::max(1.f, 1.5f * u));
+            if (pct >= 0) {
+                const std::string ptext = std::to_string(std::min(100, pct)) + "%";
+                const ImVec2 ts = ImGui::CalcTextSize(ptext.c_str());
+                const ImVec2 tp((b0.x + b1.x - ts.x) / 2, (b0.y + b1.y - ts.y) / 2);
+                dl->AddText(V(tp.x + 1, tp.y + 1), IM_COL32(0, 0, 0, 220), ptext.c_str());
+                dl->AddText(tp, look::Text(), ptext.c_str());
+            }
+            ImGui::Dummy(V(inner, 34 * u + 8 * u));
+        }
         if (g_job->cancellable) {
             ImGui::SetCursorPosX(pad + inner - 200 * u);
             ImGui::BeginDisabled(g_job->job.cancel.load());
