@@ -103,7 +103,9 @@ foreach ($f in Get-ChildItem $Dir -Recurse -File) {
     }
     if ($hit) { Fail "private text in $($f.Name)" }
 }
-& $SevenZipExe a -t7z -mx=9 -bso0 -bsp0 $Archive $Dir | Out-Null
+# the files at the archive's top, not inside a SkyRoad\ folder (Shagg 2026-11-30: "an extra folder in the middle");
+# the launcher's updater takes either
+& $SevenZipExe a -t7z -mx=9 -bso0 -bsp0 $Archive "$Dir\*" | Out-Null
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Archive)) { Fail '7-Zip could not make the .7z' }
 # its SHA-256 beside it: the launcher's updater checks the download against it
 $h = (Get-FileHash $Archive -Algorithm SHA256).Hash.ToLowerInvariant()

@@ -1511,7 +1511,93 @@ static void DrawModal(const look::Look& L) {
     ImGui::End();
 }
 
+// (Shagg 2026-11-30 "on first launch ... there needs to be a 'drag and drop your game files here to install'"): no
+// disc in any of the game folders yet, so the settings point at nothing: this screen first, until one is installed
+static bool GameHere() {
+    static double checked = -10;
+    static bool here = false;
+    const double now = ImGui::GetTime();
+    if (now - checked < 1.0) return here;
+    checked = now;
+    std::error_code ec;
+    auto has = [&](const fs::path& d) {
+        if (!fs::is_directory(d, ec)) return false;
+        if (fs::exists(d / "default.xbe", ec)) return true;
+        for (const auto& f : fs::directory_iterator(d, ec)) if (Lower(f.path().extension().string()) == ".iso") return true;
+        return false;
+    };
+    here = has(Root() / "game-us") || has(Root() / "game-jp") || has(Root() / "games" / "xbox-us" / "crimson-skies") || has(Root() / "assets");
+    return here;
+}
+
+static void InstallScreen(App& a, const look::Look& L) {
+    const float u = L.u;
+    const ImVec2 d = L.display;
+    ImGui::SetNextWindowPos(V(0, 0));
+    ImGui::SetNextWindowSize(d);
+    ImGui::Begin("##install", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
+                                           ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar);
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const float top = Header(a, dl, L);
+    const float margin = 48 * u, bottom = d.y - 60 * u - 30 * u - 22 * u;
+    const ImVec2 pa(margin, top + 30 * u), pb(d.x - margin, bottom);
+    look::Panel(dl, pa, pb, L);
+    // the drop area: a dashed gold frame inside the panel
+    const ImVec2 fa(pa.x + 40 * u, pa.y + 40 * u), fb(pb.x - 40 * u, pb.y - 40 * u);
+    const ImU32 gold = look::GoldLight();
+    const float dash = 18 * u, gap = 10 * u, th = 3 * u;
+    for (float x = fa.x; x < fb.x; x += dash + gap) {
+        const float e = std::min(x + dash, fb.x);
+        dl->AddLine(V(x, fa.y), V(e, fa.y), gold, th);
+        dl->AddLine(V(x, fb.y), V(e, fb.y), gold, th);
+    }
+    for (float y = fa.y; y < fb.y; y += dash + gap) {
+        const float e = std::min(y + dash, fb.y);
+        dl->AddLine(V(fa.x, y), V(fa.x, e), gold, th);
+        dl->AddLine(V(fb.x, y), V(fb.x, e), gold, th);
+    }
+    const float wrap = fb.x - fa.x - 120 * u, cx = (fa.x + fb.x) / 2;
+    float y = fa.y + (fb.y - fa.y) * 0.18f;
+    auto centred = [&](ImFont* f, float size, ImU32 col, const std::string& text) {
+        const ImVec2 sz = f->CalcTextSizeA(size, FLT_MAX, wrap, text.c_str());
+        dl->AddText(f, size, V(cx - sz.x / 2, y), col, text.c_str(), nullptr, wrap);
+        y += sz.y + 18 * u;
+    };
+    centred(L.fonts.body, 46 * u, gold, Ts("Drop your game here to install it"));
+    centred(L.fonts.body, 25 * u, look::Text(0.92f),
+            Ts("Drag your Crimson Skies: High Road to Revenge disc onto this window: its folder (the one with default.xbe) or "
+               "an .iso image. Japanese, US or European discs all work. Your settings come next."));
+    if (!g_note.empty()) centred(L.fonts.body, 23 * u, gold, g_note);
+    // or pick it
+    const float bw = 300 * u, bh = 64 * u, gapx = 20 * u;
+    const float bx = cx - (3 * bw + 2 * gapx) / 2, by = fb.y - 60 * u - bh;
+    ImGui::SetCursorScreenPos(V(bx, by));
+    if (BigButton(L, T("Choose a folder"), V(bw, bh), true) && !g_job && !g_shotMode) {
+        SDL_ShowOpenFolderDialog([](void*, const char* const* list, int) {
+            if (!list || !list[0]) return;
+            const fs::path chosen = fs::path(W(list[0]));
+            Post([chosen] { InstallDropped(chosen); });
+        }, nullptr, a.win, nullptr, false);
+    }
+    NavReg(1);
+    ImGui::SetCursorScreenPos(V(bx + bw + gapx, by));
+    if (BigButton(L, T("Choose an .iso"), V(bw, bh), false) && !g_job)
+        PickFile(Ts("Choose an .iso"), "Xbox disc image", "iso", fs::path(), [](fs::path p) { if (!p.empty()) InstallDropped(p); });
+    NavReg(1, true);
+    ImGui::SetCursorScreenPos(V(bx + 2 * (bw + gapx), by));
+    if (BigButton(L, T("Exit"), V(bw, bh), false)) a.quit = true;
+    NavReg(1, true);
+    ImGui::End();
+}
+
 static void Frame(App& a, const look::Look& L, int scrollTo) {
+    if (!GameHere()) {
+        look::Backdrop(ImGui::GetBackgroundDrawList(), L);
+        g_navRow = g_navRowNow;
+        g_navRowNow = -1;
+        InstallScreen(a, L);
+        return;
+    }
     const float u = L.u;
     const ImVec2 d = L.display;
     ImDrawList* bg = ImGui::GetBackgroundDrawList();
@@ -2100,6 +2186,8 @@ int main(int argc, char** argv) {
         look::SetPadStyle(PadStyle(PadFamily()));
         const look::Look L = look::MakeLook(V(io.DisplaySize.x, io.DisplaySize.y), a.fonts, a.pad);
         look::PushStyle(L);
+        // (Shagg 2026-11-30 "when the prompts pop up, the whole launcher screen goes dark"): a prompt doesn't dim the window
+        ImGui::GetStyle().Colors[ImGuiCol_ModalWindowDimBg] = ImVec4(0, 0, 0, 0);
         ImGui::PushFont(a.fonts.body, 22 * L.u);
         Frame(a, L, frame < 3 ? scroll : 0);
         ImGui::PopFont();
