@@ -18,7 +18,7 @@ code. No emulator. You need your own copy of the game: the Japanese, US or Europ
 **Picture**
 - Any resolution; widescreen and ultrawide up to 32:9, with the HUD at the screen's edges or in the middle 4:3.
 - Frame rates above 30, V-Sync on or off, field of view, draw distance.
-- Direct3D 12 (the default) or Vulkan.
+- Direct3D 12 (recommended, the default) or Vulkan (experimental).
 - DLSS (NVIDIA RTX, with a choice of DLSS model) or FSR upscaling (Direct3D 12; frame generation too, experimental, on the launcher's Graphics page), MSAA, SMAA, anisotropic filtering up to
   16x, sharpening, colour looks, HDR.
 - An optional AI upscaler for the menus, HUD and text (Real-ESRGAN, downloaded only if you turn it on).
@@ -27,7 +27,7 @@ code. No emulator. You need your own copy of the game: the Japanese, US or Europ
 
 **Controls**
 - Xbox, PlayStation 4 and 5 and Switch Pro controllers, in the game and the launcher, with each controller's own
-  button pictures (Kenney's Input Prompts).
+  button pictures (Kenney's Input Prompts, drawn sharp from their vector versions).
 - The eight action buttons (A, B, X, Y, the bumpers and the triggers) can be changed; DualSense adaptive triggers and Xbox impulse triggers (off by default).
 - Keyboard and mouse with every key changeable, including roll; the keyboard can be player 2 for split screen.
 - Flight sticks and HOTAS.
@@ -53,12 +53,15 @@ code. No emulator. You need your own copy of the game: the Japanese, US or Europ
   and Turkish for this project (by machine; please report mistakes).
 
 **More**
+- A launcher in the in-game menu's look (SDL3 and Dear ImGui, as Athelas and COGBox), on five pages: Display,
+  Graphics, Controls, System link (with Online play) and More. It starts on the disc you give it.
 - Mods and texture packs, put together in memory: your game files are never changed.
 - Fixed: a freeze as a mission starts.
 - Gameplay switches for single player: the game's own cheats and how much damage planes take; slow
   motion, and (in the in-game menu) money and upgrade tokens.
 - The in-game menu (F10, or Back + Start) for most settings while you play.
-- Updates from the launcher, checked against their published checksums; your settings, saves and game files kept.
+- Updates from the launcher: it looks at start and offers a newer release, checked against its published checksum;
+  your settings, saves and game files are kept, and an update stopped part way is undone at the next start.
 - "Report a problem" makes one zip with the logs, with your names and addresses taken out.
 
 ## Known issues and untested
@@ -69,7 +72,10 @@ code. No emulator. You need your own copy of the game: the Japanese, US or Europ
 - On the keyboard, the right stick click (for stunts) has no key at first: set one on the Controls page
   ("Stunts: right stick click").
 - The Switch Pro controller's buttons in the launcher follow published reports, not yet a test on a real pad.
-- Vulkan has no upscalers or frame generation (Direct3D 12 only).
+- Vulkan has no upscalers or frame generation (Direct3D 12 only), and some shiny metal floors look too bright on it:
+  use Direct3D 12 (the default) for now.
+- In the game's own menus the controller buttons look softer than in play: the game paints them into its 640x480
+  menu pictures itself.
 - The Spanish, Latin American Spanish, Italian, Brazilian Portuguese, Polish, Russian and Turkish game text was
   made by machine and not yet checked by native speakers.
 - The game's own Korean and Chinese text, and its French and German on the US disc, are not yet tested in play.

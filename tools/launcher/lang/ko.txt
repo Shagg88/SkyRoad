@@ -478,3 +478,46 @@ Couldn't add to Steam: 	Steam에 추가할 수 없습니다:
 Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam이 꺼져 있나요? 종료할 때 게임 목록을 다시 써서 이 추가가 사라집니다.
 Slow motion	슬로 모션
 Single player missions run slower (the game's own slow motion). Experimental.	싱글 플레이 미션이 더 느리게 진행됩니다 (게임 자체 슬로 모션). 실험적.
+Play	플레이
+Back	뒤로
+Select	선택
+Page	페이지
+Next page	다음 페이지
+Later	나중에
+Online play	온라인 플레이
+Working...	잠시만 기다려 주세요...
+Unpacking...	압축 푸는 중...
+Making the report...	보고서 만드는 중...
+Fetching the release notes...	릴리스 노트 가져오는 중...
+Getting 7-Zip's unpacker...	7-Zip 압축 해제 도구 가져오는 중...
+stopped	중지됨
+Update to 	업데이트: 
+This is the newest version (	최신 버전입니다 (
+). Update now? Your settings and saves stay as they are.	). 지금 업데이트할까요? 설정과 저장 데이터는 그대로 유지됩니다.
+RecompLauncher keeps this game up to date.	이 게임은 RecompLauncher가 최신 상태로 유지합니다.
+This is a development build: it isn't updated from releases.	개발 빌드입니다. 릴리스로 업데이트되지 않습니다.
+Point at a setting to see what it does. Play saves your settings and starts the game.	설정에 마우스를 올리면 설명이 나옵니다. 플레이를 누르면 설정을 저장하고 게임을 시작합니다.
+ To install the game, drop its disc's folder or .iso on this window.	 게임을 설치하려면 디스크의 폴더나 .iso를 이 창에 끌어다 놓으세요.
+No mods yet: add one from a .zip, or put its folder in the mods folder.	아직 모드가 없습니다. .zip에서 추가하거나 폴더를 mods 폴더에 넣으세요.
+Save backups (*.zip)	저장 데이터 백업 (*.zip)
+The shortcut couldn't be made.	바로 가기를 만들 수 없습니다.
+Couldn't add to Steam: its list couldn't be written.	Steam에 추가할 수 없습니다: 목록을 쓸 수 없습니다.
+Couldn't add to Steam: its list of games couldn't be replaced (is Steam still running?). 	Steam에 추가할 수 없습니다: 게임 목록을 바꿀 수 없습니다 (Steam이 아직 실행 중인가요?). 
+ files are in use	 개 파일이 사용 중입니다
+; it couldn't all be put back yet (	; 아직 모두 되돌리지 못했습니다 (
+): the launcher finishes putting it back the next time it starts	): 다음에 실행할 때 런처가 되돌리기를 마칩니다
+a file couldn't be put in place: 	파일을 제자리에 둘 수 없습니다: 
+a file in the game folder is open.	게임 폴더의 파일이 열려 있습니다.
+a file in the zip couldn't be unpacked: 	zip 안의 파일을 풀 수 없습니다: 
+a file is in use: 	파일이 사용 중입니다: 
+a save couldn't be read (another program has it open): 	저장 데이터를 읽을 수 없습니다 (다른 프로그램이 열고 있습니다): 
+it isn't a zip that can be read	읽을 수 있는 zip이 아닙니다
+the checksum couldn't be fetched	체크섬을 가져올 수 없습니다
+the disk is full, or the file can't be written	디스크가 가득 찼거나 파일을 쓸 수 없습니다
+the download couldn't be read	다운로드를 읽을 수 없습니다
+the download couldn't be set out: 	다운로드를 배치할 수 없습니다: 
+the restored saves couldn't be put in place	복원한 저장 데이터를 제자리에 둘 수 없습니다
+the saves there now couldn't be moved aside (is a file open?)	지금의 저장 데이터를 옮겨 둘 수 없습니다 (열려 있는 파일이 있나요?)
+the zip couldn't be finished (is the disk full?)	zip을 완성할 수 없습니다 (디스크가 가득 찼나요?)
+the zip has a file name Windows can't hold: 	zip에 Windows에서 쓸 수 없는 파일 이름이 있습니다: 
+Add the newest crash file?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	최신 충돌 파일을 추가할까요?\n\n충돌 원인을 찾는 데 도움이 되지만, 게임 메모리의 스냅샷입니다. Windows 사용자 이름, PC 이름, 네트워크 주소 등 게임이 메모리에 갖고 있던 모든 것이 들어 있으며, 로그처럼 지울 수 없습니다. 공유해도 괜찮을 때만 예를 누르세요.

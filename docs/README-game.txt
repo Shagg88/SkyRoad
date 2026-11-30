@@ -36,47 +36,44 @@ The launcher works with a controller: the D-pad or left stick moves, the bottom 
 right button (B, Circle) goes back, the bumpers change page.
 
 DISPLAY
-  Game version, Language (the launcher's and, where possible, the game's), Aspect ratio, Resolution, Display mode
-  (window, borderless, full screen), V-Sync, Cutscene display, Frame rate counter, Low latency (NVIDIA Reflex or
-  AMD Anti-Lag 2), HUD on wide screens.
+  Game version (it starts on the disc you gave it), Language (the launcher's and, where possible, the game's),
+  Aspect ratio, Resolution, Display mode (window, borderless, full screen), V-Sync, Frame rate, Field of view, Draw
+  distance, Cutscene display, Frame rate counter, Low latency (NVIDIA Reflex or AMD Anti-Lag 2), HUD on wide
+  screens.
   Presets: Original (the console's picture: 4:3, 30 frames a second, no smoothing), Balanced, High, Ultra, or
   "For this PC" (picked from your graphics card and screen).
+  Sound: stereo or 5.1 surround (experimental). Cutscenes: movie subtitles, sharper cutscenes. Window: skip intro
+  films, pause or mute when in the background.
 
 GRAPHICS
   Render scale, Anti-aliasing (MSAA), SMAA edge smoothing, Anisotropic filtering, Texture detail, Graphics API
   (Direct3D 12 or Vulkan), Upscaler (DLSS on NVIDIA RTX cards, or FSR), its quality,
   the DLSS model and Frame generation.
-
-VIEW
-  Frame rate, Field of view, Draw distance.
-
-SYSTEM LINK
-  Players on your network or a VPN, and Host upload (for hosting over the internet).
+  Picture: brightness, colour look and its strength, colour-blind help, sharpening, smooth menus and HUD, HDR (for
+  HDR screens with Windows HDR on), the sharper AI HUD and text.
 
 CONTROLS
-  Three buttons at the top choose a device:
-  - Controller: what each button does, Button pictures (Automatic, the game's own, Xbox, PlayStation or Nintendo),
-    vibration, stick and trigger dead zones, DualSense adaptive triggers and Xbox impulse triggers (both off by
-    default), Tilt to steer and its range (controllers with motion sensors; Back + left stick click centres it;
-    experimental). Each button is shown with its picture and its name on your controller.
-  - Keyboard and mouse: turn it on, mouse sensitivity, which player the keyboard is (player 2 for split screen),
-    and every key. Click a row, then press the new key or mouse button; click the row again for the left mouse
-    button. Mouse buttons: Mouse1 left, Mouse2 right, Mouse3 middle.
+  - Controller: what each button does, each shown with its picture and its name on your controller; Button
+    pictures (Automatic, the game's own, Xbox, PlayStation or Nintendo), vibration, stick and trigger dead zones,
+    DualSense adaptive triggers and Xbox impulse triggers (both off by default), Tilt to steer and its range
+    (controllers with motion sensors; Back + left stick click centres it; experimental), Controller works in the
+    background.
   - Flight stick: which player it is, and which axis steers, rolls and throttles.
+  - Keyboard and mouse: turn it on, mouse sensitivity, invert mouse up/down, mouse in the menus, which player
+    the keyboard is (player 2 for split screen), and every key. Click a row, then press the new key or mouse
+    button; click the row again for the left mouse button. Mouse buttons: Mouse1 left, Mouse2 right, Mouse3
+    middle.
+
+SYSTEM LINK
+  Players on your network or a VPN, Host upload (for hosting over the internet), Play with the US version, and
+  Online play (see section 4).
 
 MORE
-  Picture: brightness, colour look and its strength, colour-blind help, sharpening, HDR (for HDR screens with
-  Windows HDR on), smooth menus and HUD. Sound: stereo or 5.1 surround (experimental). Cutscenes: movie subtitles,
-  sharper cutscenes.
-  Skip intro films, Pause or mute when in the background, the sharper AI HUD and text, Fast forward speed, Play
-  with the US version, Gameplay switches (single player only: Invincible, Super guns, All planes, Ultra Hard
-  difficulty, damage your plane takes, damage the other planes take, Slow motion; in the in-game menu also
-  Add $5,000 and Add 10 upgrade tokens),
-  Save game textures (for making texture packs), Mods, Report a problem, Open logs, What's new, Back up saves,
-  Restore saves, Check this PC, Desktop shortcut, Add to Steam (close Steam first), Clear shaders.
-
-ONLINE (the Online button)
-  See section 4.
+  Gameplay switches (single player only: Invincible, Super guns, All planes, Ultra Hard difficulty, damage your
+  plane takes, damage the other planes take, Slow motion; in the in-game menu also Add $5,000 and Add 10 upgrade
+  tokens), Fast forward speed, Save game textures (for making texture packs), Mods, Back up saves, Restore saves,
+  Report a problem, Open logs, What's new, Check for updates, Check this PC, Desktop shortcut, Add to Steam (close
+  Steam first), Clear shaders, and whether to check for updates at start.
 
 
 3. PLAYING
@@ -114,7 +111,7 @@ While playing:
 
 4. ONLINE PLAY (no server, no account, free)
 --------------------------------------------
-On the launcher, press Online.
+On the launcher, open the System link page: Online play is at the bottom.
 - Host: shows your join code (like ABCD-EFGH). Give it to your friends, then start the game and host a system link
   game.
 - Join: type a friend's code, then start the game and look for system link games.
@@ -126,7 +123,7 @@ On the launcher, press Online.
 - If your router won't do it: open UDP ports 1000-1003 and 1016-1019 to your PC, or use a VPN such as Radmin VPN
   or ZeroTier and put your friends' VPN addresses on the System link page.
 - Your join code is your internet address written as letters. Give it only to people you play with.
-- Japanese and US copies can play together: tick "Play with the US version" on the More page with the Japanese
+- Japanese and US copies can play together: tick "Play with the US version" on the System link page with the Japanese
   copy.
 - Mods: a friend whose mods differ from the host's is warned before joining.
 
@@ -176,10 +173,11 @@ The in-game menu takes its Japanese, Chinese and Korean letters from Windows' fo
 
 9. UPDATES
 ----------
-The launcher asks the GitHub page for a newer version when it starts (nothing about you is sent) and shows an
-Update button when there is one. Your settings, saves and game files are kept; replaced files are moved to
-_old-files. A download is checked against its published checksum. To turn the check off: check_updates = false
-under [launcher] in settings.toml.
+The launcher asks the GitHub page for a newer version when it starts (nothing about you is sent) and offers it:
+Update installs it and opens the launcher again. If an update stops part way, the launcher puts the old files back
+the next time it starts. Your settings, saves and game files are kept; replaced files are moved to
+_old-files. A download is checked against its published checksum. To turn the check off: "Check for updates at
+start" on the More page (check_updates under [launcher] in settings.toml).
 Started from RecompLauncher, the launcher doesn't check: RecompLauncher keeps the game up to date.
 
 

@@ -1,0 +1,18 @@
+# The launcher's translations (tools/launcher/lang/*.txt, the same files the C# launcher builds in) written as byte
+# arrays into lang_data.h, so the new launcher carries them inside it. Run by CMake: -DDIR=<lang folder> -DOUT=<header>
+file(GLOB files ${DIR}/*.txt)
+list(SORT files)
+set(body "// made by embed_lang.cmake from tools/launcher/lang: not edited by hand\n#pragma once\n")
+set(table "")
+set(n 0)
+foreach(f IN LISTS files)
+    get_filename_component(code ${f} NAME_WE)
+    file(READ ${f} hex HEX)
+    string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," hex "${hex}")
+    string(APPEND body "static const unsigned char kLang${n}[] = {${hex}0x00};\n")
+    string(APPEND table "    {\"${code}\", reinterpret_cast<const char*>(kLang${n})},\n")
+    math(EXPR n "${n} + 1")
+endforeach()
+string(APPEND body "struct LangFile { const char* code; const char* text; };\nstatic const LangFile kLangFiles[] = {\n${table}    {nullptr, nullptr}};\n")
+file(WRITE ${OUT}.tmp "${body}")
+file(COPY_FILE ${OUT}.tmp ${OUT} ONLY_IF_DIFFERENT)

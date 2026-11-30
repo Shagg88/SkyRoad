@@ -413,7 +413,7 @@ void Library::Scan(const std::filesystem::path& dir, const std::string& skip) {
     if (!std::filesystem::is_directory(dir, ec)) return;
     for (auto it = std::filesystem::recursive_directory_iterator(dir, ec);
          !ec && it != std::filesystem::recursive_directory_iterator(); it.increment(ec)) {
-        if (it.depth() == 0 && it->is_directory(ec) && it->path().filename() == skip) {
+        if (it.depth() == 0 && it->is_directory(ec) && (it->path().filename() == skip || it->path().filename() == "live")) {
             it.disable_recursion_pending();
             continue;
         }

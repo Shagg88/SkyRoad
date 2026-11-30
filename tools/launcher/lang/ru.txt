@@ -478,3 +478,46 @@ Couldn't add to Steam: 	Не удалось добавить в Steam:
 Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam закрыт? При выходе он перезаписывает список игр, и добавление пропадёт.
 Slow motion	Замедление
 Single player missions run slower (the game's own slow motion). Experimental.	Миссии одиночной игры идут медленнее (замедление самой игры). Экспериментально.
+Play	Играть
+Back	Назад
+Select	Выбрать
+Page	Страница
+Next page	Следующая страница
+Later	Позже
+Online play	Игра по сети
+Working...	Подождите...
+Unpacking...	Распаковка...
+Making the report...	Создание отчёта...
+Fetching the release notes...	Загрузка описаний выпусков...
+Getting 7-Zip's unpacker...	Загрузка распаковщика 7-Zip...
+stopped	остановлено
+Update to 	Обновить до 
+This is the newest version (	Это самая новая версия (
+). Update now? Your settings and saves stay as they are.	). Обновить сейчас? Ваши настройки и сохранения не изменятся.
+RecompLauncher keeps this game up to date.	RecompLauncher сам обновляет эту игру.
+This is a development build: it isn't updated from releases.	Это сборка для разработки: она не обновляется из выпусков.
+Point at a setting to see what it does. Play saves your settings and starts the game.	Наведите на настройку, чтобы увидеть, что она делает. «Играть» сохраняет настройки и запускает игру.
+ To install the game, drop its disc's folder or .iso on this window.	 Чтобы установить игру, перетащите папку или .iso вашего диска в это окно.
+No mods yet: add one from a .zip, or put its folder in the mods folder.	Модов пока нет: добавьте мод из .zip или положите его папку в папку mods.
+Save backups (*.zip)	Резервные копии сохранений (*.zip)
+The shortcut couldn't be made.	Не удалось создать ярлык.
+Couldn't add to Steam: its list couldn't be written.	Не удалось добавить в Steam: не удалось записать его список.
+Couldn't add to Steam: its list of games couldn't be replaced (is Steam still running?). 	Не удалось добавить в Steam: не удалось заменить список игр (Steam всё ещё запущен?). 
+ files are in use	 файлов используются
+; it couldn't all be put back yet (	; пока не удалось всё вернуть (
+): the launcher finishes putting it back the next time it starts	): лаунчер закончит возврат при следующем запуске
+a file couldn't be put in place: 	не удалось поставить файл на место: 
+a file in the game folder is open.	в папке игры открыт файл.
+a file in the zip couldn't be unpacked: 	не удалось распаковать файл из zip: 
+a file is in use: 	файл используется: 
+a save couldn't be read (another program has it open): 	не удалось прочитать сохранение (его открыла другая программа): 
+it isn't a zip that can be read	это не читаемый zip-архив
+the checksum couldn't be fetched	не удалось загрузить контрольную сумму
+the disk is full, or the file can't be written	диск заполнен или файл нельзя записать
+the download couldn't be read	не удалось прочитать загрузку
+the download couldn't be set out: 	не удалось разложить загрузку: 
+the restored saves couldn't be put in place	не удалось поставить восстановленные сохранения на место
+the saves there now couldn't be moved aside (is a file open?)	не удалось отложить текущие сохранения (открыт ли какой-то файл?)
+the zip couldn't be finished (is the disk full?)	не удалось завершить zip (диск заполнен?)
+the zip has a file name Windows can't hold: 	в zip есть имя файла, недопустимое в Windows: 
+Add the newest crash file?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	Добавить последний файл сбоя?\n\nОн помогает найти причину сбоя, но это снимок памяти игры: в нём ваше имя пользователя Windows, имя компьютера, сетевые адреса и всё остальное, что было в памяти игры, и их нельзя убрать, как из логов. Отвечайте «да», только если готовы этим поделиться.

@@ -119,7 +119,30 @@ int64_t Now() {
 }
 
 // x' = a * x + b in pixels; the left third anchored left, the right third anchored right
-void Place(float x0, float x1, float y0, float y1, float width, float f, float& a, float& b, float&, float&) {
+// (Shagg 2026-11-30: the films' black bars stopped 3 pixels short of the right edge and 2 of the bottom) the game
+// draws a bar across the whole 640x480 frame to x 639 / y 479, not 640 / 480: a draw within a console pixel and a
+// half of an edge is stretched to it, so nothing shows past it
+void SnapToEdges(float x0, float x1, float y0, float y1, float width, float& a, float& b, float& c, float& d) {
+    const float height = gpu::g_screen_space_height > 0 ? gpu::g_screen_space_height : width * 0.75f;
+    const float ux = 1.5f * width / 640.0f, uy = 1.5f * height / 480.0f;
+    // x, after this draw's own a and b
+    float l = a * x0 + b, r = a * x1 + b;
+    float nl = l > 0 && l < ux ? 0 : l, nr = r < width && r > width - ux ? width : r;
+    if ((nl != l || nr != r) && r > l) {
+        float k = (nr - nl) / (r - l);
+        b = nl + k * (b - l);
+        a *= k;
+    }
+    float t = c * y0 + d, bt = c * y1 + d;
+    float nt = t > 0 && t < uy ? 0 : t, nb = bt < height && bt > height - uy ? height : bt;
+    if ((nt != t || nb != bt) && bt > t) {
+        float k = (nb - nt) / (bt - t);
+        d = nt + k * (d - t);
+        c *= k;
+    }
+}
+
+void Place(float x0, float x1, float y0, float y1, float width, float f, float& a, float& b, float& c, float& d) {
     // a band right across the top of the screen in a level: the pause menu's bar (Shagg 2026-11-06); while one is
     // drawn the gauges stay in the 4:3 block, so the pop-up boxes over them keep their corners
     if (g_in_level && x1 - x0 >= width * 0.9f && y0 <= width * 0.75f * 0.02f && y1 <= width * 0.75f * 0.3f)
@@ -141,6 +164,8 @@ void Place(float x0, float x1, float y0, float y1, float width, float f, float& 
             a = sq;
             b = width / 2 * (1 - sq);
             gpu::g_frame_sides = sq;
+        } else {
+            SnapToEdges(x0, x1, y0, y1, width, a, b, c, d);
         }
         return;
     }

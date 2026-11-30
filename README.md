@@ -73,7 +73,7 @@ to do if something goes wrong.
 
 ## Online play
 
-The launcher's **Online** page: **Host** shows your join code (like `ABCD-EFGH`); friends press **Join** and type
+The **Online play** part of the launcher's System link page: **Host** shows your join code (like `ABCD-EFGH`); friends press **Join** and type
 it in. The game asks your router to open its ports (UPnP) only for a game started this way, and closes them when
 the game ends normally (after a crash, the router closes them within 2 hours). **Test connection** says how your router passes the game's traffic. If a router won't, open UDP
 ports 1000-1003 and 1016-1019, or use a VPN such as Radmin VPN or ZeroTier. Your join code is your internet

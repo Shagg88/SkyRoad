@@ -473,3 +473,46 @@ Couldn't add to Steam: 	Impossible d'ajouter à Steam :
 Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam est-il fermé ? Il réécrit sa liste de jeux en se fermant, ce qui annulerait l'ajout.
 Slow motion	Ralenti
 Single player missions run slower (the game's own slow motion). Experimental.	Les missions solo tournent plus lentement (le ralenti du jeu). Expérimental.
+Play	Jouer
+Back	Retour
+Select	Choisir
+Page	Page
+Next page	Page suivante
+Later	Plus tard
+Online play	Jeu en ligne
+Working...	Patientez...
+Unpacking...	Décompression...
+Making the report...	Création du rapport...
+Fetching the release notes...	Récupération des notes de version...
+Getting 7-Zip's unpacker...	Récupération du décompresseur 7-Zip...
+stopped	arrêté
+Update to 	Mettre à jour vers 
+This is the newest version (	C'est la version la plus récente (
+). Update now? Your settings and saves stay as they are.	). Mettre à jour maintenant ? Vos réglages et sauvegardes restent tels quels.
+RecompLauncher keeps this game up to date.	RecompLauncher tient ce jeu à jour.
+This is a development build: it isn't updated from releases.	C'est une version de développement : elle n'est pas mise à jour depuis les versions publiées.
+Point at a setting to see what it does. Play saves your settings and starts the game.	Pointez un réglage pour voir ce qu'il fait. Jouer enregistre vos réglages et lance le jeu.
+ To install the game, drop its disc's folder or .iso on this window.	 Pour installer le jeu, déposez le dossier ou l'.iso de votre disque sur cette fenêtre.
+No mods yet: add one from a .zip, or put its folder in the mods folder.	Pas encore de mods : ajoutez-en un depuis un .zip, ou mettez son dossier dans le dossier mods.
+Save backups (*.zip)	Sauvegardes (*.zip)
+The shortcut couldn't be made.	Le raccourci n'a pas pu être créé.
+Couldn't add to Steam: its list couldn't be written.	Ajout à Steam impossible : sa liste n'a pas pu être écrite.
+Couldn't add to Steam: its list of games couldn't be replaced (is Steam still running?). 	Ajout à Steam impossible : sa liste de jeux n'a pas pu être remplacée (Steam est-il encore ouvert ?). 
+ files are in use	 fichiers sont utilisés
+; it couldn't all be put back yet (	; tout n'a pas encore pu être remis en place (
+): the launcher finishes putting it back the next time it starts	) : le launcher termine de tout remettre au prochain démarrage
+a file couldn't be put in place: 	un fichier n'a pas pu être mis en place : 
+a file in the game folder is open.	un fichier du dossier du jeu est ouvert.
+a file in the zip couldn't be unpacked: 	un fichier du zip n'a pas pu être décompressé : 
+a file is in use: 	un fichier est utilisé : 
+a save couldn't be read (another program has it open): 	une sauvegarde n'a pas pu être lue (un autre programme l'a ouverte) : 
+it isn't a zip that can be read	ce n'est pas un zip lisible
+the checksum couldn't be fetched	la somme de contrôle n'a pas pu être récupérée
+the disk is full, or the file can't be written	le disque est plein, ou le fichier ne peut pas être écrit
+the download couldn't be read	le téléchargement n'a pas pu être lu
+the download couldn't be set out: 	le téléchargement n'a pas pu être disposé : 
+the restored saves couldn't be put in place	les sauvegardes restaurées n'ont pas pu être mises en place
+the saves there now couldn't be moved aside (is a file open?)	les sauvegardes actuelles n'ont pas pu être mises de côté (un fichier est-il ouvert ?)
+the zip couldn't be finished (is the disk full?)	le zip n'a pas pu être terminé (le disque est-il plein ?)
+the zip has a file name Windows can't hold: 	le zip contient un nom de fichier que Windows ne peut pas accepter : 
+Add the newest crash file?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	Ajouter le dernier fichier de plantage ?\n\nIl aide à trouver un plantage, mais c'est un instantané de la mémoire du jeu : votre nom d'utilisateur Windows, le nom du PC, les adresses réseau et tout ce que le jeu avait en mémoire s'y trouvent, et ne peuvent pas en être retirés comme dans les journaux. Ne dites oui que si vous acceptez de partager cela.

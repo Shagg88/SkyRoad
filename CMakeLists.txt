@@ -283,3 +283,34 @@ foreach(t CrimsonSkies CrimsonSkiesUS)
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/glyphs $<TARGET_FILE_DIR:${t}>/glyphs)
     endif()
 endforeach()
+
+# the new launcher (Shagg 2026-11-29: rebuilt as Athelas and COGBox are, SDL3 + Dear ImGui, in the in-game menu's look):
+# tools/launcher; make_release.ps1 ships it as CrimsonSkiesLauncher.exe (tools/launcher/lang: its translations).
+if(WIN32)
+    # miniz (MIT) for the zips: save backups, reports, mods, the AI upscaler's download; fetched at a fixed release
+    # (its own CMakeLists is too old for this CMake: only its sources are used, SOURCE_SUBDIR keeps it out - job 410)
+    include(FetchContent)
+    FetchContent_Declare(miniz GIT_REPOSITORY https://github.com/richgel999/miniz.git GIT_TAG 3.0.2 GIT_SHALLOW TRUE
+                         SOURCE_SUBDIR not-built)
+    FetchContent_MakeAvailable(miniz)
+    file(WRITE ${CMAKE_BINARY_DIR}/miniz_export/miniz_export.h "#pragma once\n#define MINIZ_EXPORT\n")
+    add_library(skyroad_miniz STATIC ${miniz_SOURCE_DIR}/miniz.c ${miniz_SOURCE_DIR}/miniz_tdef.c ${miniz_SOURCE_DIR}/miniz_tinfl.c
+                ${miniz_SOURCE_DIR}/miniz_zip.c)
+    target_include_directories(skyroad_miniz PUBLIC ${miniz_SOURCE_DIR} ${CMAKE_BINARY_DIR}/miniz_export)
+    target_compile_definitions(skyroad_miniz PRIVATE _CRT_SECURE_NO_WARNINGS)
+    set(LN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/tools/launcher)
+    file(GLOB LN_LANGS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tools/launcher/lang/*.txt)
+    set(LN_GEN ${CMAKE_BINARY_DIR}/launcher_new/lang_data.h)
+    add_custom_command(OUTPUT ${LN_GEN}
+        COMMAND ${CMAKE_COMMAND} -DDIR=${CMAKE_CURRENT_SOURCE_DIR}/tools/launcher/lang -DOUT=${LN_GEN} -P ${LN_DIR}/embed_lang.cmake
+        DEPENDS ${LN_LANGS} ${LN_DIR}/embed_lang.cmake)
+    add_executable(SkyRoadLauncher WIN32 ${LN_DIR}/main.cpp ${LN_DIR}/util.cpp ${LN_DIR}/features.cpp ${SDK}/runtime/app/menu_look.cpp ${LN_GEN}
+        ${imgui_SOURCE_DIR}/imgui.cpp ${imgui_SOURCE_DIR}/imgui_draw.cpp ${imgui_SOURCE_DIR}/imgui_tables.cpp
+        ${imgui_SOURCE_DIR}/imgui_widgets.cpp ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp
+        ${imgui_SOURCE_DIR}/backends/imgui_impl_dx11.cpp)
+    target_include_directories(SkyRoadLauncher PRIVATE ${SDK}/runtime ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends
+        ${CMAKE_BINARY_DIR}/launcher_new)
+    target_compile_definitions(SkyRoadLauncher PRIVATE _CRT_SECURE_NO_WARNINGS NOMINMAX WIN32_LEAN_AND_MEAN)
+    # drawn with Direct3D 11: the SDK builds SDL without its renderer (for the game)
+    target_link_libraries(SkyRoadLauncher PRIVATE SDL3::SDL3-static skyroad_miniz d3d11 dxgi d3dcompiler winhttp bcrypt ws2_32 ole32 shell32)
+endif()

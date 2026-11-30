@@ -801,7 +801,9 @@ private:
     ComPtr<ID3D12DescriptorHeap> rtv_heap_;
     ComPtr<ID3D12DescriptorHeap> dsv_heap_;
     ComPtr<ID3D12DescriptorHeap> ui_heap_;
-    static constexpr int kUiDescriptors = 16;   // the menu's textures (Dear ImGui 1.93)
+    // the menu's textures (Dear ImGui 1.93): the font, the game's 6 pictures and 36 button pictures (2026-11-29: 16 ran
+    // out, and the rest all drew slot 0, the font's)
+    static constexpr int kUiDescriptors = 128;
     bool ui_used_[kUiDescriptors] = {};
     uint32_t srv_inc_ = 0;
     uint32_t smp_inc_ = 0;
@@ -1028,7 +1030,7 @@ bool D3D12Backend::Init(uint32_t width, uint32_t height) {
             UINT inc = self->dev_->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
             int slot = -1;
             for (int i = 0; i < kUiDescriptors; i++) if (!self->ui_used_[i]) { slot = i; break; }
-            if (slot < 0) slot = 0;  // (never expected: a handful of textures at most)
+            if (slot < 0) { slot = 0; LOGW("d3d12: the menu has more textures than its %d descriptors", kUiDescriptors); }
             self->ui_used_[slot] = true;
             *cpu = info->SrvDescriptorHeap->GetCPUDescriptorHandleForHeapStart();
             *gpu = info->SrvDescriptorHeap->GetGPUDescriptorHandleForHeapStart();
@@ -3159,20 +3161,22 @@ ID3D12Resource* D3D12Backend::BindGuestTexture(const State& s, int stage, const 
     // a game may rewrite a texture between draws of one frame (Crimson Skies' menu labels, one surface)
     const uint64_t epoch = DirtyEpoch(d.data);
     // patch 0015: a texture rewritten within a frame before is checked on every draw, lock or not
-    const bool volatile_tex = tx.rewritten && same && total <= (256u << 10);
+    // (Shagg 2026-11-29: the old text showed for ~15 s, "The Morning After" in every line, the copyright twice) a small
+    // linear texture (the game's text strips) is checked on every draw from the start, not only once seen rewritten
+    const bool volatile_tex = (tx.rewritten || d.linear) && same && total <= (256u << 10);
     if (tx.frame != presents_ + 1 || !same || tx.palette != palette.hash || tx.epoch != epoch || volatile_tex) {
         const bool again = tx.frame == presents_ + 1 && same && (tx.epoch != epoch || volatile_tex);
         if (again) LOG_FIRST(8, "d3d12: texture %08X locked again within a frame, checked again", d.data);
         tx.epoch = epoch;
         tx.frame = presents_ + 1;
         tx.palette = palette.hash;
-        const uint8_t* p = static_cast<const uint8_t*>(kernel::HostPtr(d.data));
+        const uint8_t* p = SnapOr(d.data, static_cast<const uint8_t*>(kernel::HostPtr(d.data)));  // the draw's own copy (render thread)
         auto perf_t = DrawClock::now();
         // an alpha-only picture (A8, swizzled or linear) up to 1 MB is hashed whole: it is a font cache the game
         // draws letters into with the CPU, a few bytes at a time, which the sampled signature missed (The Third Age's
         // menus: every word on a 512 x 512 LIN_A8 page, written after its first upload, so no text showed)
         bool font_cache = (d.format == 0x19 || d.format == 0x1F) && total <= (1u << 20);
-        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ palette.hash ^
+        uint64_t sig = (font_cache || tx.rewritten || (d.linear && total <= (256u << 10)) ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ palette.hash ^
                        (d.width <= 32 && d.height <= 32 ? uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull : 0);  // other button pictures (all 32 x 32 or smaller): uploaded again, nothing larger
         g_perf.sig += PerfMs(perf_t);
         static const bool diag_same = std::getenv("XBE_DIAG") != nullptr;

@@ -402,6 +402,17 @@ void KeyList() {
     ImGui::TextDisabled("%s", Tr("The keys can be changed in the launcher."));
 }
 
+// left / right in the menu (Shagg 2026-11-29 "Can't go to back to the game or quit the game in the in game menu"):
+// from a setting straight to Back to the game / Quit the game, and back to the setting the cursor was on, as the
+// launcher's; ImGui's own left / right only inside an open list or a slider being moved
+std::atomic<int> g_side{0};
+ImGuiWindow* g_rows_win = nullptr;
+ImGuiID g_row_last = 0, g_back_id = 0, g_quit_id = 0, g_btn_last = 0;
+// up / down between Back to the game and Quit the game (Shagg 2026-11-29: Quit could not be reached)
+std::atomic<int> g_vert{0};
+// the last input used: a controller (its buttons in the hints) or the keyboard / mouse (the keys)
+std::atomic<bool> g_pad_used{true};
+
 // the controllers while the menu is open, into ImGui's gamepad keys (the game reads none of it)
 void FeedPads() {
     static input::Pad last{};
@@ -440,10 +451,33 @@ void FeedPads() {
     {
         std::lock_guard lock(UiLock());
         ImGuiIO& io = ImGui::GetIO();
-        io.AddKeyEvent(ImGuiKey_GamepadDpadUp, p.buttons & 0x01);
-        io.AddKeyEvent(ImGuiKey_GamepadDpadDown, p.buttons & 0x02);
-        io.AddKeyEvent(ImGuiKey_GamepadDpadLeft, p.buttons & 0x04);
-        io.AddKeyEvent(ImGuiKey_GamepadDpadRight, p.buttons & 0x08);
+        const bool imgui_lr = ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId) || ImGui::GetCurrentContext()->ActiveId != 0;
+        {
+            const ImGuiID nav = ImGui::GetCurrentContext()->NavId;
+            const bool on_btn = !imgui_lr && nav && (nav == g_back_id || nav == g_quit_id);
+            const bool up = (p.buttons & 0x01) || p.ly > 16000, dn = (p.buttons & 0x02) || p.ly < -16000;
+            static bool up_was = false, dn_was = false;
+            if (on_btn && up && !up_was) g_vert = -1;
+            if (on_btn && dn && !dn_was) g_vert = 1;
+            up_was = up;
+            dn_was = dn;
+            io.AddKeyEvent(ImGuiKey_GamepadDpadUp, !on_btn && (p.buttons & 0x01));
+            io.AddKeyEvent(ImGuiKey_GamepadDpadDown, !on_btn && (p.buttons & 0x02));
+            if (on_btn) p.ly = 0;
+        }
+        if (raw.buttons != last.buttons || std::abs(p.lx) > 12000 || std::abs(p.ly) > 12000 || std::abs(raw.lx) > 12000 ||
+            std::abs(raw.ly) > 12000)
+            g_pad_used = true;
+        for (int i = 0; i < 8; i++)
+            if (p.analog[i] > 30) g_pad_used = true;   // (review) not one held since the menu opened
+        const bool l = (p.buttons & 0x04) || p.lx < -16000, r = (p.buttons & 0x08) || p.lx > 16000;
+        io.AddKeyEvent(ImGuiKey_GamepadDpadLeft, imgui_lr && (p.buttons & 0x04));
+        io.AddKeyEvent(ImGuiKey_GamepadDpadRight, imgui_lr && (p.buttons & 0x08));
+        static bool l_was = false, r_was = false;
+        if (!imgui_lr && l && !l_was) g_side = -1;
+        if (!imgui_lr && r && !r_was) g_side = 1;
+        l_was = l;
+        r_was = r;
         io.AddKeyEvent(ImGuiKey_GamepadFaceDown, p.analog[0] > 30);
         io.AddKeyEvent(ImGuiKey_GamepadFaceRight, b_now);
         io.AddKeyEvent(ImGuiKey_GamepadFaceLeft, p.analog[2] > 30);
@@ -454,7 +488,10 @@ void FeedPads() {
             io.AddKeyAnalogEvent(neg, f < 0, f < 0 ? -f : 0.0f);
             io.AddKeyAnalogEvent(pos, f > 0, f > 0 ? f : 0.0f);
         };
-        stick(ImGuiKey_GamepadLStickLeft, ImGuiKey_GamepadLStickRight, p.lx);
+        {
+            const bool imgui_lr = ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId) || ImGui::GetCurrentContext()->ActiveId != 0;
+            stick(ImGuiKey_GamepadLStickLeft, ImGuiKey_GamepadLStickRight, imgui_lr ? p.lx : 0);   // else the menu's own (g_side)
+        }
         stick(ImGuiKey_GamepadLStickDown, ImGuiKey_GamepadLStickUp, p.ly);
         // B with nothing open in the menu, Start, or Back + Start again: back to the game
         // (B not while a list is open or a slider is being moved: there it only ends that)
@@ -584,6 +621,15 @@ void OverlayPad(int port, input::Pad& p) {
 bool OverlayMessage(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp, intptr_t* result) {
     bool repeat = lp & (intptr_t(1) << 30);
     // a press the keyboard player's pad may not be read during (a tap shorter than a frame)
+    switch (msg) {
+        case WM_KEYDOWN: case WM_SYSKEYDOWN: case WM_LBUTTONDOWN: case WM_RBUTTONDOWN: case WM_MOUSEWHEEL: g_pad_used = false; break;
+        case WM_MOUSEMOVE: {
+            static intptr_t last_lp = -1;
+            if (last_lp != -1 && lp != last_lp) g_pad_used = false;
+            last_lp = lp;
+            break;
+        }
+    }
     switch (msg) {
         case WM_KEYDOWN: keys::Latch(uint32_t(wp)); break;
         case WM_SYSKEYDOWN:
@@ -753,6 +799,7 @@ void DrawOverlay(double) {
     for (int port = 0; port < 4; port++)
         if (input::Raw(port).connected) pad = true;
     static const bool scripted = std::getenv("XBE_PAD_SCRIPT") != nullptr;  // a test run's controller script (xapi.cpp)
+    pad = pad && g_pad_used;
     if (scripted) pad = true;
     look::SetPadStyle(input::PromptStyle());  // the buttons shown: as the game's (PlayStation, Nintendo, Xbox)
     const look::Look L = look::MakeLook(vp->Size, g_look, pad);
@@ -766,6 +813,30 @@ void DrawOverlay(double) {
                  ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
                      ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoScrollWithMouse);
     if (!shown && pad) ImGui::SetNavCursorVisible(true);   // A works at once, not only after a move (review)
+    if (const int side = g_side.exchange(0)) {
+        ImGuiContext& G = *GImGui;
+        const bool on_btn = G.NavId && (G.NavId == g_back_id || G.NavId == g_quit_id);
+        if (side > 0 && !on_btn && g_back_id) {
+            if (G.NavId) { g_row_last = G.NavId; }
+            ImGui::SetFocusID(g_btn_last ? g_btn_last : g_back_id, ImGui::GetCurrentWindow());
+            G.NavCursorVisible = true;
+        } else if (side < 0 && on_btn && g_rows_win && g_row_last) {
+            g_btn_last = G.NavId;
+            ImGui::SetFocusID(g_row_last, g_rows_win);
+            G.NavCursorVisible = true;
+        }
+    }
+    if (const int v = g_vert.exchange(0)) {
+        ImGuiContext& G = *GImGui;
+        if (v > 0 && G.NavId == g_back_id && g_quit_id) ImGui::SetFocusID(g_quit_id, ImGui::GetCurrentWindow());
+        if (v < 0 && G.NavId == g_quit_id && g_back_id) ImGui::SetFocusID(g_back_id, ImGui::GetCurrentWindow());
+        // (review) up from Back to the game: back to the setting the cursor was on
+        else if (v < 0 && G.NavId == g_back_id && g_rows_win && g_row_last) {
+            g_btn_last = g_back_id;
+            ImGui::SetFocusID(g_row_last, g_rows_win);
+        }
+        G.NavCursorVisible = true;
+    }
     shown = true;
     ImDrawList* dl = ImGui::GetWindowDrawList();
     look::Backdrop(dl, L);
@@ -833,6 +904,7 @@ void DrawOverlay(double) {
     static std::string about_key;
     ImGui::SetCursorScreenPos(ImVec2(la.x + 18 * u, la.y + 18 * u));
     ImGui::BeginChild("##rows", ImVec2(lb2.x - la.x - 36 * u, lb2.y - la.y - 36 * u), ImGuiChildFlags_NavFlattened);
+    g_rows_win = ImGui::GetCurrentWindow();
     {
         ImDrawList* cl = ImGui::GetWindowDrawList();
         const float rw = ImGui::GetContentRegionAvail().x, row_h = 96 * u;
@@ -1002,8 +1074,14 @@ void DrawOverlay(double) {
     // the buttons
     ImGui::SetCursorScreenPos(ImVec2(ra.x, rb2.y - 2 * btn_h - btn_gap));
     if (look::Button(L, Tr("Back to the game"), ImVec2(right_w, btn_h), true)) Close();
+    g_back_id = ImGui::GetItemID();
     ImGui::SetCursorScreenPos(ImVec2(ra.x, rb2.y - btn_h));
     if (look::Button(L, Tr("Quit the game"), ImVec2(right_w, btn_h), false)) ImGui::OpenPopup("##quit");
+    g_quit_id = ImGui::GetItemID();
+    // the setting the cursor was last on (for left from the buttons)
+    if (GImGui->NavId && GImGui->NavId != g_back_id && GImGui->NavId != g_quit_id && GImGui->NavWindow &&
+        (GImGui->NavWindow == g_rows_win || GImGui->NavWindow->ParentWindow == ImGui::GetCurrentWindow() || GImGui->NavWindow == ImGui::GetCurrentWindow()))
+        g_row_last = GImGui->NavId;
 
     // the hints along the bottom
     if (pad)

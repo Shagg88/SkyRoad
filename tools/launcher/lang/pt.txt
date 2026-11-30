@@ -473,3 +473,46 @@ Couldn't add to Steam: 	Não foi possível adicionar à Steam:
 Is Steam closed? It rewrites its list of games as it closes, which would undo this.	A Steam está fechada? Ela reescreve sua lista de jogos ao fechar, o que desfaria isto.
 Slow motion	Câmera lenta
 Single player missions run slower (the game's own slow motion). Experimental.	As missões de um jogador ficam mais lentas (a câmera lenta do próprio jogo). Experimental.
+Play	Jogar
+Back	Voltar
+Select	Escolher
+Page	Página
+Next page	Próxima página
+Later	Depois
+Online play	Jogo online
+Working...	Aguarde...
+Unpacking...	Descompactando...
+Making the report...	Criando o relatório...
+Fetching the release notes...	Buscando as notas da versão...
+Getting 7-Zip's unpacker...	Baixando o descompactador do 7-Zip...
+stopped	interrompido
+Update to 	Atualizar para 
+This is the newest version (	Esta é a versão mais recente (
+). Update now? Your settings and saves stay as they are.	). Atualizar agora? Suas configurações e saves continuam como estão.
+RecompLauncher keeps this game up to date.	O RecompLauncher mantém este jogo atualizado.
+This is a development build: it isn't updated from releases.	Esta é uma versão de desenvolvimento: não é atualizada pelos lançamentos.
+Point at a setting to see what it does. Play saves your settings and starts the game.	Aponte para uma configuração para ver o que ela faz. Jogar salva suas configurações e inicia o jogo.
+ To install the game, drop its disc's folder or .iso on this window.	 Para instalar o jogo, solte a pasta ou a .iso do seu disco nesta janela.
+No mods yet: add one from a .zip, or put its folder in the mods folder.	Nenhum mod ainda: adicione um de um .zip, ou coloque a pasta dele na pasta mods.
+Save backups (*.zip)	Backups de saves (*.zip)
+The shortcut couldn't be made.	Não foi possível criar o atalho.
+Couldn't add to Steam: its list couldn't be written.	Não foi possível adicionar à Steam: a lista dela não pôde ser gravada.
+Couldn't add to Steam: its list of games couldn't be replaced (is Steam still running?). 	Não foi possível adicionar à Steam: a lista de jogos não pôde ser substituída (a Steam ainda está aberta?). 
+ files are in use	 arquivos estão em uso
+; it couldn't all be put back yet (	; ainda não foi possível desfazer tudo (
+): the launcher finishes putting it back the next time it starts	): o launcher termina de desfazer na próxima vez que abrir
+a file couldn't be put in place: 	não foi possível colocar um arquivo no lugar: 
+a file in the game folder is open.	há um arquivo aberto na pasta do jogo.
+a file in the zip couldn't be unpacked: 	não foi possível descompactar um arquivo do zip: 
+a file is in use: 	um arquivo está em uso: 
+a save couldn't be read (another program has it open): 	não foi possível ler um save (outro programa está com ele aberto): 
+it isn't a zip that can be read	não é um zip que possa ser lido
+the checksum couldn't be fetched	não foi possível buscar a soma de verificação
+the disk is full, or the file can't be written	o disco está cheio, ou o arquivo não pode ser gravado
+the download couldn't be read	não foi possível ler o download
+the download couldn't be set out: 	não foi possível organizar o download: 
+the restored saves couldn't be put in place	não foi possível colocar os saves restaurados no lugar
+the saves there now couldn't be moved aside (is a file open?)	não foi possível mover os saves atuais para o lado (há um arquivo aberto?)
+the zip couldn't be finished (is the disk full?)	não foi possível terminar o zip (o disco está cheio?)
+the zip has a file name Windows can't hold: 	o zip tem um nome de arquivo que o Windows não aceita: 
+Add the newest crash file?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	Adicionar o arquivo de travamento mais recente?\n\nEle ajuda a achar um travamento, mas é um retrato da memória do jogo: seu nome de usuário do Windows, o nome do PC, endereços de rede e tudo o mais que o jogo tinha na memória estão nele, e não podem ser retirados como nos logs. Só diga sim se não se importar em compartilhar isso.

@@ -187,6 +187,24 @@ void ApplyNow() {
         SetWindowLongPtrW(g_hwnd, GWL_STYLE, WS_POPUP | visible);
         SetWindowPos(g_hwnd, HWND_NOTOPMOST, m.left, m.top, m.right - m.left, m.bottom - m.top, SWP_FRAMECHANGED);
     }
+    // Windows 11 draws its own thin grey border and rounds the corners of every window, ours too (Shagg 2026-11-29:
+    // a grey outline at the screen's edges): none for the borderless / full screen window
+    if (HMODULE dwm = LoadLibraryW(L"dwmapi.dll")) {
+        using SetAttr = HRESULT(WINAPI*)(HWND, DWORD, LPCVOID, DWORD);
+        if (auto set = reinterpret_cast<SetAttr>(reinterpret_cast<void*>(GetProcAddress(dwm, "DwmSetWindowAttribute")))) {
+            const bool frameless = shown != DisplayMode::Windowed;
+            DWORD colour = frameless ? 0xFFFFFFFEu : 0xFFFFFFFFu;   // DWMWA_COLOR_NONE / DWMWA_COLOR_DEFAULT
+            DWORD corner = frameless ? 1u : 0u;                       // DWMWCP_DONOTROUND / DWMWCP_DEFAULT
+            set(g_hwnd, 34 /*DWMWA_BORDER_COLOR*/, &colour, sizeof(colour));
+            set(g_hwnd, 33 /*DWMWA_WINDOW_CORNER_PREFERENCE*/, &corner, sizeof(corner));
+        }
+    }
+    {
+        DEVMODEW cur{};
+        cur.dmSize = sizeof(cur);
+        if (EnumDisplaySettingsW(mi.szDevice, ENUM_CURRENT_SETTINGS, &cur))
+            LOGR("display: the screen at %lux%lu, %lu Hz", cur.dmPelsWidth, cur.dmPelsHeight, cur.dmDisplayFrequency);
+    }
 }
 
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {

@@ -10,6 +10,17 @@
 
 namespace gpu {
 
+// (Shagg 2026-11-30: the same words in every line of Crimson Skies' menu boxes) on the render thread a draw's small
+// linear textures (text the game writes into one strip line after line, without waiting) as they were when the game
+// asked for the draw: up to 4 addresses and their bytes, set around each draw; null when none
+inline thread_local uint32_t t_tex_snap_data[4] = {};
+inline thread_local const uint8_t* t_tex_snap[4] = {};
+inline const uint8_t* SnapOr(uint32_t data, const uint8_t* guest) {
+    for (int i = 0; i < 4; i++)
+        if (t_tex_snap[i] && t_tex_snap_data[i] == data) return t_tex_snap[i];
+    return guest;
+}
+
 // D3DCLEAR flags as the XDK defines them
 enum : uint32_t {
     kClearTarget = 0xF0,  // ARGB channels

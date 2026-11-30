@@ -35,6 +35,9 @@ void Init(const std::string& dir, const std::string& prefix, bool append) {
     fs::create_directories(dir, ec);
     if (!kVerbose) {
         g_path = (fs::path(dir) / (prefix + ".log")).string();
+        // (Shagg 2026-11-30: a Vulkan run's log lost to the Direct3D 12 run after it) the run before is kept as
+        // <prefix>-previous.log
+        if (!append && fs::exists(g_path, ec)) fs::rename(g_path, fs::path(dir) / (prefix + "-previous.log"), ec);
         g_file = std::fopen(g_path.c_str(), append ? "a" : "w");
         return;
     }

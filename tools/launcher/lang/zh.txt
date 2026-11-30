@@ -478,3 +478,46 @@ Couldn't add to Steam: 	无法添加到 Steam：
 Is Steam closed? It rewrites its list of games as it closes, which would undo this.	Steam 已关闭了吗？它在关闭时会重写游戏列表，这会撤销本次添加。
 Slow motion	慢动作
 Single player missions run slower (the game's own slow motion). Experimental.	单人游戏任务运行得更慢（游戏自带的慢动作）。实验性。
+Play	开始游戏
+Back	返回
+Select	选择
+Page	翻页
+Next page	下一页
+Later	稍后
+Online play	联机游戏
+Working...	请稍候...
+Unpacking...	正在解压...
+Making the report...	正在生成报告...
+Fetching the release notes...	正在获取更新说明...
+Getting 7-Zip's unpacker...	正在获取 7-Zip 解压工具...
+stopped	已停止
+Update to 	更新到 
+This is the newest version (	这已是最新版本 (
+). Update now? Your settings and saves stay as they are.	）。现在更新吗？你的设置和存档会保持不变。
+RecompLauncher keeps this game up to date.	此游戏由 RecompLauncher 保持最新。
+This is a development build: it isn't updated from releases.	这是开发版本：不会从发布版更新。
+Point at a setting to see what it does. Play saves your settings and starts the game.	将指针指向某项设置即可查看其作用。“开始游戏”会保存设置并启动游戏。
+ To install the game, drop its disc's folder or .iso on this window.	 要安装游戏，请将光盘的文件夹或 .iso 拖到此窗口。
+No mods yet: add one from a .zip, or put its folder in the mods folder.	还没有模组：从 .zip 添加一个，或把它的文件夹放进 mods 文件夹。
+Save backups (*.zip)	存档备份 (*.zip)
+The shortcut couldn't be made.	无法创建快捷方式。
+Couldn't add to Steam: its list couldn't be written.	无法添加到 Steam：无法写入其列表。
+Couldn't add to Steam: its list of games couldn't be replaced (is Steam still running?). 	无法添加到 Steam：无法替换游戏列表（Steam 是否仍在运行？）。 
+ files are in use	 个文件正在使用中
+; it couldn't all be put back yet (	；尚未能全部还原 (
+): the launcher finishes putting it back the next time it starts	)：启动器会在下次启动时完成还原
+a file couldn't be put in place: 	无法将文件放到位: 
+a file in the game folder is open.	游戏文件夹中有文件处于打开状态。
+a file in the zip couldn't be unpacked: 	无法解压 zip 中的文件: 
+a file is in use: 	文件正在使用中: 
+a save couldn't be read (another program has it open): 	无法读取存档（另一个程序正打开它）: 
+it isn't a zip that can be read	这不是可读取的 zip
+the checksum couldn't be fetched	无法获取校验值
+the disk is full, or the file can't be written	磁盘已满，或无法写入文件
+the download couldn't be read	无法读取下载内容
+the download couldn't be set out: 	无法放置下载内容: 
+the restored saves couldn't be put in place	无法将恢复的存档放到位
+the saves there now couldn't be moved aside (is a file open?)	无法移开当前存档（是否有文件处于打开状态？）
+the zip couldn't be finished (is the disk full?)	无法完成 zip（磁盘是否已满？）
+the zip has a file name Windows can't hold: 	zip 中有 Windows 无法使用的文件名: 
+Add the newest crash file?\n\nIt helps find a crash, but it is a snapshot of the game's memory: your Windows user name, PC name, network addresses and anything else the game had in memory are in it, and can't be taken out the way they are from the logs. Only say yes if you're happy to share that.	要添加最新的崩溃文件吗？\n\n它有助于找出崩溃原因，但它是游戏内存的快照：其中包含你的 Windows 用户名、电脑名称、网络地址以及游戏内存中的其他一切，且无法像日志那样删除。只有在你愿意分享时才选择“是”。

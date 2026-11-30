@@ -33,6 +33,7 @@
 namespace app { int ExitingWith(); }
 #include "core/state_gen.h"
 #include "gpu/backend.h"
+#include "gpu/texture.h"
 #include "gpu/vertex.h"
 #include "kernel/kernel.h"
 #include "kernel/memory.h"
@@ -59,7 +60,14 @@ struct Cmd {
     uint32_t data = 0, size = 0;  // bytes in Batch::bytes
     int32_t vs = -1, ps = -1;     // index in Batch::vs / ps: the shader changed
     Surface s1, s2;
+    uint32_t snap[4] = {};      // a draw's small linear textures, copied: offset in Batch::bytes + 1 (0 none)
+    uint32_t snap_data[4] = {};  // their guest addresses
+    uint32_t snap_size[4] = {};  // and sizes
 };
+
+// (Shagg 2026-11-30, diagnostics for the render thread's text-strip copies) copies made, their bytes, and how many
+// were rewritten by the game before their draw ran (each one a line that would have shown the wrong words)
+std::atomic<uint64_t> g_snaps{0}, g_snap_bytes{0}, g_snap_rewritten{0};
 
 struct Batch {
     uint64_t id = 0;
@@ -169,6 +177,22 @@ public:
         if (indices) {
             c.d = 1;
             c.data = Put(indices, size_t(count) * 2);
+        }
+        // small linear textures copied now: the game may write the next line of text into the same strip before
+        // this draw runs (Crimson Skies' menu boxes showed one line's words in every line)
+        for (int i = 0; i < 4; i++) {
+            if (!s.textures[i]) continue;
+            TextureDesc d;
+            if (!Describe(s.textures[i], d) || !d.linear || d.cube) continue;
+            uint32_t total = TotalSize(d);
+            if (!total || total > (256u << 10)) continue;
+            const void* p = kernel::HostPtr(d.data);
+            if (!p) continue;
+            c.snap[i] = Put(p, total) + 1;
+            c.snap_data[i] = d.data;
+            c.snap_size[i] = total;
+            g_snaps++;
+            g_snap_bytes += total;
         }
         cur_->cmds.push_back(c);
         for (uint32_t tex : s.textures) Use(tex);
@@ -590,13 +614,39 @@ private:
                 break;
             case Op::Draw:
                 g_draw_same_state = !changed_;
+                // (Shagg 2026-11-30: Direct3D 12 still showed one line's words in every line) a draw with a text strip
+                // copy never takes the backend's repeat path, which draws it with the textures the draw before bound
+                // and merges it into that draw: the next line of text is the same state with new words in the strip
+                if (c.snap[0] | c.snap[1] | c.snap[2] | c.snap[3]) g_draw_same_state = false;
+                for (int i = 0; i < 4; i++) {
+                    t_tex_snap[i] = c.snap[i] ? b.bytes.data() + (c.snap[i] - 1) : nullptr;
+                    t_tex_snap_data[i] = c.snap_data[i];
+                    if (t_tex_snap[i] && diag::Perf()) {   // (review) the check reads guest memory: a diagnostic only
+                        const void* now = kernel::HostPtr(c.snap_data[i]);
+                        if (now && std::memcmp(now, t_tex_snap[i], c.snap_size[i])) {
+                            g_snap_rewritten++;
+                            LOG_FIRST(300, "render thread: texture %08X (%u bytes) rewritten by the game before its draw ran: the copy made when it was asked is drawn",
+                                      c.snap_data[i], c.snap_size[i]);
+                        }
+                    }
+                }
                 inner_->Draw(state_, c.a, c.b, c.c, c.d ? data : nullptr);
+                for (int i = 0; i < 4; i++) t_tex_snap[i] = nullptr;
                 g_draw_same_state = false;
                 changed_ = false;
                 break;
             case Op::Clear: inner_->Clear(state_, c.a, c.size ? data : nullptr, c.b, c.c, c.f, c.d); break;
             case Op::Copy: inner_->Copy(c.s1, c.s2, c.a, c.b, c.c); break;
-            case Op::Present: inner_->Present(c.s1); break;
+            case Op::Present:
+                inner_->Present(c.s1);
+                // (the copies' running count every 600 frames, a diagnostic for job 441, only with XBE_PERF)
+                if (diag::Perf()) {
+                    static uint64_t presents = 0;
+                    if (++presents % 600 == 0)
+                        LOGR("render thread: text-strip copies so far %llu (%.1f MB), rewritten before their draw ran %llu",
+                             (unsigned long long)g_snaps.load(), g_snap_bytes.load() / 1048576.0, (unsigned long long)g_snap_rewritten.load());
+                }
+                break;
             case Op::Sync: inner_->Sync(c.a, c.b); break;
             case Op::RecordLate: inner_->RecordLate(c.a); break;
             case Op::Flush: inner_->Flush(); break;

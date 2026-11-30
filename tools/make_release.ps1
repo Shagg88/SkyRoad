@@ -1,7 +1,7 @@
 # Called by release.bat: puts together the release folder and its .7z (Shagg 2026-11-12; only .7z, 2026-11-15). Never deletes: an earlier
 # package goes to _old-files\release-<time>. Stops if anything private, any game file or a debug file would ship.
-# The launcher is compiled here from tools\launcher\Launcher.cs (Windows' own .NET compiler), so a fresh copy of the
-# project needs nothing more than build.bat first. -Version 1.0.0 writes version.txt for the launcher's updater.
+# The launcher is built by build.bat with the games (tools\launcher). -Version 1.0.0 writes version.txt for the
+# launcher's updater.
 param([string]$Version = '')
 $ErrorActionPreference = 'Stop'
 $Proj = Split-Path $PSScriptRoot -Parent
@@ -18,19 +18,17 @@ if (-not $SevenZipExe) { $c = Get-Command 7z.exe -ErrorAction SilentlyContinue; 
 if (-not $SevenZipExe) { Fail '7-Zip is needed to make the release (.7z): https://www.7-zip.org' }
 if ($Version -and $Version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)*$') { Fail "the version should look like 1.0.0, not $Version" }
 
-# the launcher, from its source
-$csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-if (-not (Test-Path $csc)) { Fail "Windows' .NET compiler isn't there ($csc)" }
+# the launcher: built with the games by build.bat (tools\launcher: SDL3 + Dear ImGui in the in-game menu's look,
+# Shagg 2026-11-29), shipped under the name players, shortcuts and RecompLauncher know
+$Built = "$Out\SkyRoadLauncher.exe"
+if (-not (Test-Path $Built)) { Fail "the launcher wasn't built ($Built): run build.bat first" }
 $Launcher = "$Out\CrimsonSkiesLauncher.exe"
 if (Test-Path $Launcher) {
     $old = "$Proj\_old-files\launcher-$(Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')"
     New-Item -ItemType Directory -Force $old | Out-Null
     Move-Item $Launcher $old
 }
-# the launcher's translations (tools\launcher\lang\*.txt) built into it
-$langRes = @(Get-ChildItem "$Proj\tools\launcher\lang\*.txt" -ErrorAction SilentlyContinue | ForEach-Object { "/resource:$($_.FullName),lang.$($_.Name)" })
-& $csc /nologo /target:winexe "/out:$Launcher" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll @langRes "$Proj\tools\launcher\Launcher.cs"
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Launcher)) { Fail 'the launcher did not compile' }
+Copy-Item $Built $Launcher
 
 # the US disc's exe is built only when the US disc is there (CMakeLists.txt): shipped when it is
 foreach ($f in "$Out\CrimsonSkies.exe", "$Launcher", "$Out\realesrgan\live_list.txt", "$Proj\recomplauncher.json",
@@ -66,8 +64,10 @@ Copy-Item "$Proj\RELEASE_NOTES.md" "$Dir\RELEASE-NOTES.txt"
 Copy-Item "$Proj\LICENSE", "$Proj\THIRD_PARTY.txt" $Dir
 # RecompLauncher's description of this release, beside the launcher it starts (recomplauncher.json)
 Copy-Item "$Proj\recomplauncher.json" $Dir
-if (Test-Path "$Out\glyphs") { Copy-Item "$Out\glyphs" "$Dir\glyphs" -Recurse }  # the controllers' button pictures (Kenney, CC0)
-if (Test-Path "$Out\fonts") { New-Item -ItemType Directory -Force "$Dir\fonts" | Out-Null; Copy-Item "$Out\fonts\*.ttf" "$Dir\fonts" }  # the menu's (SIL OFL)
+# the launcher draws with these too (review 2026-11-29): a release without them stops here
+if (-not (Test-Path "$Out\glyphs") -or -not (Get-ChildItem "$Out\fonts\*.ttf" -ErrorAction SilentlyContinue)) { Fail 'the button pictures (glyphs) or the fonts are missing from the build' }
+Copy-Item "$Out\glyphs" "$Dir\glyphs" -Recurse   # the controllers' button pictures (Kenney, CC0)
+New-Item -ItemType Directory -Force "$Dir\fonts" | Out-Null; Copy-Item "$Out\fonts\*.ttf" "$Dir\fonts"   # the menu's and launcher's (SIL OFL)
 Copy-Item "$Proj\licenses\*" "$Dir\licenses"
 $put = "Put your own copy of Crimson Skies: High Road to Revenge here: the files from the disc, or the disc image (.iso).`r`n"
 Set-Content "$Dir\game-jp\PUT_THE_JAPANESE_DISC_HERE.txt" -Encoding ascii -Value $put

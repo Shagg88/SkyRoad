@@ -1949,16 +1949,18 @@ VkImageView VkBackend::GuestTexture(const State& s, int stage, const TextureDesc
     // after every lock, since a game may rewrite a texture between draws of one frame (Crimson Skies' menu labels)
     const uint64_t epoch = DirtyEpoch(d.data);
     // patch 0015: a texture rewritten within a frame before is checked on every draw, lock or not
-    const bool volatile_tex = tx.rewritten && same && TotalSize(d) <= (256u << 10);
+    // (Shagg 2026-11-29: the old text showed for ~15 s, "The Morning After" in every line, the copyright twice) a small
+    // linear texture (the game's text strips) is checked on every draw from the start, not only once seen rewritten
+    const bool volatile_tex = (tx.rewritten || d.linear) && same && TotalSize(d) <= (256u << 10);
     if (tx.frame != presents_ + 1 || !same || tx.palette != pal_hash || tx.epoch != epoch || volatile_tex) {
         const bool again = tx.frame == presents_ + 1 && same && (tx.epoch != epoch || volatile_tex);
         tx.epoch = epoch;
         tx.frame = presents_ + 1;
         tx.palette = pal_hash;
         uint32_t total = TotalSize(d);
-        const uint8_t* p = static_cast<const uint8_t*>(kernel::HostPtr(d.data));
+        const uint8_t* p = SnapOr(d.data, static_cast<const uint8_t*>(kernel::HostPtr(d.data)));  // the draw's own copy (render thread)
         bool font_cache = (d.format == 0x19 || d.format == 0x1F) && total <= (1u << 20);
-        uint64_t sig = (font_cache || tx.rewritten ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ pal_hash ^
+        uint64_t sig = (font_cache || tx.rewritten || (d.linear && total <= (256u << 10)) ? Hash(p, total, total) : MemSig(d.data, total)) ^ DirtyEpoch(d.data) ^ pal_hash ^
                        (d.width <= 32 && d.height <= 32 ? uint64_t(input::PromptEpoch()) * 0x9E3779B97F4A7C15ull : 0);  // other button pictures (all 32 x 32 or smaller): uploaded again, nothing larger
         if (sig != tx.sig || !same) {
             tx.sig = UploadTexture(tx, p, pal_va ? colours : nullptr) ? sig : 0;  // a failed one is tried again
@@ -2952,10 +2954,10 @@ bool VkBackend::InitUi() {
         LOGR("vulkan: the in-game menu needs dynamic rendering; it is not shown on this card yet");
         return true;
     }
-    VkDescriptorPoolSize size{VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 16};
+    VkDescriptorPoolSize size{VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 128};
     VkDescriptorPoolCreateInfo pi{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
     pi.flags = VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT;
-    pi.maxSets = 16;
+    pi.maxSets = 128;
     pi.poolSizeCount = 1;
     pi.pPoolSizes = &size;
     VkResult r = vkCreateDescriptorPool(device_, &pi, nullptr, &ui_pool_);
@@ -2969,7 +2971,7 @@ bool VkBackend::InitUi() {
     ii.QueueFamily = family_;
     ii.Queue = queue_;
     ii.ApiVersion = VK_API_VERSION_1_2;
-    ii.DescriptorPoolSize = 32;  // ImGui 1.92+ makes its own pool (sampled images + samplers)
+    ii.DescriptorPoolSize = 128;  // ImGui 1.92+ makes its own pool: the font, the game's pictures, 36 button pictures
     ii.MinImageCount = 2;
     ii.ImageCount = std::max<uint32_t>(uint32_t(images_.size()), 2);
     ii.PipelineInfoMain.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
@@ -3676,6 +3678,12 @@ void VkBackend::Present(const Surface& front) {
     VkCommandBuffer cb = Cmd();
     if (!cb) return;
     EndRendering();
+    // (Shagg 2026-11-30: on Vulkan a loading screen flashed what was behind it) a front buffer the game wrote with the
+    // CPU (its loading pictures) goes in before it is shown, as on Direct3D 12
+    if (t && CpuWrote(*t)) {
+        LOG_FIRST(8, "vulkan: front buffer %08X written by the game itself: uploaded before it is shown", front.data);
+        UploadTarget(*t);
+    }
     {
         // live AI upscaling: the pictures finished since the last frame, drawn from the next one by every texture
         // showing those contents (a texture pack file from now on, kept under textures/live)
