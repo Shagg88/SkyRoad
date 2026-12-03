@@ -171,6 +171,9 @@ static void MakeRows() {
           "Higher is smoother at the same game speed. V-Sync caps it at your screen's refresh rate.", true);
     Combo(kDisplay, "graphics", "fov", "Field of view", C({"Original", "0", "+5", "5", "+10", "10", "+15", "15", "+20", "20", "+30", "30"}), "0",
           "How wide the camera sees. Original is the console's view; more shows more around you.", true);
+    // (TODO #61) how much the chase camera sways (issue #1); 100% is the console's sway at any frame rate
+    Combo(kDisplay, "graphics", "camera_sway", "Camera sway", C({"100% (original)", "100", "75%", "75", "50%", "50", "25%", "25", "Off", "0"}), "100",
+          "How much the chase camera sways behind your plane. 100% is the original at any frame rate; less is steadier.", false);
     Combo(kDisplay, "graphics", "draw_distance", "Draw distance", C({"100% (original)", "100", "150%", "150", "200%", "200", "300%", "300"}), "100",
           "How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.", true);
     Combo(kDisplay, "graphics", "movie_display", "Cutscene display", C({"Small zoom (recommended)", "zoom", "Fit", "fit", "Stretch", "stretch", "4:3 (original)", "4:3"}),
@@ -1177,7 +1180,12 @@ static void DrawMods(App& a, const look::Look& L, float w) {
 
 static const char* KeyName(SDL_Scancode s) {
     static char one[8];
-    if (s >= SDL_SCANCODE_A && s <= SDL_SCANCODE_Z) { one[0] = char('A' + (s - SDL_SCANCODE_A)); one[1] = 0; return one; }
+    // (issue #2, AZERTY) the letter this key types in the keyboard layout in use, as the game reads it (Windows
+    // virtual keys follow the layout): Z on a French keyboard is Z, not W. A letter key that types no A-Z isn't taken
+    // (review) asked as a key event: a non-Latin layout (Russian, Greek) answers with the Latin letter Windows gives
+    // that key, as the game sees it; a letter key that still types no A-Z can't be bound (it says nothing)
+    const SDL_Keycode k = SDL_GetKeyFromScancode(s, SDL_KMOD_NONE, true);
+    if (k >= 'a' && k <= 'z') { one[0] = char('A' + (k - 'a')); one[1] = 0; return one; }
     if (s >= SDL_SCANCODE_1 && s <= SDL_SCANCODE_9) { one[0] = char('1' + (s - SDL_SCANCODE_1)); one[1] = 0; return one; }
     if (s == SDL_SCANCODE_0) return "0";
     if (s >= SDL_SCANCODE_KP_1 && s <= SDL_SCANCODE_KP_9) { snprintf(one, sizeof one, "Numpad%d", 1 + (s - SDL_SCANCODE_KP_1)); return one; }
@@ -2113,7 +2121,8 @@ int main(int argc, char** argv) {
                 continue;   // not Dear ImGui's own Tab
             }
             if (g_waitKey >= 0 && e.type == SDL_EVENT_KEY_DOWN) {
-                if (const char* n = KeyName(e.key.scancode)) SetKey(g_waitKey, n);
+                if (!e.key.repeat)   // (issue #2) a held key's repeats aren't new presses
+                    if (const char* n = KeyName(e.key.scancode)) SetKey(g_waitKey, n);
                 continue;   // the key is the setting's, not the window's
             }
             ImGui_ImplSDL3_ProcessEvent(&e);

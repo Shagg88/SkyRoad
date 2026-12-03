@@ -1,9 +1,44 @@
-# SkyRoad 0.5.3: Crimson Skies: High Road to Revenge for PC
+# SkyRoad 0.5.5: Crimson Skies: High Road to Revenge for PC
 
 [![Get it on RecompLauncher](https://recomplauncher.com/assets/press/launcher/badge-dark.svg)](https://recomplauncher.com)
 
 A native PC port of the original Xbox game, made by statically recompiling the game's own
 code. No emulator. You need your own copy of the game: the Japanese, US or European Xbox disc.
+
+## New in 0.5.5
+
+- **Report a problem goes to GitHub**: once the report is made, Open GitHub shows the zip in its folder, puts the
+  issue's details on the clipboard and opens a new SkyRoad issue: paste, drag the zip in, submit. If the crash file
+  would make the zip bigger than GitHub takes (25 MB), it is left out and the report says so.
+- **Backups and reports you can trust**: a save backup or a report counts as made only once it has its name and
+  reads back whole; Restore saves stops if the backup of your current saves couldn't be made.
+- **Easy Setup checks the disc itself**: a copy picked in RecompLauncher that isn't the one installed (a European disc
+  where the US one is, or a different copy) is offered as a replacement instead of being taken as the same.
+- **Camera sway setting**: Display has Camera sway, 100% (the original, at any frame rate) down to Off. It can be
+  changed in the game's menu too.
+- **Frame generation says what it is doing**: with the frame rate counter on, a line under it shows whether frame
+  generation is on, paused (menus, films, loading) or unavailable and why.
+- **Vulkan**: a lost window surface (a display change) is made again instead of stopping the picture, and a lost
+  device is said plainly, as on Direct3D 12.
+- **For bug reports**: the log now notes each other player in a match (when first heard, quiet for 10 s, back, and a
+  traffic summary each minute), the game's view box at wide screens for pop-in reports, and with Vulkan a
+  screenshot (\\) also writes the next frame's draws to a text file beside it, for the bright floors.
+
+## New in 0.5.4
+
+- **Less wobble at high frame rates** (#1): the chase camera's sway was pushed into the camera once per frame, so
+  at 144 FPS it got almost five times the push it gets at the console's 30. It is now scaled to the frame's time, so
+  the sway is the same at any frame rate. 30 FPS is unchanged.
+- **AZERTY and other keyboard layouts** (#2): rebinding a key in the launcher saves the letter the key types in
+  your layout, so Z on a French keyboard is Z, not W. Holding a key while rebinding no longer counts as extra presses.
+  Keys bound before 0.5.4 on a non-US layout may need binding again.
+- **Safer updates**: an update stops and is put back if its record can't be written to the disk, and a failed read
+  of that record no longer undoes an update that had finished.
+- **Safer installs**: a disc copy that can't read the whole disc, or can't write every file in full, stops before
+  your installed game is touched.
+- **Graphics and sound**: a failed GPU signal or wait is handled as a lost device instead of reusing memory the GPU
+  may still be using; a sound output that refuses audio is reopened. Textures unused for ten seconds are let go after
+  ten real seconds at any frame rate (it was frame-counted: 20 s at 30 FPS, under a second uncapped).
 
 ## New in 0.5.3
 
@@ -23,7 +58,7 @@ code. No emulator. You need your own copy of the game: the Japanese, US or Europ
 
 ## Getting started
 
-1. Unpack `SkyRoad-v0.5.3-Windows-x64.7z` anywhere.
+1. Unpack `SkyRoad-v0.5.4-Windows-x64.7z` anywhere.
 2. Start `CrimsonSkiesLauncher.exe` and drag your disc's folder or disc image (.iso) onto its install screen.
 3. Pick your settings and press **PLAY**.
 

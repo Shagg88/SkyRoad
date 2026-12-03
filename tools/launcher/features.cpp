@@ -13,6 +13,7 @@
 #include <tlhelp32.h>
 #include <shlobj.h>
 #include <shobjidl.h>
+#include <SDL3/SDL_clipboard.h>   // the report's issue text
 
 #include <algorithm>
 #include <cstring>
@@ -118,11 +119,12 @@ bool BadName(const std::string& part) {
     if ((stem.rfind("com", 0) == 0 || stem.rfind("lpt", 0) == 0) && stem.size() == 4 && std::isdigit((unsigned char)stem[3])) return true;
     return false;
 }
+// (to-do 2026-12-03) checked: a step whose line didn't reach the disk isn't taken, the update stops and is put back
 void JournalLine(HANDLE j, const std::string& line) {
     const std::string l = line + "\n";
     DWORD put = 0;
-    WriteFile(j, l.data(), DWORD(l.size()), &put, nullptr);
-    FlushFileBuffers(j);   // on the disk before the step it describes
+    if (!WriteFile(j, l.data(), DWORD(l.size()), &put, nullptr) || put != l.size() || !FlushFileBuffers(j))
+        throw std::runtime_error(Ts("the update's record couldn't be written to the disk"));
 }
 bool MoveAside(const fs::path& target, const fs::path& aside) {
     std::error_code ec;
@@ -137,7 +139,17 @@ bool UndoUpdate() {
     std::string text;
     char buf[65536];
     DWORD got = 0;
-    while (::ReadFile(held, buf, sizeof buf, &got, nullptr) && got) text.append(buf, got);
+    // (to-do 2026-12-03) a read that fails is not the end of the file: nothing is moved, the record stays for the
+    // next start (an update finished up to "done" must not be undone because one read failed)
+    for (;;) {
+        if (!::ReadFile(held, buf, sizeof buf, &got, nullptr)) {
+            const DWORD why = GetLastError();
+            CloseHandle(held);
+            throw std::runtime_error(Ts("its record couldn't be read, error ") + std::to_string(why) + Ts("; nothing was moved"));
+        }
+        if (!got) break;
+        text.append(buf, got);
+    }
     auto parts = Split(text, '\n');
     std::vector<std::string> steps(parts.begin(), parts.end() - 1);   // a line cut off by a power cut: left out
     for (auto& s : steps) if (!s.empty() && s.back() == '\r') s.pop_back();
@@ -259,6 +271,7 @@ void InstallUpdate(const Release& rel, const fs::path& archive, Job& job) {
     HANDLE j = CreateFileW(Journal().c_str(), GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_NEW, FILE_FLAG_WRITE_THROUGH, nullptr);
     if (j == INVALID_HANDLE_VALUE) throw std::runtime_error(Ts("An earlier update isn't finished: start the launcher again and it will be undone first."));
     bool finished = false;
+    bool allIn = false;   // (review) every file in place: a "done" line that failed may still be on the disk
     try {
         for (const std::string& r : moves) {
             const fs::path target = Root() / W(r);
@@ -276,6 +289,7 @@ void InstallUpdate(const Release& rel, const fs::path& archive, Job& job) {
             }
             if (!MoveFileExW((stage / W(r)).c_str(), target.c_str(), MOVEFILE_WRITE_THROUGH)) throw std::runtime_error(Ts("a file couldn't be put in place: ") + r);
         }
+        allIn = true;
         JournalLine(j, "done");
         finished = true;   // (review) all in: nothing after this undoes it
         CloseHandle(j);
@@ -283,6 +297,13 @@ void InstallUpdate(const Release& rel, const fs::path& archive, Job& job) {
     } catch (const std::exception& e) {
         if (!finished) {
             CloseHandle(j);
+            // (review) the "done" line's write failed after every file was in: if it is there all the same, recovery
+            // undoes nothing and the new version stands; that is a finished update, not a failed one
+            if (allIn) {
+                bool undone = true;
+                try { undone = UndoUpdate(); } catch (...) {}
+                if (!undone && !UpdatePending()) return;
+            }
             try { UndoUpdate(); }   // what was swapped in, put back now
             catch (const std::exception& u) {
                 throw std::runtime_error(std::string(e.what()) + Ts("; it couldn't all be put back yet (") + u.what() + Ts("): the launcher finishes putting it back the next time it starts"));
@@ -741,7 +762,7 @@ static fs::path BackUpSaves(const std::string& label, std::string& err) {
         MoveFileExW(tmp.c_str(), (zip.wstring() + L".incomplete").c_str(), 0);   // never left looking whole
         return {};
     }
-    MoveFileExW(tmp.c_str(), zip.c_str(), 0);
+    if (!ZipPublish(tmp, zip, files.size() + 1, err)) return {};   // (TODO #57) only a backup that reads back counts
     return zip;
 }
 void BackUpSavesClick() {
@@ -788,7 +809,10 @@ void RestoreSavesClick() {
             }
             if (fs::is_directory(hdd, ec)) {
                 std::string e2;
-                if (!fs::is_empty(hdd, ec) && BackUpSaves("-before-restore", e2).empty()) throw std::runtime_error(e2);
+                bool anyFile = false;   // (review 465) only empty folders: nothing to back up, not an error
+                for (auto it = fs::recursive_directory_iterator(hdd, ec); !anyFile && it != fs::recursive_directory_iterator(); it.increment(ec))
+                    anyFile = it->is_regular_file(ec);
+                if (anyFile && BackUpSaves("-before-restore", e2).empty()) throw std::runtime_error(e2);
                 if (!MoveFileExW(hdd.c_str(), aside.c_str(), 0)) throw std::runtime_error(Ts("the saves there now couldn't be moved aside (is a file open?)"));
                 movedAside = true;
             }
@@ -809,11 +833,45 @@ void RestoreSavesClick() {
 
 // ===============================================================================================================
 // help
+// (TODO #56) the report goes to GitHub the way COGBox does it (page.cpp report_share): GitHub can't take a file from the
+// launcher, so the zip is shown in its folder, the issue's text goes on the clipboard and the new-issue page opens.
+static const char* const kIssuesUrl = "https://github.com/Shagg88/SkyRoad/issues";
+static const uint64_t kGitHubFileLimit = uint64_t(25) << 20;   // GitHub's limit for an attached file
+static std::string IssueText(const std::string& pc, const fs::path& zip, bool dumpLeftOut) {
+    std::string gfx;
+    std::istringstream in(pc);
+    for (std::string l; std::getline(in, l);) {
+        if (!l.empty() && l.back() == '\r') l.pop_back();
+        if (l.rfind("Graphics: ", 0) == 0) gfx += (gfx.empty() ? "" : ", ") + l.substr(10);
+    }
+    return "SkyRoad: describe the problem here\n\n"
+           "**What happened:** \n\n**Where in the game (menu / mission / loading):** \n\n**Does it happen every time?** \n\n---\n"
+           "SkyRoad: " + (AppVersion() == "dev" ? std::string("dev build") : "v" + AppVersion()) +
+           "\nGame version: " + GameVersionNow() +
+           "\nGraphics: " + (gfx.empty() ? std::string("unknown") : gfx) +
+           (dumpLeftOut ? "\nThe crash file was left out (too big for GitHub, or it couldn't be read)." : "") +
+           "\n\nPlease attach the report zip (" + PathText(zip.filename()) + ") before you submit.\n";
+}
+static void ShareReport(const fs::path& zip, const std::string& pc, bool dumpLeftOut, bool tooBig) {
+    std::string text = Ts("Your report is ready:\n") + PathText(zip.filename()) +
+                       Ts("\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing has been sent.");
+    if (dumpLeftOut) text += Ts("\n\nThe crash file was left out: with it the zip would be bigger than GitHub takes (25 MB), or it couldn't be read.");
+    if (tooBig) text += Ts("\n\nThe zip is bigger than GitHub takes (25 MB) even so: say so in the issue and we'll find another way to get it.");
+    text += Ts("\n\nOpen GitHub: the zip's folder opens, the issue's details go on the clipboard and a new issue opens. Paste the details, drag the zip in and submit. If someone has already reported the same problem, add your zip and a comment to their issue instead.");
+    const std::string issue = IssueText(pc, zip, dumpLeftOut);
+    Ask(T("Report a problem"), text, T("Open GitHub"), T("Just show the zip"), [zip, issue](bool github) {
+        ShowInFolder(zip);
+        if (!github) return;
+        SDL_SetClipboardText(issue.c_str());
+        OpenUrl(std::string(kIssuesUrl) + "/new");
+        Message(T("Report a problem"), T("A new GitHub issue opened, and its details are on the clipboard: paste them (Ctrl+V), say what happened, drag the zip in and submit.\n\nGitHub asks you to sign in first if you aren't."));
+    });
+}
 static void MakeReport(bool withDump) {
-    auto result = std::make_shared<std::string>();
-    auto zipOut = std::make_shared<fs::path>();
+    struct Out { std::string err; fs::path zip; bool dumpLeftOut = false, tooBig = false; };
+    auto out = std::make_shared<Out>();
     const std::string pc = PcDescription();   // (review) read here: the settings are the window thread's
-    RunJob(T("Report a problem"), false, [withDump, result, zipOut, pc](Job& job) {
+    RunJob(T("Report a problem"), false, [withDump, out, pc](Job& job) {
         job.Say(Ts("Making the report..."));
         std::error_code ec;
         std::vector<fs::path> logs, dumps;
@@ -827,41 +885,77 @@ static void MakeReport(bool withDump) {
         std::sort(dumps.begin(), dumps.end(), newest);
         const fs::path dir = Root() / "Reports";
         fs::create_directories(dir, ec);
-        const fs::path zip = Unused(dir, "CrimsonSkies-report-" + Stamp(), ".zip");
-        const fs::path tmp = zip.wstring() + L".tmp";
-        std::string err;
-        auto z = ZipCreate(tmp, err);
-        if (!z) { *result = err; return; }
-        std::vector<std::string> skipped;
-        ZipAddText(*z, "pc.txt", Scrub(pc));
-        for (size_t i = 0; i < logs.size() && i < 3; i++) {
-            const bool here = fs::equivalent(logs[i].parent_path().parent_path(), Root(), ec);
-            try { ZipAddText(*z, Scrub("logs/" + std::string(here ? "" : "build-") + PathText(logs[i].filename())), Scrub(ReadTextTail(logs[i]))); }
-            catch (...) { skipped.push_back(PathText(logs[i].filename())); }
-        }
-        for (const fs::path& f : {SettingsPath(), Root() / "launcher_version.txt", Root() / "launcher.ini"})
-            if (fs::exists(f, ec)) {
-                try { ZipAddText(*z, PathText(f.filename()), Scrub(ScrubSettings(ReadTextTail(f)))); }
-                catch (...) { skipped.push_back(PathText(f.filename())); }
+        // one zip; made again without the crash file when that makes it too big for GitHub
+        auto build = [&](bool dump, std::string& err) -> fs::path {
+            const fs::path zip = Unused(dir, "CrimsonSkies-report-" + Stamp(), ".zip");
+            const fs::path tmp = zip.wstring() + L".tmp";
+            auto z = ZipCreate(tmp, err);
+            if (!z) return {};
+            size_t n = 0;
+            bool ok = true;
+            auto text = [&](const std::string& name, const std::string& t) { if (ZipAddText(*z, name, t)) n++; else ok = false; };
+            std::vector<std::string> skipped;
+            text("pc.txt", Scrub(pc));
+            for (size_t i = 0; i < logs.size() && i < 3; i++) {
+                const bool here = fs::equivalent(logs[i].parent_path().parent_path(), Root(), ec);
+                std::string body;
+                try { body = Scrub(ReadTextTail(logs[i])); }
+                catch (...) { skipped.push_back(PathText(logs[i].filename())); continue; }
+                text(Scrub("logs/" + std::string(here ? "" : "build-") + PathText(logs[i].filename())), body);
             }
-        if (!skipped.empty()) {
-            std::string l;
-            for (const auto& s : skipped) l += (l.empty() ? "" : ", ") + s;
-            ZipAddText(*z, "left-out.txt", Ts("These couldn't be read (another program had them open): ") + l);
+            for (const fs::path& f : {SettingsPath(), Root() / "launcher_version.txt", Root() / "launcher.ini"})
+                if (fs::exists(f, ec)) {
+                    std::string body;
+                    try { body = Scrub(ScrubSettings(ReadTextTail(f))); }
+                    catch (...) { skipped.push_back(PathText(f.filename())); continue; }
+                    text(PathText(f.filename()), body);
+                }
+            if (dump && !ZipAddFile(*z, "CrashDumps/crash.dmp", dumps[0])) {   // (review 465) a part-written entry spoils the
+                std::string e2;                                                       // zip: this one goes, made again without
+                ZipFinish(std::move(z), e2);
+                MoveFileExW(tmp.c_str(), (zip.wstring() + L".incomplete").c_str(), 0);
+                err = "dump";
+                return {};
+            }
+            if (dump) n++;
+            if (!skipped.empty()) {
+                std::string l;
+                for (const auto& s : skipped) l += (l.empty() ? "" : ", ") + s;
+                text("left-out.txt", Ts("These couldn't be read (another program had them open): ") + l);
+            }
+            std::string e2;
+            ok = ZipFinish(std::move(z), e2) && ok;
+            if (!ok) {
+                err = e2.empty() ? Ts("a part of the report couldn't be written (is the disk full?)") : e2;
+                MoveFileExW(tmp.c_str(), (zip.wstring() + L".incomplete").c_str(), 0);
+                return {};
+            }
+            if (!ZipPublish(tmp, zip, n, err)) return {};   // (TODO #57) ready only once it's named and reads back
+            return zip;
+        };
+        const bool dump = withDump && !dumps.empty();
+        out->zip = build(dump, out->err);
+        if (out->zip.empty() && dump && out->err == "dump") {   // (review 465) the crash file couldn't be added: without it
+            out->err.clear();
+            out->zip = build(false, out->err);
+            out->dumpLeftOut = !out->zip.empty();
         }
-        if (withDump && !dumps.empty()) ZipAddFile(*z, "CrashDumps/crash.dmp", dumps[0]);
-        if (!ZipFinish(std::move(z), err)) {
-            MoveFileExW(tmp.c_str(), (zip.wstring() + L".incomplete").c_str(), 0);
-            *result = err;
-            return;
+        auto size = [&](const fs::path& f) { std::error_code e2; const uint64_t n = fs::file_size(f, e2); return e2 ? 0 : n; };   // (review 465) unknown: not "too big"
+        if (!out->zip.empty() && size(out->zip) >= kGitHubFileLimit && dump && !out->dumpLeftOut) {
+            job.Say(Ts("Too big for GitHub with the crash file: making it again without..."));
+            std::string e2;
+            const fs::path smaller = build(false, e2);
+            if (!smaller.empty()) {
+                fs::create_directories(Root() / "_old-files", ec);   // never deleted: the big one moves aside
+                MoveFileExW(out->zip.c_str(), (Root() / "_old-files" / out->zip.filename()).c_str(), MOVEFILE_COPY_ALLOWED);
+                out->zip = smaller;
+                out->dumpLeftOut = true;
+            }
         }
-        MoveFileExW(tmp.c_str(), zip.c_str(), 0);
-        *zipOut = zip;
-    }, [result, zipOut] {
-        if (zipOut->empty()) { Message(T("Report a problem"), Ts("The report couldn't be made: ") + *result); return; }
-        ShowInFolder(*zipOut);
-        Message(T("Report a problem"), Ts("Your report is ready:\n") + PathText(zipOut->filename()) +
-                                           Ts("\n\nIt has the newest logs, your settings and a description of this PC, with your user name, PC name and internet addresses taken out. Nothing was sent: attach it where you report the problem, and say what happened."));
+        if (!out->zip.empty()) out->tooBig = size(out->zip) >= kGitHubFileLimit;
+    }, [out, pc] {
+        if (out->zip.empty()) { Message(T("Report a problem"), Ts("The report couldn't be made: ") + out->err); return; }
+        ShareReport(out->zip, pc, out->dumpLeftOut, out->tooBig);
     });
 }
 void ReportProblem() {
@@ -1441,11 +1535,23 @@ void CopyGame(const fs::path& src, const fs::path& dest, const std::string& disc
     uint64_t total = 0;
     std::error_code ec;
     if (isFile) { files.push_back(src); total = fs::file_size(src, ec); }
-    else for (auto it = fs::recursive_directory_iterator(src, ec); it != fs::recursive_directory_iterator(); it.increment(ec))
+    // (review) a drive's own system folders at the top (System Volume Information, $RECYCLE.BIN) aren't gone into;
+    // any other folder that can't be read is an error, so the game is never copied part way
+    else for (auto it = fs::recursive_directory_iterator(src, ec); it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        if (it.depth() == 0 && it->is_directory(ec)) {
+            const std::string n = Lower(PathText(it->path().filename()));
+            if (n == "system volume information" || n == "$recycle.bin") { it.disable_recursion_pending(); continue; }
+        }
         if (it->is_regular_file(ec)) { files.push_back(it->path()); total += it->file_size(ec); }
+    }
+    // (to-do 2026-12-03) a disc folder that couldn't be listed in full isn't copied part way
+    if (ec || files.empty()) {
+        Message("Crimson Skies", Ts("The game files could not be read: ") + PathText(src) + ". " + Ts("Nothing was changed."));
+        return;
+    }
     ULARGE_INTEGER freeBytes{};
-    GetDiskFreeSpaceExW(Root().c_str(), &freeBytes, nullptr, nullptr);
-    if (total + (uint64_t(200) << 20) > freeBytes.QuadPart) {
+    const bool spaceKnown = GetDiskFreeSpaceExW(Root().c_str(), &freeBytes, nullptr, nullptr) != 0;
+    if (spaceKnown && total + (uint64_t(200) << 20) > freeBytes.QuadPart) {
         char b[32];
         snprintf(b, sizeof b, "%.1f", double(total) / 1073741824.0);
         Message("Crimson Skies", Ts("Not enough free space here: the game needs ") + b + " GB.");
@@ -1470,6 +1576,7 @@ void CopyGame(const fs::path& src, const fs::path& dest, const std::string& disc
             std::ifstream in(f, std::ios::binary);
             std::ofstream out(to, std::ios::binary | std::ios::trunc);
             if (!in || !out) { *failed = PathText(f.filename()); return; }
+            uint64_t fileDone = 0;
             while (in) {
                 if (job.cancel) { *stopped = true; return; }
                 in.read(buf.data(), std::streamsize(buf.size()));
@@ -1478,11 +1585,19 @@ void CopyGame(const fs::path& src, const fs::path& dest, const std::string& disc
                 out.write(buf.data(), n);
                 if (!out) { *failed = Ts("the disk is full, or the file can't be written"); return; }
                 done += uint64_t(n);
+                fileDone += uint64_t(n);
                 // as COGBox's install box: how much of how much, and the file being copied
                 auto gb = [](uint64_t b) { char t[32]; snprintf(t, sizeof t, "%.2f GB", double(b) / (1024.0 * 1024 * 1024)); return std::string(t); };
                 job.Say(Ts("Copying your game files...") + "\n" + gb(done) + Ts(" of ") + gb(total) + "   " + PathText(f.filename()),
                         total ? int(done * 100 / total) : 100);
             }
+            // (to-do 2026-12-03) a read error isn't the end of the file, and the copy must be the whole file, on the disk
+            std::error_code e3;
+            const uint64_t want = fs::file_size(f, e3);
+            if (in.bad() || (!e3 && fileDone != want)) { *failed = Ts("couldn't read ") + PathText(f.filename()); return; }
+            out.flush();
+            out.close();
+            if (out.fail()) { *failed = Ts("the disk is full, or the file can't be written"); return; }
         }
     }, [=] {
         std::error_code ec2;
@@ -1518,7 +1633,7 @@ void CopyGame(const fs::path& src, const fs::path& dest, const std::string& disc
     });
 }
 }  // namespace
-void InstallDropped(const fs::path& p0) {
+void InstallDropped(const fs::path& p0, const std::string& replaceWhy, std::function<void()> declined) {
     std::error_code ec;
     fs::path path = NoTrail(fs::absolute(p0, ec).wstring());
     if (fs::is_regular_file(path, ec) && IEq(PathText(path.filename()), "default.xbe")) path = NoTrail(path.parent_path().wstring());
@@ -1559,8 +1674,9 @@ void InstallDropped(const fs::path& p0) {
         }
         CopyGame(path, dest, disc, replace);
     };
-    if (replace) Ask("Crimson Skies", Ts("There's already a game in ") + PathText(dest.filename()) + Ts(". Replace it? The old files are moved to _old-files."), T("Yes"), T("No"),
-                     [go](bool y) { if (y) go(); });
+    if (replace) Ask("Crimson Skies", (replaceWhy.empty() ? Ts("There's already a game in ") + PathText(dest.filename()) + "." : replaceWhy) +
+                                          Ts(" Replace it? The old files are moved to _old-files."), T("Yes"), T("No"),
+                     [go, declined](bool y) { if (y) go(); else if (declined) declined(); });
     else go();
 }
 
@@ -1574,8 +1690,34 @@ void UseGivenCopy(const fs::path& p0) {
     std::string head;
     try { head = XbeHead(path); } catch (...) {}
     const std::string disc = DiscOf(head);
-    if (!disc.empty() && HasGameIn(Root() / (disc == "jp" ? "game-jp" : "game-us"))) {
-        SetGameVersion(disc == "jp" ? "jp" : "us");
+    // (TODO #58) the same disc, not just the same folder: a European disc picked while game-us holds the US one (or the
+    // other way), or a game folder whose default.xbe is missing or different, is a different copy - it is offered as a
+    // replacement, never quietly ignored. Same default.xbe header (title, region, version, signature) = the same disc.
+    const fs::path dest = Root() / (disc == "jp" ? "game-jp" : "game-us");
+    if (!disc.empty() && HasGameIn(dest)) {
+        std::string have;
+        try {
+            have = XbeHead(dest);
+            if (have.empty())
+                for (const auto& f : fs::directory_iterator(dest, ec))
+                    if (Lower(f.path().extension().string()) == ".iso") { have = XbeHead(f.path()); break; }
+        } catch (...) {}
+        if (!have.empty() && have == head) {
+            SetGameVersion(disc == "jp" ? "jp" : "us");
+            return;
+        }
+        // (review 465) a No is remembered for this pair of copies: not asked at every start
+        auto key = [](const std::string& s) { uint64_t h = 1469598103934665603ull; for (unsigned char c : s) h = (h ^ c) * 1099511628211ull; return h; };
+        const std::string pair = std::to_string(key(head)) + "-" + std::to_string(key(have));
+        const fs::path declinedFile = Root() / "easy-setup-declined.txt";
+        const std::string inst = DiscOf(have);
+        auto keep = [disc, inst] { if (!inst.empty() && (inst == "jp") == (disc == "jp")) SetGameVersion(disc == "jp" ? "jp" : "us"); };
+        if (Trim(ReadSmall(declinedFile, "")) == pair) { keep(); return; }
+        InstallDropped(p0, Ts("The copy chosen in RecompLauncher isn't the one in ") + PathText(dest.filename()) + " (" +
+                               (inst.empty() ? Ts("that one couldn't be read") : Ts("that one is the ") + (inst == "jp" ? Ts("Japanese") : inst == "eu" ? Ts("European") : Ts("US")) + Ts(" disc")) +
+                               Ts(", the chosen one is the ") + (disc == "jp" ? Ts("Japanese") : disc == "eu" ? Ts("European") : Ts("US")) + Ts(" disc") +
+                               (inst == disc ? Ts(", a different copy of it") : "") + ").",
+                       [declinedFile, pair, keep] { WriteSmall(declinedFile, pair); keep(); });
         return;
     }
     InstallDropped(p0);

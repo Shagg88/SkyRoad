@@ -88,6 +88,8 @@ bool FgCreateSwapChain(HWND hwnd, DXGI_SWAP_CHAIN_DESC1& desc, IDXGIFactory* fac
                        ID3D12CommandQueue* queue, IDXGISwapChain4** out, std::string& why);
 bool FgActive();          // the swap chain is frame generation's
 const char* FgName();     // for the log: "AMD FSR", "Intel XeSS", "NVIDIA DLSS"
+bool FgGenerating();      // (TODO #60) the last frame was readied for it: made-up frames are being shown now
+uint32_t FgFrames();      // (review 465) what it really makes: 2x for FSR, DLSS's and XeSS's own count
 
 // The points of each frame that XeLL and Reflex time the game by (frame generation holds frames back, so both need
 // them to keep the controls from lagging). Called at every Present, with or without frame generation: nothing is done

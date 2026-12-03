@@ -39,6 +39,7 @@ bool g_us_compatible = false;  // [network] us_compatible (game/crossplay.cpp, J
 uint32_t g_fov_extra = 0;  // [graphics] fov (common/fov.cpp), degrees added to the original 60
 uint32_t g_draw_distance = 100;  // [graphics] draw_distance (common/draw_distance.cpp), percent
 uint32_t g_fps = 30;  // [graphics] fps (game/framerate.cpp): 30 the console's, 0 no limit
+uint32_t g_camera_sway = 100;  // [graphics] camera_sway (game/camera_sway.cpp, game_us/camera_sway.cpp), percent (TODO #61)
 uint32_t g_host_upload = 0;  // [network] host_upload (common/host_upload.cpp), kbit/s: 0 the game's own 256
 extern bool g_god, g_supergun, g_all_planes, g_ultra_hard;  // [gameplay] (common/cheats.cpp)
 extern uint32_t g_damage_taken, g_damage_dealt;
@@ -87,6 +88,10 @@ const app::GameInfo app::kGame = {
                  "How wide the camera sees. Original is the console's view; more shows more around you.",
                  nullptr, &cs::g_fov_extra, nullptr, 0, 0, {"0", "5", "10", "15", "20", "30"}, nullptr, nullptr,
                  {"Original", "+5", "+10", "+15", "+20", "+30"}},
+                {"graphics", "camera_sway", cfg::Type::Choice, "Camera sway",
+                 "How much the chase camera sways behind your plane. 100% is the original at any frame rate; less is steadier.",
+                 nullptr, &cs::g_camera_sway, nullptr, 0, 0, {"100", "75", "50", "25", "0"}, nullptr, nullptr,
+                 {"100% (original)", "75%", "50%", "25%", "Off"}},
                 {"graphics", "draw_distance", cfg::Type::Choice, "Draw distance",
                  "How far ahead the world is drawn. 100% is the original; more shows distant things sooner "
                  "(less pop-in), at some cost in speed.",
@@ -178,7 +183,7 @@ const app::GameInfo app::kGame = {
     .ui = nullptr,                                    // ImGui drawing each frame
     .pad = nullptr,                                   // changes a polled pad
     .rumble = nullptr,                                // changes a rumble before it is set
-    .live_settings = {"graphics.hud_at_edges", "gameplay.invincible", "gameplay.super_guns", "gameplay.all_planes", "gameplay.ultra_hard",
+    .live_settings = {"graphics.hud_at_edges", "graphics.camera_sway", "gameplay.invincible", "gameplay.super_guns", "gameplay.all_planes", "gameplay.ultra_hard",
                       "gameplay.damage_taken", "gameplay.damage_dealt",
                       "gameplay.slow_motion", "gameplay.add_money", "gameplay.add_tokens"},   // read as they are used (cheats.cpp)
     .setting_changed = cs::SettingChanged,            // the money and tokens ticks (cheats.cpp)

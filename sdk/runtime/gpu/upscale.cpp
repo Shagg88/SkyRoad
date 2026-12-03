@@ -1462,6 +1462,9 @@ bool FgPrepare(ID3D12Device* dev, const FgFrame& f) {
     return ok;
 }
 
+bool FgGenerating() { return g_fg_kind != kFgNone && g_fg_last_on; }
+uint32_t FgFrames() { return g_fg_kind == kFgDlss ? g_dlssg_frames + 1 : g_fg_kind == kFgFsr ? 2 : g_xefg_frames; }
+
 // only while DLSS-G is actually generating frames: menus, films and the pause menu (DLSS-G off) keep V-Sync
 bool FgPresentUnsynced() { return g_fg_kind == kFgDlss && g_dlssg_on; }
 

@@ -89,6 +89,7 @@ ZipPtr ZipCreate(const fs::path& file, std::string& err);
 bool ZipAddText(ZipOut& z, const std::string& name, const std::string& text);
 bool ZipAddFile(ZipOut& z, const std::string& name, const fs::path& file);
 bool ZipFinish(ZipPtr z, std::string& err);
+bool ZipPublish(const fs::path& tmp, const fs::path& zip, size_t entries, std::string& err);   // named only once it reads back whole
 // a zip's entries (names with '/'), each with its size; false when it can't be read
 bool ZipList(const fs::path& file, std::vector<std::pair<std::string, uint64_t>>& entries, std::string& err);
 // one entry out to a file
@@ -151,7 +152,7 @@ bool PublicAddress(uint32_t& ip);                      // STUN; false when none 
 std::string TestConnection();
 std::string WindowsNetworkCheck();
 // the game dropped on the window
-void InstallDropped(const fs::path& p);
+void InstallDropped(const fs::path& p, const std::string& replaceWhy = "", std::function<void()> declined = nullptr);   // replaceWhy: the reason, when a game there would be replaced; declined: No to that
 // RecompLauncher's Easy Setup (--game <the player's disc folder or .iso>): that disc picked when it is already
 // installed, installed as a dropped one when it isn't
 void UseGivenCopy(const fs::path& p);

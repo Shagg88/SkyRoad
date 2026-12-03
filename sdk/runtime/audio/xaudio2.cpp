@@ -73,7 +73,10 @@ struct Output {
             Close();
             return false;
         }
-        voice->Start();
+        if (FAILED(voice->Start())) {   // (to-do 2026-12-03) an output that won't start isn't an open one
+            Close();
+            return false;
+        }
         return true;
     }
     // an output whose engine is stuck inside the sound driver: given up without waiting for it (its DestroyVoice and
@@ -187,7 +190,15 @@ void StartOutput(std::function<void(float*, uint32_t)> render) {
             XAUDIO2_BUFFER xb{};
             xb.AudioBytes = kFrames * 4 * ch;
             xb.pAudioData = reinterpret_cast<const BYTE*>(b);
-            out.voice->SubmitSourceBuffer(&xb);
+            // (to-do 2026-12-03) a buffer the output refused takes no slot: the output is closed and made again, with
+            // the usual growing wait (as for a device that went away)
+            if (const HRESULT hs = out.voice->SubmitSourceBuffer(&xb); FAILED(hs)) {
+                static int told = 0;
+                if (told++ < 3) LOGW("audio: the sound output refused a buffer (%08lX): opening it again", static_cast<unsigned long>(hs));
+                out.watch->lost = true;
+                Sleep(2);
+                continue;
+            }
             queued_was = st.BuffersQueued + 1;
             n++;  // only a submitted buffer takes a slot, XAudio2 still reads the queued ones
         }

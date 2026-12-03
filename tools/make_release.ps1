@@ -44,7 +44,9 @@ New-Item -ItemType Directory -Force "$Dir\realesrgan", "$Dir\licenses", "$Dir\ga
 
 # the games, the launcher, and the files they load
 Copy-Item "$Out\CrimsonSkies.exe", $Launcher $Dir
-if (Test-Path "$Out\CrimsonSkiesUS.exe") { Copy-Item "$Out\CrimsonSkiesUS.exe" $Dir } else { Write-Host '  (no US version: CrimsonSkiesUS.exe not built)' -ForegroundColor Yellow }
+# (to-do 2026-12-03) the release says Japanese, US and European discs: without the US game it isn't made
+if (-not (Test-Path "$Out\CrimsonSkiesUS.exe")) { Fail 'CrimsonSkiesUS.exe is not built: the release promises US and European discs' }
+Copy-Item "$Out\CrimsonSkiesUS.exe" $Dir
 if ($Version) { Set-Content "$Dir\version.txt" -Encoding ascii -Value $Version }
 # (review 2026-11-27) vcomp140.dll is never shipped (the launcher downloads it with Real-ESRGAN): a developer's own
 # copy in out\build\release used to slip in, against what THIRD_PARTY.txt and the README say

@@ -653,6 +653,22 @@ bool ZipFinish(ZipPtr z, std::string& err) {
     if (!ok) err = Ts("the zip couldn't be finished (is the disk full?)");
     return ok;
 }
+// (TODO #57) a finished zip named .zip only once it's really there and reads back with every entry; else .incomplete
+bool ZipPublish(const fs::path& tmp, const fs::path& zip, size_t entries, std::string& err) {
+    if (!MoveFileExW(tmp.c_str(), zip.c_str(), 0)) {
+        err = Ts("the finished zip couldn't be named ") + PathText(zip.filename()) + " (" + std::to_string(GetLastError()) + ")";
+        MoveFileExW(tmp.c_str(), (zip.wstring() + L".incomplete").c_str(), 0);
+        return false;
+    }
+    std::vector<std::pair<std::string, uint64_t>> list;
+    std::string e2;
+    if (!ZipList(zip, list, e2) || list.size() != entries) {
+        err = Ts("the finished zip doesn't read back whole") + (e2.empty() ? "" : " (" + e2 + ")");
+        MoveFileExW(zip.c_str(), (zip.wstring() + L".incomplete").c_str(), 0);
+        return false;
+    }
+    return true;
+}
 static bool ZipOpen(mz_zip_archive& z, FILE*& fp, const fs::path& file, std::string& err) {
     fp = nullptr;
     if (_wfopen_s(&fp, file.c_str(), L"rb") || !fp) { err = "couldn't open " + PathText(file.filename()); return false; }

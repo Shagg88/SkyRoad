@@ -26,6 +26,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <deque>
+#include <map>
+#include <mutex>
 #include <random>
 #include <thread>
 #include <unordered_set>
@@ -281,6 +283,59 @@ void NetLog(const char* dir, uint32_t sock, const sockaddr_in& peer, const uint8
     LOGR("net: %s %X %s %d: %s", dir, sock, Addr(peer).c_str(), len, hex);
 }
 
+// (TODO #62) a match's traffic, always in the log (not each datagram, as XBE_NET_LOG): each other player's address
+// the first time it is heard, a line when one goes quiet for 10 s and when it comes back, and every 60 s while there
+// is traffic a summary per player (datagrams and bytes each way, the last time heard). The game's own state (map,
+// mode, scores) is not read here: this is what the network saw, for "dropped", "lagged" and "couldn't join" reports.
+struct PeerTraffic {
+    uint64_t in_n = 0, in_b = 0, out_n = 0, out_b = 0;
+    uint64_t first = 0, heard = 0;
+    bool quiet = false;
+};
+std::mutex g_traffic_lock;
+std::map<std::string, PeerTraffic> g_traffic;
+uint64_t g_traffic_summary = 0, g_traffic_lines = 0;
+void Traffic(bool in, const sockaddr_in& peer, int len) {
+    if (len < 0 || peer.sin_addr.s_addr == 0) return;
+    const uint64_t now = uint64_t(std::chrono::duration_cast<std::chrono::milliseconds>(
+                                      std::chrono::steady_clock::now().time_since_epoch()).count());
+    const bool broadcast = peer.sin_addr.s_addr == INADDR_BROADCAST;   // (review 465) a .255 can be a real player on a wide LAN
+    const std::string key = broadcast ? "broadcast:" + std::to_string(ntohs(peer.sin_port)) : Addr(peer);
+    std::lock_guard lk(g_traffic_lock);
+#define TRAFFIC_SAY(...) do { if (g_traffic_lines < 2000) { g_traffic_lines++; LOGR(__VA_ARGS__); } } while (0)
+    if (g_traffic.size() >= 256 && !g_traffic.count(key)) return;   // strangers on the internet don't fill it
+    PeerTraffic& t = g_traffic[key];
+    if (!t.first) {
+        t.first = now;
+        if (!broadcast) TRAFFIC_SAY("session: %s %s for the first time", in ? "heard from" : "sending to", key.c_str());
+    }
+    if (in) {
+        t.in_n++; t.in_b += uint64_t(len);
+        if (t.quiet) TRAFFIC_SAY("session: %s heard again after %.1f s", key.c_str(), double(now - t.heard) / 1000.0);
+        t.quiet = false;
+        t.heard = now;
+    } else {
+        t.out_n++; t.out_b += uint64_t(len);
+    }
+    for (auto& [k, o] : g_traffic)   // a player heard before and silent 10 s while the match goes on
+        if (o.heard && !o.quiet && now - o.heard >= 10000) {
+            o.quiet = true;
+            TRAFFIC_SAY("session: %s quiet for 10 s (%llu datagrams from it so far)", k.c_str(), (unsigned long long)o.in_n);
+        }
+    if (!g_traffic_summary) g_traffic_summary = now;
+    if (now - g_traffic_summary >= 60000) {
+        g_traffic_summary = now;
+        size_t live = 0;
+        for (const auto& [k, o] : g_traffic) live += o.heard && !o.quiet && k.rfind("broadcast", 0) != 0;
+        TRAFFIC_SAY("session: %zu player(s) heard in the last 10 s", live);
+        for (const auto& [k, o] : g_traffic)
+            TRAFFIC_SAY("session:   %s in %llu (%llu KB) out %llu (%llu KB), last heard %s", k.c_str(), (unsigned long long)o.in_n,
+                (unsigned long long)(o.in_b >> 10), (unsigned long long)o.out_n, (unsigned long long)(o.out_b >> 10),
+                o.heard ? (std::to_string((now - o.heard) / 1000) + " s ago").c_str() : "never");
+    }
+#undef TRAFFIC_SAY
+}
+
 // patch 0028: two players behind routers that don't open ports (no UPnP) each list the other ([network] join_ip, the
 // launcher's two-way code). Every 2 s each bound UDP socket sends this 8-byte datagram to every public join address at
 // each port bound here: the outgoing packets open each router for the other's packets ("hole punching"), and keep it open.
@@ -443,6 +498,7 @@ int Recv(uint32_t sock, SOCKET s, const std::vector<Span>& spans, uint32_t from,
     }
     if (done < n) LOG_FIRST(10, "xnet: %d byte datagram cut to %d", n, done);
     NetLog("in ", sock, src, buf.data(), n);
+    Traffic(true, src, n);   // (TODO #62)
     Learn(sock, src);
     if (from) std::memcpy(HostPtr(from), &src, sizeof(src));
     if (fromlen) W32(fromlen, sizeof(src));
@@ -545,6 +601,7 @@ int Send(uint32_t sock, SOCKET s, const uint8_t* data, int len, const sockaddr_i
     NetSim& sim = Sim();
     if ((sim.delay_ms || sim.loss) && to) {  // datagrams only: a stream (WSASend, no address) is never touched
         NetLog("out", sock, *to, data, len);
+        Traffic(false, *to, len);   // (TODO #62)
         bool lost = false;
         if (sim.loss) {
             std::lock_guard lk(sim.lock);
@@ -563,7 +620,7 @@ int Send(uint32_t sock, SOCKET s, const uint8_t* data, int len, const sockaddr_i
         return len;
     }
     int n = SendOnce(s, data, len, to);
-    if (to) NetLog("out", sock, *to, data, len);
+    if (to) { NetLog("out", sock, *to, data, len); if (n >= 0) Traffic(false, *to, n); }   // (TODO #62)
     else { sockaddr_in none{}; NetLog("out", sock, none, data, len); }
     if (n < 0) LOG_FIRST(20, "xnet: send %X failed (%d)", sock, WSAGetLastError());
     return n;

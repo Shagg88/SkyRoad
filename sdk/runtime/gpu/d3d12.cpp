@@ -594,6 +594,7 @@ private:
     void Submit(bool wait);
     void WaitFence(uint64_t value);
     [[noreturn]] void DeviceLost(const char* where, HRESULT hr);
+    uint64_t Completed();   // the fence's completed value; a removed device (UINT64_MAX) goes to DeviceLost
     void SetFullViewport(uint32_t w, uint32_t h);
     void SetBlitTarget(D3D12_CPU_DESCRIPTOR_HANDLE rtv, uint32_t w, uint32_t h);
     void Blit(ID3D12Resource* src, DXGI_FORMAT fmt, const float uvrect[4], bool gamma, bool alpha, uint32_t taps = 1,
@@ -998,6 +999,7 @@ private:
     bool HdrScreen(HWND hwnd, float& max_nits);
     uint64_t presents_ = 0;
     double fps_ = 0;
+    std::string fg_why_;   // (TODO #60) why frame generation, asked for, isn't on ("" once it is)
     std::chrono::steady_clock::time_point fps_t_ = std::chrono::steady_clock::now();
     float brightness_ = 1.0f;  // the brightness the gamma ramp was last made with
     uint64_t fps_n_ = 0;
@@ -1169,9 +1171,11 @@ bool D3D12Backend::CreateSwapChain(HWND hwnd) {
         std::string why;
         IDXGISwapChain4* fg = nullptr;
         if (up::FgCreateSwapChain(hwnd, sd, factory_.Get(), dev_.Get(), queue_.Get(), &fg, why)) {
+            fg_why_.clear();
             sc1.Attach(fg);
             LOGR("frame generation: on (%s); made-up frames between the drawn ones in 3D scenes", up::FgName());
         } else if (why != "off") {
+            fg_why_ = why;
             LOGR("frame generation: not available: %s", why.c_str());
         }
     }
@@ -1380,7 +1384,13 @@ void D3D12Backend::Submit(bool wait) {
         if (!logged++) LOGE("d3d12: a command list could not be closed (%08lX)", static_cast<unsigned long>(hc));
     }
     if (!lists.empty()) queue_->ExecuteCommandLists(UINT(lists.size()), lists.data());
-    queue_->Signal(fence_.Get(), ++fence_value_);
+    // (to-do 2026-12-03) the frame's fence value only once the queue has taken it: a failed signal would otherwise
+    // leave its resources looking finished
+    {
+        const HRESULT hs = queue_->Signal(fence_.Get(), fence_value_ + 1);
+        if (FAILED(hs)) DeviceLost("queue signal", FAILED(dev_->GetDeviceRemovedReason()) ? dev_->GetDeviceRemovedReason() : hs);
+        ++fence_value_;
+    }
     Frame& f = CurrentFrame();
     f.fence = fence_value_;
     if (wait) {
@@ -1548,7 +1558,7 @@ void D3D12Backend::EndQuery(uint32_t index) {
 bool D3D12Backend::QueryResult(uint32_t index, uint32_t& pixels) {
     FlushBatch();
     if (!query_map_) return false;
-    uint64_t done = fence_->GetCompletedValue();
+    uint64_t done = Completed();
     std::lock_guard lock(query_lock_);
     QuerySlot& q = queries_[index % kQueryIndexes];
     int best = -1;
@@ -1566,13 +1576,26 @@ bool D3D12Backend::QueryResult(uint32_t index, uint32_t& pixels) {
 
 // A wait for the GPU that checks, every 2 s, whether the device is still there: a GPU timeout (Windows' TDR) or a
 // driver reset otherwise leaves the game waiting for ever on a frame that will never finish
+uint64_t D3D12Backend::Completed() {
+    const uint64_t v = fence_->GetCompletedValue();
+    if (v == UINT64_MAX) DeviceLost("fence", dev_->GetDeviceRemovedReason());   // the API's answer for a removed device
+    return v;
+}
+
 void D3D12Backend::WaitFence(uint64_t value) {
-    if (fence_->GetCompletedValue() >= value) return;
+    if (Completed() >= value) return;
     if (FAILED(fence_->SetEventOnCompletion(value, event_))) DeviceLost("fence wait", dev_->GetDeviceRemovedReason());
-    for (int waited = 0; WaitForSingleObject(event_, 2000) == WAIT_TIMEOUT; ) {
+    for (int waited = 0;; ) {
+        const DWORD r = WaitForSingleObject(event_, 2000);
+        if (r == WAIT_OBJECT_0) break;
+        if (r != WAIT_TIMEOUT) {   // (to-do 2026-12-03) a failed wait is not a finished frame
+            const DWORD err = GetLastError();
+            LOGE("d3d12: waiting for the GPU failed (%lu, error %lu)", static_cast<unsigned long>(r), static_cast<unsigned long>(err));
+            DeviceLost("fence wait", FAILED(dev_->GetDeviceRemovedReason()) ? dev_->GetDeviceRemovedReason() : HRESULT_FROM_WIN32(err));
+        }
         HRESULT why = dev_->GetDeviceRemovedReason();
         if (FAILED(why)) DeviceLost("fence wait", why);
-        if (fence_->GetCompletedValue() >= value) break;
+        if (Completed() >= value) break;
         if ((waited += 2) == 10) LOGW("d3d12: the GPU has been busy with one frame for 10 s (still waiting)");
     }
 }
@@ -5033,7 +5056,31 @@ void D3D12Backend::RenderUi() {
                          ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
         ImGui::SetWindowFontScale(app::UiScale());
         ImGui::Text("%.0f fps", fps_);
+        // (TODO #60) frame generation asked for: what it is really doing, under the count
+        if (app::Get().frame_generation) {
+            if (!up::FgActive()) {
+                ImGui::TextDisabled("Frame generation: unavailable");
+                ImGui::PushTextWrapPos(ImGui::GetFontSize() * 22.0f);
+                ImGui::TextDisabled("%s", fg_why_.empty() ? "see the log" : fg_why_.c_str());
+                ImGui::PopTextWrapPos();
+            } else if (up::FgGenerating()) {
+                ImGui::Text("Frame generation: on (%s, %ux)", up::FgName(), up::FgFrames());
+            } else {
+                ImGui::TextDisabled("Frame generation: paused (menus, films, loading)");
+            }
+        }
         ImGui::End();
+    }
+    // (TODO #60) the log says when frame generation starts and stops really generating (a menu, a film, a reset)
+    if (up::FgActive()) {
+        static int last = -1;
+        static uint32_t lines = 0;
+        const int now = up::FgGenerating() ? 1 : 0;
+        if (now != last && lines < 40) {
+            lines++;
+            LOGR("frame generation: %s (%s)", now ? "generating" : "paused: this frame has nothing to make a frame from", up::FgName());
+        }
+        last = now;
     }
     ImGui::Render();
     ID3D12DescriptorHeap* uh[] = {ui_heap_.Get()};
@@ -5061,11 +5108,19 @@ void D3D12Backend::DrawFrame(Target* t, uint32_t bi) {
 void D3D12Backend::ReleaseOldTextures() {
     constexpr uint64_t kSweepEvery = 60;    // presents between sweeps
     constexpr size_t kTexturesKept = 2048;  // no sweep below this many
-    constexpr uint64_t kIdleFrames = 600;
-    // textures unused for ten seconds go, levels stream theirs in and out
-    if (presents_ % kSweepEvery != 0 || textures_.size() <= kTexturesKept) return;
+    // textures unused for ten seconds go, levels stream theirs in and out. (to-do 2026-12-03) Ten seconds of real
+    // time, not 600 frames: that was 20 s at 30 FPS and well under a second uncapped. Each sweep notes the present
+    // count and the time; a texture last used before the count of ten seconds ago is unused for ten seconds
+    if (presents_ % kSweepEvery != 0) return;
+    static std::deque<std::pair<uint64_t, std::chrono::steady_clock::time_point>> marks;
+    const auto now = std::chrono::steady_clock::now();
+    marks.emplace_back(presents_, now);
+    uint64_t idleBefore = 0;   // no texture is old enough until ten seconds have been seen
+    while (marks.size() > 1 && now - marks[1].second >= std::chrono::seconds(10)) marks.pop_front();
+    if (now - marks.front().second >= std::chrono::seconds(10)) idleBefore = marks.front().first;
+    if (textures_.size() <= kTexturesKept || !idleBefore) return;
     for (auto it = textures_.begin(); it != textures_.end();) {
-        if (it->second.frame + kIdleFrames < presents_) {
+        if (it->second.frame < idleBefore) {
             CurrentFrame().garbage.push_back(it->second.res);
             it = textures_.erase(it);
         } else {
@@ -5076,7 +5131,7 @@ void D3D12Backend::ReleaseOldTextures() {
 
 void D3D12Backend::ResetFrame() {
     Frame& f = CurrentFrame();
-    if (f.fence && fence_->GetCompletedValue() < f.fence) {
+    if (f.fence && Completed() < f.fence) {
         auto perf_wait = PerfClock::now();
         WaitFence(f.fence);
         g_perf.wait += PerfMs(perf_wait);
@@ -5728,7 +5783,7 @@ bool D3D12Backend::DeliverLate(uint32_t data) {
     auto it = late_.find(data);
     if (it == late_.end()) return false;
     Late& l = it->second;
-    uint64_t done = fence_->GetCompletedValue();
+    uint64_t done = Completed();
     uint64_t now = presents_seen_.load();
     int best = -1;
     for (int i = 0; i < kFrames; i++) {
@@ -5828,7 +5883,7 @@ void D3D12Backend::RecordLate(uint32_t data) {
     }
     // a copy for a later lock, unless the GPU is a whole ring behind
     uint32_t slot = l.next;
-    if (l.fence[slot] > fence_->GetCompletedValue()) return;
+    if (l.fence[slot] > Completed()) return;
     ID3D12Resource* src = PrepareLateSource(t, l);
     if (!src) return;
     RecordLateCopy(l, slot, src);

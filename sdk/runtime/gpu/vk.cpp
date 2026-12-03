@@ -112,6 +112,8 @@ private:
 
     bool CreateInstance();
     bool CreateSurface();
+    void DeviceLost();       // (TODO #59)
+    void RebuildSurface();   // (TODO #59)
     bool PickDevice();
     bool CreateDevice();
     bool CreateSwapchain();
@@ -247,6 +249,13 @@ private:
     std::unordered_map<uint64_t, PackTex> pack_cache_;
     std::deque<uint64_t> live_order_;  // live AI results in the order made: the oldest let go past kLiveKept (review 2026-11-27)
     std::unordered_set<uint64_t> dumped_;
+    // (TODO #62) a screenshot (\) while Vulkan draws also writes the next frame's draws to a text file beside it: each
+    // draw's textures, blend and shader keys, and each pixel shader's source once, for comparing a wrongly lit floor
+    // with Direct3D 12's. At most 3 a run.
+    std::FILE* cap_ = nullptr;
+    uint32_t cap_count_ = 0, cap_draws_ = 0;
+    uint32_t surface_rebuilds_ = 0;   // (review 465) in a row without a good present: a surface lost every frame ends
+    std::unordered_set<uint64_t> cap_ps_;
     VkSampler StageSampler(const State& s, int i, const TexInfo& info, bool target);
     VkPipeline Pipeline(const PipeKey& k);
 
@@ -449,6 +458,38 @@ bool VkBackend::CreateSurface() {
     VkResult r = vkCreateWin32SurfaceKHR(instance_, &ci, nullptr, &surface_);
     if (r != VK_SUCCESS) return Fail("vkCreateWin32SurfaceKHR", r);
     return true;
+}
+
+// (TODO #59) the device gone: said plainly and the game closed, as D3D12 does
+void VkBackend::DeviceLost() {
+    lost_ = true;
+    app::Fail(app::kExitGpuLost,
+              L"The graphics driver stopped responding. This can happen when the graphics card is asked for more "
+              L"than it can do: try a lower Render resolution, Anti-aliasing off, or a lower frame rate. Updating "
+              L"the graphics driver may also help; the log has the details.");
+}
+// (TODO #59) the window's surface lost (a display or driver change): the surface and swapchain made again; if that
+// can't be done, the same message as a lost device
+void VkBackend::RebuildSurface() {
+    if (vkDeviceWaitIdle(device_) == VK_ERROR_DEVICE_LOST) { DeviceLost(); return; }
+    if (++surface_rebuilds_ > 5) {   // (review 465) lost again and again: said once, not rebuilt every frame
+        LOGE("vulkan: the window's surface was lost %u times in a row", surface_rebuilds_);
+        DeviceLost();
+        return;
+    }
+    DestroySwapchain();
+    if (surface_) vkDestroySurfaceKHR(instance_, surface_, nullptr);
+    surface_ = VK_NULL_HANDLE;
+    VkBool32 present = VK_FALSE;
+    bool ok = CreateSurface();
+    if (ok && (vkGetPhysicalDeviceSurfaceSupportKHR(gpu_, family_, surface_, &present) != VK_SUCCESS || !present))
+        ok = Fail("the graphics card can't show pictures on the new surface");   // (review 465) its own reason
+    if (!ok || !CreateSwapchain()) {
+        LOGE("vulkan: the window's surface could not be made again: %s", error_.c_str());
+        DeviceLost();
+        return;
+    }
+    LOG_FIRST(4, "vulkan: the window's surface was lost and has been made again");
 }
 
 bool VkBackend::PickDevice() {
@@ -886,6 +927,7 @@ void VkBackend::Destroy() {
         vkDestroyDevice(device_, nullptr);
         device_ = VK_NULL_HANDLE;
     }
+    if (cap_) { std::fclose(cap_); cap_ = nullptr; }   // (review 465)
     if (surface_) vkDestroySurfaceKHR(instance_, surface_, nullptr);
     surface_ = VK_NULL_HANDLE;
     if (instance_) vkDestroyInstance(instance_, nullptr);
@@ -2478,6 +2520,25 @@ void VkBackend::Draw(const State& s, uint32_t prim, uint32_t start, uint32_t cou
     PixelKey pk = MakePixelKey(s, info);
     pk.quad = sh.quad;
     uint64_t pkey = Hash(&pk, sizeof(pk)) ^ kPixelKeySalt;
+    if (cap_ && cap_draws_ < 4000) {   // (TODO #62) the draw capture
+        cap_draws_++;
+        std::string tex;
+        for (int i = 0; i < 4; i++) {
+            TextureDesc td;
+            if (!s.textures[size_t(i)] || !Describe(s.textures[size_t(i)], td)) continue;
+            char b[96];
+            std::snprintf(b, sizeof b, " t%d=fmt%02X %ux%u%s flags%X", i, unsigned(td.format), td.width, td.height,
+                          td.linear ? " linear" : "", unsigned(info[i].flags));
+            tex += b;
+        }
+        const bool bl = SimpleState(s, kMBlendEnable) != 0;
+        std::fprintf(cap_, "draw %u: prim %u count %u rt %ux%u%s blend %s %u>%u op %u vs %016llx ps %016llx%s%s\n", cap_draws_, prim,
+                     count, rt ? rt->w : 0, rt ? rt->h : 0, ds ? " +depth" : "", bl ? "on" : "off", bl ? SimpleState(s, kMSrcBlend) : 0,
+                     bl ? SimpleState(s, kMDestBlend) : 0, bl ? SimpleState(s, kMBlendOp) : 0, (unsigned long long)sh.vkey,
+                     (unsigned long long)pkey, sh.prog ? " (game vertex program)" : "", tex.c_str());
+        if (cap_ps_.insert(pkey).second)
+            std::fprintf(cap_, "--- pixel shader %016llx ---\n%s\n--- end ---\n", (unsigned long long)pkey, PixelHlsl(pk).c_str());
+    }
     VkShaderModule ps = VK_NULL_HANDLE;
     {
         auto it = modules_.find(pkey);
@@ -3004,6 +3065,7 @@ void VkBackend::RenderUi(VkCommandBuffer cb, uint32_t index) {
                          ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
         ImGui::SetWindowFontScale(app::UiScale());
         ImGui::Text("%.0f fps", fps_);
+        if (app::Get().frame_generation) ImGui::TextDisabled("Frame generation: unavailable (Direct3D 12 only)");   // (TODO #60)
         ImGui::End();
     }
     ImGui::Render();
@@ -3737,12 +3799,15 @@ void VkBackend::Present(const Surface& front) {
         if (!CreateSwapchain()) LOG_FIRST(4, "vulkan: the swapchain could not be made again: %s", error_.c_str());
         return;
     }
-    if (r == VK_ERROR_DEVICE_LOST || r == VK_ERROR_SURFACE_LOST_KHR) {   // (review 2026-11-28) as D3D12: said, not a black screen
+    if (r == VK_ERROR_SURFACE_LOST_KHR) {   // (TODO #59) the window's surface went (a display change): made again
         LOGE("vulkan: vkAcquireNextImageKHR: %s", ResultName(r));
-        app::Fail(app::kExitGpuLost,
-                  L"The graphics driver stopped responding. This can happen when the graphics card is asked for more "
-                  L"than it can do: try a lower Render resolution, Anti-aliasing off, or a lower frame rate. Updating "
-                  L"the graphics driver may also help; the log has the details.");
+        Submit(true);
+        RebuildSurface();
+        return;
+    }
+    if (r == VK_ERROR_DEVICE_LOST) {   // (review 2026-11-28) as D3D12: said, not a black screen
+        LOGE("vulkan: vkAcquireNextImageKHR: %s", ResultName(r));
+        DeviceLost();
     }
     if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) {
         LOG_FIRST(4, "vulkan: vkAcquireNextImageKHR failed (%s)", ResultName(r));
@@ -3758,6 +3823,29 @@ void VkBackend::Present(const Surface& front) {
     BlitToScreen(cb, t, index);
     // \: the picture as shown (before the menu), copied out and saved once this frame's work is done
     const bool pressed = g_screenshot.exchange(false);
+    // (TODO #62) the draw capture: the frame after a screenshot's is written out, then the file closed
+    if (cap_) {
+        std::fprintf(cap_, "end of frame: %u draws\n", cap_draws_);
+        std::fclose(cap_);
+        cap_ = nullptr;
+        LOGR("vulkan: draw capture written (%u draws)", cap_draws_);
+    }
+    if (pressed && cap_count_ < 3) {   // (review 465) opened now: the next frame is the one recorded
+        cap_count_++;
+        SYSTEMTIME st;
+        GetLocalTime(&st);
+        char name[96];
+        std::snprintf(name, sizeof(name), "VULKAN-DRAWS_%04u-%02u-%02u_%02u-%02u-%02u.txt", st.wYear, st.wMonth, st.wDay,
+                      st.wHour, st.wMinute, st.wSecond);
+        const std::filesystem::path file = app::ScreenshotDir() / name;
+        std::error_code ec;
+        std::filesystem::create_directories(app::ScreenshotDir(), ec);
+        cap_ = _wfopen(file.c_str(), L"w");
+        cap_draws_ = 0;
+        cap_ps_.clear();
+        if (cap_) std::fprintf(cap_, "Vulkan draw capture (the frame after a screenshot), render scale %.2f\n", scale_);
+        else LOG_FIRST(2, "vulkan: the draw capture file could not be made: %s", file.string().c_str());
+    }
     const bool shot = pressed && swap_src_ && !hdr_ && ShotBuffer(VkDeviceSize(extent_.width) * extent_.height * 4);
     if (pressed && hdr_) LOG_FIRST(1, "screenshot: not taken while Vulkan shows HDR (its picture is FP16)");
     if (shot) {
@@ -3841,7 +3929,14 @@ void VkBackend::Present(const Surface& front) {
         }
         if (!rebuild) LOG_FIRST(1, "vulkan: the screen says the picture isn't its best fit (suboptimal); kept, as the size is unchanged");
     }
-    if (rebuild) {
+    if (r == VK_SUCCESS || r == VK_SUBOPTIMAL_KHR) surface_rebuilds_ = 0;
+    if (r == VK_ERROR_DEVICE_LOST) {   // (TODO #59) as the acquire: said, not frozen on the last picture
+        LOGE("vulkan: vkQueuePresentKHR: %s", ResultName(r));
+        DeviceLost();
+    } else if (r == VK_ERROR_SURFACE_LOST_KHR) {
+        LOGE("vulkan: vkQueuePresentKHR: %s", ResultName(r));
+        RebuildSurface();
+    } else if (rebuild) {
         vkDeviceWaitIdle(device_);
         if (!CreateSwapchain()) LOG_FIRST(4, "vulkan: the swapchain could not be made again: %s", error_.c_str());
     } else if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) {

@@ -117,7 +117,14 @@ add_xbe_image(CrimsonSkies default.xbe game.toml ${GAME_PARTITIONS} game)
 
 # the US disc (version 1): its own recompiled image, config/game_us.toml, src/game_us; the rest is shared
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/games/xbox-us/crimson-skies/default.xbe AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/config/game_us.toml)
-    add_xbe_image(CrimsonSkiesUS ../games/xbox-us/crimson-skies/default.xbe game_us.toml ${GAME_PARTITIONS} game_us)
+    # (to-do 2026-12-03) the US image's own partition count, from its own config (it was the Japanese one's)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS config/game_us.toml)
+    file(STRINGS config/game_us.toml GAME_US_PARTITIONS REGEX "^partitions *=")
+    string(REGEX MATCH "[0-9]+" GAME_US_PARTITIONS "${GAME_US_PARTITIONS}")
+    if(NOT GAME_US_PARTITIONS)
+        set(GAME_US_PARTITIONS ${GAME_PARTITIONS})
+    endif()
+    add_xbe_image(CrimsonSkiesUS ../games/xbox-us/crimson-skies/default.xbe game_us.toml ${GAME_US_PARTITIONS} game_us)
     target_compile_definitions(CrimsonSkiesUS PRIVATE CS_US=1)
 endif()
 
