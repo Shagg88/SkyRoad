@@ -74,9 +74,9 @@ std::vector<cfg::Desc> SettingsList() {
          nullptr, &s.upscaler_quality, nullptr, 0, 0, {"0", "1", "2", "3", "4"}, nullptr, nullptr,
          {"Native", "Quality", "Balanced", "Performance", "Ultra performance"}},
         {"graphics", "dlss_model", Type::Choice, "DLSS model",
-         "Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.",
-         nullptr, &s.dlss_model, nullptr, 0, 0, {"0", "11", "10", "13", "12"}, nullptr, nullptr,
-         {"Default (NVIDIA's choice)", "K: best all-round (transformer)", "J: like K, less ghosting, more flicker", "M: sharper, close to K's speed", "L: sharpest and steadiest, slowest"}},
+         "Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. E and F are the older, lighter models (CNN): faster, and for older drivers. Only with DLSS on; experimental.",
+         nullptr, &s.dlss_model, nullptr, 0, 0, {"0", "11", "10", "13", "12", "5", "6"}, nullptr, nullptr,
+         {"Default (NVIDIA's choice)", "K: best all-round (transformer)", "J: like K, less ghosting, more flicker", "M: sharper, close to K's speed", "L: sharpest and steadiest, slowest", "E: older model (CNN), fastest", "F: older model (CNN), for Ultra performance"}},
         {"graphics", "low_latency", Type::Bool, "Low latency (Reflex / Anti-Lag 2)",
          "Less delay between your controls and the screen: NVIDIA Reflex on an NVIDIA card, AMD Anti-Lag 2 on an AMD one "
          "(with a recent driver). Direct3D 12 only; read at start. Off by default.",

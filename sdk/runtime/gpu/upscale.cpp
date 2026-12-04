@@ -272,7 +272,11 @@ F* SlFn(const char* name) {
     return g_sl ? reinterpret_cast<F*>(GetProcAddress(g_sl, name)) : nullptr;
 }
 
+// (report 178460) Streamline says eOk even when NGX itself refused the frame (0xbad00005: sizes that don't fit its mode, see Dlss::Create);
+// the output was never written, so the screen went black. Its log line is counted here and Evaluate goes by it.
+std::atomic<uint32_t> g_ngx_failed{0};
 void SlLog(sl::LogType type, const char* msg) {
+    if (type == sl::LogType::eError && msg && std::strstr(msg, "NGX evaluate feature failed")) g_ngx_failed++;
     std::string m(msg ? msg : "");
     while (!m.empty() && (m.back() == '\n' || m.back() == '\r')) m.pop_back();
     if (type == sl::LogType::eError) LOGE("DLSS: %s", m.c_str());
@@ -323,19 +327,47 @@ public:
     Kind kind() const override { return kDlss; }
     std::string Describe() const override { return version_; }
 
-    bool Create(Quality q, uint32_t ow, uint32_t oh, bool hdr, std::string& why) {
+    bool Create(Quality q, uint32_t ow, uint32_t oh, uint32_t rw, uint32_t rh, bool hdr, std::string& why) {
         opt_.mode = q == kNative ? sl::DLSSMode::eDLAA
                     : q == kQuality ? sl::DLSSMode::eMaxQuality
                     : q == kBalanced ? sl::DLSSMode::eBalanced
                     : q == kPerformance ? sl::DLSSMode::eMaxPerformance
                                         : sl::DLSSMode::eUltraPerformance;
-        // [graphics] dlss_model: the same model for every quality mode, or NVIDIA's own choice (eDefault)
-        uint32_t m = app::Get().dlss_model;
-        sl::DLSSPreset p = m >= 10 && m <= 13 ? sl::DLSSPreset(m) : sl::DLSSPreset::eDefault;
-        opt_.dlaaPreset = opt_.qualityPreset = opt_.balancedPreset = p;
-        opt_.performancePreset = opt_.ultraPerformancePreset = opt_.ultraQualityPreset = p;
+        // (report 178460) the mode DLSS is told must take the sizes it gets: NGX refuses every frame (0xbad00005, a black
+        // screen) when it doesn't, e.g. DLAA (same size in and out) with a 1280x720 window shown on a 2560x1440 screen.
+        // DLSS says each mode's smallest and largest drawn size; the chosen mode is kept when it takes this one, else the
+        // first that does. None does: DLSS isn't made, so the other upscalers or the normal picture are used instead.
         opt_.outputWidth = ow;
         opt_.outputHeight = oh;
+        const sl::DLSSMode chosen = opt_.mode;
+        const sl::DLSSMode order[] = {chosen, sl::DLSSMode::eDLAA, sl::DLSSMode::eMaxQuality, sl::DLSSMode::eBalanced,
+                                      sl::DLSSMode::eMaxPerformance, sl::DLSSMode::eUltraPerformance};
+        bool asked = false, fits = false;
+        for (sl::DLSSMode m : order) {
+            sl::DLSSOptions o = opt_;
+            o.mode = m;
+            sl::DLSSOptimalSettings st{};
+            if (slDLSSGetOptimalSettings(o, st) != sl::Result::eOk) continue;
+            asked = true;
+            if (rw >= st.renderWidthMin && rw <= st.renderWidthMax && rh >= st.renderHeightMin && rh <= st.renderHeightMax) {
+                if (m != chosen) LOGR("upscaler: DLSS mode %d instead of %d: it takes %ux%u drawn for %ux%u shown", int(m), int(chosen), rw, rh, ow, oh);
+                opt_.mode = m;
+                fits = true;
+                break;
+            }
+        }
+        if (asked && !fits) {
+            why = "DLSS takes no mode for " + std::to_string(rw) + "x" + std::to_string(rh) + " drawn shown at " +
+                  std::to_string(ow) + "x" + std::to_string(oh);
+            return false;
+        }
+        if (!asked) LOGR("upscaler: DLSS did not say which sizes its modes take; the mode chosen is used");
+        // [graphics] dlss_model: the same model for every quality mode, or NVIDIA's own choice (eDefault)
+        uint32_t m = app::Get().dlss_model;
+        sl::DLSSPreset p = (m >= 10 && m <= 13) || m == 5 || m == 6 ? sl::DLSSPreset(m) : sl::DLSSPreset::eDefault;   // E, F: the older CNN models
+        opt_.dlaaPreset = opt_.qualityPreset = opt_.balancedPreset = p;
+        opt_.performancePreset = opt_.ultraPerformancePreset = opt_.ultraQualityPreset = p;
+        rw_ = rw; rh_ = rh; ow_ = ow; oh_ = oh;
         opt_.colorBuffersHDR = hdr ? sl::Boolean::eTrue : sl::Boolean::eFalse;
         opt_.useAutoExposure = sl::Boolean::eTrue;
         if (slDLSSSetOptions(view_, opt_) != sl::Result::eOk) {
@@ -353,6 +385,19 @@ public:
     }
 
     bool Evaluate(const Frame& f) override {
+        // (report 178460) NGX's refusal is logged a moment after slEvaluateFeature returns (seen on a 3080 Ti, 621.47):
+        // any since the last frame counts too
+        // 30 frames in a row refused (half a second at 60 fps): a stray line, or the late ones of the DLSS this one
+        // replaced (they come up to ~70 ms after its last call), don't count; a real refusal is every frame
+        if (!gave_up_ && frames_++ > 0) {
+            fail_frames_ = g_ngx_failed.load() != seen_ ? fail_frames_ + 1 : 0;
+            if (fail_frames_ >= 30) {
+                gave_up_ = true;
+                LOGR("upscaler: %s failed in the NVIDIA driver (%ux%u drawn, %ux%u shown); the normal picture instead for this run",
+                     version_.c_str(), rw_, rh_, ow_, oh_);
+            }
+        }
+        if (gave_up_) return false;   // (report 178460) given up: nothing more asked of it
         sl::FrameToken* token = nullptr;
         // with DLSS-G the frame's token is the one its Reflex and PCL markers carry (FgMark's frame number)
         uint32_t index = g_fg_kind == kFgDlss || g_reflex_alone ? g_frame_id.load() : g_dlss_frame++;   // never restarts at 0 for a new Dlss
@@ -384,6 +429,7 @@ public:
             return false;
         }
         const sl::BaseStructure* inputs[] = {&view_};
+        seen_ = g_ngx_failed.load();
         sl::Result r = slEvaluateFeature(sl::kFeatureDLSS, *token, inputs, 1, cmd);
         if (r != sl::Result::eOk) {
             static int logged = 0;
@@ -398,6 +444,10 @@ private:
     sl::DLSSOptions opt_{};
     std::string version_;
     bool made_ = false;
+    bool gave_up_ = false;   // (report 178460)
+    uint32_t seen_ = 0;      // the failure count when the last frame was asked for
+    uint32_t frames_ = 0, fail_frames_ = 0;
+    uint32_t rw_ = 0, rh_ = 0, ow_ = 0, oh_ = 0;
 };
 
 // ------------------------------------------------------------------------------------------------------------ XeSS
@@ -765,7 +815,7 @@ std::unique_ptr<Upscaler> Create(Kind k, Quality q, ID3D12Device* dev, ID3D12Com
             return nullptr;
         }
         auto d = std::make_unique<Dlss>();
-        if (!d->Create(q, ow, oh, hdr, why)) return nullptr;
+        if (!d->Create(q, ow, oh, rw, rh, hdr, why)) return nullptr;
         return d;
     }
     if (k == kXess) {

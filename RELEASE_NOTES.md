@@ -1,9 +1,18 @@
-# SkyRoad 0.5.5: Crimson Skies: High Road to Revenge for PC
+# SkyRoad 0.5.6: Crimson Skies: High Road to Revenge for PC
 
 [![Get it on RecompLauncher](https://recomplauncher.com/assets/press/launcher/badge-dark.svg)](https://recomplauncher.com)
 
 A native PC port of the original Xbox game, made by statically recompiling the game's own
 code. No emulator. You need your own copy of the game: the Japanese, US or European Xbox disc.
+
+## New in 0.5.6
+
+- **No more black screen with DLSS when the window is smaller than the screen**: a borderless window at a lower
+  resolution than the screen (for example 1920x1080 on a 4K screen) gave DLSS sizes its quality mode doesn't take, and
+  it drew nothing. DLSS now uses the mode that fits the real sizes, and if NVIDIA's driver still refuses it, the game
+  shows the normal picture instead of a black screen.
+- **More DLSS models**: E and F, the older and lighter CNN models, join Default, K, J, M and L. They are faster and
+  work on older drivers.
 
 ## New in 0.5.5
 

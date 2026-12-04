@@ -204,8 +204,9 @@ static void MakeRows() {
           "Native: full size, only smoothing. Quality is the best balance.", true);
     Row& dm = Combo(kGraphics, "graphics", "dlss_model", "DLSS model",
                     C({"Default (NVIDIA's choice)", "0", "K: best all-round (transformer)", "11", "J: like K, less ghosting, more flicker", "10",
-                       "M: sharper, close to K's speed", "13", "L: sharpest and steadiest, slowest", "12"}), "0",
-                    "Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. Only with DLSS on; experimental.", true);
+                       "M: sharper, close to K's speed", "13", "L: sharpest and steadiest, slowest", "12",
+                       "E: older model (CNN), fastest", "5", "F: older model (CNN), for Ultra performance", "6"}), "0",
+                    "Which DLSS model draws the picture. Default lets NVIDIA pick for each quality mode (it may change with driver updates). K is the best all-round; L and M are sharper and steadier but slower. E and F are the older, lighter models (CNN): faster, and for older drivers. Only with DLSS on; experimental.", true);
     dm.mn = -1;   // shown only where DLSS is offered (set in Read)
     Combo(kGraphics, "graphics", "", "Frame generation (experimental)", C({"Off", "off", "2x", "2", "3x", "3", "4x", "4"}), "off",
           "Shows made-up frames between the game's own, for smoother motion: FSR's on any card, DLSS's on an RTX 40 or 50 (3x and 4x on an RTX 50 only). Adds a little control delay. Direct3D 12 only; needs the Upscaler set to FSR or DLSS.", true).special = kFrameGen;
