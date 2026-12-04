@@ -850,6 +850,8 @@ private:
     Extension* ext_ = nullptr;
     // one frame capture: every draw in a text file, each target as the frame leaves it, the textures it read
     FILE* cap_ = nullptr;
+    uint32_t shot_captures_ = 0;   // (issue #3) captures made by the screenshot key this run
+    bool cap_text_only_ = false;   // that capture: text only
     std::filesystem::path cap_dir_;
     uint32_t cap_i_ = 0;
     uint32_t cap_rt_ = 0;
@@ -4602,7 +4604,10 @@ void D3D12Backend::StartCapture() {
     std::error_code ec;
     // beside the log folder: logs\..\captures by default, or next to a launcher's log
     std::filesystem::path base = app::Args().log.empty() ? app::ExeDir() : app::LogFolder();
-    cap_dir_ = std::filesystem::weakly_canonical(base / diag::CaptureDir() / stamp, ec);
+    char day[16];
+    snprintf(day, sizeof(day), "%04u-%02u-%02u_", tm.wYear, tm.wMonth, tm.wDay);
+    cap_dir_ = diag::CaptureDir().empty() ? app::ScreenshotDir() / (std::string("CAPTURE_") + day + stamp)   // (issue #3) the screenshot key's
+                                          : std::filesystem::weakly_canonical(base / diag::CaptureDir() / stamp, ec);
     std::filesystem::create_directories(cap_dir_, ec);
     cap_ = _wfopen((cap_dir_ / "frame.txt").c_str(), L"w");
     cap_i_ = cap_rt_ = 0;
@@ -5359,7 +5364,14 @@ void D3D12Backend::Present(const Surface& front) {
     if (cap_) {
         FinishCapture(front);
     } else if (CaptureOn() && (g_capture.exchange(false) || AutoCaptureDue())) {
+        cap_text_only_ = false;
         StartCapture();
+    } else if (g_screenshot.load() && shot_captures_ < 3 && EnsureTarget(front, false)) {
+        // (issue #3) a screenshot (\) also writes the next frame's draws and shaders (text, no pictures) into
+        // Screenshots\CAPTURE_<date>_<time>, for players' reports of things drawn wrong; at most 3 a run
+        cap_text_only_ = true;
+        StartCapture();
+        if (cap_) shot_captures_++;
     }
     ResizeSwap();
     Target* t = EnsureTarget(front, false);
@@ -5959,6 +5971,7 @@ constexpr int kBmpImageSize = 34;
 constexpr uint32_t kBmpInfoBytes = 40;
 
 void D3D12Backend::CapSave(const CapImage& img, const char* name) {
+    if (cap_text_only_) return;   // (review 487) the screenshot key's capture: draws and shaders, no pictures (no stall)
     ComPtr<ID3D12Resource> down = Shrink(img.res, *img.state, img.fmt, img.w, img.h, {.mul = img.mul});
     std::vector<uint8_t> px;
     if (!down || !ReadBack(down.Get(), img.w, img.h, px)) return;
@@ -5980,6 +5993,7 @@ void D3D12Backend::CapSave(const CapImage& img, const char* name) {
 }
 
 void D3D12Backend::CapSave(Target& t, const char* name) {
+    if (cap_text_only_) return;
     ReadyRes(t);
     DXGI_FORMAT fmt = t.depth ? DXGI_FORMAT_R24_UNORM_X8_TYPELESS : t.fmt;
     float mul = t.depth ? 1 : t.range;

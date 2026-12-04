@@ -1,9 +1,15 @@
-# SkyRoad 0.5.7: Crimson Skies: High Road to Revenge for PC
+# SkyRoad 0.5.8: Crimson Skies: High Road to Revenge for PC
 
 [![Get it on RecompLauncher](https://recomplauncher.com/assets/press/launcher/badge-dark.svg)](https://recomplauncher.com)
 
 A native PC port of the original Xbox game, made by statically recompiling the game's own
 code. No emulator. You need your own copy of the game: the Japanese, US or European Xbox disc.
+
+## New in 0.5.8
+
+- **Capturing a frame for bug reports (Direct3D 12)**: when something is drawn wrong, press the screenshot key (\\).
+  Besides the screenshot, the next frame's draws and shaders are written to a CAPTURE folder beside it (up to 3 a
+  run), and Report a problem adds the newest one to the zip.
 
 ## New in 0.5.7
 

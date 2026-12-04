@@ -912,6 +912,35 @@ static void MakeReport(bool withDump) {
                     catch (...) { skipped.push_back(PathText(f.filename())); continue; }
                     text(PathText(f.filename()), body);
                 }
+            // (issue #3) the newest frame capture (made with the screenshot key in the last day): its text only, the
+            // draws and shaders, not its pictures
+            {
+                fs::path newest;
+                fs::file_time_type when{};
+                for (const auto& d : fs::directory_iterator(Root() / "Screenshots", ec))
+                    if (d.is_directory(ec) && PathText(d.path().filename()).rfind("CAPTURE_", 0) == 0 && d.last_write_time(ec) > when) {
+                        newest = d.path();
+                        when = d.last_write_time(ec);
+                    }
+                if (!newest.empty() && fs::file_time_type::clock::now() - when < std::chrono::hours(24)) {
+                    // (review 487) frame.txt first, then the shaders; each counts as what is read of it (4 MB at most)
+                    std::vector<fs::path> parts;
+                    for (const auto& f : fs::directory_iterator(newest, ec)) {
+                        const std::string ext = Lower(f.path().extension().string());
+                        if (f.is_regular_file(ec) && (ext == ".txt" || ext == ".hlsl")) parts.push_back(f.path());
+                    }
+                    std::stable_partition(parts.begin(), parts.end(), [](const fs::path& p) { return IEq(PathText(p.filename()), "frame.txt"); });
+                    uint64_t sum = 0;
+                    for (const auto& f : parts) {
+                        const uint64_t size = std::min<uint64_t>(fs::file_size(f, ec), uint64_t(4) << 20);
+                        if (sum + size > (uint64_t(8) << 20)) continue;
+                        std::string body;
+                        try { body = ReadTextTail(f); } catch (...) { skipped.push_back(PathText(f.filename())); continue; }
+                        sum += size;
+                        text("capture/" + PathText(f.filename()), Scrub(body));
+                    }
+                }
+            }
             if (dump && !ZipAddFile(*z, "CrashDumps/crash.dmp", dumps[0])) {   // (review 465) a part-written entry spoils the
                 std::string e2;                                                       // zip: this one goes, made again without
                 ZipFinish(std::move(z), e2);
