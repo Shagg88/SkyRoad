@@ -173,7 +173,7 @@ static void MakeRows() {
           "How wide the camera sees. Original is the console's view; more shows more around you.", true);
     // (TODO #61) how much the chase camera sways (issue #1); 100% is the console's sway at any frame rate
     Combo(kDisplay, "graphics", "camera_sway", "Camera sway", C({"100% (original)", "100", "75%", "75", "50%", "50", "25%", "25", "Off", "0"}), "100",
-          "How much the chase camera sways behind your plane. 100% is the original at any frame rate; less is steadier.", false);
+          "How much the chase camera sways behind your plane. 100% is the original at any frame rate; less is steadier.", true);   // (review 479) quoted, as the game and RecompLauncher write it
     Combo(kDisplay, "graphics", "draw_distance", "Draw distance", C({"100% (original)", "100", "150%", "150", "200%", "200", "300%", "300"}), "100",
           "How far ahead the world is drawn. More shows distant things sooner (less pop-in), at some cost in speed.", true);
     Combo(kDisplay, "graphics", "movie_display", "Cutscene display", C({"Small zoom (recommended)", "zoom", "Fit", "fit", "Stretch", "stretch", "4:3 (original)", "4:3"}),
@@ -1978,8 +1978,15 @@ static void Shot(App& a, const std::string& file) {
 static std::string g_givenGame;
 
 int main(int argc, char** argv) {
-    for (int i = 1; i + 1 < argc; i++)
-        if (std::string(argv[i]) == "--game") g_givenGame = argv[i + 1];
+    bool prepare = false;
+    for (int i = 1; i < argc; i++) {
+        const std::string a = argv[i];
+        if (a == "--game" && i + 1 < argc) g_givenGame = argv[++i];
+        else if (a.rfind("--game=", 0) == 0) g_givenGame = a.substr(7);
+        else if (a == "--prepare") prepare = true;
+    }
+    // RecompLauncher's setup step (recomplauncher.json "prepare"): installs the copy with no window, then exits
+    if (prepare) return g_givenGame.empty() ? (std::printf("wrong-input game No copy was given.\n"), 2) : PrepareGame(fs::path(W(g_givenGame)));
     const std::string shot = Env("XBE_LAUNCHER_SHOT");
     g_shotMode = !shot.empty();
     Trace("start");

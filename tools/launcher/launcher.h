@@ -155,6 +155,7 @@ std::string WindowsNetworkCheck();
 void InstallDropped(const fs::path& p, const std::string& replaceWhy = "", std::function<void()> declined = nullptr);   // replaceWhy: the reason, when a game there would be replaced; declined: No to that
 // RecompLauncher's Easy Setup (--game <the player's disc folder or .iso>): that disc picked when it is already
 // installed, installed as a dropped one when it isn't
+int PrepareGame(const fs::path& copy);   // --prepare: RecompLauncher's windowless setup step (features.cpp)
 void UseGivenCopy(const fs::path& p);
 // the game's pictures from its own menu.bin, when the game hasn't written them yet: RGBA, w, h
 bool MenuBinPicture(const fs::path& gameDir, const char* name, int keepH, bool trim, std::vector<uint8_t>& rgba, int& w, int& h);

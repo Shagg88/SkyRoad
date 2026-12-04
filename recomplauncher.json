@@ -24,6 +24,17 @@
       }
     }
   ],
+  "prepare": {
+    "program": [
+      "CrimsonSkiesLauncher.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--game",
+      "{input:game}"
+    ],
+    "label": "Installing your game files"
+  },
   "start": {
     "program": [
       "CrimsonSkiesLauncher.exe"
@@ -33,6 +44,617 @@
       "{input:game}"
     ]
   },
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{install}/settings.toml"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "display_mode",
+      "label": "Display mode",
+      "help": "Borderless fills the screen and switches instantly with Alt-Tab.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Borderless (recommended)",
+          "set": {
+            "display/mode": "\"borderless\""
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "display/mode": "\"fullscreen\""
+          }
+        },
+        {
+          "label": "Windowed",
+          "set": {
+            "display/mode": "\"windowed\""
+          }
+        }
+      ],
+      "defaults": {
+        "display/mode": "\"borderless\""
+      }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "help": "Prevents tearing; the frame rate can't go above the screen's refresh rate.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "display/vsync": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "display/vsync": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "display/vsync": "true"
+      }
+    },
+    {
+      "id": "fps",
+      "label": "Frame rate",
+      "help": "30 is the original. Higher is smoother, at the same game speed.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "30 (original)",
+          "set": {
+            "graphics/fps": "\"30\""
+          }
+        },
+        {
+          "label": "40 (Steam Deck)",
+          "set": {
+            "graphics/fps": "\"40\""
+          }
+        },
+        {
+          "label": "45",
+          "set": {
+            "graphics/fps": "\"45\""
+          }
+        },
+        {
+          "label": "60",
+          "set": {
+            "graphics/fps": "\"60\""
+          }
+        },
+        {
+          "label": "90",
+          "set": {
+            "graphics/fps": "\"90\""
+          }
+        },
+        {
+          "label": "120",
+          "set": {
+            "graphics/fps": "\"120\""
+          }
+        },
+        {
+          "label": "144",
+          "set": {
+            "graphics/fps": "\"144\""
+          }
+        },
+        {
+          "label": "180",
+          "set": {
+            "graphics/fps": "\"180\""
+          }
+        },
+        {
+          "label": "No limit",
+          "set": {
+            "graphics/fps": "\"0\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/fps": "\"30\""
+      }
+    },
+    {
+      "id": "show_fps",
+      "label": "Frame rate counter",
+      "help": "Shows the frames per second in the top right corner.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "display/show_fps": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "display/show_fps": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "display/show_fps": "false"
+      }
+    },
+    {
+      "id": "fov",
+      "label": "Field of view",
+      "help": "How wide the camera sees.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Original",
+          "set": {
+            "graphics/fov": "\"0\""
+          }
+        },
+        {
+          "label": "+5",
+          "set": {
+            "graphics/fov": "\"5\""
+          }
+        },
+        {
+          "label": "+10",
+          "set": {
+            "graphics/fov": "\"10\""
+          }
+        },
+        {
+          "label": "+15",
+          "set": {
+            "graphics/fov": "\"15\""
+          }
+        },
+        {
+          "label": "+20",
+          "set": {
+            "graphics/fov": "\"20\""
+          }
+        },
+        {
+          "label": "+30",
+          "set": {
+            "graphics/fov": "\"30\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/fov": "\"0\""
+      }
+    },
+    {
+      "id": "camera_sway",
+      "label": "Camera sway",
+      "help": "How much the chase camera sways behind your plane.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "100% (original)",
+          "set": {
+            "graphics/camera_sway": "\"100\""
+          }
+        },
+        {
+          "label": "75%",
+          "set": {
+            "graphics/camera_sway": "\"75\""
+          }
+        },
+        {
+          "label": "50%",
+          "set": {
+            "graphics/camera_sway": "\"50\""
+          }
+        },
+        {
+          "label": "25%",
+          "set": {
+            "graphics/camera_sway": "\"25\""
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "graphics/camera_sway": "\"0\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/camera_sway": "\"100\""
+      }
+    },
+    {
+      "id": "draw_distance",
+      "label": "Draw distance",
+      "help": "How far ahead the world is drawn; more means less pop-in.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "100% (original)",
+          "set": {
+            "graphics/draw_distance": "\"100\""
+          }
+        },
+        {
+          "label": "150%",
+          "set": {
+            "graphics/draw_distance": "\"150\""
+          }
+        },
+        {
+          "label": "200%",
+          "set": {
+            "graphics/draw_distance": "\"200\""
+          }
+        },
+        {
+          "label": "300%",
+          "set": {
+            "graphics/draw_distance": "\"300\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/draw_distance": "\"100\""
+      }
+    },
+    {
+      "id": "renderer",
+      "label": "Graphics API",
+      "help": "Direct3D 12 has every option. Vulkan has no upscalers or frame generation.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Direct3D 12 (recommended)",
+          "set": {
+            "graphics/renderer": "\"0\""
+          }
+        },
+        {
+          "label": "Vulkan (experimental)",
+          "set": {
+            "graphics/renderer": "\"1\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/renderer": "\"0\""
+      }
+    },
+    {
+      "id": "render_percent",
+      "label": "Render resolution",
+      "help": "Above 100% is sharper and slower; below is faster and softer.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "50%",
+          "set": {
+            "display/render_percent": "\"50\""
+          }
+        },
+        {
+          "label": "75%",
+          "set": {
+            "display/render_percent": "\"75\""
+          }
+        },
+        {
+          "label": "100% (screen's own)",
+          "set": {
+            "display/render_percent": "\"100\""
+          }
+        },
+        {
+          "label": "125%",
+          "set": {
+            "display/render_percent": "\"125\""
+          }
+        },
+        {
+          "label": "150%",
+          "set": {
+            "display/render_percent": "\"150\""
+          }
+        },
+        {
+          "label": "200% (supersampling)",
+          "set": {
+            "display/render_percent": "\"200\""
+          }
+        },
+        {
+          "label": "250% (supersampling)",
+          "set": {
+            "display/render_percent": "\"250\""
+          }
+        },
+        {
+          "label": "300% (supersampling)",
+          "set": {
+            "display/render_percent": "\"300\""
+          }
+        }
+      ],
+      "defaults": {
+        "display/render_percent": "\"100\""
+      }
+    },
+    {
+      "id": "upscaler",
+      "label": "Upscaler",
+      "help": "FSR works on any card. DLSS needs an NVIDIA RTX card.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "graphics/upscaler": "\"0\""
+          }
+        },
+        {
+          "label": "AMD FSR (experimental)",
+          "set": {
+            "graphics/upscaler": "\"1\""
+          }
+        },
+        {
+          "label": "NVIDIA DLSS (experimental)",
+          "set": {
+            "graphics/upscaler": "\"2\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/upscaler": "\"0\""
+      }
+    },
+    {
+      "id": "upscaler_quality",
+      "label": "Upscaler quality",
+      "help": "How much smaller the game is drawn for the upscaler.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Native",
+          "set": {
+            "graphics/upscaler_quality": "\"0\""
+          }
+        },
+        {
+          "label": "Quality",
+          "set": {
+            "graphics/upscaler_quality": "\"1\""
+          }
+        },
+        {
+          "label": "Balanced",
+          "set": {
+            "graphics/upscaler_quality": "\"2\""
+          }
+        },
+        {
+          "label": "Performance",
+          "set": {
+            "graphics/upscaler_quality": "\"3\""
+          }
+        },
+        {
+          "label": "Ultra performance",
+          "set": {
+            "graphics/upscaler_quality": "\"4\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/upscaler_quality": "\"1\""
+      }
+    },
+    {
+      "id": "dlss_model",
+      "label": "DLSS model",
+      "help": "Which DLSS model draws the picture. Only with DLSS on.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Default (NVIDIA's choice)",
+          "set": {
+            "graphics/dlss_model": "\"0\""
+          }
+        },
+        {
+          "label": "K: best all-round",
+          "set": {
+            "graphics/dlss_model": "\"11\""
+          }
+        },
+        {
+          "label": "J: like K, less ghosting",
+          "set": {
+            "graphics/dlss_model": "\"10\""
+          }
+        },
+        {
+          "label": "M: sharper, fast",
+          "set": {
+            "graphics/dlss_model": "\"13\""
+          }
+        },
+        {
+          "label": "L: sharpest, slowest",
+          "set": {
+            "graphics/dlss_model": "\"12\""
+          }
+        },
+        {
+          "label": "E: older (CNN), fastest",
+          "set": {
+            "graphics/dlss_model": "\"5\""
+          }
+        },
+        {
+          "label": "F: older (CNN)",
+          "set": {
+            "graphics/dlss_model": "\"6\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/dlss_model": "\"0\""
+      },
+      "when": {
+        "graphics/upscaler": "\"2\""
+      }
+    },
+    {
+      "id": "frame_generation",
+      "label": "Frame generation",
+      "help": "Made-up frames between the drawn ones for smoother motion. Needs FSR or DLSS.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "graphics/frame_generation": "\"off\""
+          }
+        },
+        {
+          "label": "On (experimental)",
+          "set": {
+            "graphics/frame_generation": "\"on\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/frame_generation": "\"off\""
+      }
+    },
+    {
+      "id": "anti_aliasing",
+      "label": "Anti-aliasing",
+      "help": "Smooths jagged edges (MSAA).",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "graphics/anti_aliasing": "\"0\""
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "graphics/anti_aliasing": "\"2\""
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "graphics/anti_aliasing": "\"4\""
+          }
+        },
+        {
+          "label": "8x",
+          "set": {
+            "graphics/anti_aliasing": "\"8\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/anti_aliasing": "\"0\""
+      }
+    },
+    {
+      "id": "smaa",
+      "label": "SMAA",
+      "help": "Smooths jagged edges after the picture is drawn; costs very little.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "graphics/smaa": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "graphics/smaa": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/smaa": "true"
+      }
+    },
+    {
+      "id": "hdr",
+      "label": "HDR",
+      "help": "For HDR screens with Windows HDR on.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "graphics/hdr": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "graphics/hdr": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/hdr": "false"
+      }
+    },
+    {
+      "id": "output",
+      "label": "Sound output",
+      "help": "5.1 for surround speakers or a receiver.",
+      "group": "Sound",
+      "choices": [
+        {
+          "label": "Stereo",
+          "set": {
+            "audio/output": "\"0\""
+          }
+        },
+        {
+          "label": "5.1 surround (experimental)",
+          "set": {
+            "audio/output": "\"1\""
+          }
+        }
+      ],
+      "defaults": {
+        "audio/output": "\"0\""
+      }
+    }
+  ],
   "saves": [
     "{install}/hdd/E/UDATA",
     "{install}/saves/E/UDATA",
@@ -48,8 +670,20 @@
       {
         "path": "{install}/hdd/E/UDATA"
       }
+    ],
+    "mods": [
+      {
+        "path": "{install}/mods"
+      }
     ]
   },
+  "actions": [
+    {
+      "id": "mods",
+      "label": "Open Mods Folder",
+      "open": "mods"
+    }
+  ],
   "exit_codes": {
     "0": "ok"
   }

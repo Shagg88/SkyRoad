@@ -16,6 +16,8 @@
 #include <SDL3/SDL_clipboard.h>   // the report's issue text
 
 #include <algorithm>
+#include <chrono>
+#include <cstdio>
 #include <cstring>
 #include <fstream>
 #include <set>
@@ -1761,4 +1763,158 @@ bool MenuBinPicture(const fs::path& gameDir, const char* want, int keepH, bool t
         o = p + size_t(size);
     }
     return false;
+}
+
+// RecompLauncher's setup step (recomplauncher.json "prepare"): --prepare --game <copy>. No window, never asks anything:
+// the copy is checked, and installed into game-us or game-jp as dropping it on the window would, with "progress <0..1>
+// <text>" lines on stdout for the setup screen. The same disc already in its folder: nothing copied ("Already built").
+// A copy that isn't Crimson Skies: "wrong-input game <reason>", so Easy Setup asks for it again. The old game folder is
+// moved to _old-files, never deleted. Exit 0 when the game is in place.
+int PrepareGame(const fs::path& p0) {
+    auto say = [](double f, const std::string& t) { std::printf("progress %.3f %s\n", f, t.c_str()); std::fflush(stdout); };
+    auto fail = [](const std::string& t, int code) { std::printf("%s\n", t.c_str()); std::fflush(stdout); return code; };
+    std::error_code ec;
+    fs::path path = NoTrail(fs::absolute(p0, ec).wstring());
+    if (fs::is_regular_file(path, ec) && IEq(PathText(path.filename()), "default.xbe")) path = NoTrail(path.parent_path().wstring());
+    say(0, "Checking your copy");
+    if (!fs::exists(path, ec)) return fail("wrong-input game Your copy isn't at " + PathText(path) + " any more. Choose it again.", 2);
+    std::string head;
+    try { head = XbeHead(path); } catch (...) {}
+    const std::string disc = DiscOf(head);
+    if (disc.empty()) return fail("wrong-input game That isn't Crimson Skies: High Road to Revenge (no default.xbe with its title ID). Choose the disc's folder or its .iso.", 2);
+    const fs::path dest = NoTrail(fs::absolute(Root() / (disc == "jp" ? "game-jp" : "game-us"), ec).wstring());
+    const std::string version = disc == "jp" ? "jp" : "us";
+    // already there: the same disc (the same default.xbe header) in its folder, or the copy picked is that folder
+    std::string have;
+    try {
+        have = XbeHead(dest);
+        if (have.empty())
+            for (const auto& f : fs::directory_iterator(dest, ec))
+                if (Lower(f.path().extension().string()) == ".iso") { have = XbeHead(f.path()); break; }
+    } catch (...) {}
+    const std::string ls = Lower(PathText(path)), ld = Lower(PathText(dest));
+    if ((!have.empty() && have == head) || ls == ld || ls.rfind(ld + "\\", 0) == 0) {
+        WriteSmall(Root() / "launcher_version.txt", version);
+        std::printf("progress 1 Already built\n");
+        std::fflush(stdout);
+        return 0;
+    }
+    if (ld.rfind(ls + "\\", 0) == 0 || (ls.size() == 3 && ld.rfind(ls, 0) == 0))
+        return fail("wrong-input game That folder holds the game's install folder. Choose the disc's own folder or its .iso.", 2);
+    if (GameRunning()) return fail("Crimson Skies is running. Close it, then press Set Up again.", 3);
+    const fs::path temp = dest.wstring() + L".copying";
+    // (review 479) a run cancelled between its two renames left the finished copy and no game folder: put it in place
+    if (!HasGameIn(dest)) {
+        std::string done;
+        try { done = XbeHead(temp); } catch (...) {}
+        if (done.empty())
+            for (const auto& f : fs::directory_iterator(temp, ec))
+                if (Lower(f.path().extension().string()) == ".iso") { try { done = XbeHead(f.path()); } catch (...) {} break; }
+        // only a copy that finished (its marker is written after the last file) is put in place, never a cut-off one
+        if (!done.empty() && done == head && fs::exists(temp / ".copy-complete", ec)) {
+            if (fs::exists(dest, ec) && fs::is_empty(dest, ec)) RemoveDirectoryW(dest.c_str());
+            if (MoveFileExW(temp.c_str(), dest.c_str(), 0)) {
+                WriteSmall(Root() / "launcher_version.txt", version);
+                say(1, "Your game files are in place");
+                return 0;
+            }
+        }
+    }
+    // (review 479) as the window does: the game folder must be movable before gigabytes are copied
+    if (fs::exists(dest, ec) && HasGameIn(dest)) {
+        const fs::path probe = dest.wstring() + L".check";
+        if (!MoveFileExW(dest.c_str(), probe.c_str(), 0))
+            return fail("A file in the game folder is open (is the game or an Explorer window using it?). Nothing was changed.", 8);
+        bool back = false;
+        for (int t = 0; t < 10 && !(back = MoveFileExW(probe.c_str(), dest.c_str(), 0) != 0); t++) Sleep(300);
+        if (!back) return fail("The game folder is now named " + PathText(probe.filename()) + ": rename it back to " + PathText(dest.filename()) + ".", 8);
+    }
+    // a copy left by a cancelled run (the launcher ends the whole step) is moved aside first
+    if (fs::exists(temp, ec) && !MoveToOldFiles(temp)) return fail("An unfinished copy is in the way: " + PathText(temp) + ". Nothing was changed.", 6);
+    // the files, all of them, before anything is touched (a drive's own system folders at the top are passed over)
+    const bool isFile = fs::is_regular_file(path, ec);
+    std::vector<fs::path> files;
+    uint64_t total = 0;
+    if (isFile) { files.push_back(path); total = fs::file_size(path, ec); }
+    else for (auto it = fs::recursive_directory_iterator(path, ec); it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        if (it.depth() == 0 && it->is_directory(ec)) {
+            const std::string n = Lower(PathText(it->path().filename()));
+            if (n == "system volume information" || n == "$recycle.bin") { it.disable_recursion_pending(); continue; }
+        }
+        if (it->is_regular_file(ec)) { files.push_back(it->path()); total += it->file_size(ec); }
+    }
+    if (ec || files.empty()) return fail("Your game files couldn't be read in full: " + PathText(path) + ". Nothing was changed.", 4);
+    ULARGE_INTEGER freeBytes{};
+    if (GetDiskFreeSpaceExW(Root().c_str(), &freeBytes, nullptr, nullptr) && total + (uint64_t(200) << 20) > freeBytes.QuadPart) {
+        char b[32];
+        std::snprintf(b, sizeof b, "%.1f", double(total) / 1073741824.0);
+        return fail(std::string("Not enough free space: the game needs ") + b + " GB. Free some space, then press Set Up again.", 5);
+    }
+    fs::create_directories(temp, ec);
+    std::vector<char> buf(size_t(4) << 20);
+    uint64_t done = 0;
+    auto gb = [](uint64_t b) { char t[32]; std::snprintf(t, sizeof t, "%.2f GB", double(b) / 1073741824.0); return std::string(t); };
+    auto lastSaid = std::chrono::steady_clock::now() - std::chrono::seconds(1);
+    std::string failed;
+    for (const auto& f : files) {
+        std::error_code e2;
+        const fs::path to = isFile ? temp / (f.stem().wstring() + L".iso") : temp / fs::relative(f, path, e2);
+        fs::create_directories(to.parent_path(), e2);
+        std::ifstream in(f, std::ios::binary);
+        std::ofstream out(to, std::ios::binary | std::ios::trunc);
+        if (!in || !out) { failed = "couldn't open " + PathText(f.filename()); break; }
+        uint64_t fileDone = 0;
+        while (in) {
+            in.read(buf.data(), std::streamsize(buf.size()));
+            const std::streamsize n = in.gcount();
+            if (n <= 0) break;
+            out.write(buf.data(), n);
+            if (!out) { failed = "the disk is full, or the file can't be written"; break; }
+            done += uint64_t(n);
+            fileDone += uint64_t(n);
+            const auto now = std::chrono::steady_clock::now();
+            if (now - lastSaid >= std::chrono::milliseconds(250)) {
+                lastSaid = now;
+                say(total ? 0.02 + 0.96 * double(done) / double(total) : 0.5, "Copying your game files: " + gb(done) + " of " + gb(total));
+            }
+        }
+        if (!failed.empty()) break;
+        std::error_code e3;
+        const uint64_t want = fs::file_size(f, e3);
+        if (in.bad() || (!e3 && fileDone != want)) { failed = "couldn't read " + PathText(f.filename()); break; }
+        out.flush();
+        out.close();
+        if (out.fail()) { failed = "the disk is full, or the file can't be written"; break; }
+    }
+    if (!failed.empty()) {
+        MoveToOldFiles(temp);
+        return fail("The game files couldn't be copied: " + failed + ". Nothing was changed.", 7);
+    }
+    // (review 479) the copy is whole: marked, so a run cancelled before the renames below can put it in place later
+    { std::ofstream mark(temp / ".copy-complete", std::ios::trunc); mark << "1"; }
+    say(0.99, "Putting the game in place");
+    // the old game folder aside, the copy in its place: two renames on one drive
+    if (fs::exists(dest, ec)) {
+        const fs::path aside = Root() / "_old-files" / (dest.filename().wstring() + W("-" + Stamp()));
+        fs::create_directories(aside.parent_path(), ec);
+        if (!MoveFileExW(dest.c_str(), aside.c_str(), 0)) {
+            MoveToOldFiles(temp);
+            return fail("A file in the game folder is open (is the game or an Explorer window using it?). Nothing was changed.", 8);
+        }
+        if (!MoveFileExW(temp.c_str(), dest.c_str(), 0)) {
+            if (!MoveFileExW(aside.c_str(), dest.c_str(), 0))   // (review 479) said as it is, as the window does
+                return fail("The game folder is now " + PathText(aside) + " and the copy " + PathText(temp) + ". Move the game folder back to " + PathText(dest) + ".", 9);
+            MoveToOldFiles(temp);
+            return fail("The copy couldn't be put in place. Nothing was changed.", 9);
+        }
+        for (const auto& e : fs::directory_iterator(aside, ec))
+            if (PathText(e.path().filename()).rfind("PUT_", 0) == 0) MoveFileExW(e.path().c_str(), (dest / e.path().filename()).c_str(), 0);
+        if (fs::is_empty(aside, ec)) RemoveDirectoryW(aside.c_str());   // only the empty folder this made
+    } else if (!MoveFileExW(temp.c_str(), dest.c_str(), 0)) {
+        MoveToOldFiles(temp);
+        return fail("The copy couldn't be put in place. Nothing was changed.", 9);
+    }
+    WriteSmall(Root() / "launcher_version.txt", version);
+    say(1, disc == "jp" ? "The Japanese disc is installed" : disc == "us" ? "The US disc is installed" : "The European disc is installed (it plays as the US version)");
+    return 0;
 }
