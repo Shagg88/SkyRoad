@@ -1,9 +1,17 @@
-# SkyRoad 0.5.8: Crimson Skies: High Road to Revenge for PC
+# SkyRoad 0.5.9: Crimson Skies: High Road to Revenge for PC
 
 [![Get it on RecompLauncher](https://recomplauncher.com/assets/press/launcher/badge-dark.svg)](https://recomplauncher.com)
 
 A native PC port of the original Xbox game, made by statically recompiling the game's own
 code. No emulator. You need your own copy of the game: the Japanese, US or European Xbox disc.
+
+## New in 0.5.9
+
+- **Xbox impulse triggers work (#4)**: with "Xbox impulse triggers" on (Controls), Xbox One and Series controllers
+  connect through Windows.Gaming.Input, the only way Windows lets a game use the trigger motors. The right trigger
+  buzzes while you fire the guns, and the left kicks with the game's rumble while you hold it (rockets). With it on,
+  the controller may stop while the game isn't in front, and an older controller (such as an Xbox 360 wireless one)
+  may not be found: turn it off for those.
 
 ## New in 0.5.8
 

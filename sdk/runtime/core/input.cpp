@@ -69,6 +69,10 @@ bool g_buzzing[4] = {};
 bool g_tilt_on[4] = {}, g_tilt_have[4] = {};
 float g_grav[4][3] = {}, g_centre[4][3] = {};
 uint64_t g_renewed[4] = {};
+// (issue #4) the game's own rumble, as last set, for the trigger motors: its strength and when
+std::atomic<uint32_t> g_game_rumble[4] = {};
+std::atomic<uint64_t> g_game_rumble_at[4] = {};
+bool g_left_buzzing[4] = {};
 bool g_released = false;
 SDL_Gamepad* g_pads[4] = {};
 // [flight_stick] (patch 0034): joysticks SDL doesn't know as gamepads (flight sticks, throttles, pedals). Each keeps
@@ -326,7 +330,12 @@ void Init() {
     // virtual one.
     SDL_SetHint(SDL_HINT_JOYSTICK_WGI, wine ? "0" : "1");
     SDL_SetHint(SDL_HINT_JOYSTICK_RAWINPUT, "0");
-    SDL_SetHint(SDL_HINT_XINPUT_ENABLED, "1");
+    // (issue #4) impulse triggers on: Xbox pads through WGI, the only way Windows gives a game the trigger motors
+    // (XInput has none). An Xbox 360 wireless pad WGI misses (#18) has no trigger motors anyway; turn the setting off
+    // for it. Takes effect at the next start.
+    const bool impulse = !wine && app::Get().impulse_triggers;
+    SDL_SetHint(SDL_HINT_XINPUT_ENABLED, impulse ? "0" : "1");
+    LOGR("input: Xbox controllers through %s", impulse ? "Windows.Gaming.Input (impulse triggers on)" : "XInput");
     // Windows: DirectInput off (XInput and WGI have every pad)
     SDL_SetHint(SDL_HINT_JOYSTICK_DIRECTINPUT, wine ? "1" : "0");
     if (!SDL_Init(SDL_INIT_GAMEPAD)) {
@@ -595,15 +604,23 @@ Pad Read(int port, bool remap) {
             if (SDL_GetGamepadType(pad) != SDL_GAMEPAD_TYPE_PS5) {
                 const uint32_t pct = std::min(st.vibration, 100u);
                 const uint64_t t = SDL_GetTicks();
-                if (st.impulse_triggers && !g_released && rt > 4000 && pct) {
-                    if (!g_buzzing[port] || t - g_renewed[port] >= 150) {
-                        SDL_RumbleGamepadTriggers(pad, 0, uint16_t(0x6000u * pct / 100), 250);
+                // (issue #4) each trigger as it is pulled: the right (guns) buzzes while held; the left (rockets) kicks
+                // with the game's own rumble while it is held (a rocket's launch; a hit taken meanwhile too)
+                const bool on = st.impulse_triggers && !g_released && pct;
+                const bool rocket = lt > 4000 && t - g_game_rumble_at[port].load() < 200;
+                const uint16_t r = on && rt > 4000 ? uint16_t(0x6000u * pct / 100) : 0;
+                const uint16_t l = on && rocket ? uint16_t(std::min<uint32_t>(g_game_rumble[port].load(), 0xFFFF) * pct / 100) : 0;
+                if (r || l) {
+                    if (!g_buzzing[port] || t - g_renewed[port] >= 150 || (l != 0) != g_left_buzzing[port]) {
+                        SDL_RumbleGamepadTriggers(pad, l, r, 250);
                         g_buzzing[port] = true;
+                        g_left_buzzing[port] = l != 0;
                         g_renewed[port] = t;
                     }
                 } else if (g_buzzing[port]) {
                     SDL_RumbleGamepadTriggers(pad, 0, 0, 0);
                     g_buzzing[port] = false;
+                    g_left_buzzing[port] = false;
                 }
             } else {
                 // the DualSense's trigger effect follows the setting, also when it is changed in the in-game menu
@@ -706,6 +723,10 @@ void Rumble(int port, uint16_t left, uint16_t right) {
     if (app::kGame.rumble) app::kGame.rumble(port, left, right);
     // [input] vibration scales both motors, 0 keeps them still
     uint32_t pct = std::min(app::Get().vibration, 100u);
+    if (port >= 0 && port < 4) {   // (issue #4) for the trigger motors, unscaled (scaled there); 0 stops them at once
+        g_game_rumble[port] = std::max(left, right);
+        if (left || right) g_game_rumble_at[port] = SDL_GetTicks();
+    }
     left = uint16_t(left * pct / 100);
     right = uint16_t(right * pct / 100);
     static bool logged = false;

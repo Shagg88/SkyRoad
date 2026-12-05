@@ -171,8 +171,9 @@ std::vector<cfg::Desc> SettingsList() {
          "pulled. Off by default.",
          &s.adaptive_triggers},
         {"input", "impulse_triggers", Type::Bool, "Xbox impulse triggers",
-         "An Xbox One or Xbox Series controller's right trigger buzzes while it is pulled (the guns). Works where "
-         "Windows lets games use the trigger motors; on other connections nothing happens. Off by default.",
+         "An Xbox One or Xbox Series controller's triggers buzz: the right while it is pulled (the guns), the left "
+         "with the game's rumble while it is held (rockets). Xbox controllers then connect through Windows.Gaming.Input, "
+         "so they may stop while the game isn't in front; takes effect at the next start. Off by default.",
          &s.impulse_triggers},
         {"input", "vibration", Type::Int, "Vibration",
          "Controller rumble from the original Xbox version. 0 turns it off.", nullptr, &s.vibration, nullptr, 0, 100},
